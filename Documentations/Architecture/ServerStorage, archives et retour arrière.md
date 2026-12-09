@@ -32,7 +32,7 @@ Ces conventions appliquent la règle 🔒 **« Ne rien détruire »** (voir [[R�
 
 ## Archives des scripts : `AncienneVersionScripts` ✅
 
-Il y a 105 scripts archivés. Chaque archive porte le suffixe de l'étape qui l'a précédée. Les archives récentes ont les attributs `ParentOrigine` et `NomOrigine`.
+Il y avait 105 scripts archivés lors de l'inventaire. Studio en compte **108** le 09/12/2026 au soir : `SapphireTacticsClient_AvantCorrectifHud`, `DOC_ArchitectureAilePrestige_AvantDocTactics` et `AzureNetworkConfig_AvantAzureNetwork` ont été ajoutés. Chaque archive porte le suffixe de l'étape qui l'a précédée. Les archives récentes ont les attributs `ParentOrigine` et `NomOrigine`.
 
 | Suffixe | Nb | Scripts archivés |
 |---|---|---|
@@ -73,6 +73,18 @@ Autres anciennes versions rangées à la racine de `ServerStorage` :
 
 > [!warning] Phase 3 absente
 > Il n'existe aucune archive `_AvantPhase3`. Soit la phase 3 des compagnons n'a modifié aucun script, soit elle n'a pas été archivée. ⚠️ Non déterminable.
+
+### Ajout du 09/12/2026 (Azure Network)
+
+| Archive | Original | Étape |
+|---|---|---|
+| `AzureNetworkConfig_AvantAzureNetwork` | `ReplicatedStorage.AilePrestige.AzureNetworkConfig` (inchangé à ce jour) | Étape 0 du plan d'Azure Network |
+
+### Dossier de développement `AzureNetworkDev` (09/12/2026)
+`ServerStorage.AzureNetworkDev` contient les modules serveur d'Azure Network **en cours de réalisation** : `Solveur`, `Generateur`, `TestsAzureNetwork`, `CampagneAzureNetwork`.
+- Ils ne sont jamais exécutés par le jeu.
+- Le solveur et le générateur rejoindront `AilePrestigeJeux.AzureNetwork` à l'étape 4.
+- Les modules de test restent dans ServerStorage. Ils sont à retirer avant publication (K-18).
 
 ## Décors retirés (dossiers) ✅
 

@@ -931,7 +931,52 @@
    "lignes": 130,
    "octets": 7260,
    "fnv": "162b13cb"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.AzureNetworkLogique",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkLogique.luau",
+   "lignes": 375,
+   "octets": 15052,
+   "fnv": "d6e842b9",
+   "statut": "Azure Network, en developpement (etapes 1-2) ; module partage, charge par aucun script pour l instant"
+  },
+  {
+   "path": "ServerStorage.AzureNetworkDev.Solveur",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AzureNetworkDev/Solveur.luau",
+   "lignes": 290,
+   "octets": 10351,
+   "fnv": "a9ad1c81",
+   "statut": "Azure Network, en developpement (etapes 1-2) ; ServerStorage : jamais execute par le jeu"
+  },
+  {
+   "path": "ServerStorage.AzureNetworkDev.Generateur",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AzureNetworkDev/Generateur.luau",
+   "lignes": 391,
+   "octets": 16984,
+   "fnv": "ed02fb51",
+   "statut": "Azure Network, en developpement (etapes 1-2) ; ServerStorage : jamais execute par le jeu"
+  },
+  {
+   "path": "ServerStorage.AzureNetworkDev.TestsAzureNetwork",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AzureNetworkDev/TestsAzureNetwork.luau",
+   "lignes": 336,
+   "octets": 16327,
+   "fnv": "138d7540",
+   "statut": "Azure Network, en developpement (etapes 1-2) ; ServerStorage : jamais execute par le jeu"
+  },
+  {
+   "path": "ServerStorage.AzureNetworkDev.CampagneAzureNetwork",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AzureNetworkDev/CampagneAzureNetwork.luau",
+   "lignes": 115,
+   "octets": 5134,
+   "fnv": "e0497ac6",
+   "statut": "Azure Network, en developpement (etapes 1-2) ; ServerStorage : jamais execute par le jeu"
   }
  ],
- "derniere_mise_a_jour": "2026-12-09 : SapphireTacticsClient (correctif HUD), place version 378"
+ "derniere_mise_a_jour": "2026-12-09 : ajout des 5 modules d Azure Network (etapes 1 et 2), place version 385"
 }

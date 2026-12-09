@@ -50,7 +50,7 @@ Le détail et l'historique de ces règles se trouvent dans [[Règles permanentes
 | 1 | [[Accueil]] | Plan de la documentation |
 | 2 | [[Décisions validées]] | Ce qui est acquis et ne doit pas être remis en cause |
 | 3 | [[Feuille de route]] et [[Tableau Kanban]] | Ce qui est en cours et la prochaine étape |
-| 4 | [[Azure Network - Plan de réalisation]] (chantier en cours) et [[Sapphire Tactics - Point de reprise]] | Chantier en cours et dernier chantier terminé |
+| 4 | [[Azure Network - Plan de réalisation]] et [[Azure Network - Jalon 1 (étapes 0 à 2)]] (chantier en cours), [[Sapphire Tactics - Point de reprise]] | Chantier en cours et dernier chantier terminé |
 | 5 | [[Problèmes connus]] | Pièges et défauts connus |
 | 6 | La note du domaine concerné (Architecture, Game Design, Économie…) | Détails techniques |
 
@@ -108,7 +108,8 @@ Pour chaque note modifiée :
   - `Documentations/` : 8 sous-dossiers ;
   - `Scripts/` : copie en lecture seule des 116 scripts actifs, exportée le 09/12/2026. Voir `Scripts/INDEX.md` et `Scripts/README.md` ;
   - `Assets/` : références visuelles du projet. Depuis le 09/12/2026, `Assets/References/Azure Network/` contient 3 images et leur note d'analyse. Ce sont des références internes uniquement : ne jamais les utiliser telles quelles dans le jeu ;
-  - `Tests/` : vide au 09/12/2026.
+  - `Tests/` : résultats de tests réels. Depuis le 09/12/2026, `Tests/Azure Network/` contient les planches de cartes générées et les données de la campagne (aucune donnée de joueur).
+  - **Images de référence tierces :** elles restent sur le PC et ne sont pas envoyées sur GitHub (`.gitignore`), tant que leurs droits de redistribution ne sont pas établis (D-46).
 
 ## 7. Le dossier `Scripts/`
 

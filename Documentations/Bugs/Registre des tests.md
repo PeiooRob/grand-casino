@@ -74,6 +74,34 @@ Retour : [[Bugs - Index]] · Outils : [[Tests et passerelles Studio]].
 - Vrai Rebirth (effets simulés sur une copie).
 - Écriture du classement mondial réel.
 
+## Azure Network, étapes 1 et 2 (09/12/2026)
+
+Ces tests ont été exécutés dans **Roblox Studio en mode édition** (modules appelés directement, aucun joueur ni profil concerné), sauf le dernier, fait en mode Play. Le détail est dans [[Azure Network - Jalon 1 (étapes 0 à 2)]].
+
+### Réalisés ✅
+- **76 tests unitaires** de `AzureNetworkLogique`, tous réussis :
+  - liens possibles, pose, ports, budget, sens ;
+  - circulation et priorité N-E-S-O ;
+  - bifurcations, jonctions, fuites, déficits, pertes, boucles, surchauffe ;
+  - définition des modifications Hyper ;
+  - transport réseau ;
+  - 400 réseaux aléatoires (conservation, équivalence entre validité et contraintes locales) ;
+  - performance : 0,018 ms par évaluation 7×7.
+- **Solveur comparé à l'énumération complète** sur 254 petites cartes : 0 écart (minimum, nombre de solutions optimales, nombre de réseaux valides).
+- **Solveur et symétries** (miroir, transposition) sur des cartes générées : 0 écart sur 1 180 comparaisons.
+- **Campagne de 500 graines par difficulté** : 1 970 cartes.
+  - 0 solution invalide ; 0 fuite dans la carte publique ; codes de carte justes.
+  - Déterminisme : 393 cartes regénérées à l'identique.
+  - Bande de complexité respectée.
+  - Au plus 75,5 ms par carte (Expert).
+- **Recréation d'une carte par son code** (`AN1-E-00000001`) : identique.
+- **Mode Play** : démarrage sans erreur, bornes Azure Network toujours `a_programmer`, nombre de bornes actives de l'Aile inchangé (9).
+
+### Non testés ⏳
+- Génération sur un vrai serveur Roblox.
+- Mode Hyper complet (étape 3).
+- Toute partie jouée : le module serveur, le client et l'interface n'existent pas encore.
+
 ## Sapphire Tactics (01/12/2026)
 
 ### Réalisés ✅

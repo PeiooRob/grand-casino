@@ -25,3 +25,9 @@ graphify-out/*
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Images de reference de tiers : gardees en local, non redistribuees (decision D-46 du 09/12/2026)
+Assets/References/**/*.png
+Assets/References/**/*.jpg
+Assets/References/**/*.jpeg
+Assets/References/**/*.webp

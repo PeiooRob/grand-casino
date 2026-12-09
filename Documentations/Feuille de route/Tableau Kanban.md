@@ -6,7 +6,7 @@ kanban-plugin: basic
 
 ## 🔒 En attente du propriétaire
 
-- [ ] Azure Network : **valider le plan de réalisation** et les décisions PR-1 à PR-10 ([[Azure Network - Plan de réalisation]]) avant toute programmation #zone/salon-saphir
+- [ ] Azure Network : **jalon 1** à examiner : cartes, tests, performances, décisions J1-1 à J1-5 ([[Azure Network - Jalon 1 (étapes 0 à 2)]]). L'étape 3 démarre sur accord #zone/salon-saphir
 - [ ] Sapphire Control : ne pas commencer sans demande #zone/salon-saphir
 - [ ] Le Cœur de Saphir et l'effet Aura de Saphir : ne pas commencer sans demande #zone/salon-saphir
 - [ ] Suite des salons (Émeraude, Obsidienne, Salle du Trône) : à décider
@@ -17,7 +17,6 @@ kanban-plugin: basic
 ## 🎯 P1 — À faire ensuite
 
 - [ ] Sapphire Tactics : contrôle visuel de l'éblouissement en vue de dessus (propriétaire)
-- [ ] Redémarrer Roblox Studio (mise à jour de l'assistant)
 - [ ] Étudier l'XP conservée au plafond de Crédits (sans changer la V2 sans accord)
 
 
@@ -73,6 +72,8 @@ kanban-plugin: basic
 - [x] Méthode outils (CLAUDE.md §8), Graphify, .gitignore (09/12/2026)
 - [x] Sapphire Tactics : Remparts simulé, correctifs revérifiés, HUD corrigé (B-11), DOC, version 378 (09/12/2026)
 - [x] Azure Network : concept validé, règles détaillées, références visuelles dans Assets (09/12/2026)
+- [x] Azure Network : plan validé ; étapes 0 à 2 (règles partagées, solveur, générateur, 1 970 cartes testées), version 385 (09/12/2026)
+- [x] Roblox Studio redémarré (K-16, signalé par le propriétaire le 09/12/2026)
 
 
 

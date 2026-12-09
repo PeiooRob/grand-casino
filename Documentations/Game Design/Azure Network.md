@@ -2,7 +2,7 @@
 type: game-design
 statut: valide
 maj: 2026-12-09
-source: décisions D-42 à D-45 du propriétaire (09/12/2026, 17 h 56) ; concept validé [[Azure Network - Concept (proposition)]] ; règles détaillées rédigées par Claude le 09/12/2026 (points marqués « à valider » dans le plan)
+source: décisions D-42 à D-46 du propriétaire (09/12/2026, 17 h 56) ; concept validé [[Azure Network - Concept (proposition)]] ; règles détaillées rédigées par Claude le 09/12/2026 (points marqués « à valider » dans le plan)
 tags: [grand-casino, game-design, zone/salon-saphir, zone/aile-prestige, azure-network, statut/valide]
 ---
 
@@ -13,8 +13,9 @@ Retour : [[Salon Saphir]] · Plan : [[Azure Network - Plan de réalisation]] · 
 > [!success] Statut
 > - **Concept validé** le 09/12/2026 : décisions AN-1 à AN-10 selon les recommandations, et précisions du propriétaire (D-42, D-43).
 > - **AN-11** (défi quotidien) : prévu **plus tard**, hors première version.
-> - **Rien n'est programmé.** La programmation commence seulement après validation du [[Azure Network - Plan de réalisation|plan de réalisation]] (D-45).
-> - Les règles détaillées des sections 3 à 6 sont **rédigées par Claude**. Les choix qui n'ont pas encore été tranchés sont repérés par « ⚠️ à valider » et listés dans le plan (PR-1 à PR-10).
+> - **Programmation en cours,** selon le [[Azure Network - Plan de réalisation|plan de réalisation]]. Le jeu n'est pas encore jouable : ses bornes sont toujours au statut `a_programmer`.
+> - **Plan de réalisation et décisions PR-1 à PR-10 validés** le 09/12/2026 à 18 h 11, avec 7 précisions du propriétaire (D-46).
+> - **Étapes 0, 1 et 2 réalisées** le 09/12/2026 : voir [[Azure Network - Jalon 1 (étapes 0 à 2)]].
 
 ## 1. Cadre fixé par le propriétaire
 
@@ -62,17 +63,17 @@ Le joueur, ingénieur de la citadelle Saphir, **construit un réseau d'énergie*
 ### 4.3 Sens du flux
 - Un conduit qui touche un **générateur** part toujours du générateur.
 - Un conduit qui touche un **phare** arrive toujours au phare.
-- Entre deux relais (ou nœuds instables), le sens est celui du **tracé** (du premier nœud choisi vers le second). On peut l'**inverser** à tout moment. ⚠️ à valider (PR-1).
+- Entre deux relais (ou nœuds instables), le sens est celui du **tracé** (du premier nœud choisi vers le second). On peut l'**inverser** à tout moment. ✅ validé (PR-1).
 - Le sens est toujours visible : des **chevrons lumineux** défilent le long du conduit dans le sens du flux.
 
 ### 4.4 Coût en matériel
 - **Longueur L** : nombre de cases entre les deux bouts (1 à 6).
 - **Coût = L × jauge**, en segments. Un double de 3 cases coûte 6 segments.
-- Chaque carte fournit un **budget** de segments. C'est un **plafond strict** : une pose qui dépasserait le budget est refusée. ⚠️ à valider (PR-9).
+- Chaque carte fournit un **budget** de segments. C'est un **plafond strict** : une pose qui dépasserait le budget est refusée. ✅ validé (PR-9).
 - La jauge « Matériel 14 / 18 » est affichée en permanence.
 
 ### 4.5 Pertes *(Expert et Hyper)*
-- Un conduit d'au moins **4 cases** perd **1 unité** en route : il prélève sa jauge complète à sa source, mais en livre une de moins. ⚠️ à valider (PR-4).
+- Un conduit d'au moins **4 cases** perd **1 unité** en route : il prélève sa jauge complète à sa source, mais en livre une de moins. ✅ validé (PR-4).
 - Un double long livre donc 1. Un simple long ne livre **rien** : il est signalé comme « conduit inutile ».
 - Pour éviter les pertes, on coupe les longues lignes avec des relais. Mais chaque relais consomme des ports : c'est un arbitrage.
 
@@ -80,7 +81,7 @@ Le joueur, ingénieur de la citadelle Saphir, **construit un réseau d'énergie*
 
 ### 5.1 Lois du réseau
 1. **Rien ne se crée en route.** Seuls les générateurs produisent.
-2. **Conservation aux relais :** un relais (ou nœud instable) **ne stocke ni ne jette** d'énergie. Dans un réseau valide, ce qui entre ressort exactement. ⚠️ à valider (PR-3).
+2. **Conservation aux relais :** un relais (ou nœud instable) **ne stocke ni ne jette** d'énergie. Dans un réseau valide, ce qui entre ressort exactement. ✅ validé (PR-3).
 3. **Énergie émise = énergie livrée + pertes.** La part perdue est toujours visible.
 4. **Pas de boucle.** Un circuit fermé (A → B → C → A) est signalé et empêche l'activation.
 
@@ -95,7 +96,7 @@ Le calcul est **déterministe**. Il est fait par une seule règle partagée (`Az
 2. Pour chaque nœud, calculer l'**énergie disponible** : P pour un générateur, la somme des arrivées pour un relais.
 3. Calculer la **demande sortante** : la somme des jauges des conduits sortants.
 4. Si la disponible couvre la demande, chaque conduit sortant reçoit sa jauge.
-5. Sinon, le nœud sert ses conduits dans l'ordre **Nord, Est, Sud, Ouest**. Chacun reçoit ce qui reste, jusqu'à sa jauge. Les conduits servis partiellement sont « sous-alimentés ». ⚠️ à valider (PR-3).
+5. Sinon, le nœud sert ses conduits dans l'ordre **Nord, Est, Sud, Ouest**. Chacun reçoit ce qui reste, jusqu'à sa jauge. Les conduits servis partiellement sont « sous-alimentés ». ✅ validé (PR-3).
 6. **Arrivée d'un conduit** = énergie reçue au départ − perte (minimum 0).
 
 ### 5.4 États affichés en temps réel
@@ -126,6 +127,23 @@ L'activation est acceptée seulement si :
 6. les ports, les croisements et le budget sont respectés (déjà garanti à la pose).
 
 Le **serveur est seul juge**. Il refait tout le calcul et ne fait jamais confiance au client.
+
+### 5.6 Cohérence : conservation, capacité et priorité N-E-S-O (vérifiée le 09/12/2026)
+Le propriétaire a demandé de vérifier que ces trois règles ne se contredisent jamais et qu'aucun relais ne crée d'énergie.
+1. **Un nœud ne distribue jamais plus que son disponible.**
+   - Chaque conduit sortant reçoit `min(jauge, reste)`, puis le reste diminue d'autant.
+   - Le total distribué est donc toujours inférieur ou égal au disponible : la production pour un générateur, la somme des arrivées pour un relais.
+2. **La capacité est respectée.** Un conduit ne reçoit jamais plus que sa jauge (1 ou 2). Il ne livre jamais plus que ce qu'il a reçu : l'arrivée vaut ce qui a été reçu moins la perte, et jamais moins de 0.
+3. **La priorité N-E-S-O ne joue qu'en cas de manque.** Elle choisit **quels** conduits sont servis d'abord ; elle ne change **pas la quantité** totale.
+   - Dans un réseau valide, chaque relais est équilibré. Tous les conduits sont donc pleins, et la priorité n'intervient jamais.
+   - Elle sert seulement à afficher, de façon prévisible, un réseau encore faux.
+4. **Bilan exact :** énergie émise par les générateurs = énergie livrée aux phares + pertes + fuites.
+   - Une fuite est l'énergie entrée dans un relais et non redistribuée, toujours ≥ 0.
+   - Rien d'autre n'existe : l'énergie ne peut pas apparaître.
+5. **Les boucles sont interdites.** Sans cette règle, quatre relais en carré, reliés en double, seraient tous « équilibrés » (2 entrent, 2 sortent) avec une énergie venue de nulle part.
+   - Le calcul les détecte (tri amont → aval) et leur attribue 0.
+   - Le réseau est déclaré invalide.
+6. **Valide ⇔ contraintes locales exactes et aucune boucle.** Le solveur repose sur cette équivalence. Elle a été vérifiée sur 400 réseaux aléatoires, puis sur 254 cartes comparées à l'énumération complète : 0 écart.
 
 ## 6. Solutions et optimum
 
@@ -173,9 +191,22 @@ Les valeurs marquées ≈ sont des points de départ. Elles seront réglées pen
 | Nouveau phare | Un phare s'allume sur un point annoncé. Un conduit qui passe par ce point est coupé |
 
 ### 8.3 Modifications autorisées
-- **Quota par phase :** 3 modifications (à régler). ⚠️ à valider (PR-5).
-- **Une modification** = un conduit qui diffère du réseau de début de phase (tel qu'il est **après** l'avarie : un conduit coupé par l'avarie ne coûte rien) : ajouté, retiré, jauge changée ou sens inversé.
-- Le décompte est une **différence**, pas une somme d'actions. Annuler une action rend la modification, et l'on peut toujours revenir au réseau de début de phase.
+- **Quota par phase :** 3 modifications (réglable après les simulations). ✅ validé (PR-5).
+- **Référence :** le réseau de **début de phase**, tel qu'il est **après** l'avarie. Un conduit coupé par l'avarie ne coûte donc rien.
+- **Définition précise** (09/12/2026), programmée dans `AzureNetworkLogique.Difference` et testée :
+
+| Changement d'un conduit par rapport au début de phase | Modifications |
+|---|---|
+| **Ajout** d'un conduit (simple ou double, dans n'importe quel sens) | 1 |
+| **Suppression** d'un conduit | 1 |
+| **Changement de jauge** (simple ↔ double) | 1 |
+| **Inversion du sens** (seulement entre deux relais) | 1 |
+| Changement de jauge **et** inversion du même conduit | 2 |
+| Retirer puis reposer un conduit **identique** | 0 |
+| Retirer puis reposer en double un conduit simple | 1 (c'est un changement de jauge) |
+| Annuler une action | Rend la modification |
+
+- Le décompte est une **différence** entre deux états, pas une somme d'actions. On peut donc essayer librement, et toujours revenir au réseau de début de phase sans rien perdre.
 
 ### 8.4 Victoire toujours possible (D-43)
 - **À la génération :** le serveur ne garde une carte Hyper que s'il existe un **plan complet** (réseaux des phases 1, 2 et 3). Ce plan doit respecter les quotas et le budget, et **atteindre le minimum de matériel à chaque phase**.
@@ -195,21 +226,38 @@ Les valeurs marquées ≈ sont des points de départ. Elles seront réglées pen
 - **Code de carte** affiché dans le bilan, par exemple `AN1-E-00A3F2C9` (version 1, Expert, graine). La passerelle de test Studio recrée exactement la même carte, avec le même minimum.
 - Ce code ne permet pas de tricher : le joueur ne choisit jamais sa carte (le serveur la tire au hasard, de façon équitable entre joueurs, dans une réserve).
 
-### 9.2 Méthode de génération
-1. Placer les éléments selon le profil de la difficulté.
-2. Construire un **réseau témoin** valide, puis fixer les demandes des phares à partir de ce réseau. La carte est donc **toujours soluble**.
-3. **Solveur exact** (recherche avec élagage) : il calcule le minimum de matériel, compte les solutions optimales (jusqu'à un plafond) et mesure la **complexité**.
-4. Budget = minimum × (1 + marge de la difficulté), arrondi.
-5. **Filtres de qualité :** la carte est rejetée si :
-   - sa complexité sort de la bande de la difficulté ;
-   - un élément annoncé est inutile (par exemple, un échangeur qu'aucune solution optimale n'emprunte en Avancé) ;
-   - une méthode gloutonne simple trouve l'optimum (en Expert et Hyper).
-6. **Anti-répétition :** une signature empêche de revoir la même carte, comme dans Ruby Prism.
-7. **Réserve pré-générée** en tâche de fond, pour un temps d'attente nul à l'ouverture (même principe que Ruby Prism).
+### 9.2 Méthode de génération (programmée le 09/12/2026, étape 2)
+1. **Croissance du réseau témoin.**
+   - Les générateurs sont placés en premier, répartis sur la grille.
+   - Le réseau pousse ensuite branche par branche. Chaque nouvelle branche est droite et ne croise rien, sauf sur un échangeur créé à cet endroit. Elle porte un relais ou un phare à son bout.
+   - Chaque conduit transporte au plus 2.
+   - La carte est donc **toujours soluble**.
+2. **Jonctions :** un phare reçoit un second conduit d'un autre nœud aligné. C'est ce qui donne les phares de 3 ou 4.
+3. **Éléments ajoutés autour du témoin :**
+   - relais **leurres**, alignés avec d'autres nœuds : ce sont des chemins concurrents ;
+   - **échangeurs** posés sur une branche, avec un relais de part et d'autre, ce qui crée une vraie ligne concurrente ;
+   - **failles**, jamais sur le témoin.
+4. **Valeurs déduites du témoin :**
+   - demandes des phares ;
+   - production des générateurs, plus une réserve de 0 à 2 ;
+   - ports des relais : ceux utilisés, plus une marge ;
+   - débit maximal des nœuds instables.
+5. **Solveur exact** (recherche avec élagage) : il calcule le minimum. Le budget est alors fixé : minimum × (1 + marge), et au moins minimum + 1. Le solveur énumère ensuite tous les réseaux valides dans ce budget.
+6. **Filtres de qualité :**
+   - un nombre minimal de réseaux valides (2, 3, 4, 4 selon la difficulté) ;
+   - au moins un **piège**, c'est-à-dire un réseau valide non optimal (Expert, Hyper) ;
+   - au plus 6 solutions optimales (Expert, Hyper) ;
+   - un relais réellement utilisé (Avancé et plus) ;
+   - le nombre d'échangeurs prévu ;
+   - la **bande de complexité** (voir 9.3).
+7. **Limites déterministes :** au plus 80 essais par graine et 400 000 nœuds pour le solveur, jamais une durée.
+8. **Anti-répétition par signature** et **réserve pré-générée** en tâche de fond. C'est le même principe que Ruby Prism ; il sera installé à l'étape 4.
 
 ### 9.3 Équité des classements (D-43)
 - Le score de matériel est mesuré par rapport au **minimum de la carte jouée**, pas en valeur absolue.
-- Les cartes d'une même difficulté sont tenues dans une **bande de complexité étroite**, ce qui garde un bonus de temps comparable.
+- **Indice de complexité** = liens possibles + unités à livrer.
+  - Seules les cartes comprises entre le 10e et le 90e centile de leur difficulté sont gardées : Normal 8 à 11, Avancé 13 à 19, Expert 21 à 29, Hyper 24 à 31 (campagne du 09/12/2026).
+  - Chaque carte porte un `facteurTemps` de 0,85 à 1,15, qui ajuste le temps de référence du bonus de temps. À valider au jalon 1 (J1-3).
 - Tout est calculé par le serveur ; le client n'envoie que des intentions.
 - **Limites de débit** et durée maximale de session (moteur commun).
 - « Recommencer » remet à zéro **la même carte**. Abandonner ne rapporte rien.
@@ -225,6 +273,7 @@ Les valeurs marquées ≈ sont des points de départ. Elles seront réglées pen
   - Expert : 1 000 × (1 − temps / temps de référence), au moins 0.
   - Hyper : proportionnel au temps restant.
 - Le bonus « sans annulation » de la proposition est **retiré** : il découragerait l'expérimentation, qui est au cœur du jeu.
+- **Restent réglables** après les simulations et les essais réels (précision du propriétaire, D-46) : le barème complet, la limite de temps du mode Hyper (12 min au départ) et le quota de modifications. Ce seront des paramètres de `AzureNetworkConfig`, jamais des valeurs écrites dans le code.
 
 ### 10.2 Étoiles (montants inchangés, AN-8)
 
@@ -248,7 +297,13 @@ Les valeurs marquées ≈ sont des points de départ. Elles seront réglées pen
 - **Record personnel** de la difficulté, avec la mention « Nouveau record » le cas échéant.
 - **Code de carte.**
 - Boutons **Rejouer**, **Changer de difficulté**, **Quitter**.
-- *Option :* « Voir un réseau optimal » après la partie. ⚠️ à valider (PR-7).
+- *Option :* « Voir un réseau optimal » après la partie. ✅ validé (PR-7).
+  - **Seulement après la clôture définitive** de la session : score calculé, étoiles et record enregistrés, session fermée. Ensuite, plus aucune intention n'est acceptée (précision du propriétaire, D-46).
+  - **Impossible à exploiter :**
+    - une carte n'est jamais rejouable ;
+    - le serveur tire la graine ;
+    - « Rejouer » donne une nouvelle carte ;
+    - la signature empêche de revoir la même carte.
 
 ## 12. Interface 3D et confort (D-43, D-44)
 Voir aussi [[Références visuelles - Azure Network]].

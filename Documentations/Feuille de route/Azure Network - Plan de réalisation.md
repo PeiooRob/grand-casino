@@ -1,17 +1,23 @@
 ---
 type: feuille-de-route
-statut: propose
+statut: valide
 maj: 2026-12-09
 source: proposition de Claude du 09/12/2026, fondée sur [[Azure Network]], les scripts exportés (version 378) et l'architecture de Ruby Prism et de Sapphire Tactics
-tags: [grand-casino, feuille-de-route, zone/salon-saphir, azure-network, statut/propose]
+tags: [grand-casino, feuille-de-route, zone/salon-saphir, azure-network, statut/valide]
 ---
 
 # Azure Network — Plan de réalisation
 
 Retour : [[Feuille de route]] · Conception : [[Azure Network]] · Références : [[Références visuelles - Azure Network]]
 
-> [!caution] Statut 💡
-> **Plan proposé le 09/12/2026, non validé.** Aucune programmation ni construction avant l'accord du propriétaire (D-45). Les décisions à trancher sont en section 5.
+> [!success] Statut
+> **Plan et décisions PR-1 à PR-10 validés le 09/12/2026 à 18 h 11** (D-46), avec 7 précisions du propriétaire (voir [[Décisions validées]]).
+>
+> | Étape | État |
+> |---|---|
+> | 0, 1, 2 | ✅ Terminées le 09/12/2026, version 385. Compte rendu : [[Azure Network - Jalon 1 (étapes 0 à 2)]] |
+> | ⛳ Jalon 1 | **En attente du propriétaire** (cartes, tests, performances, décisions J1-1 à J1-5) |
+> | 3 à 12 | Non commencées. L'étape 3 démarre seulement sur accord |
 
 ## 1. Principes de réalisation
 
@@ -36,8 +42,8 @@ Retour : [[Feuille de route]] · Conception : [[Azure Network]] · Références 
 |---|---|---|
 | `ReplicatedStorage.AilePrestige.AzureNetworkLogique` | Module partagé | Règles : pose, circulation, pertes, états, validité, coût. Identique sur le client et le serveur |
 | `ServerScriptService.AilePrestigeJeux.AzureNetwork` | Module serveur | API du moteur : `Demarrer`, `Entree`, `Maj`, `Resultat`, `Etoiles`, `Record`, `ValeurClassement`, `ApresPartie` |
-| `… AzureNetwork.Generateur` | Module serveur | Cartes par graine, filtres de difficulté, signatures, réserve |
-| `… AzureNetwork.Solveur` | Module serveur | Minimum exact, comptage des optimums, complexité, joueur automatique pour les tests |
+| `… AzureNetwork.Generateur` (provisoirement `ServerStorage.AzureNetworkDev.Generateur`) | Module serveur | Cartes par graine, filtres de difficulté, signatures, réserve |
+| `… AzureNetwork.Solveur` (provisoirement `ServerStorage.AzureNetworkDev.Solveur`) | Module serveur | Minimum exact, comptage des optimums, complexité, joueur automatique pour les tests |
 | `… AzureNetwork.Avaries` | Module serveur | Hyper : avaries, plan garanti, contrôle de viabilité, quotas |
 | `ReplicatedStorage.AilePrestige.AzureNetworkClient` | Module client | Chef d'orchestre du client (cycle de vie, écoute du serveur, prédiction) |
 | `… AzureNetworkClient.Monde` | Module client | Table holographique 3D locale, caméra |
@@ -45,7 +51,7 @@ Retour : [[Feuille de route]] · Conception : [[Azure Network]] · Références 
 | `… AzureNetworkClient.Interface` | Module client | Écran, diagnostic, bulletin d'avaries, bilan |
 | `… AzureNetworkClient.Commandes` | Module client | Souris, tactile, manette, clavier |
 | `… AzureNetworkClient.Tutoriel` | Module client | Tutoriel interactif en 6 étapes, plus une étape Hyper |
-| `ServerStorage.TestsAzureNetwork` | Module (Studio) | Tests unitaires et campagnes de génération |
+| `ServerStorage.AzureNetworkDev.TestsAzureNetwork` et `CampagneAzureNetwork` | Modules (Studio) | Tests unitaires et campagnes de génération (créés à l'étape 1 et 2) |
 
 ## 3. Les étapes
 

@@ -21,6 +21,26 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 09/12/2026 (soir) — Azure Network : étapes 0, 1 et 2 (jalon 1)
+- **Plan et PR-1 à PR-10 validés** par le propriétaire, avec 7 précisions (D-46). Il indique que Roblox Studio a été redémarré (K-16).
+- **Étape 0 :**
+  - Studio identique à la version 378 (116 empreintes sur 116) ;
+  - archive `AzureNetworkConfig_AvantAzureNetwork` ;
+  - dossier `ServerStorage.AzureNetworkDev`, hors du moteur ;
+  - images de référence tierces exclues de GitHub.
+- **Étape 1 :** module partagé `AzureNetworkLogique`, avec **76 tests sur 76**.
+  - Conservation vérifiée : rien ne se crée, et les boucles sont interdites.
+  - La définition des modifications Hyper est programmée.
+  - Une évaluation prend 0,018 ms.
+- **Étape 2 :** `Solveur` exact et `Generateur` par croissance.
+  - Une première version du générateur, par placement au hasard, échouait presque toujours : elle a été remplacée.
+  - Réglages : marges, leurres, échangeurs actifs, bande de complexité.
+  - Campagne de **1 970 cartes**. **0 écart** avec l'énumération complète (254 cartes) et avec les symétries (1 180 comparaisons). **Déterminisme** vérifié sur 393 cartes. Au plus 75 ms par carte.
+- **Constat soumis au propriétaire :** les pertes ne sont jamais utilisées dans l'optimum (J1-1).
+- Contrôle en Play : aucune erreur, bornes toujours `a_programmer`. Aucun script existant modifié.
+- **Sauvegarde : version 385**, sans publication. 5 modules exportés dans `Scripts/`. Planches dans `Tests/Azure Network/`.
+- Compte rendu : [[Azure Network - Jalon 1 (étapes 0 à 2)]].
+
 ### 09/12/2026 (soir) — Azure Network : concept validé, plan proposé
 - **Le propriétaire valide AN-1 à AN-10** (D-42). AN-11 est prévu plus tard. Il ajoute des exigences (D-43) : flux animés, alertes en temps réel, avaries annoncées, victoire Hyper garantie, toute solution minimale acceptée, cartes reproductibles, bilan détaillé, interface 3D soignée, confort sur PC, téléphone et manette.
 - **Règles détaillées rédigées :** circulation, conservation, capacité, coût, bifurcations, pertes, viabilité Hyper, graine et code de carte. Voir [[Azure Network]].

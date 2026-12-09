@@ -104,6 +104,9 @@ Script `ClientAilePrestigeJeux`.
 
 ## Ajouter un mini-jeu
 
+> [!note] Azure Network (09/12/2026)
+> Les règles partagées `AzureNetworkLogique` sont en place. Le solveur et le générateur sont provisoirement dans `ServerStorage.AzureNetworkDev`. Ce n'est pas encore un module de jeu : le moteur ne le charge pas. Voir [[Azure Network - Plan de réalisation]].
+
 1. Créer `<Jeu>Config` et `<Jeu>Client` dans `ReplicatedStorage.AilePrestige`.
 2. Créer le module de règles `ServerScriptService.AilePrestigeJeux.<Jeu>`.
 3. Passer `statut = "actif"` dans `Salons.<Salon>`. Les bornes (`JeuPrevu`) se branchent seules.

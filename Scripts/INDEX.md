@@ -18,15 +18,16 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | Date | Script | Raison | Version de la place |
 |---|---|---|---|
 | 09/12/2026 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient` | Correctif B-11 : le HUD du casino ne clignote plus pendant Sapphire Tactics | 378 |
+| 09/12/2026 (soir) | 5 nouveaux modules d'Azure Network (n° 117 à 121) | Étapes 1 et 2 du [[Azure Network - Plan de réalisation\|plan]] : règles partagées, solveur, générateur, tests | 385 |
 
 ## Résumé
 
 | Élément | Valeur |
 |---|---|
-| Scripts exportés | **116** (24 scripts serveur, 37 scripts client, 55 ModuleScripts) |
-| Lignes de code | 31 057 |
-| Taille totale | 1 522 865 octets |
-| Vérification | **116 / 116** fichiers identiques à Studio (taille en octets, nombre de lignes, empreinte FNV-1a 32 bits calculée dans Studio puis sur les fichiers) |
+| Scripts exportés | **121** : 116 scripts actifs (24 serveur, 37 client, 55 ModuleScripts) + 5 ModuleScripts d'Azure Network en développement |
+| Lignes de code | 32 564 |
+| Taille totale | 1 586 713 octets |
+| Vérification | **121 / 121** fichiers identiques à Studio (taille en octets, nombre de lignes, empreinte FNV-1a 32 bits calculée dans Studio puis sur les fichiers) |
 | Données personnelles, secrets | Aucun trouvé (voir [README](README.md#contrôle-de-confidentialité)) |
 
 
@@ -165,6 +166,18 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 114 | `ReplicatedStorage.AilePrestige.Salons.Rubis` | [ReplicatedStorage/AilePrestige/Salons/Rubis.luau](ReplicatedStorage/AilePrestige/Salons/Rubis.luau) | 28 | 1494 | `7e4e767c` |
 | 115 | `ReplicatedStorage.AilePrestige.Salons.Saphir` | [ReplicatedStorage/AilePrestige/Salons/Saphir.luau](ReplicatedStorage/AilePrestige/Salons/Saphir.luau) | 31 | 1931 | `e066c73e` |
 | 116 | `ReplicatedStorage.AilePrestige.Salons.Registre` | [ReplicatedStorage/AilePrestige/Salons/Registre.luau](ReplicatedStorage/AilePrestige/Salons/Registre.luau) | 113 | 5252 | `422372b9` |
+
+## Azure Network, en développement (ajout du 09/12/2026)
+
+Ces modules ne sont **chargés par aucun script du jeu** pour l'instant : `AzureNetworkLogique` est rangé à son emplacement définitif mais personne ne le `require` encore ; les modules du serveur restent dans `ServerStorage.AzureNetworkDev` (jamais exécuté) jusqu'à l'étape 4.
+
+| N° | Script (Studio) | Fichier | Lignes | Octets | FNV-1a |
+|---|---|---|---|---|---|
+| 117 | `ReplicatedStorage.AilePrestige.AzureNetworkLogique` | [ReplicatedStorage/AilePrestige/AzureNetworkLogique.luau](ReplicatedStorage/AilePrestige/AzureNetworkLogique.luau) | 375 | 15052 | `d6e842b9` |
+| 118 | `ServerStorage.AzureNetworkDev.Solveur` | [ServerStorage/AzureNetworkDev/Solveur.luau](ServerStorage/AzureNetworkDev/Solveur.luau) | 290 | 10351 | `a9ad1c81` |
+| 119 | `ServerStorage.AzureNetworkDev.Generateur` | [ServerStorage/AzureNetworkDev/Generateur.luau](ServerStorage/AzureNetworkDev/Generateur.luau) | 391 | 16984 | `ed02fb51` |
+| 120 | `ServerStorage.AzureNetworkDev.TestsAzureNetwork` | [ServerStorage/AzureNetworkDev/TestsAzureNetwork.luau](ServerStorage/AzureNetworkDev/TestsAzureNetwork.luau) | 336 | 16327 | `138d7540` |
+| 121 | `ServerStorage.AzureNetworkDev.CampagneAzureNetwork` | [ServerStorage/AzureNetworkDev/CampagneAzureNetwork.luau](ServerStorage/AzureNetworkDev/CampagneAzureNetwork.luau) | 115 | 5134 | `e0497ac6` |
 
 ## Non exportés (inactifs) et pourquoi
 

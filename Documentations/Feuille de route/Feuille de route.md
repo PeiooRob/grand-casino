@@ -44,7 +44,7 @@ Voir [[Registre des tests]].
 - [ ] Après publication seulement : changement de serveur réel, écriture des classements « Fortune cumulée » et Aile Prestige.
 
 ### P2 — Salon Saphir (🔒 sur demande du propriétaire uniquement)
-- [ ] **Azure Network** : concept validé le 09/12/2026 ([[Azure Network]]). **Plan de réalisation à valider** ([[Azure Network - Plan de réalisation]]), puis étapes 0 à 12.
+- [ ] **Azure Network** : concept et plan validés le 09/12/2026 ([[Azure Network]], [[Azure Network - Plan de réalisation]]). **Étapes 0 à 2 faites** : [[Azure Network - Jalon 1 (étapes 0 à 2)]]. Il reste les étapes 3 à 12, sur accord après le jalon 1.
 - [ ] 🔒 **Sapphire Control** : config prête, à programmer.
 - [ ] 🔒 **Le Cœur de Saphir** : épreuve finale, titre Maître Saphir, **effet visuel de l'Aura de Saphir à créer**.
 - [ ] Thème Saphir du menu et des résultats communs (facultatif ; vérifier l'absence d'impact sur le Rubis).

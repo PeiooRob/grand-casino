@@ -26,6 +26,8 @@ Retour : [[Architecture - Vue d'ensemble]] · Résultats des tests : [[Registre 
 | `TestAilePrestige` | BindableFunction dans `ServerStorage`, créée à l'exécution | `profilTest` (niveau, prestige, étoiles, étoiles par salon, titres, accès), `donneesTest`, `registre`, `ouvrir`, `commencer`, `terminer`, `forcerFin`, `acces`, `jeux`, `bornes`, `economieSimulee("registre")`, photo/restaurer. |
 | `TestAccesAile` | `ServerStorage` | `simuler`, `proprio`, `etat`, `conditions`. |
 | `TestSapphireTactics` | `ServerStorage` | `scenario`, `vitesse`, `etat`, `entree`, `entreeBrute`, `jouerPourMoi`, `modifier`, `vieillirTour`, `vieillirPartie`, `sessionActive`, `dernier`. |
+| `AzureNetworkDev.TestsAzureNetwork` | `ServerStorage` (module) | Tests unitaires des règles d'Azure Network : `require(module)(L)`. Le résultat donne le nombre de tests réussis, les échecs et les mesures |
+| `AzureNetworkDev.CampagneAzureNetwork` | `ServerStorage` (module) | `ForceBrute`, `Campagne`, `Miroir`, `Rejouer(code)`. Voir [[Azure Network - Jalon 1 (étapes 0 à 2)]] |
 | `TestArcade` | ⚠️ | Passerelle des jeux d'arcade. **Ne trouve plus de borne** depuis la V2 (voir [[Problèmes connus]]). |
 | Points de test historiques | `TestCompagnons`, `TestMur`, `TestLounge`, `TestZones`, `TestPrestige`, `TestEvenements`, `TestStatistiques`, `TestTitres` | Listés dans `NOTES_IdeesFutures`, à **retirer avant l'ouverture**. ⚠️ Leur présence actuelle n'a pas été vérifiée : ils sont absents de l'arborescence en mode Edit, donc probablement créés à l'exécution. |
 
@@ -45,6 +47,8 @@ Retour : [[Architecture - Vue d'ensemble]] · Résultats des tests : [[Registre 
 - Avec les « entrées réelles », le bot envoie de vraies intentions au serveur, comme un joueur.
 
 ## Conseils techniques (MCP)
+- **Cache de `require` (constaté le 09/12/2026) :** dans Studio, l'outil MCP garde en mémoire un module déjà chargé, d'un appel à l'autre, même après modification de son code. Pour tester une nouvelle version, il faut remplacer l'instance par un clone (`local c = m:Clone(); c.Parent = m.Parent; m:Destroy()`), puis `require(c)`. N'appliquer cette méthode qu'aux modules en cours de création.
+- **Calculs longs :** les lancer dans un `task.spawn` qui cède la main toutes les 0,2 s, puis lire le résultat dans un second appel. Un appel trop long coupe la liaison avec Studio (constaté avec une énumération complète).
 
 - Les appels `execute_luau` de plus de 30 s environ expirent. Lancer le travail dans un `task.spawn` et lire le résultat dans `_G` (par exemple `_G.ST_LOG`).
 - Un `BindableFunction` renvoie des **copies** de tables : pour modifier un état de test, passer par les fonctions du module.

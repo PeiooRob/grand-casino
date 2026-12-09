@@ -33,6 +33,8 @@ Retour : [[Journal de développement]].
 | Version | Date | Contenu | Par |
 |---|---|---|---|
 | **378** | 09/12/2026, soir | Correctif B-11 (HUD de Sapphire Tactics), DOC Architecture complété. Sans publication | Claude |
+| 379 à 384 | 09/12/2026 | ⚠️ Non faites par Claude : probablement des sauvegardes automatiques ou le redémarrage de Studio (contenu non consigné) | ⚠️ |
+| **385** | 09/12/2026, soir | Azure Network, étapes 0 à 2 : archive de la configuration ; `AzureNetworkLogique` ; `ServerStorage.AzureNetworkDev` (Solveur, Generateur, TestsAzureNetwork, CampagneAzureNetwork). Aucun script existant modifié. Sans publication | Claude |
 | — | — | *(prochaine sauvegarde)* | — |
 
 ## Identifiants de session Studio (MCP)

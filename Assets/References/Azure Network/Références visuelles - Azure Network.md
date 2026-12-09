@@ -16,7 +16,8 @@ Retour : [[Azure Network]] · Plan : [[Azure Network - Plan de réalisation]] ·
 > **Priorités : lisibilité du jeu, fluidité, compatibilité avec les téléphones.**
 
 > [!warning] Droits
-> Certaines images semblent être des captures ou des illustrations de tiers. Elles servent de **références internes uniquement**. Ne les utiliser ni dans le jeu, ni comme texture, ni dans un support public. Si le dépôt GitHub est public, mieux vaut ne pas les y envoyer.
+> Certaines images semblent être des captures ou des illustrations de tiers. Elles servent de **références internes uniquement**. Ne les utiliser ni dans le jeu, ni comme texture, ni dans un support public.
+> **Gardées en local uniquement** (décision D-46) : le `.gitignore` exclut les images de `Assets/References/` de GitHub. Cette note, elle, est versionnée.
 
 ## AN-ref-01 — Tables holographiques
 ![[AN-ref-01 Tables holographiques.png]]
