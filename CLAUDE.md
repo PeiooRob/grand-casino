@@ -50,7 +50,7 @@ Le détail et l'historique de ces règles se trouvent dans [[Règles permanentes
 | 1 | [[Accueil]] | Plan de la documentation |
 | 2 | [[Décisions validées]] | Ce qui est acquis et ne doit pas être remis en cause |
 | 3 | [[Feuille de route]] et [[Tableau Kanban]] | Ce qui est en cours et la prochaine étape |
-| 4 | [[Azure Network - Plan de réalisation]] et [[Azure Network - Jalon 1 (étapes 0 à 2)]] (chantier en cours), [[Sapphire Tactics - Point de reprise]] | Chantier en cours et dernier chantier terminé |
+| 4 | **[[Azure Network - Point de reprise]]** (chantier en cours), puis [[Azure Network - Plan de réalisation]] et [[Azure Network - Jalon 1 (étapes 0 à 2)]] ; [[Sapphire Tactics - Point de reprise]] (chantier terminé) | Où reprendre, et ce qui reste à décider |
 | 5 | [[Problèmes connus]] | Pièges et défauts connus |
 | 6 | La note du domaine concerné (Architecture, Game Design, Économie…) | Détails techniques |
 

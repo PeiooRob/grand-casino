@@ -21,6 +21,10 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 09/12/2026, 18 h 58 — Fin de séance
+- Arrêt demandé par le propriétaire. Aucune modification après la sauvegarde 385.
+- **Point de reprise :** [[Azure Network - Point de reprise]]. Décisions J1-1 à J1-4 en attente ; mise à jour incrémentale de Graphify à faire par le propriétaire ; puis l'étape 3 (mode Hyper).
+
 ### 09/12/2026 (soir) — Azure Network : étapes 0, 1 et 2 (jalon 1)
 - **Plan et PR-1 à PR-10 validés** par le propriétaire, avec 7 précisions (D-46). Il indique que Roblox Studio a été redémarré (K-16).
 - **Étape 0 :**

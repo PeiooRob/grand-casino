@@ -6,7 +6,8 @@ kanban-plugin: basic
 
 ## 🔒 En attente du propriétaire
 
-- [ ] Azure Network : **jalon 1** à examiner : cartes, tests, performances, décisions J1-1 à J1-5 ([[Azure Network - Jalon 1 (étapes 0 à 2)]]). L'étape 3 démarre sur accord #zone/salon-saphir
+- [ ] Azure Network : **valider J1-1 à J1-4**, puis lancer l'étape 3 (mode Hyper). Voir [[Azure Network - Point de reprise]] #zone/salon-saphir
+- [ ] Graphify : mise à jour incrémentale (5 nouveaux modules d'Azure Network) — propriétaire, depuis Claude Code
 - [ ] Sapphire Control : ne pas commencer sans demande #zone/salon-saphir
 - [ ] Le Cœur de Saphir et l'effet Aura de Saphir : ne pas commencer sans demande #zone/salon-saphir
 - [ ] Suite des salons (Émeraude, Obsidienne, Salle du Trône) : à décider
