@@ -1,0 +1,52 @@
+---
+type: historique
+statut: incertain
+maj: 2026-12-09
+source: Note de reprise (01/12/2026), notes de conception, list_roblox_studios (09/12/2026)
+tags: [grand-casino, historique, statut/incertain]
+---
+
+# Versions et sauvegardes
+
+Retour : [[Journal de développement]].
+
+## Place Roblox ✅
+
+| Élément | Valeur |
+|---|---|
+| Nom dans Studio | « Casino royal » |
+| placeId | 136175970921620 |
+| universeId | 10777332487 |
+| Sauvegarde | Cloud (`persistedToCloud = true`) |
+| Publication | **Aucune** publication par Claude (règle D-31) |
+
+## Sauvegardes connues
+
+| Version | Date | Contenu | Fiabilité |
+|---|---|---|---|
+| v363 | 01/12/2026 | Dernière sauvegarde **avant** la coupure du chantier Sapphire Tactics (config réécrite non sauvegardée à ce moment-là) | ⚠️ |
+| **v373** | 01/12/2026, vers 22 h 11 | Sapphire Tactics actif, tests réels faits, correctifs appliqués mais non revérifiés. **Dernière sauvegarde connue.** | ✅ (note de reprise) |
+
+⚠️ Les numéros des versions antérieures ne sont pas consignés. À partir de maintenant, chaque sauvegarde est notée ici :
+
+| Version | Date | Contenu | Par |
+|---|---|---|---|
+| — | — | *(prochaine sauvegarde)* | — |
+
+## Identifiants de session Studio (MCP)
+
+Ils changent à chaque ouverture de Studio. Toujours appeler `list_roblox_studios`.
+
+| Date | Identifiant |
+|---|---|
+| 01/12/2026 | `949e86f6-9f10-469f-9982-0e9ead202489` |
+| 09/12/2026 | `556c41a7-a328-46cc-b5c2-dc571efd29ad` |
+
+## Correspondance entre archives et étapes
+
+Chaque étape importante a son suffixe d'archive dans `AncienneVersionScripts`. Voir [[ServerStorage, archives et retour arrière]].
+
+## Dépôt GitHub `grand-casino`
+
+- Créé par le propriétaire, avec GitHub Desktop.
+- Première documentation écrite par Claude le 09/12/2026, **sans commit** : c'est le propriétaire qui valide les commits.

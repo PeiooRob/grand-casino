@@ -1,0 +1,60 @@
+---
+type: architecture
+statut: verifie
+maj: 2026-12-09
+source: DOC_ArchitectureAilePrestige, DOC_EconomieGrandCasino_V2, NOTES_IdeesFutures, notes de travail Sapphire Tactics (01/12/2026)
+tags: [grand-casino, architecture, systeme/tests, statut/verifie]
+---
+
+# Tests et passerelles Studio
+
+Retour : [[Architecture - Vue d'ensemble]] · Résultats des tests : [[Registre des tests]].
+
+## Règles 🔒
+
+- Ne jamais tester avec le profil réel du propriétaire. Utiliser des **profils isolés**.
+- Ne jamais présenter un test simulé ou fictif comme un test réel.
+- Les classements mondiaux ne sont **jamais écrits** depuis Studio ni pour un profil de test.
+
+## Outils de test côté serveur ✅
+
+| Outil | Emplacement | Usage |
+|---|---|---|
+| Profils isolés | `Profils._isolerTest(player)` / `Profils._finTest(player)` | Le joueur de test travaille sur un profil en mémoire. Rien n'est écrit dans le DataStore réel. Studio uniquement. |
+| Store injectable | `Profils._utiliserStore(s)` | DataStore simulé en mémoire, pour tester création, rechargement et verrou. |
+| Horloge décalée | `Recompenses._decalerHorloge(sec)` | Tester l'expiration de la fenêtre de rendement. Studio uniquement. |
+| `TestAilePrestige` | BindableFunction dans `ServerStorage`, créée à l'exécution | `profilTest` (niveau, prestige, étoiles, étoiles par salon, titres, accès), `donneesTest`, `registre`, `ouvrir`, `commencer`, `terminer`, `forcerFin`, `acces`, `jeux`, `bornes`, `economieSimulee("registre")`, photo/restaurer. |
+| `TestAccesAile` | `ServerStorage` | `simuler`, `proprio`, `etat`, `conditions`. |
+| `TestSapphireTactics` | `ServerStorage` | `scenario`, `vitesse`, `etat`, `entree`, `entreeBrute`, `jouerPourMoi`, `modifier`, `vieillirTour`, `vieillirPartie`, `sessionActive`, `dernier`. |
+| `TestArcade` | ⚠️ | Passerelle des jeux d'arcade. **Ne trouve plus de borne** depuis la V2 (voir [[Problèmes connus]]). |
+| Points de test historiques | `TestCompagnons`, `TestMur`, `TestLounge`, `TestZones`, `TestPrestige`, `TestEvenements`, `TestStatistiques`, `TestTitres` | Listés dans `NOTES_IdeesFutures`, à **retirer avant l'ouverture**. ⚠️ Leur présence actuelle n'a pas été vérifiée : ils sont absents de l'arborescence en mode Edit, donc probablement créés à l'exécution. |
+
+## Outils de test côté client ✅
+
+| Outil | Usage |
+|---|---|
+| `ClientAilePrestigeJeux.APTest` | `jouer`, `passer`, `fermer`, `etat` |
+| `ReplicatedStorage.STTest` (en Play) | Pont de test du client Sapphire Tactics |
+
+## Bots de test
+
+- Scripts de travail (dossier temporaire de Claude, **non conservés** dans le dépôt) :
+  - `bot_epreuve.lua` : bot qui joue l'épreuve Rubis complète ;
+  - `bot_jeu.lua` : bot qui joue un mini-jeu ;
+  - `run_A.lua`.
+- Avec les « entrées réelles », le bot envoie de vraies intentions au serveur, comme un joueur.
+
+## Conseils techniques (MCP)
+
+- Les appels `execute_luau` de plus de 30 s environ expirent. Lancer le travail dans un `task.spawn` et lire le résultat dans `_G` (par exemple `_G.ST_LOG`).
+- Un `BindableFunction` renvoie des **copies** de tables : pour modifier un état de test, passer par les fonctions du module.
+- Dans un long texte Luau `[[...]]`, un `]]` interne casse l'analyse : utiliser `[=[ ... ]=]`.
+
+## Ce qui ne peut pas être testé dans Studio via MCP
+
+- Deux joueurs réels simultanés.
+- Vraie manette et vrai écran tactile.
+- Vrai changement de serveur : il faut un jeu publié.
+- Écriture réelle des classements mondiaux.
+- Vrai Rebirth : seuls des effets simulés sur une copie ont été testés.
+- Mesures de performance sur mobile réel.

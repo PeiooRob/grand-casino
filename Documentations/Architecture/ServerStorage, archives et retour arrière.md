@@ -1,0 +1,118 @@
+---
+type: architecture
+statut: verifie
+maj: 2026-12-09
+source: Inventaire de ServerStorage et de AncienneVersionScripts lu dans Studio le 09/12/2026
+tags: [grand-casino, architecture, statut/verifie]
+---
+
+# ServerStorage, archives et retour arrière
+
+Retour : [[Architecture - Vue d'ensemble]].
+
+Ces conventions appliquent la règle 🔒 **« Ne rien détruire »** (voir [[Règles permanentes de travail]]).
+
+## Bibliothèques et outils ✅
+
+| Élément | Rôle |
+|---|---|
+| `VilleLib` | Construction : `part`, `box`, `cylV`, `slab`, `texte`, `dossier`. Toujours l'utiliser avec `require(VilleLib:Clone())`. |
+| `DecoLib` | `palmier`, `lampadaire`, `statue`. |
+| `CasinoLib` | Bibliothèque de construction du casino. ⚠️ Contenu non relu. |
+| `AilePrestigeLib`, `AilePrestigeDeco` | Construction de l'Aile Prestige. |
+| `SaphirLib` | Fonctions de construction du Salon Saphir : lustre, borne… |
+| `SimCartes`, `CartesMultiTest` | Simulations et tests des jeux de cartes. |
+| `OutilsAilePrestige.RetourArriere` | Outil générique de restauration (voir plus bas). |
+
+## Documents internes (scripts désactivés) ✅
+
+- `DOC_ArchitectureAilePrestige` : architecture commune de l'Aile Prestige, au 01/12/2026. ⚠️ Il ne décrit pas encore Sapphire Tactics.
+- `DOC_EconomieGrandCasino_V2` : Économie V2, sections A à I.
+- `NOTES_IdeesFutures` : notes de développement depuis le 22/11/2026 (idées, plan, état des salons).
+
+## Archives des scripts : `AncienneVersionScripts` ✅
+
+Il y a 105 scripts archivés. Chaque archive porte le suffixe de l'étape qui l'a précédée. Les archives récentes ont les attributs `ParentOrigine` et `NomOrigine`.
+
+| Suffixe | Nb | Scripts archivés |
+|---|---|---|
+| `_AvantPhase1` | 4 | Compagnons, Recompenses, ClientEconomie, ClientCompagnons |
+| `_AvantPhase2` | 2 | Compagnons, ClientCompagnons |
+| `_AvantPhase4` | 4 | Compagnons, JeuxDefis, Evenements, ClientCompagnons |
+| `_AvantPhase5` | 1 | ClientCompagnons |
+| `_AvantPhase6` | 3 | Compagnons, MurCompagnons, ClientCompagnons |
+| `_AvantPhase7` | 1 | ClientCompagnons |
+| `_AvantTitres` | 4 | CasinoConfig, EffetsTemporaires, BadgesJoueurs, ClientHud |
+| `_AvantRaccourcis` | 1 | ClientHud |
+| `_AvantOeufs3D`, `_AvantOeufsV2` | 1 + 1 | ClientCompagnons |
+| `_AvantCollectionneurs` | 3 | CasinoConfig, Classements, ClientClassements |
+| `_AvantCartesMulti` | 4 | ClientHud, ClientPremierePersonne, ClientMissions, CasinoConfig |
+| `_AvantBelote` | 2 | Missions, CasinoConfig |
+| `_AvantRush` | 3 | JeuxDefis, ClientDefis, CasinoConfig |
+| `_AvantRevue` | 4 | RubyPulseConfig, RubyPulse, RubyPulseClient, ClientAilePrestigeJeux |
+| `_AvantRubyPrism` | 3 | AilePrestigeJeux, DonneesAile, ClientAilePrestigeJeux |
+| `_AvantPolishPrism` | 3 | RubyPrismClient, RubyPrismConfig, Generateur |
+| `_AvantCrimsonCode` | 2 | AilePrestigeJeux, ClientAilePrestigeJeux |
+| `_AvantSourisLibre` | 1 | ClientAilePrestigeJeux |
+| `_AvantEpreuveRubis` | 11 | AilePrestigeJeux, DonneesAile, RubyPulse, RubyPrism, CrimsonCode, ClientAilePrestigeJeux, ClientSalonRubis, CasinoConfig, Boutique, Cosmetiques, ClientEconomie |
+| `_AvantFinitionsEpreuve` | 5 | EpreuveRubisClient, ClientSanctuaireRubis, EpreuveRubis, ClientAilePrestigeJeux, EpreuveRubisConfig |
+| `_AvantFinitionsAura` | 2 | Cosmetiques, ClientAuraRubis |
+| `_AvantDefilementBoutique` | 1 | ClientEconomie |
+| `_AvantAuditRubis` | 3 | AilePrestigeJeux, EpreuveRubisClient, ClientAilePrestigeJeux |
+| `_AvantAccesSaphir` | 1 | DonneesAile |
+| `_AvantArchitectureCommune` | 6 | AilePrestigeJeux, DonneesAile, EpreuveRubis, AccesAilePrestige, ClientAilePrestigeJeux, CasinoConfig |
+| `_AvantRestauration_AvantArchitectureCommune` | 5 | Copies faites par l'outil de retour arrière lors d'un essai de restauration |
+| `_AvantEconomieV2` | 16 | CasinoConfig, Profils, Portefeuille, Recompenses, JeuxArcade, JeuxDefis, CartesMulti, VaultAcces, LoungeVIP, Classements, JardinJeux, EconomieServeur, JeuxCartes, ClientCartes, ClientCartesMulti, ClientGains |
+| `_AvantSapphireTactics` | 4 | SapphireTacticsConfig, EpreuveSaphirConfig, Saphir (registre), ClientAilePrestigeJeux |
+| *(sans suffixe)* | 4 | Quotidien_Ancien, ClientVueCasino, Compagnons_SansOeufs, ClientCompagnons_SansOeufs |
+
+Autres anciennes versions rangées à la racine de `ServerStorage` :
+- `GestionLumieres_avant_ville` ;
+- `CycleJourNuit_avant_nuit_fixe` ;
+- `JeuxArcade_avant_defi` (StringValue).
+
+> [!warning] Phase 3 absente
+> Il n'existe aucune archive `_AvantPhase3`. Soit la phase 3 des compagnons n'a modifié aucun script, soit elle n'a pas été archivée. ⚠️ Non déterminable.
+
+## Décors retirés (dossiers) ✅
+
+- **Bâtiment et aménagements :**
+  - `AncienNiveau1` ;
+  - `PortiqueAvantRefonte` ;
+  - `GrandPalace_V1` ;
+  - `NeonDistrict_V1` ;
+  - `OuvertureNeonDistrict_Retire` ;
+  - `AscenseursRetires` ;
+  - `GardeCorpsEscaliersPlats` ;
+  - `Etage2_AvantPokerRoom` ;
+  - `Etage3_AvantSalleCartes` ;
+  - `AvantAilePrestige` (ancien centre commercial).
+- **Décor rangé :**
+  - `FontainesAnciennes` ;
+  - `FontaineInterieureAncienne` ;
+  - `AlleeDesNeons_Rangee` ;
+  - `RueGourmande_Rangee` ;
+  - `EnseignesOriginales` ;
+  - `BornesRemplaceesRush` (4 bornes d'arcade remplacées par Credit Rush).
+- **Compagnons et œufs :**
+  - `CompagnonsModelesPrimitifs` ;
+  - `ApercuCompagnonsAnciens` ;
+  - `ApercuCompagnonsGeneres` ;
+  - `OeufsAnciensV1`.
+- **Modèles générés :**
+  - `AilePrestigeModeles` (lustre, lion, plante, phénix, couronne…) ;
+  - `ModelesSaphir`.
+- **Ressources :**
+  - `CandidatsIcones` (45 identifiants d'icônes) ;
+  - `SceneGeneration`.
+
+## Outil de retour arrière ✅
+
+```lua
+local RA = require(game.ServerStorage.OutilsAilePrestige.RetourArriere)
+RA.Verifier("_AvantEconomieV2")   -- liste ce qui serait restauré
+RA.Restaurer("_AvantEconomieV2")  -- archive d'abord la version courante sous *_AvantRestauration_<suffixe>
+```
+
+- Les nouveaux modules ajoutés depuis peuvent rester en place.
+- Après une restauration de l'Économie V2, désactiver `ClientRendement`. Il se masque seul sans son RemoteEvent.

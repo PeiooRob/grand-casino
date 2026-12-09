@@ -1,0 +1,132 @@
+---
+type: historique
+statut: verifie
+maj: 2026-12-09
+source: NOTES_IdeesFutures, DOC_ dans Studio, noms des archives, dates des fichiers de travail et des captures (22/11 → 01/12/2026), résumé de conversation
+tags: [grand-casino, historique]
+---
+
+# Journal de développement
+
+Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
+
+> [!warning] Fiabilité des dates
+> - Les **dates** du 22/11 au 01/12/2026 viennent des notes datées dans Studio et des horodatages des fichiers et captures de travail : ✅.
+> - Les **heures** viennent des mêmes journaux. Elles sont indicatives : ⚠️.
+> - Tout ce qui précède le 22/11/2026 est **sans date connue** : l'ordre est reconstitué d'après les noms d'étapes et d'archives (⚠️).
+
+**Ajouter les nouvelles entrées en haut de la section la plus récente.**
+
+---
+
+## Décembre 2026
+
+### 09/12/2026 — Mémoire permanente du projet
+- Accès donné à Claude au dépôt local `grand-casino`, qui est aussi le coffre Obsidian.
+- Création de la documentation complète (8 dossiers), de la note [[Accueil]] et de `CLAUDE.md`.
+- **Aucune modification dans Roblox Studio** : uniquement des lectures (inventaires, configurations, documents DOC_).
+- Le Studio porte désormais l'identifiant `556c41a7-…` (il était `949e86f6-…` le 01/12).
+- Décisions D-36, D-37 et D-38 : voir [[Décisions validées]].
+
+### Entre le 01/12 et le 09/12/2026
+- Questions du propriétaire sur la différence entre travailler ici et dans Claude Code.
+- Conseil de Claude : rester dans cet environnement, une conversation par grande étape, PC allumé (non validé formellement).
+
+### 01/12/2026 — Journée majeure
+Ordre reconstitué :
+1. **Salon Saphir (décor)**
+   - Plan vu de dessus, `SaphirLib`, construction dans l'ancien volume de l'Émeraude.
+   - Pavillons Tactics, Network et Control ; 6 bornes ; sanctuaire ; records ; vitrines.
+   - `ClientSalonSaphir`, 10 captures de référence.
+   - **Apparence validée** par le propriétaire (D-04).
+2. **Accès de l'Aile Prestige**
+   - `AccesAilePrestige` et `ClientAccesAile`.
+   - Accès définitifs ; Saphir = (niveau 25 ou P1) + Maître Rubis.
+   - Archive `_AvantAccesSaphir`.
+3. **Audit du Salon Rubis**
+   - Tests complets.
+   - Corrections : limite de débit, changement d'appareil, passerelle.
+   - Archive `_AvantAuditRubis`. Voir [[Registre des tests]].
+4. **Architecture commune de l'Aile Prestige**
+   - Registre des salons et configurations Saphir prêtes.
+   - Outil `RetourArriere`, document `DOC_ArchitectureAilePrestige`.
+   - Archive `_AvantArchitectureCommune`. Une restauration de test a produit les archives `_AvantRestauration_…`.
+5. **Audit économique complet**, à la demande du propriétaire : « avant de poursuivre… faire un point complet sur l'économie ».
+6. **Économie V2** (cahier des charges du propriétaire)
+   - Installation : `EconomieConfig`, `Recompenses` réécrit, rendement décroissant, coffres, heure néon, compteurs, classement Fortune, `ClientRendement`, document DOC V2.
+   - Tests réels. 16 scripts archivés `_AvantEconomieV2`.
+   - **Validée vers 21 h 21** (D-15 à D-18).
+7. **Sapphire Tactics** (cahier des charges du propriétaire)
+   - Config réécrite (10 scénarios) ; règles partagées ; IA à 4 niveaux ; module serveur ; client 3D.
+   - Tests réels.
+   - Équilibrage : Mage affaibli, Défense à 3 sceaux, Remparts modifié.
+   - Correctifs : fuite de mondes, HUD, glyphes, lustre.
+   - Archives `_AvantSapphireTactics`.
+   - Sauvegarde intermédiaire v363 ⚠️.
+8. **Pause demandée vers 22 h 11**, sauvegarde **v373** (D-22). Voir [[Sapphire Tactics - Point de reprise]].
+
+### 30/11/2026 — Épreuve du Cœur de Rubis
+- **Vers 0 h 30 : Crimson Code**. Logique, config, serveur et client ; 18 runes ; tutoriel. Archive `_AvantCrimsonCode`.
+- **Soir : épreuve finale.**
+  - Config, serveur, client ; sanctuaire évolutif ; éveil ; cérémonie.
+  - Titre Maître Rubis, Aura de Rubis, 10 000 Crédits et 3 000 XP.
+  - Classement `AilePrestige_EpreuveRubis_v1`.
+  - Archives `_AvantEpreuveRubis` (11 scripts).
+- **Finitions de l'épreuve et de l'aura** : archives `_AvantFinitionsEpreuve` et `_AvantFinitionsAura`.
+- **Bot de test** : épreuve gagnée en 149,4 s.
+- Notes : défilement de la boutique à corriger (fait ensuite : `_AvantDefilementBoutique`).
+
+## Novembre 2026
+
+### 29/11/2026 — Salon Rubis
+- Plan du Salon Rubis. Construction (étape 5A) : décor, 6 bornes, sanctuaire, records, vitrines. `ClientSalonRubis`.
+- **Ruby Pulse** (⚠️ date probable : le jeu a pu commencer entre le 24 et le 29/11)
+  - Moteur commun `AilePrestigeJeux`, `DonneesAile`, client commun `ClientAilePrestigeJeux`, `InterfaceLuxe`.
+  - Revue (`_AvantRevue`) : étoile 2 à 75 000, précision de 40 %, anti-martelage.
+- **Ruby Prism** (`_AvantRubyPrism`, puis `_AvantPolishPrism`)
+  - Générateur et solveur, 4 difficultés, tutoriel en 6 étapes.
+- Souris libérée dans les écrans de l'Aile (`_AvantSourisLibre`) ⚠️ (date estimée).
+
+### 24/11/2026 ⚠️
+- Activité enregistrée (14 captures). Contenu probable : **Aile Prestige, étapes 4A et 4B** (Grand Vestibule, Grande Galerie, grand escalier, atrium, mezzanine, balcon ; modèles générés).
+- **Date non certaine** pour ces étapes : elles se situent entre le 23/11 et le 29/11.
+
+### 23/11/2026 — Cartes à plusieurs, Credit Rush, thème Macao, Aile Prestige
+- **Cartes à plusieurs** au 3e étage (`CartesMulti`) :
+  - salle d'attente, huit américain (2 à 10), rami (2 à 6) ;
+  - **belote** (`_AvantBelote`) ;
+  - 4 salons privés (amis et invitations) ;
+  - gains réduits de moitié sans autre vrai joueur ; missions ; XP des compagnons.
+  - Archive `_AvantCartesMulti`.
+- **Credit Rush** : 4 bornes de la Salle des défis. Les anciennes bornes sont rangées. Archive `_AvantRush`.
+- **Rez-de-chaussée, thème Macao** : sol à motifs, chemins vers la boutique et le Neon District, plaque, néon.
+- **Aile Prestige, étape 1** : structure provisoire à la place du centre commercial, rangé dans `AvantAilePrestige`. **Plan à 2 niveaux validé** (D-03).
+
+### 22/11/2026 — Compagnons, raccourcis, titres
+Notes `NOTES_IdeesFutures` créées ce jour :
+- **Allées de l'étage 1** : 544 bornes accessibles.
+- **Raccourcis clavier 1 à 9** et rappel Alt (`_AvantRaccourcis`).
+- **Œufs en 3D** : 5 modèles (`_AvantOeufs3D`), puis œufs V2 plus grands (`_AvantOeufsV2`).
+- **Classement des collectionneurs** (`_AvantCollectionneurs`).
+- **Titres payants** : 6 titres prêts, icônes produites (`_AvantTitres`). Pass à créer.
+- Liste des idées futures des compagnons (voir [[Idées - Compagnons]]) et de la checklist d'ouverture.
+
+## Avant le 22/11/2026 (dates inconnues) ⚠️
+
+Reconstitution d'après les étapes citées dans `CasinoConfig` et les archives :
+- **Ville et casino** : place, fontaines, parkings, quartiers, néons, entrée ; casino de 5 niveaux.
+  - Anciennes versions rangées : `AncienNiveau1`, `GrandPalace_V1`, `NeonDistrict_V1`, `PortiqueAvantRefonte`, `Etage2_AvantPokerRoom`, `Etage3_AvantSalleCartes`, `AscenseursRetires`…
+  - Passage à la **nuit permanente** (`CycleJourNuit_avant_nuit_fixe`) et nouvelle gestion des lumières (`GestionLumieres_avant_ville`).
+- **Économie d'origine, construite par « étapes »** (le contenu des étapes 1 à 3 et 9 n'est pas identifié) :
+  - étape 4 : missions et calendrier ;
+  - étape 5 : classements ;
+  - étape 6 : zones ;
+  - étape 7 : jeux du Neon District (`_AvantPhase4` contient `JeuxDefis`) ;
+  - étape 8 : Rebirth et Prestige ;
+  - étape 10 : événements et tournois.
+- **Jeux d'arcade, mode Défi** (`JeuxArcade_avant_defi`), **cartes solo**, **jardin**, **DJ**, **Vault**, **Lounge**, **Palace**.
+- **Compagnons, phases 1 à 7** :
+  - archives `_AvantPhase1`, `2`, `4`, `5`, `6`, `7` ;
+  - versions « sans œufs » archivées : les œufs ont été ajoutés ensuite ;
+  - mur des compagnons.
+- **Ancien calendrier** (`Quotidien_Ancien`) et ancienne vue du casino (`ClientVueCasino`).

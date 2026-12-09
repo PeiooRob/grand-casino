@@ -1,0 +1,121 @@
+---
+type: architecture
+statut: verifie
+maj: 2026-12-09
+source: ServerStorage.DOC_ArchitectureAilePrestige (01/12/2026), en-têtes des scripts, configs des salons (lus le 09/12/2026)
+tags: [grand-casino, architecture, zone/aile-prestige, statut/verifie]
+---
+
+# Aile Prestige — Architecture technique
+
+Retour : [[Architecture - Vue d'ensemble]] · Game design : [[Aile Prestige - Vue d'ensemble]].
+
+## Principe ✅
+
+> Un **moteur central unique** et un **registre de configuration par salon**. Ajouter un salon ou un mini-jeu revient à ajouter des modules : le moteur central ne change pas.
+
+Cette architecture commune a été mise en place le **01/12/2026**. Les archives correspondantes portent le suffixe `_AvantArchitectureCommune`.
+
+## 1. Registre des salons
+
+Emplacement : `ReplicatedStorage.AilePrestige.Salons`.
+
+Un module par salon (`Rubis`, `Saphir`) contient :
+- `acces` : `{ niveau, prestige, maitrise }` ;
+- `heritage` ;
+- `jeux` : `{ id, config, client, statut = "actif" | "a_programmer" }` ;
+- `epreuve`, `etoilesParJeu` ;
+- `maitrise` : `{ titre, objet }` ;
+- `attributs` : préfixe des attributs joueur ;
+- `monde` : `{ volume, retour, regard, porte }` ;
+- `theme` : couleurs.
+
+## 2. Moteur central
+
+Emplacement : `ServerScriptService.AilePrestigeJeux`.
+
+| Fonction | Comportement |
+|---|---|
+| Bornes | Dossiers `Salons.<Salon>.Stations` et `Sanctuaire`. Attribut `Jeu` (ou `JeuPrevu`) = `ATTRIBUT` d'un module chargé. Une borne accueille un seul joueur ; elle est libérée à la fermeture, à l'éloignement ou à la déconnexion. |
+| Accès | `DonneesAile.AccesOk` est vérifié à l'ouverture **et** au lancement. `module.Acces` sert pour une épreuve (étoiles requises). |
+| Sessions | Une session par joueur, générée et jugée par le serveur. Personnage gelé. Boucle à 20 Hz. Fin forcée si le joueur meurt, s'éloigne à plus de 15 studs ou se déconnecte. |
+| Étoiles | `module.Etoiles(res, diff)` : étoiles permanentes, jamais retirées. |
+| Récompenses | Une seule fois par étoile. Le drapeau `Paye` est posé **avant** le versement. Épreuve : `module.ApresPartie(ctx)` avec `ctx.payer`, `ctx.titre` et `ctx.objet`. |
+| Records | Par difficulté (`module.Record` si le jeu a une règle propre). |
+| Classements | OrderedDataStore `AilePrestige_<ID>_v1`. Top 5 diffusé toutes les 5 min. **Jamais écrit depuis Studio ni pour un profil de test.** |
+| Tutoriels | Drapeau `Tuto` par jeu (commande `tuto`). |
+| Épreuves | Module de règles comme un jeu (`NB_ETOILES = 0`). Progression publiée en attributs : `<préfixe>Etoiles`, `Detail`, `Eveil`, `EveilAJouer`, `Maitre`, `CeremonieAJouer`, `Victoires`, `MeilleurTemps`, `MeilleuresVies`. |
+| Statistiques | `Statistiques.FinPartie(JEU_STATS)` et XP des compagnons. Désactivé dans le Studio simulé et pour les profils de test. |
+| Anti-triche | Intentions seulement. `Commande` : 15 appels par 2 s. `Entree` : 40 par s. Distance à la borne vérifiée. Jeu, difficulté, accès et borne revérifiés au lancement. Aucune solution envoyée. |
+
+### API d'un module de jeu
+```lua
+local M = { ID = C.ID, CONFIG = C, SALON = C.SALON, ATTRIBUT = C.ATTRIBUT_BORNE, NB_ETOILES = #C.ETOILES }
+-- Demarrer(s), Entree(s, data, ping), Maj(s, now), Resultat(s), Etoiles(res, diff)
+-- optionnels : Record(r, res), ValeurClassement(res), ApresPartie(ctx), Acces(...)
+-- res.termine = victoire (statistiques), res.valide, res.score, res.note
+```
+
+## 3. Sauvegarde
+
+Module `AilePrestigeJeux.DonneesAile`. Les données vont dans le champ `AilePrestige` du profil existant (V = 1, format inchangé) :
+
+```
+AilePrestige = {
+  V = 1,
+  Acces = { Rubis = date, Saphir = date },
+  <Salon> = {
+    <Jeu> = { Etoiles, Paye, Records, Parties, Tuto },
+    <Epreuve> = { Eveil, EveilVu, Maitre, CeremonieVue, Recompense, Victoires, Records },
+  },
+}
+```
+
+- Fonctions : `Jeu`, `Resume`, `EtoilesSalon`, `EtatSalon`, `Maitrise`, `ConditionsOk`, `AccesOk`, `AccesAcquis`, `Debloquer`, `Migrer` (point d'entrée pour une V2 des données).
+- Compatibilité conservée : `SALONS`, `ORDRE_SALONS`, `JEUX_RUBIS`, `EtatRubis`, `MaitreRubis`.
+
+## 4. Accès physiques
+
+Scripts : `AccesAilePrestige` (serveur) et `ClientAccesAile` (client).
+
+- **Rubis :** niveau 15 **ou** Prestige ≥ 1.
+- **Saphir :** (niveau 25 **ou** Prestige ≥ 1) **et** titre Maître Rubis (ou épreuve Rubis réussie).
+- L'accès est écrit **définitivement** (`AilePrestige.Acces`) et conservé après un Rebirth. Les anciens joueurs du Rubis en héritent.
+- Attribut joueur `AileAcces`.
+- Pour un joueur sans accès, la porte est fermée par un voile solide, et le joueur est renvoyé dans la galerie (contrôle toutes les 0,5 s).
+- **Studio :** rien n'est écrit dans un vrai profil. Passerelle `ServerStorage.TestAccesAile`.
+- ⚠️ **Le propriétaire du jeu a un accès de visite**, comme dans le module Zones. Il est à retirer avant publication si souhaité (voir [[Checklist avant publication]]).
+
+## 5. Client commun
+
+Script `ClientAilePrestigeJeux`.
+
+- Menu, tutoriel, partie, résultats, panneaux du salon.
+- Restauration à la fermeture : écran, curseur, touches, caméra.
+- Les jeux au statut `actif` du registre sont chargés automatiquement.
+- Types de messages traités : `prism`, `enigme`, `cc`, `manche`, `epreuve`, `tactics`.
+- Depuis le 01/12/2026, `ouvrir(d)` ferme d'abord l'écran précédent. C'est la correction d'une fuite de mondes 3D : voir [[Bugs - Index]].
+
+## 6. Titres et cosmétiques exclusifs
+
+- Titres « Maître Rubis » et « Maître Saphir » : `CasinoConfig.TITRES.gagnes`.
+- Objets `aura_rubis` et `aura_saphir` dans `CasinoConfig.BOUTIQUE`, avec `Disponible = false` et `Exclusif = true`. Ils ne s'achètent pas.
+- L'effet visuel `aura_saphir` est **à créer avec l'épreuve Saphir**.
+
+## Ajouter un mini-jeu
+
+1. Créer `<Jeu>Config` et `<Jeu>Client` dans `ReplicatedStorage.AilePrestige`.
+2. Créer le module de règles `ServerScriptService.AilePrestigeJeux.<Jeu>`.
+3. Passer `statut = "actif"` dans `Salons.<Salon>`. Les bornes (`JeuPrevu`) se branchent seules.
+
+## Ajouter un salon
+
+Créer :
+- `Salons.<Id>` ;
+- ses configurations ;
+- ses bornes ;
+- le dossier `Workspace.GrandCasino.AilePrestige.Salons.<Id>`.
+
+Le moteur ne change pas.
+
+Voir aussi : [[Tests et passerelles Studio]] · [[Salon Rubis]] · [[Salon Saphir]] · [[Sapphire Tactics]].

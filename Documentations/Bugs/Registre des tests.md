@@ -1,0 +1,102 @@
+---
+type: bug
+statut: verifie
+maj: 2026-12-09
+source: DOC V2 sections E et F, NOTES_IdeesFutures (audit Rubis), référence de test du 01/12/2026, note de reprise Sapphire Tactics
+tags: [grand-casino, bug, systeme/tests]
+---
+
+# Registre des tests
+
+Retour : [[Bugs - Index]] · Outils : [[Tests et passerelles Studio]].
+
+> [!important] Règle 🔒
+> Seuls les tests **réellement exécutés** figurent comme « réalisés ». Ils ont tous été faits dans **Roblox Studio (Play)**, avec des **profils de test isolés**, sauf mention contraire.
+
+## Économie V2 (01/12/2026)
+
+### Réalisés ✅
+- Profil neuf à 1 000 (DataStore simulé en mémoire) ; rechargement sans second versement de départ ; profil existant non modifié.
+- Verrou de session : chargement et écriture refusés depuis un autre serveur.
+- 6 exemples de tranches : 3 000 → 3 000, 6 000 → 6 000, 8 000 → 7 000, 10 000 → 8 000, 12 000 → 8 500, 14 000 → 9 000.
+- Franchissement des seuils 100/50 et 50/25 dans un même versement.
+- Plafond de 9 000 : gain et XP à 0.
+- Récupération progressive avec l'horloge décalée, à la seconde annoncée. Fenêtre vidée après 62 min.
+- Reconnexion et autre serveur : fenêtre conservée. Reprise de l'ancien plafond V1.
+- Missions et coffres versés au plafond (sources distinctes).
+- Coffres :
+  - coffre déjà ouvert refusé ;
+  - coffre non marqué ouvert si le versement est impossible, puis versé ;
+  - 5 ouvertures simultanées = 1 versement.
+- 30 gains simultanés ≤ 9 000. Maximum de catégorie respecté.
+- Valeurs NaN, négatives et infinies refusées. 10 000 maximum par opération.
+- Achats : double achat, 4 achats simultanés = 1, solde insuffisant, objet indisponible.
+- Fortune inchangée pour les types test, remboursement, restauration et admin.
+- **Huit américain réel** : victoire 500 via le rendement, défaite 0.
+- Interface : pastille, détail, ligne néon.
+- Performances : environ 0,05 ms par gain, 0,01 ms par état.
+- **Vrai profil identique après les tests.**
+
+### À faire ⏳
+- [ ] Abandon d'un jeu d'arcade en vraie partie (la passerelle `TestArcade` ne trouve plus de borne).
+- [ ] Défis du Neon District en vraie partie ; heure néon réelle.
+- [ ] Cartes à plusieurs avec plusieurs vrais joueurs (règle des 3 coups).
+- [ ] Jardin, Vault et Lounge par les vraies invites de proximité.
+- [ ] Changement de serveur réel (jeu publié).
+- [ ] Écriture du classement « Fortune cumulée » (désactivée en Studio pour les profils de test).
+- [ ] Pastille de rendement sur mobile.
+
+## Salon Rubis
+
+### Référence avant l'architecture commune (01/12/2026) ✅
+| Test | Résultat |
+|---|---|
+| Ruby Pulse Normal (bot, entrées réelles) | 2 étoiles : 400 + 800 Cr, 150 + 250 XP ; record 75 320 ; tutoriel marqué ; vitesse de marche restaurée |
+| Ruby Prism Normal (1 énigme) | 1 étoile, 400 Cr / 150 XP, record 1 000 ; la partie se termine seule |
+| Crimson Code Normal (bot) | 1 étoile, 400 / 150, record 7 782 |
+| Accès | 14 étoiles : épreuve refusée ; niveau 10 : refusé ; niveau 1 + Prestige 1 : accepté |
+| 15 étoiles | Éveil activé, puis animation cliente jouée une fois |
+| Épreuve complète (bot, 186 s) | Victoire avec 3 vies en 149,4 s ; titre Maître Rubis et `aura_rubis` ; 10 000 Cr / 3 000 XP en **une seule** ligne ; cérémonie ; record |
+| Profil réel | Crédits 8 691, niveau 16, historique 92, titres inchangés, inventaire vide (seulement +15 XP de temps de jeu passif) |
+
+### Audit du Salon Rubis (01/12/2026) ✅
+- 6 bornes : ouverture, partie, libération.
+- 15 étoiles obtenues en jouant (bots de test).
+- Éveil, épreuve gagnée, cérémonie, récompenses uniques, **rejeu sans doublon**.
+- Relecture du DataStore (magasin de test).
+- Entrées réseau invalides : aucune erreur serveur.
+- Mémoire stable sur 13 parties.
+- Déplacements à pied.
+
+### Non testable dans Studio
+- Vraie manette, vrai écran tactile.
+- Deux joueurs simultanés.
+- Vrai Rebirth (effets simulés sur une copie).
+- Écriture du classement mondial réel.
+
+## Sapphire Tactics (01/12/2026)
+
+### Réalisés ✅
+- 25 tests de règles.
+- Tutoriel complet (8 étapes).
+- Parties complètes en Normal, Avancé, Expert et Hyper.
+- 5 étoiles = 11 100 Crédits, une seule fois.
+- Égalité à la limite, défaite, abandon (arrêt de l'IA), 3 temps dépassés = défaite, durée maximale = égalité, blocage = égalité.
+- Triche refusée et comptée en anomalies.
+- Caméra restaurée après les résultats.
+
+### À faire ⏳
+- [ ] Revérifier les correctifs B-01 et B-03 à B-07 (voir [[Bugs - Index]]).
+- [ ] Simulation d'équilibre de « Remparts ».
+- [ ] Deux joueurs réels sur les 2 bornes ; mobile et manette physiques ; classement mondial.
+
+## Systèmes antérieurs (avant le 22/11/2026)
+
+⚠️ Les tests des étapes 1 à 10 de l'économie d'origine et des phases des compagnons ne sont **pas documentés** dans les sources disponibles.
+
+À faire avant l'ouverture : test à deux joueurs (compagnons, aura, célébrations) et test sur téléphone.
+
+## Cartes à plusieurs (23/11/2026)
+
+- ✅ Captures de parties de test : salle d'attente, huit américain à 10, rami, belote, salon privé, gains (simulations et bots).
+- ⏳ **Test réel à 2 joueurs jamais fait** : invitation, refus d'un non-ami, gains réels.

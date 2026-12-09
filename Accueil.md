@@ -1,0 +1,123 @@
+---
+type: accueil
+maj: 2026-12-09
+tags: [grand-casino, accueil]
+---
+
+# 🎰 GRAND CASINO — Accueil
+
+Mémoire permanente du projet Roblox **GRAND CASINO** (place « Casino royal », placeId 136175970921620).
+
+Les règles de travail se trouvent dans [[CLAUDE]].
+
+> [!info] État au 09/12/2026
+> - Dernière sauvegarde connue de la place : **v373**, le 01/12/2026 à 22 h 11. Rien n'est publié.
+> - Dernier chantier : **Sapphire Tactics**, en pause. Voir [[Sapphire Tactics - Point de reprise]].
+> - Économie V2 installée et validée le 01/12/2026.
+
+## Plan de la documentation
+
+### 🏛️ Architecture
+- [[Architecture - Vue d'ensemble]] : services Roblox, conventions, organisation générale.
+- [[Carte du monde]] : ville, casino (5 niveaux), Neon District, The Vault, Grand Palace, Aile Prestige.
+- [[Scripts serveur]] · [[Scripts client]] · [[Modules partagés]]
+- [[ServerStorage, archives et retour arrière]]
+- [[Aile Prestige - Architecture technique]] : moteur commun, registre des salons, sauvegarde, accès.
+- [[Données des joueurs]] : profil, DataStore, champs connus.
+- [[Tests et passerelles Studio]]
+
+### 🎮 Game Design
+- [[Game Design - Vue d'ensemble]]
+- [[Progression - Niveaux, rangs et zones]]
+- [[Jeux d'arcade et mode Défi]] · [[Jeux de cartes]] · [[Neon District - Jeux de défis]]
+- [[Activités annexes - Jardin, Vault, Lounge, Palace, DJ]]
+- [[Missions, calendrier et événements]]
+- [[Compagnons]] · [[Titres, cosmétiques et boutique]] · [[Classements]]
+- [[Rebirth et Prestige]]
+- [[Aile Prestige - Vue d'ensemble]] → [[Salon Rubis]] · [[Salon Saphir]] → [[Sapphire Tactics]]
+
+### 💰 Économie
+- [[Économie V2]] : document principal.
+- [[Rendement décroissant]]
+- [[Sources de revenus et récompenses]]
+- [[Simulations et objectifs économiques]]
+- [[Propositions économiques non activées]]
+- [[Monétisation Robux (cosmétique)]]
+
+### ✅ Décisions validées
+- [[Décisions validées]] : registre complet des décisions approuvées.
+- [[Règles permanentes de travail]]
+
+### 🗺️ Feuille de route
+- [[Feuille de route]] : terminé, en cours, à venir, par priorité.
+- [[Tableau Kanban]]
+- [[Sapphire Tactics - Point de reprise]]
+- [[Checklist avant publication]]
+- [[Questions ouvertes]]
+
+### 🐞 Bugs
+- [[Bugs - Index]] · [[Problèmes connus]] · [[Registre des tests]]
+
+### 📜 Historique
+- [[Journal de développement]] · [[Versions et sauvegardes]] · [[Sources de cette documentation]]
+
+### 💡 Idées
+- [[Idées - Index]] : propositions **non validées**.
+
+## Légende de fiabilité
+
+Elle est utilisée dans toutes les notes.
+
+| Marqueur | Signification |
+|---|---|
+| ✅ **Vérifié** | Lu directement dans Roblox Studio (scripts, configurations, documents DOC_) le 09/12/2026, ou résultat d'un test réel consigné à l'époque. |
+| ⚠️ **Incertain** | Repris d'un résumé de conversation, d'une note de travail ou de mémoire. Non revérifié. À confirmer avant de s'en servir. |
+| 💡 **Idée** | Proposition non validée par le propriétaire. |
+| 🔒 **Validé** | Décision explicitement approuvée par le propriétaire (voir [[Décisions validées]]). |
+
+## Convention de tags
+
+Les tags sont placés dans le frontmatter (`tags: [...]`).
+
+- **Projet :** `grand-casino`, présent sur toutes les notes.
+- **Type de note :**
+  - `architecture`, `game-design`, `economie` ;
+  - `decision`, `feuille-de-route`, `bug` ;
+  - `historique`, `idee`, `accueil`.
+- **Statut :**
+  - `statut/verifie`, `statut/incertain`, `statut/valide` ;
+  - `statut/propose`, `statut/en-cours`, `statut/termine`, `statut/a-faire`.
+- **Zone :**
+  - `zone/casino`, `zone/ville`, `zone/neon-district`, `zone/vault`, `zone/palace` ;
+  - `zone/aile-prestige`, `zone/salon-rubis`, `zone/salon-saphir`.
+- **Système :**
+  - `systeme/economie`, `systeme/compagnons`, `systeme/cartes`, `systeme/arcade` ;
+  - `systeme/progression`, `systeme/prestige`, `systeme/tests`.
+
+## Vues automatiques (Dataview)
+
+Toutes les notes de la documentation, par dossier :
+
+```dataview
+TABLE type, statut, maj
+FROM "Documentations"
+SORT file.folder ASC, file.name ASC
+```
+
+Notes dont l'ensemble reste à confirmer :
+
+```dataview
+LIST
+FROM #statut/incertain
+SORT file.name ASC
+```
+
+Pour retrouver **chaque point incertain** à l'intérieur des notes, chercher `⚠️` dans la recherche d'Obsidian (Ctrl + Maj + F).
+
+Décisions et idées :
+
+```dataview
+TABLE statut, maj
+FROM #decision OR #idee
+SORT file.name ASC
+```

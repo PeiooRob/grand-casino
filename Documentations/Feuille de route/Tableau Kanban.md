@@ -1,0 +1,83 @@
+---
+
+kanban-plugin: basic
+
+---
+
+## 🔒 En attente du propriétaire
+
+- [ ] Azure Network : ne pas commencer sans demande #zone/salon-saphir
+- [ ] Sapphire Control : ne pas commencer sans demande #zone/salon-saphir
+- [ ] Le Cœur de Saphir et l'effet Aura de Saphir : ne pas commencer sans demande #zone/salon-saphir
+- [ ] Suite des salons (Émeraude, Obsidienne, Salle du Trône) : à décider
+- [ ] Statut VIP payant : à arbitrer (règle « pas de pay-to-win »)
+- [ ] Prix des titres payants et des compagnons exclusifs : à confirmer
+
+
+## 🎯 P1 — À faire ensuite
+
+- [ ] Sapphire Tactics : relancer la simulation d'équilibre « Remparts »
+- [ ] Sapphire Tactics : revérifier en Play la fuite, la caméra, la vue de dessus et le HUD
+- [ ] Sapphire Tactics : captures finales
+- [ ] Sapphire Tactics : DOC dans Studio, sauvegarde, compte rendu
+- [ ] Étudier l'XP conservée au plafond de Crédits (sans changer la V2 sans accord)
+
+
+## 🟡 En cours
+
+- [ ] Sapphire Tactics : finitions (voir [[Sapphire Tactics - Point de reprise]])
+
+
+## 🧪 Tests à faire
+
+- [ ] Abandon d'arcade en vraie partie (réparer TestArcade)
+- [ ] Défis du Neon District et heure néon réelle
+- [ ] Cartes à plusieurs avec de vrais joueurs
+- [ ] Jardin, Vault, Lounge par les invites réelles
+- [ ] Pastille de rendement sur mobile
+- [ ] Aile Prestige à deux joueurs
+- [ ] Performances sur mobile réel
+- [ ] Vrai Rebirth
+- [ ] Classements réels (après publication)
+
+
+## 🗓️ P2 / P3 — Plus tard
+
+- [ ] Thème Saphir du menu et des résultats communs (facultatif)
+- [ ] Message de refus propre au Saphir
+- [ ] Emplacements « à programmer » de l'aile (accueil, panneaux, vitrines)
+- [ ] Rééquilibrage du Prestige (objectif 1 000 à 1 500 h de P1 à P10), après tout le contenu
+- [ ] Vérifier les gains réels auprès de joueurs humains
+- [ ] Réévaluer le farm (9 000 par heure)
+- [ ] Créer les pass de titres et les produits de compagnons exclusifs
+- [ ] Jeux 7 à 11 du Neon District (plan du 22/11, à reconfirmer)
+- [ ] Checklist avant publication
+
+
+## ✅ Terminé
+
+- [x] Ville, casino de 5 niveaux, Neon District, Vault, Palace, jardin
+- [x] Jeux d'arcade et mode Défi
+- [x] Cartes solo et à plusieurs (belote, salons privés)
+- [x] Credit Rush (23/11/2026)
+- [x] Missions, calendrier, événements, tournoi, classements
+- [x] Compagnons (phases 1 à 7, œufs 3D, collectionneurs)
+- [x] Titres et boutique cosmétique
+- [x] Aile Prestige : structure, vestibule, galerie, atrium
+- [x] Salon Rubis : Ruby Pulse, Ruby Prism, Crimson Code
+- [x] Salon Rubis : épreuve du Cœur de Rubis et Aura de Rubis (30/11/2026)
+- [x] Audit du Salon Rubis (01/12/2026)
+- [x] Décor du Salon Saphir, validé (01/12/2026)
+- [x] Accès de l'Aile Prestige et architecture commune (01/12/2026)
+- [x] Économie V2 installée et validée (01/12/2026)
+- [x] Sapphire Tactics : règles, IA, client, tests réels (01/12/2026)
+- [x] Mémoire Obsidian et CLAUDE.md (09/12/2026)
+
+
+
+
+%% kanban:settings
+```
+{"kanban-plugin":"basic"}
+```
+%%

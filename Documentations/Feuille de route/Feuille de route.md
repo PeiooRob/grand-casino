@@ -1,0 +1,84 @@
+---
+type: feuille-de-route
+statut: en-cours
+maj: 2026-12-09
+source: NOTES_IdeesFutures, DOC_EconomieGrandCasino_V2 (sections F et I), note de reprise Sapphire Tactics, inventaire Studio
+tags: [grand-casino, feuille-de-route, statut/en-cours]
+---
+
+# Feuille de route
+
+Retour : [[Accueil]] · Vue en tableau : [[Tableau Kanban]].
+
+**Priorités :**
+- **P1** : prochain travail ou bloquant ;
+- **P2** : important, après P1 ;
+- **P3** : plus tard, ou après l'ensemble du contenu ;
+- **🔒** : en attente d'une demande ou d'une décision du propriétaire.
+
+## 🟡 En cours
+
+| Priorité | Tâche | Détail |
+|---|---|---|
+| P1 | **Terminer Sapphire Tactics** | [[Sapphire Tactics - Point de reprise]] : équilibre de « Remparts », revérification des correctifs en Play, captures, documentation, sauvegarde, compte rendu |
+
+## 🔜 À venir
+
+### P1 — Vérifications et suivi immédiat
+- [ ] Revérifier en Play les correctifs de Sapphire Tactics : fuite, caméra, HUD.
+- [ ] Relancer la simulation d'équilibre du scénario « Remparts ».
+- [ ] Mettre à jour `DOC_ArchitectureAilePrestige` dans Studio avec Sapphire Tactics.
+- [ ] Étudier une **petite récompense d'XP au plafond** de Crédits (demande du 01/12). Toute modification d'un paramètre V2 demande l'accord du propriétaire.
+
+### P2 — Tests restant à faire (Économie V2 et Aile)
+Voir [[Registre des tests]].
+- [ ] Abandon d'un jeu d'arcade en vraie partie. La passerelle `TestArcade` est à réparer : voir [[Problèmes connus]].
+- [ ] Défis du Neon District en vraie partie, et heure néon réelle (20 h à 21 h).
+- [ ] Cartes à plusieurs avec de vrais joueurs (règle des 3 coups, invitations, refus d'un non-ami).
+- [ ] Jardin, Vault et Lounge par les vraies invites de proximité.
+- [ ] Pastille de rendement sur mobile.
+- [ ] Deux joueurs dans l'Aile Prestige (portes locales, bornes solo).
+- [ ] Performances sur mobile réel.
+- [ ] Après publication seulement : changement de serveur réel, écriture des classements « Fortune cumulée » et Aile Prestige.
+
+### P2 — Salon Saphir (🔒 sur demande du propriétaire uniquement)
+- [ ] 🔒 **Azure Network** : config prête, à programmer.
+- [ ] 🔒 **Sapphire Control** : config prête, à programmer.
+- [ ] 🔒 **Le Cœur de Saphir** : épreuve finale, titre Maître Saphir, **effet visuel de l'Aura de Saphir à créer**.
+- [ ] Thème Saphir du menu et des résultats communs (facultatif ; vérifier l'absence d'impact sur le Rubis).
+- [ ] Message de refus propre au Saphir dans le client commun.
+
+### P2 — Aile Prestige (général)
+- [ ] ⚠️ Vérifier l'état des emplacements « à programmer » de l'aile : écran d'accueil, panneau des salons, panneau de progression, 4 vitrines.
+- [ ] ⚠️ Décider de la suite des salons après le Saphir (Émeraude, Obsidienne, Salle du Trône) : voir [[Questions ouvertes]].
+
+### P3 — Économie et contenu (après l'ensemble des salons, du multijoueur, des tournois et de la boutique)
+- [ ] Rééquilibrer le **Prestige** pour viser **1 000 à 1 500 h de P1 à P10** (décision D-17). Ne pas toucher au Rebirth avant.
+- [ ] Vérifier les gains réels auprès de joueurs humains.
+- [ ] Réévaluer le farm avec le plafond de 9 000 par heure.
+- [ ] Revoir le plafond de 9 000 et les gains par partie, qui sont **provisoires**.
+- [ ] Boutique élargie (150 à 250 articles), immobilier : propositions, **non validées**. Voir [[Propositions économiques non activées]].
+- [ ] Vérifier l'équilibre après chaque nouvelle activité importante.
+
+### P3 — Monétisation cosmétique
+- [ ] Créer les 6 pass de titres et les 4 produits « compagnons exclusifs » sur le Creator Dashboard, puis renseigner les identifiants. ⚠️ Prix à confirmer : voir [[Décisions validées]], P-02.
+
+### P3 — Neon District (plan du 22/11/2026, ⚠️ à reconfirmer)
+- [ ] Jeux prévus 7 à 11 du plan : **Vault Breaker**, **The 7 Seals**, **Blackout**, **Shadow Duel**, **Lucky Grid** (à refaire en jeu de déduction, pas « Mines »). Aucun n'existe dans la configuration actuelle.
+
+### Avant toute ouverture publique
+- [ ] Suivre la [[Checklist avant publication]].
+
+## ✅ Terminé
+
+Voir le détail chronologique dans [[Journal de développement]].
+
+| Domaine | Réalisation |
+|---|---|
+| Monde | Ville de nuit, casino de 5 niveaux, Neon District, The Vault, Grand Palace, Jardin, entrée monumentale |
+| Jeux | 8 jeux d'arcade et le mode Défi ; cartes solo (huit américain, rami) ; cartes à plusieurs (huit, rami, belote, 4 salons privés) ; 9 jeux du Neon District dont Credit Rush |
+| Progression | 100 niveaux, rangs, zones, missions, succès, calendrier, événements, tournoi, classements, Rebirth (10 Prestiges) |
+| Collection | Compagnons (18 officiels et 4 exclusifs, œufs 3D, collection, classement), titres, boutique cosmétique |
+| Aile Prestige | Structure, vestibule, galerie, atrium, accès, **architecture commune**, **Salon Rubis complet** (3 jeux, épreuve, aura, audit), **décor du Salon Saphir validé** |
+| Économie | **Économie V2 installée et validée** (01/12/2026) |
+| Documentation | Mémoire Obsidian et `CLAUDE.md` (09/12/2026) |

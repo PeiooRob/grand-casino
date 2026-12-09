@@ -1,0 +1,81 @@
+---
+type: decision
+statut: valide
+maj: 2026-12-09
+source: Messages du propriétaire (résumés de conversation), DOC_EconomieGrandCasino_V2 section I, NOTES_IdeesFutures, en-têtes des configurations
+tags: [grand-casino, decision, statut/valide]
+---
+
+# Décisions validées
+
+Retour : [[Accueil]] · Règles de travail : [[Règles permanentes de travail]].
+
+> [!important] Règle de ce registre
+> - On n'inscrit ici **que** ce que le propriétaire a **explicitement approuvé**.
+> - Une proposition non validée va dans [[Idées - Index]].
+> - Une décision dont la validation explicite n'est pas certaine est marquée ⚠️ et rangée dans la dernière section, pour confirmation.
+> - Chaque nouvelle décision reçoit un numéro, une date et, si possible, la formulation exacte du propriétaire.
+
+## Principes du jeu
+
+| N° | Date | Décision | Source |
+|---|---|---|---|
+| D-01 | avant le 22/11/2026, rappelée le 01/12/2026 | **Aucun pari, aucune mise, aucun hasard dans les gains. Pas de pay-to-win. Aucun achat de Crédits contre des Robux.** | Règle permanente du propriétaire, reprise dans le cahier des charges Économie V2 |
+| D-02 | avant le 22/11/2026 | **L'Aile Prestige reste solo uniquement.** | Règle permanente du propriétaire |
+| D-03 | 23/11/2026 (environ) | **Plan de l'Aile Prestige à 2 niveaux** validé, à la place du centre commercial | `NOTES_IdeesFutures` : « plan validé à 2 niveaux » |
+| D-04 | 01/12/2026 | **Apparence du Salon Saphir validée** : « Ne modifie plus son apparence sans nécessité. » | Message du propriétaire |
+| D-05 | 01/12/2026 | **La protection du Salon Rubis est la priorité absolue.** | Message du propriétaire |
+
+## Économie
+
+| N° | Date | Décision | Source |
+|---|---|---|---|
+| D-10 | 01/12/2026 | Cahier des charges **Économie V2** : rendre l'économie « claire et logique ». À appliquer dans Studio sans réinitialiser aucun profil, sans publier, sans commencer Sapphire Tactics pendant ce travail. | Cahier des charges joint par le propriétaire |
+| D-11 | 01/12/2026 | **Conserver 1 000 Crédits de départ.** | Cahier des charges V2 |
+| D-12 | 01/12/2026 | **Rendement décroissant** avec **plafond de sécurité de 9 000** par 60 min (plafond provisoire). Sources répétables et distinctes séparées. | Cahier des charges V2 |
+| D-13 | 01/12/2026 | **Récompenses de l'Aile Prestige inchangées.** | Cahier des charges V2 |
+| D-14 | 01/12/2026 | Raretés, immobilier et Prestige V2 : **préparation documentée seulement**, rien d'activé. | Cahier des charges V2 |
+| D-15 | 01/12/2026, 21 h 21 | **Installation de l'Économie V2 validée.** Les paramètres installés sont **conservés tels quels**. Phase de consolidation économique terminée, sous réserve des tests restants. | « Je valide l'installation de l'Économie V2… Conserve les paramètres… » ; DOC V2 section I |
+| D-16 | 01/12/2026 | **Ne pas modifier pour l'instant le Rebirth ni les seuils de Prestige.** Équilibrage définitif après les salons, le multijoueur, les tournois et la boutique. | Message du propriétaire ; DOC V2 section I |
+| D-17 | 01/12/2026 | **Objectif futur du Prestige : P1 → P10 en 1 000 à 1 500 h** pour un joueur régulier. Les coûts du Prestige V2 proposés sont provisoires et à réduire. | Idem |
+| D-18 | 01/12/2026 | **À noter dans la documentation et à suivre :** XP au plafond, gains réels humains, tests multijoueurs et mobiles, farm avec le nouveau plafond, équilibre après chaque activité. | Message du propriétaire ; DOC V2 section I |
+
+## Salon Saphir et Sapphire Tactics
+
+| N° | Date | Décision | Source |
+|---|---|---|---|
+| D-20 | 01/12/2026 | **Cahier des charges de Sapphire Tactics** : 7×7, 4 unités, mécaniques, 5 objectifs, 5 environnements, 4 niveaux d'IA, 5 étoiles, direction artistique, interface, tutoriel, records, intégration, préparation de l'épreuve, sécurité, tests obligatoires, archives. | Cahier des charges joint, avec 3 images de référence |
+| D-21 | 01/12/2026 | **Ne pas commencer Azure Network, Sapphire Control ni le Cœur de Saphir.** | Cahier des charges Sapphire Tactics, rappelé ensuite |
+| D-22 | 01/12/2026, 22 h 11 | **Pause de Sapphire Tactics** : « arrête-toi là, on continue après, et sauvegarde ». Sauvegarde v373. | Message du propriétaire |
+
+## Méthode et documentation
+
+| N° | Date | Décision | Source |
+|---|---|---|---|
+| D-30 | permanente | **Ne rien détruire** : archiver avant de modifier (`AncienneVersionScripts`, attributs `ParentOrigine` et `NomOrigine`). | Règle permanente |
+| D-31 | permanente | **Ne rien publier** : sauvegarder la place sans publier. | Règle permanente |
+| D-32 | permanente | **Préserver toutes les données existantes**, utiliser des **profils de test isolés**, ne pas toucher aux données personnelles. | Règle permanente |
+| D-33 | permanente | **Ne jamais présenter un test fictif comme un test réel.** | Règle permanente |
+| D-34 | permanente | **Ne pas modifier les autres bâtiments** lors d'un travail ciblé. | Règle permanente |
+| D-35 | permanente | **Comptes rendus en français**, honnêtes, qui séparent le testé du non testé. | Règle permanente |
+| D-36 | 09/12/2026 | **Mémoire permanente du projet dans Obsidian** (dépôt `grand-casino`), avec un `CLAUDE.md` à la racine. Claude met à jour les documents après chaque modification importante, correction de bug ou décision validée. | Message du propriétaire, 09/12/2026 à 13 h 34 |
+| D-37 | 09/12/2026 | Pour Claude : **aucun commit ni push GitHub**, aucune suppression de fichier du dépôt. | Idem |
+| D-38 | 09/12/2026 | **Ne jamais considérer une idée comme validée sans accord explicite.** Distinguer le vérifié de l'incertain. | Idem |
+
+> [!note] Consignes ponctuelles (non permanentes)
+> Le 09/12/2026, pendant la mise en place de la documentation, il ne fallait rien modifier dans Roblox Studio, aucun script ni aucune donnée joueur.
+
+## ⚠️ Décisions probables, à confirmer par le propriétaire
+
+Ces choix figurent dans les notes ou la configuration, mais **leur validation explicite n'est pas retrouvée** dans les sources disponibles.
+
+| Réf. | Élément | Où on le trouve |
+|---|---|---|
+| P-01 | Barème d'XP des compagnons (évolution à 2 000 XP) | `CasinoConfig` : « barème validé par le créateur » |
+| P-02 | Prix des 6 titres payants (99 à 799 R$) et des 4 compagnons exclusifs (149 à 399 R$) | `CasinoConfig`, `NOTES_IdeesFutures` |
+| P-03 | Lucky Grid « à refaire en jeu de déduction, pas Mines » | `NOTES_IdeesFutures` |
+| P-04 | Ville toujours de nuit | `CycleJourNuit` (`HEURE_FIXE`) |
+| P-05 | Ruby Prism en 8×8 au maximum, pour la lisibilité mobile | `NOTES_IdeesFutures` |
+| P-06 | Niveaux d'accès des zones (en particulier niveau 35 pour le 3e étage, noté « à décider ») | `CasinoConfig.ZONES` |
+
+Voir [[Questions ouvertes]].
