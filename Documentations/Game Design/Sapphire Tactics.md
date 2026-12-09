@@ -101,7 +101,18 @@ Les dégâts sont arrondis, absorbés d'abord par le bouclier, avec un minimum d
 - carte `#.....#` / `..#.#..` / `..^o^..` / `.*...*.` / `..+.+..` / `.......` / `.......` ;
 - le Commandant IA est un Gardien en (4, 7).
 
-⚠️ **Le résultat de la simulation d'équilibre après cette modification n'est pas connu** (journal `_G.ST_LOG` perdu). Voir [[Sapphire Tactics - Point de reprise]].
+**Simulation du 09/12/2026** ✅ :
+- **Méthode :** IA contre IA, 4 parties par case. Le « joueur » est joué par l'IA de niveau 2 ou 3. Budget de 0,35 s (le niveau HYPER réel, avec 2,5 s, est plus fort).
+- **Résultats** (victoires joueur / IA / égalités) :
+
+| Scénario | Joueur N2 contre NORMAL / AVANCÉ / EXPERT / HYPER | Joueur N3 contre NORMAL / AVANCÉ / EXPERT / HYPER |
+|---|---|---|
+| Remparts (priorité) | 4/0/0 · 2/2/0 · 2/2/0 · 2/2/0 | 4/0/0 · 2/2/0 · 0/4/0 · 0/4/0 |
+| Archipel (priorité) | 4/0/0 · 1/3/0 · 0/4/0 · 1/3/0 | 4/0/0 · 3/1/0 · 4/0/0 · 0/4/0 |
+| Cour d'honneur (élimination) | 4/0/0 · 2/0/2 · 1/1/2 · 1/2/1 | 4/0/0 · 3/1/0 · 0/0/4 · 0/0/4 |
+
+- **Conclusion :** « Remparts » n'est plus gagné à tous les coups. La difficulté monte avec le niveau, comme dans l'autre scénario « priorité ». Aucune retouche n'a été faite.
+- ⚠️ Les échantillons sont petits (4 parties) : ce sont des tendances. À confirmer par de vrais joueurs.
 
 ## IA (serveur, `SapphireTacticsIA`) ✅
 

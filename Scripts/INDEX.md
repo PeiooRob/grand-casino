@@ -13,13 +13,19 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 > [!warning] Copie en lecture seule
 > Ces fichiers sont une **copie** des scripts de Roblox Studio au **09/12/2026**. **Roblox Studio reste la référence** : modifier un fichier ici ne change pas le jeu (Script Sync n'est pas activé).
 
+## Mises à jour de la copie
+
+| Date | Script | Raison | Version de la place |
+|---|---|---|---|
+| 09/12/2026 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient` | Correctif B-11 : le HUD du casino ne clignote plus pendant Sapphire Tactics | 378 |
+
 ## Résumé
 
 | Élément | Valeur |
 |---|---|
 | Scripts exportés | **116** (24 scripts serveur, 37 scripts client, 55 ModuleScripts) |
-| Lignes de code | 31 049 |
-| Taille totale | 1 522 308 octets |
+| Lignes de code | 31 057 |
+| Taille totale | 1 522 865 octets |
 | Vérification | **116 / 116** fichiers identiques à Studio (taille en octets, nombre de lignes, empreinte FNV-1a 32 bits calculée dans Studio puis sur les fichiers) |
 | Données personnelles, secrets | Aucun trouvé (voir [README](README.md#contrôle-de-confidentialité)) |
 
@@ -151,7 +157,7 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 106 | `ReplicatedStorage.AilePrestige.SapphireControlConfig` | [ReplicatedStorage/AilePrestige/SapphireControlConfig.luau](ReplicatedStorage/AilePrestige/SapphireControlConfig.luau) | 31 | 1650 | `cc6cc5ff` |
 | 107 | `ReplicatedStorage.AilePrestige.EpreuveSaphirConfig` | [ReplicatedStorage/AilePrestige/EpreuveSaphirConfig.luau](ReplicatedStorage/AilePrestige/EpreuveSaphirConfig.luau) | 33 | 1577 | `d00692c0` |
 | 108 | `ReplicatedStorage.AilePrestige.SapphireTacticsRegles` | [ReplicatedStorage/AilePrestige/SapphireTacticsRegles.luau](ReplicatedStorage/AilePrestige/SapphireTacticsRegles.luau) | 525 | 21453 | `c78d00fa` |
-| 109 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient` | [ReplicatedStorage/AilePrestige/SapphireTacticsClient/init.luau](ReplicatedStorage/AilePrestige/SapphireTacticsClient/init.luau) | 866 | 39132 | `e93c51af` |
+| 109 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient` | [ReplicatedStorage/AilePrestige/SapphireTacticsClient/init.luau](ReplicatedStorage/AilePrestige/SapphireTacticsClient/init.luau) | 874 | 39689 | `5c34afcb` |
 | 110 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient.Figurines` | [ReplicatedStorage/AilePrestige/SapphireTacticsClient/Figurines.luau](ReplicatedStorage/AilePrestige/SapphireTacticsClient/Figurines.luau) | 217 | 10957 | `5ecd0481` |
 | 111 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient.Monde` | [ReplicatedStorage/AilePrestige/SapphireTacticsClient/Monde.luau](ReplicatedStorage/AilePrestige/SapphireTacticsClient/Monde.luau) | 393 | 22238 | `ca12157c` |
 | 112 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient.Interface` | [ReplicatedStorage/AilePrestige/SapphireTacticsClient/Interface.luau](ReplicatedStorage/AilePrestige/SapphireTacticsClient/Interface.luau) | 455 | 28072 | `dfa73b46` |

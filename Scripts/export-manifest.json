@@ -575,9 +575,10 @@
    "path": "ReplicatedStorage.AilePrestige.SapphireTacticsClient",
    "cls": "ModuleScript",
    "fichier": "Scripts/ReplicatedStorage/AilePrestige/SapphireTacticsClient/init.luau",
-   "lignes": 866,
-   "octets": 39132,
-   "fnv": "e93c51af"
+   "lignes": 874,
+   "octets": 39689,
+   "fnv": "5c34afcb",
+   "maj": "2026-12-09 (correctif HUD, version 378)"
   },
   {
    "path": "ReplicatedStorage.AilePrestige.SapphireTacticsClient.Figurines",
@@ -931,5 +932,6 @@
    "octets": 7260,
    "fnv": "162b13cb"
   }
- ]
+ ],
+ "derniere_mise_a_jour": "2026-12-09 : SapphireTacticsClient (correctif HUD), place version 378"
 }

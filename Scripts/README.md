@@ -51,7 +51,7 @@ Scripts/
 | Scripts client (`LocalScript`) | 37 |
 | ModuleScripts serveur (ServerScriptService) | 28 |
 | ModuleScripts partagés (ReplicatedStorage) | 27 |
-| **Total** | **116** fichiers, 31 049 lignes, 1 522 308 octets |
+| **Total** | **116** fichiers, 31 057 lignes, 1 522 865 octets (mise à jour du 09/12/2026 : voir INDEX) |
 
 Le détail, avec l'emplacement d'origine de chaque script, est dans [INDEX](INDEX.md). Le fichier `export-manifest.json` donne les mêmes informations dans un format lisible par un programme.
 

@@ -25,12 +25,14 @@ Retour : [[Journal de développement]].
 | Version | Date | Contenu | Fiabilité |
 |---|---|---|---|
 | v363 | 01/12/2026 | Dernière sauvegarde **avant** la coupure du chantier Sapphire Tactics (config réécrite non sauvegardée à ce moment-là) | ⚠️ |
-| **v373** | 01/12/2026, vers 22 h 11 | Sapphire Tactics actif, tests réels faits, correctifs appliqués mais non revérifiés. **Dernière sauvegarde connue.** | ✅ (note de reprise) |
+| v373 | 01/12/2026, vers 22 h 11 | Sapphire Tactics actif, tests réels faits, correctifs appliqués mais non revérifiés | ✅ (note de reprise) |
+| v374 à v377 | entre le 01/12 et le 09/12/2026 | ⚠️ Sauvegardes non faites par Claude, ou non consignées (contenu inconnu) | ⚠️ |
 
 ⚠️ Les numéros des versions antérieures ne sont pas consignés. À partir de maintenant, chaque sauvegarde est notée ici :
 
 | Version | Date | Contenu | Par |
 |---|---|---|---|
+| **378** | 09/12/2026, soir | Correctif B-11 (HUD de Sapphire Tactics), DOC Architecture complété. Sans publication | Claude |
 | — | — | *(prochaine sauvegarde)* | — |
 
 ## Identifiants de session Studio (MCP)

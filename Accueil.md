@@ -11,8 +11,8 @@ Mémoire permanente du projet Roblox **GRAND CASINO** (place « Casino royal »,
 Les règles de travail se trouvent dans [[CLAUDE]].
 
 > [!info] État au 09/12/2026
-> - Dernière sauvegarde connue de la place : **v373**, le 01/12/2026 à 22 h 11. Rien n'est publié.
-> - Dernier chantier : **Sapphire Tactics**, en pause. Voir [[Sapphire Tactics - Point de reprise]].
+> - Dernière sauvegarde de la place : **version 378**, le 09/12/2026. Rien n’est publié.
+> - Dernier chantier : **Sapphire Tactics**, finitions faites le 09/12/2026. Voir [[Sapphire Tactics - Point de reprise]].
 > - Économie V2 installée et validée le 01/12/2026.
 
 ## Plan de la documentation

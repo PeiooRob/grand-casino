@@ -67,7 +67,12 @@ function ST:preparerEcran()
 	local pg = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
 	for _, g in ipairs(pg:GetChildren()) do
 		if g:IsA("ScreenGui") and g ~= gui and g.Name ~= "AilePrestigeAvis" then
-			if g.Enabled then g.Enabled = false; table.insert(self.guisCoupes, g) end
+			if g.Name == "CasinoHud" then
+				-- (09/12/2026) ClientHud reactive le HUD du casino en boucle : on masque son contenu au lieu de couper le ScreenGui
+				-- (sinon il clignote au-dessus du plateau 3D)
+				local r = g:FindFirstChild("Racine")
+				if r and r.Visible then r.Visible = false; table.insert(self.masques, r) end
+			elseif g.Enabled then g.Enabled = false; table.insert(self.guisCoupes, g) end
 		end
 	end
 	for _, e in ipairs(Lighting:GetChildren()) do
@@ -626,7 +631,10 @@ function ST:boucle(dt)
 		self.tGuis = 0
 		local pg = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
 		for _, g in ipairs(pg and pg:GetChildren() or {}) do
-			if g:IsA("ScreenGui") and g.Enabled and g ~= self.gui and g.Name ~= "AilePrestigeAvis" and g.Name ~= "Freecam" then
+			if g:IsA("ScreenGui") and g.Name == "CasinoHud" then
+				local r = g:FindFirstChild("Racine")
+				if r and r.Visible then r.Visible = false; if not table.find(self.masques, r) then table.insert(self.masques, r) end end
+			elseif g:IsA("ScreenGui") and g.Enabled and g ~= self.gui and g.Name ~= "AilePrestigeAvis" and g.Name ~= "Freecam" then
 				g.Enabled = false
 				if not table.find(self.guisCoupes, g) then table.insert(self.guisCoupes, g) end
 			end

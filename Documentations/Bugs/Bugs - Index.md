@@ -24,16 +24,17 @@ Retour : [[Accueil]] · Problèmes ouverts : [[Problèmes connus]] · Tests : [[
 
 | N° | Symptôme | Cause | Correction | Test |
 |---|---|---|---|---|
-| B-01 | Ouvertures répétées : **12 mondes 3D et 12 moteurs** laissés en mémoire, caméra bloquée en `Scriptable` | `ouvrir` du client commun ne fermait pas l'écran précédent | `if etat ~= "ferme" then fermerTout(false) end` au début de `ouvrir(d)` ; un seul moteur Tactics vivant | ⚠️ Non revérifié en Play |
+| B-01 | Ouvertures répétées : **12 mondes 3D et 12 moteurs** laissés en mémoire, caméra bloquée en `Scriptable` | `ouvrir` du client commun ne fermait pas l'écran précédent | `if etat ~= "ferme" then fermerTout(false) end` au début de `ouvrir(d)` ; un seul moteur Tactics vivant | ✅ **Revérifié le 09/12/2026** en Play : 3 ouvertures → 1 seul monde ; fermeture → 0 monde, caméra `Custom`, HUD rétabli, personnage libre |
 | B-02 | Figurines couchées sur le côté | `WorldPivot` mal défini ; rotations des cylindres (casque, bâton) erronées | Pivot et rotations corrigés | ✅ Vérifié visuellement à l'époque |
-| B-03 | Le `CasinoHud` réapparaît pendant la partie | Un autre script le réaffiche | Masquage forcé toutes les 0,25 s | ⚠️ Non revérifié |
+| B-03 | Le `CasinoHud` réapparaît pendant la partie | Un autre script le réaffiche | Masquage forcé toutes les 0,25 s | ❌ Insuffisant : provoquait un clignotement. Remplacé par **B-11** |
 | B-04 | Glyphes manquants (carrés vides) | Caractères absents de la police | Remplacés par 🔮 et 🗡 | ⚠️ Non revérifié |
-| B-05 | Éblouissement en vue de dessus | Lustre au-dessus du plateau | Lustre déplacé | ⚠️ Non revérifié |
+| B-05 | Éblouissement en vue de dessus | Lustre au-dessus du plateau | Lustre déplacé | ⚠️ Non revérifiable par Claude : les captures en Play ne montrent pas la 3D. **Contrôle visuel par le propriétaire** |
 | B-06 | La passerelle de test affichait d'anciennes sessions | Les sessions terminées n'étaient pas filtrées | Sessions terminées ignorées | ⚠️ Non revérifié |
 | B-07 | Carte d'unité tronquée, textes de difficulté trop longs | Mise en page | Textes raccourcis | ⚠️ Non revérifié |
-| B-08 | Équilibre : le joueur gagnait tous les scénarios « Remparts » | Carte trop favorable | Carte et Commandant modifiés | ⚠️ **Simulation à relancer** |
+| B-08 | Équilibre : le joueur gagnait tous les scénarios « Remparts » | Carte trop favorable | Carte et Commandant modifiés | ✅ **Simulation du 09/12/2026** : le joueur ne gagne plus tout (voir [[Sapphire Tactics]]) |
 | B-09 | Équilibre : le Mage dominait les dégâts | Statistiques trop hautes | Mage affaibli (65 PV, 30 d'attaque, Nova en croix de 5 cases à 22) | ✅ Simulations de l'époque |
 | B-10 | Équilibre du scénario Défense | Trois règles successives essayées | Règle finale des **3 sceaux** | ✅ Simulations de l'époque |
+| B-11 | **Le HUD du casino clignote** au-dessus du plateau 3D pendant Sapphire Tactics (trouvé le 09/12/2026 : alternance visible/masqué mesurée toutes les 0,15 s) | `ClientHud` remet `CasinoHud.Enabled = true` toutes les 0,3 s (il ne connaît que l'arcade et les cartes) ; Tactics le recoupait toutes les 0,25 s. Les écrans du Rubis ne sont pas touchés : leur fond opaque recouvre le HUD | Dans `SapphireTacticsClient` seulement : le cadre `CasinoHud.Racine` est masqué (`Visible = false`) au lieu de couper le ScreenGui, puis rétabli à la fermeture. Archive `SapphireTacticsClient_AvantCorrectifHud`. Version 378 | ✅ 09/12/2026 en Play : HUD invisible sur 40 échantillons (tutoriel + partie), rétabli après fermeture |
 
 ## Économie V2 (01/12/2026)
 

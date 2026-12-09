@@ -20,14 +20,16 @@ Retour : [[Accueil]] · Vue en tableau : [[Tableau Kanban]].
 
 | Priorité | Tâche | Détail |
 |---|---|---|
-| P1 | **Terminer Sapphire Tactics** | [[Sapphire Tactics - Point de reprise]] : équilibre de « Remparts », revérification des correctifs en Play, captures, documentation, sauvegarde, compte rendu |
+| P1 | **Terminer Sapphire Tactics** | Fait le 09/12/2026 : équilibre, revérification, correctif HUD, documentation, version 378. Reste le contrôle visuel de l'éblouissement par le propriétaire. Voir [[Sapphire Tactics - Point de reprise]] |
 
 ## 🔜 À venir
 
 ### P1 — Vérifications et suivi immédiat
-- [ ] Revérifier en Play les correctifs de Sapphire Tactics : fuite, caméra, HUD.
-- [ ] Relancer la simulation d'équilibre du scénario « Remparts ».
-- [ ] Mettre à jour `DOC_ArchitectureAilePrestige` dans Studio avec Sapphire Tactics.
+- [x] Revérifier en Play les correctifs de Sapphire Tactics : fuite, caméra, HUD (09/12/2026, HUD corrigé : B-11).
+- [x] Relancer la simulation d'équilibre du scénario « Remparts » (09/12/2026).
+- [x] Mettre à jour `DOC_ArchitectureAilePrestige` dans Studio avec Sapphire Tactics (09/12/2026).
+- [ ] Contrôle visuel de l'éblouissement en vue de dessus (propriétaire).
+- [ ] Redémarrer Roblox Studio (mise à jour de l'assistant, K-16).
 - [ ] Étudier une **petite récompense d'XP au plafond** de Crédits (demande du 01/12). Toute modification d'un paramètre V2 demande l'accord du propriétaire.
 
 ### P2 — Tests restant à faire (Économie V2 et Aile)

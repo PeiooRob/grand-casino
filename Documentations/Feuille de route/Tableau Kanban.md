@@ -16,16 +16,13 @@ kanban-plugin: basic
 
 ## 🎯 P1 — À faire ensuite
 
-- [ ] Sapphire Tactics : relancer la simulation d'équilibre « Remparts »
-- [ ] Sapphire Tactics : revérifier en Play la fuite, la caméra, la vue de dessus et le HUD
-- [ ] Sapphire Tactics : captures finales
-- [ ] Sapphire Tactics : DOC dans Studio, sauvegarde, compte rendu
+- [ ] Sapphire Tactics : contrôle visuel de l'éblouissement en vue de dessus (propriétaire)
+- [ ] Redémarrer Roblox Studio (mise à jour de l'assistant)
 - [ ] Étudier l'XP conservée au plafond de Crédits (sans changer la V2 sans accord)
 
 
 ## 🟡 En cours
 
-- [ ] Sapphire Tactics : finitions (voir [[Sapphire Tactics - Point de reprise]])
 
 
 ## 🧪 Tests à faire
@@ -74,6 +71,7 @@ kanban-plugin: basic
 - [x] Mémoire Obsidian et CLAUDE.md (09/12/2026)
 - [x] Export en lecture seule des 116 scripts dans Scripts/ (09/12/2026)
 - [x] Méthode outils (CLAUDE.md §8), Graphify, .gitignore (09/12/2026)
+- [x] Sapphire Tactics : Remparts simulé, correctifs revérifiés, HUD corrigé (B-11), DOC, version 378 (09/12/2026)
 
 
 

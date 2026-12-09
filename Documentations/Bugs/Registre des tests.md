@@ -85,9 +85,23 @@ Retour : [[Bugs - Index]] · Outils : [[Tests et passerelles Studio]].
 - Triche refusée et comptée en anomalies.
 - Caméra restaurée après les résultats.
 
+### Réalisés le 09/12/2026 ✅
+Tests en Play, profil de test isolé (niveau 25, Maître Rubis), vitesse de l'IA ×0,15 :
+- **Ouvertures répétées** (B-01) : 3 ouvertures de la borne `SapphireTactics_1` → 1 seul monde 3D.
+- **Fermeture en cours de partie :**
+  - 0 monde, caméra `Custom`, HUD rétabli, personnage libre, souris rendue ;
+  - côté serveur : session close, borne libérée, partie notée abandon, aucune récompense.
+- **HUD** (B-11) : invisible sur 15 échantillons pendant le tutoriel et 25 pendant la partie (avant correctif : `01010000`, clignotement), rétabli après fermeture.
+- **Tutoriel → menu** : monde détruit, caméra `Custom`.
+- **Simulation d'équilibre**, 96 parties IA contre IA, en mémoire :
+  - le « joueur » est joué par l'IA de niveau 2 ou 3 ;
+  - 4 parties par configuration ;
+  - budget de réflexion de 0,35 s (plus faible que les 2,5 s du jeu réel : HYPER y est sous-estimé).
+  - Voir [[Sapphire Tactics]].
+- Console : aucune erreur du jeu.
+
 ### À faire ⏳
-- [ ] Revérifier les correctifs B-01 et B-03 à B-07 (voir [[Bugs - Index]]).
-- [ ] Simulation d'équilibre de « Remparts ».
+- [ ] Contrôle visuel de l'éblouissement en vue de dessus (B-05), par le propriétaire.
 - [ ] Deux joueurs réels sur les 2 bornes ; mobile et manette physiques ; classement mondial.
 
 ## Systèmes antérieurs (avant le 22/11/2026)

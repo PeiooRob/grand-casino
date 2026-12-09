@@ -184,3 +184,27 @@ Les utiliser quand ils sont pertinents. **Les règles de ce fichier priment touj
   - leur **taille** (au-delà de 50 Mo par fichier, GitHub avertit ; au-delà de 100 Mo, il refuse) ;
   - leur **confidentialité** : chemins absolus du PC, nom d'utilisateur, secrets, identifiants de joueurs.
 - **Ne modifier aucun élément du jeu** quand la demande ne porte que sur les outils ou la documentation.
+
+## 9. Mode de travail au quotidien (ajouté le 09/12/2026, décision D-40)
+
+- **Où :** le développement se fait principalement depuis la conversation **Claude Desktop**, avec Roblox Studio.
+- **Automatisme :** Claude utilise de lui-même, sans rappel, les outils et Skills pertinents :
+  - `CLAUDE.md` ;
+  - Obsidian ;
+  - Graphify, uniquement si c'est utile et sans relancer d'analyse complète inutile ;
+  - export des scripts ;
+  - Skills Roblox.
+- **Après chaque intervention**, Claude tient à jour, sans qu'on le lui demande :
+  - les scripts exportés ;
+  - les notes concernées ;
+  - la [[Feuille de route]] et le [[Tableau Kanban]] ;
+  - les [[Décisions validées]] ;
+  - le [[Bugs - Index]], les [[Problèmes connus]] et le [[Registre des tests]] ;
+  - le [[Journal de développement]] et les [[Versions et sauvegardes]].
+- **Ce que Claude signale au propriétaire** se limite à trois cas :
+  - une intervention manuelle nécessaire : approuver un accès, tester à deux joueurs, utiliser un téléphone ou une manette, écouter un son ;
+  - une autre application à ouvrir ;
+  - le moment opportun pour une **sauvegarde GitHub** (commit et push faits par le propriétaire).
+
+  Le reste n'est pas détaillé : le propriétaire se concentre sur la création du jeu.
+- **Toutes les règles de sécurité et de publication restent en vigueur :** aucun pari, ne rien détruire, profils isolés, rien publié, aucun commit, Studio source de vérité.

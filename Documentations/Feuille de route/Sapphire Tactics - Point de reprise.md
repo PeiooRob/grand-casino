@@ -44,7 +44,18 @@ Ces tests ont été réellement exécutés dans Studio, avec des profils isolés
 - Carte d'unité tronquée corrigée. Textes de difficulté raccourcis.
 - Sessions terminées ignorées par la passerelle de test.
 
-## À faire en reprenant (dans l'ordre)
+## Reprise du 09/12/2026 ✅
+- **Remparts :** simulation relancée. Le joueur ne gagne plus tout (détail dans [[Sapphire Tactics]]). Aucune modification nécessaire.
+- **Correctifs revérifiés en Play :** fuite (B-01), caméra, fermeture. Le HUD clignotait : il est corrigé (B-11), archivé et testé.
+- **`DOC_ArchitectureAilePrestige`** complété avec une section Sapphire Tactics. Archive `DOC_ArchitectureAilePrestige_AvantDocTactics`.
+- **Place sauvegardée en version 378**, sans publication. Script modifié réexporté dans `Scripts/`.
+
+## Ce qu'il reste
+1. Contrôle visuel de l'éblouissement en vue de dessus (B-05), par le propriétaire.
+2. *(Facultatif, à décider : Q-06)* Thème Saphir du menu et des résultats communs.
+3. Tests à deux joueurs, sur mobile et à la manette, à faire par le propriétaire.
+
+## À faire en reprenant (liste d'origine du 01/12/2026, conservée pour l'historique)
 
 1. **Équilibre du scénario « Remparts ».**
    - Avant la modification, le joueur gagnait tout.

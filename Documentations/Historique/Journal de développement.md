@@ -21,6 +21,17 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 09/12/2026 (soir) — Reprise de Sapphire Tactics
+- **Mode de travail :** développement depuis Claude Desktop avec mise à jour automatique des outils (décision D-40, `CLAUDE.md` section 9).
+- **Équilibre de « Remparts » :** simulation de 96 parties IA contre IA. Le joueur ne gagne plus tout. Aucune retouche.
+- **Revérification en Play :**
+  - la correction de la fuite des ouvertures répétées (B-01) fonctionne ;
+  - la caméra et le personnage sont bien rendus à la fermeture.
+- **Bug trouvé et corrigé, B-11 :** le HUD du casino clignotait au-dessus du plateau 3D. `SapphireTacticsClient` masque maintenant le cadre `Racine` du HUD au lieu de couper le ScreenGui. Archive `SapphireTacticsClient_AvantCorrectifHud`. Le Salon Rubis n'est pas concerné.
+- **`DOC_ArchitectureAilePrestige`** (Studio) complété avec Sapphire Tactics. Archive `DOC_ArchitectureAilePrestige_AvantDocTactics`.
+- **Place sauvegardée en version 378** (sans publication). Script réexporté et vérifié dans `Scripts/`.
+- **Constats sur les outils :** l'outil MCP remet le type de caméra à la fin d'un appel (K-15) ; Studio demande à être redémarré après une mise à jour de l'assistant (K-16).
+
 ### 09/12/2026 (fin d'après-midi) — Outils de développement et Graphify
 - **Outils installés par le propriétaire :** GitHub Desktop, Obsidian, Visual Studio Code, Claude Code, Graphify, Skills personnalisés Roblox.
 - **Cartographie Graphify** générée dans `graphify-out/` :
