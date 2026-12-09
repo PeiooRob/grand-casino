@@ -12,7 +12,8 @@ Les règles de travail se trouvent dans [[CLAUDE]].
 
 > [!info] État au 09/12/2026
 > - Dernière sauvegarde de la place : **version 378**, le 09/12/2026. Rien n’est publié.
-> - Dernier chantier : **Sapphire Tactics**, finitions faites le 09/12/2026. Voir [[Sapphire Tactics - Point de reprise]].
+> - Chantier en cours : **Azure Network**, concept validé le 09/12/2026, plan de réalisation à valider. Voir [[Azure Network - Plan de réalisation]].
+> - Chantier précédent : **Sapphire Tactics**, finitions faites le 09/12/2026. Voir [[Sapphire Tactics - Point de reprise]].
 > - Économie V2 installée et validée le 01/12/2026.
 
 ## Plan de la documentation
@@ -40,7 +41,7 @@ Les règles de travail se trouvent dans [[CLAUDE]].
 - [[Missions, calendrier et événements]]
 - [[Compagnons]] · [[Titres, cosmétiques et boutique]] · [[Classements]]
 - [[Rebirth et Prestige]]
-- [[Aile Prestige - Vue d'ensemble]] → [[Salon Rubis]] · [[Salon Saphir]] → [[Sapphire Tactics]]
+- [[Aile Prestige - Vue d'ensemble]] → [[Salon Rubis]] · [[Salon Saphir]] → [[Sapphire Tactics]] · [[Azure Network]] (références visuelles : [[Références visuelles - Azure Network]])
 
 ### 💰 Économie
 - [[Économie V2]] : document principal.

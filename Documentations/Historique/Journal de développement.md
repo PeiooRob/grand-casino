@@ -21,6 +21,24 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 09/12/2026 (soir) — Azure Network : concept validé, plan proposé
+- **Le propriétaire valide AN-1 à AN-10** (D-42). AN-11 est prévu plus tard. Il ajoute des exigences (D-43) : flux animés, alertes en temps réel, avaries annoncées, victoire Hyper garantie, toute solution minimale acceptée, cartes reproductibles, bilan détaillé, interface 3D soignée, confort sur PC, téléphone et manette.
+- **Règles détaillées rédigées :** circulation, conservation, capacité, coût, bifurcations, pertes, viabilité Hyper, graine et code de carte. Voir [[Azure Network]].
+- **3 images de référence** rangées dans `Assets/References/Azure Network/`, avec une note d'analyse (D-44).
+- **Plan de réalisation** en 13 étapes et 4 jalons, proposé et non validé. Voir [[Azure Network - Plan de réalisation]].
+- Aucune modification dans Studio. Aucune programmation (D-45).
+
+### 09/12/2026 (soir) — Conception d'Azure Network
+- Fin du chantier Sapphire Tactics validée par le propriétaire, sous réserve de sa vérification visuelle (D-41).
+- **Analyse de l'existant :**
+  - configuration (textes, étoiles provisoires) ;
+  - registre ;
+  - 2 bornes ;
+  - décor de l'Observatoire des Flux, lu dans Studio sans modification.
+- **Constat :** la configuration actuelle est très proche de Ruby Prism. Graphify relie aussi les deux jeux.
+- **Concept proposé :** construction de réseau d'énergie à quantités exactes avec budget de matériel ; Hyper en « réseau évolutif ». Voir [[Azure Network - Concept (proposition)]]. 11 décisions sont à valider (AN-1 à AN-11).
+- Aucune construction ni programmation.
+
 ### 09/12/2026 (soir) — Reprise de Sapphire Tactics
 - **Mode de travail :** développement depuis Claude Desktop avec mise à jour automatique des outils (décision D-40, `CLAUDE.md` section 9).
 - **Équilibre de « Remparts » :** simulation de 96 parties IA contre IA. Le joueur ne gagne plus tout. Aucune retouche.

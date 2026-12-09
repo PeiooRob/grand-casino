@@ -6,7 +6,7 @@ kanban-plugin: basic
 
 ## 🔒 En attente du propriétaire
 
-- [ ] Azure Network : ne pas commencer sans demande #zone/salon-saphir
+- [ ] Azure Network : **valider le plan de réalisation** et les décisions PR-1 à PR-10 ([[Azure Network - Plan de réalisation]]) avant toute programmation #zone/salon-saphir
 - [ ] Sapphire Control : ne pas commencer sans demande #zone/salon-saphir
 - [ ] Le Cœur de Saphir et l'effet Aura de Saphir : ne pas commencer sans demande #zone/salon-saphir
 - [ ] Suite des salons (Émeraude, Obsidienne, Salle du Trône) : à décider
@@ -72,6 +72,7 @@ kanban-plugin: basic
 - [x] Export en lecture seule des 116 scripts dans Scripts/ (09/12/2026)
 - [x] Méthode outils (CLAUDE.md §8), Graphify, .gitignore (09/12/2026)
 - [x] Sapphire Tactics : Remparts simulé, correctifs revérifiés, HUD corrigé (B-11), DOC, version 378 (09/12/2026)
+- [x] Azure Network : concept validé, règles détaillées, références visuelles dans Assets (09/12/2026)
 
 
 

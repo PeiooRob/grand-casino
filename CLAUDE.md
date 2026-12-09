@@ -33,7 +33,9 @@ Le détail et l'historique de ces règles se trouvent dans [[Règles permanentes
 10. **Économie V2 :**
     - Les paramètres sont validés et restent tels qu'installés.
     - Ne pas toucher au Rebirth ni aux seuils de Prestige pour l'instant.
-11. **Ne pas commencer** Azure Network, Sapphire Control ni le Cœur de Saphir sans demande explicite.
+11. **Ne pas commencer** Sapphire Control ni le Cœur de Saphir sans demande explicite.
+    - **Azure Network** : concept validé le 09/12/2026 (D-42, D-43). **Aucune programmation avant validation du plan de réalisation** (D-45).
+    - Pour son aspect visuel, consulter les références de `Assets/References/Azure Network/` : s'en inspirer, sans les reproduire (D-44).
 12. **Toujours répondre en français.** Les comptes rendus sont honnêtes et sobres.
 13. **GitHub :**
     - Claude n'effectue aucun commit ni push.
@@ -48,7 +50,7 @@ Le détail et l'historique de ces règles se trouvent dans [[Règles permanentes
 | 1 | [[Accueil]] | Plan de la documentation |
 | 2 | [[Décisions validées]] | Ce qui est acquis et ne doit pas être remis en cause |
 | 3 | [[Feuille de route]] et [[Tableau Kanban]] | Ce qui est en cours et la prochaine étape |
-| 4 | [[Sapphire Tactics - Point de reprise]] | Dernier chantier interrompu |
+| 4 | [[Azure Network - Plan de réalisation]] (chantier en cours) et [[Sapphire Tactics - Point de reprise]] | Chantier en cours et dernier chantier terminé |
 | 5 | [[Problèmes connus]] | Pièges et défauts connus |
 | 6 | La note du domaine concerné (Architecture, Game Design, Économie…) | Détails techniques |
 
@@ -105,7 +107,8 @@ Pour chaque note modifiée :
 - Dossiers :
   - `Documentations/` : 8 sous-dossiers ;
   - `Scripts/` : copie en lecture seule des 116 scripts actifs, exportée le 09/12/2026. Voir `Scripts/INDEX.md` et `Scripts/README.md` ;
-  - `Assets/`, `Tests/` : vides au 09/12/2026.
+  - `Assets/` : références visuelles du projet. Depuis le 09/12/2026, `Assets/References/Azure Network/` contient 3 images et leur note d'analyse. Ce sont des références internes uniquement : ne jamais les utiliser telles quelles dans le jeu ;
+  - `Tests/` : vide au 09/12/2026.
 
 ## 7. Le dossier `Scripts/`
 

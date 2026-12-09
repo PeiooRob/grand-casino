@@ -50,11 +50,15 @@ Autres éléments :
 | Jeu | Talent | Statut | Étoiles (Crédits / XP) |
 |---|---|---|---|
 | [[Sapphire Tactics]] | STRATÉGIE | ✅ **actif**, finitions en cours | 500/200 · 1 000/300 · 1 800/500 · 3 000/750 · 4 800/1 200 |
-| Azure Network | LOGIQUE | ⛔ **préparation seulement**, ne pas commencer | Mêmes montants (provisoires) |
+| [[Azure Network]] | LOGIQUE | 📐 **concept validé** (D-42), plan de réalisation à valider, non programmé | Mêmes montants (confirmés, AN-8) |
 | Sapphire Control | MAÎTRISE | ⛔ **préparation seulement**, ne pas commencer | Mêmes montants (provisoires) |
 | Le Cœur de Saphir (épreuve) | — | ⛔ **préparation seulement**, ne pas commencer | 10 000 Cr, 4 000 XP, titre Maître Saphir, Aura de Saphir |
 
 ### Azure Network (config prête, non programmé) ✅
+> [!info] Concept validé le 09/12/2026 (D-42, D-43)
+> Référence : [[Azure Network]]. Plan proposé : [[Azure Network - Plan de réalisation]]. Aucune programmation avant validation du plan (D-45).
+> Ce qui suit décrit la **configuration actuelle dans Studio**, qui sera mise à jour à l'étape 5 du plan.
+
 - Pavillon : Observatoire des Flux.
 - **Thème :** relier des nœuds d'énergie, avec flux croisés et relais, générateurs multiples et pertes d'énergie. Le mode Hyper enchaîne 3 réseaux.
 - **Étoiles provisoires :**
