@@ -73,6 +73,7 @@ kanban-plugin: basic
 - [x] Sapphire Tactics : règles, IA, client, tests réels (01/12/2026)
 - [x] Mémoire Obsidian et CLAUDE.md (09/12/2026)
 - [x] Export en lecture seule des 116 scripts dans Scripts/ (09/12/2026)
+- [x] Méthode outils (CLAUDE.md §8), Graphify, .gitignore (09/12/2026)
 
 
 

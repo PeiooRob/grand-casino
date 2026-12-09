@@ -21,6 +21,19 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 09/12/2026 (fin d'après-midi) — Outils de développement et Graphify
+- **Outils installés par le propriétaire :** GitHub Desktop, Obsidian, Visual Studio Code, Claude Code, Graphify, Skills personnalisés Roblox.
+- **Cartographie Graphify** générée dans `graphify-out/` :
+  - 170 fichiers analysés : la copie `Scripts/`, la documentation, `CLAUDE.md` et `Accueil.md` ;
+  - 1 751 nœuds, 3 991 liens (90 % extraits, 10 % déduits, 2 ambigus), 107 communautés.
+- **`CLAUDE.md`, nouvelle section 8 :** méthode permanente, hiérarchie des sources (Studio d'abord), limites de Graphify avec Luau, actualisation après chaque modification, Skills, GitHub. Décision D-39.
+- **`.gitignore` créé :** seuls `GRAPH_REPORT.md`, `graph.json` et `graph.html` sont versionnables. Les caches, `manifest.json`, `cost.json` et les fichiers internes, dont `.graphify_root` qui contient le chemin du PC, restent locaux. Règles testées dans un dépôt d'essai.
+- **Contrôle des trois résultats :**
+  - tailles : 27,9 Ko, 2,09 Mo et 2,02 Mo ;
+  - aucun chemin du PC, nom d'utilisateur, secret ni identifiant de joueur ;
+  - une seule adresse web : la bibliothèque d'affichage `vis-network` chargée par `graph.html`.
+- Aucune modification du jeu. Aucun commit.
+
 ### 09/12/2026 (après-midi) — Export du code dans `Scripts/`
 - À la demande du propriétaire : copie en **lecture seule** de tous les scripts actifs de Roblox Studio vers `Scripts/` dans le dépôt.
 - **Contenu :** 116 scripts, soit 24 Script, 37 LocalScript et 55 ModuleScript ; 31 049 lignes ; 1 522 308 octets.

@@ -26,6 +26,11 @@ Les règles de travail se trouvent dans [[CLAUDE]].
 - [[Données des joueurs]] : profil, DataStore, champs connus.
 - [[Tests et passerelles Studio]]
 - **Code source :** [Index des scripts exportés](Scripts/INDEX.md). Copie en lecture seule des 116 scripts actifs, faite le 09/12/2026.
+- **Cartographie Graphify :**
+  - [rapport](graphify-out/GRAPH_REPORT.md) ;
+  - `graphify-out/graph.html`, la vue interactive, à ouvrir dans un navigateur.
+
+  C'est une aide à l'analyse des dépendances : toujours vérifier dans Studio. Voir [[CLAUDE]], section 8.
 
 ### 🎮 Game Design
 - [[Game Design - Vue d'ensemble]]

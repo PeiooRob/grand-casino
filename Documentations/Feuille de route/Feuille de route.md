@@ -83,3 +83,4 @@ Voir le détail chronologique dans [[Journal de développement]].
 | Économie | **Économie V2 installée et validée** (01/12/2026) |
 | Documentation | Mémoire Obsidian et `CLAUDE.md` (09/12/2026) |
 | Code | Copie en lecture seule des 116 scripts actifs dans `Scripts/`, vérifiée 116 / 116 (09/12/2026) |
+| Outils | Méthode permanente (`CLAUDE.md`, section 8), cartographie Graphify, `.gitignore` (09/12/2026) |

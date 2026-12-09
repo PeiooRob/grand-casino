@@ -122,3 +122,65 @@ Pour chaque note modifiée :
   - `.server.luau` pour un Script, `.client.luau` pour un LocalScript, `.luau` pour un ModuleScript ;
   - `Nom/init.<ext>` pour un script qui a des enfants.
 - **Confidentialité :** n'exporter ni donnée de joueur ni secret. Faire un contrôle avant chaque export.
+
+## 8. Outils de développement et méthode de travail permanente (ajouté le 09/12/2026)
+
+Le propriétaire a validé ces règles le 09/12/2026 (décision D-39). Elles **s'ajoutent** aux sections 1 à 7 sans les remplacer.
+
+**Environnement installé :**
+- GitHub Desktop, pour le dépôt `grand-casino` ;
+- Obsidian : le dépôt est le coffre ;
+- Visual Studio Code ;
+- Claude Code ;
+- Graphify ;
+- Skills personnalisés Roblox.
+
+### 8.1 Hiérarchie des sources (de la plus fiable à la moins fiable)
+
+| Rang | Source | Usage |
+|---|---|---|
+| 1 | **Roblox Studio** | **Source de vérité.** C'est là qu'il faut vérifier toute information importante avant d'agir. |
+| 2 | `Scripts/` (copie exportée) | Lire et chercher dans le code sans ouvrir Studio. Elle peut être en retard sur Studio : voir sa date dans `Scripts/INDEX.md`. |
+| 3 | Documentation Obsidian (`Documentations/`, `Accueil.md`) | Décisions, historique, fonctionnalités existantes, bugs, feuille de route. |
+| 4 | Graphify (`graphify-out/`) | Vue d'ensemble des dépendances et des liens entre code et documentation. **Aide à l'analyse, jamais une preuve.** |
+
+### 8.2 Avant chaque intervention importante
+1. Relire ce `CLAUDE.md`.
+2. Retrouver dans Obsidian les décisions, l'historique et les fonctionnalités concernées : [[Accueil]], [[Décisions validées]], [[Feuille de route]], [[Problèmes connus]], note du domaine.
+3. Pour une question de dépendances (qui appelle quoi, quel module dépend de quel autre, impact d'une modification), consulter `graphify-out/GRAPH_REPORT.md`, puis `graphify-out/graph.json` si besoin.
+4. **Vérifier toute information importante directement dans les scripts, puis dans Roblox Studio.**
+
+### 8.3 Limites connues de Graphify
+Elles ont été constatées sur le graphe du 09/12/2026 : 1 751 nœuds, 3 991 liens, 107 communautés.
+- **10 % des liens sont « INFERRED »**, c'est-à-dire déduits par le modèle, et 2 sont « AMBIGUOUS ». Ils sont à vérifier avant de s'en servir.
+- **Luau est mal résolu.** Des alias locaux de même nom dans des modules différents sont confondus : `K.tween()` reçoit 38 appels déduits venant de plusieurs clients. Les `require(...)` passant par `game:GetService(...)` et `:WaitForChild(...)` sont souvent non résolus et produisent des nœuds « externes ». Les liens réseau (RemoteEvent, BindableFunction) et les attributs Roblox ne sont pas vus.
+- Le graphe décrit **la copie `Scripts/` et la documentation à la date de l'analyse**, pas l'état actuel de Studio.
+- Une absence de lien dans le graphe ne prouve pas qu'il n'y a pas de dépendance.
+
+### 8.4 Après chaque modification dans Studio
+1. Exporter **à nouveau, en lecture seule, les scripts concernés** vers `Scripts/`. Vérifier taille, lignes et empreinte. Mettre à jour `Scripts/INDEX.md` et `Scripts/export-manifest.json`.
+2. Mettre à jour les **notes Obsidian** concernées (section 4).
+3. Si le changement est **structurel**, mettre à jour Graphify : nouveau module, script déplacé ou renommé, nouvelle dépendance importante, nouveau système.
+   - Utiliser la **mise à jour incrémentale** plutôt qu'une reconstruction complète. Vérifier la commande exacte dans l'aide de l'outil avant de l'utiliser.
+   - Une petite correction interne à une fonction ne justifie pas de mise à jour.
+   - Ne versionner que les trois résultats finaux (voir 8.6).
+
+### 8.5 Skills spécialisés
+Les utiliser quand ils sont pertinents. **Les règles de ce fichier priment toujours sur un skill.**
+
+| Skill | Quand l'utiliser |
+|---|---|
+| `roblox-ultimate-developer` | Écrire, refactoriser ou maintenir du code Luau, des systèmes, des intégrations |
+| `roblox-debugger` | Diagnostiquer une erreur, un comportement cassé, une faille, une régression ; relire du code |
+| `casino-game-designer` | Concevoir ou équilibrer un mini-jeu, l'économie de Crédits, la progression, les récompenses. Toujours **sans pari ni mise ni hasard dans les gains** (D-01) |
+| `premium-world-builder` | Décor, intérieurs, éclairage, ambiance, présentation d'interface, dans les limites de performance |
+| `grand-casino-ajout-decor` | Ajouter ou retoucher du décor dans GRAND CASINO, avec contrôle des doublons, des collisions, des passages et du rendu |
+
+### 8.6 GitHub et publication
+- **Ne jamais publier le jeu** sans l'autorisation explicite du propriétaire.
+- **Aucun commit ni push** sans son accord.
+- Le `.gitignore` versionne uniquement `graphify-out/GRAPH_REPORT.md`, `graph.json` et `graph.html`. Caches, manifeste, coûts et fichiers internes de Graphify restent locaux.
+- **Avant de proposer de versionner** de nouveaux résultats Graphify ou un nouvel export, vérifier deux choses :
+  - leur **taille** (au-delà de 50 Mo par fichier, GitHub avertit ; au-delà de 100 Mo, il refuse) ;
+  - leur **confidentialité** : chemins absolus du PC, nom d'utilisateur, secrets, identifiants de joueurs.
+- **Ne modifier aucun élément du jeu** quand la demande ne porte que sur les outils ou la documentation.

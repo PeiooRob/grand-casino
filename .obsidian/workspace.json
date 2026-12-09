@@ -186,17 +186,18 @@
   },
   "active": "1c610ca0845994f9",
   "lastOpenFiles": [
-    "Scripts/export-manifest.json",
-    "Scripts/StarterPlayer/StarterPlayerScripts/GestionLumieres.client.luau",
-    "Scripts/StarterPlayer/StarterPlayerScripts/ClientZones.client.luau",
-    "Scripts/StarterPlayer/StarterPlayerScripts/ClientVegas.client.luau",
-    "Scripts/StarterPlayer/StarterPlayerScripts/ClientVault.client.luau",
-    "Scripts/StarterPlayer/StarterPlayerScripts/ClientTitres.client.luau",
-    "Scripts/StarterPlayer/StarterPlayerScripts/ClientSignauxHud.client.luau",
-    "Scripts/StarterPlayer/StarterPlayerScripts/ClientSanctuaireRubis.client.luau",
-    "Scripts/StarterPlayer/StarterPlayerScripts/ClientSalonSaphir.client.luau",
-    "Scripts/StarterPlayer/StarterPlayerScripts/ClientSalonRubis.client.luau",
-    "Scripts/StarterPlayer/StarterPlayerScripts/ClientRendement.client.luau",
+    "graphify-out/cost.json",
+    "graphify-out/manifest.json",
+    "graphify-out/graph.html",
+    "graphify-out/GRAPH_REPORT.md",
+    "graphify-out/graph.json",
+    "graphify-out/cache/semantic/p138b3f7aa743/6a/6a02c41ce8e8b12d690fd0c1f71ee28ea040f16184763711d5f961aa49a66646.json",
+    "graphify-out/cache/semantic/p138b3f7aa743/6a",
+    "graphify-out/cache/semantic/p138b3f7aa743/56/566d558a45120a1614f459f92725b40042ffaf4364e44c7a4afca6100d341923.json",
+    "graphify-out/cache/semantic/p138b3f7aa743/56",
+    "graphify-out/cache/semantic/p138b3f7aa743/a3/a34f3bd3c2d2a6db8094e1b134b70c828aad0ba37859a498f836c7a96e46d033.json",
+    "graphify-out/cache/semantic/p138b3f7aa743/a3",
+    "graphify-out/cache/semantic/p138b3f7aa743/7c/7c0eb408532c689701e1038c5ae6b6a9617cb576c5b0d18ffb776317b79e1124.json",
     "Scripts/README.md",
     "Scripts/INDEX.md",
     "Documentations/Idées/Idées - Économie et boutique.md",
@@ -220,7 +221,6 @@
     "Documentations/Game Design/Game Design - Vue d'ensemble.md",
     "Documentations/Game Design/Compagnons.md",
     "Documentations/Game Design/Classements.md",
-    "Documentations/Game Design/Aile Prestige - Vue d'ensemble.md",
-    "Documentations/Game Design/Activités annexes - Jardin, Vault, Lounge, Palace, DJ.md"
+    "Documentations/Game Design/Aile Prestige - Vue d'ensemble.md"
   ]
 }

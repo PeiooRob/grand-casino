@@ -86,5 +86,16 @@ Retour : [[Accueil]].
 - Voir l'[index des scripts](../../Scripts/INDEX.md), avec l'emplacement d'origine de chaque script dans Studio.
 - **Studio reste la référence.** Aucune synchronisation n'est active.
 
+## Cartographie des dépendances (Graphify) ✅ / ⚠️
+
+- `graphify-out/GRAPH_REPORT.md` et `graph.json`, du 09/12/2026.
+- Ils sont utiles pour repérer les communautés de code et les liens entre scripts et notes.
+- ⚠️ Ces liens restent à confirmer :
+  - liens déduits par le modèle ;
+  - alias Luau confondus entre modules ;
+  - `require` via `WaitForChild` non résolus ;
+  - Remotes et attributs non vus.
+- Toujours vérifier dans les scripts et dans Studio. Voir [[CLAUDE]], section 8.3.
+
 ## Liens
 - [[Carte du monde]] · [[Aile Prestige - Architecture technique]] · [[Tests et passerelles Studio]]

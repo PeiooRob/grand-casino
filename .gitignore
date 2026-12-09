@@ -1,0 +1,27 @@
+# =====================================================================
+# .gitignore du dépôt GRAND CASINO
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# Graphify : seuls les TROIS résultats finaux sont versionnés.
+# Tout le reste du dossier graphify-out est local et régénérable :
+#   - cache/              caches d'analyse (AST et sémantique)
+#   - manifest.json       état des fichiers pour la mise à jour incrémentale
+#   - cost.json           consommation de jetons des analyses
+#   - .graphify_root      chemin absolu du dépôt sur ce PC (donnée locale)
+#   - .graphify_python    chemin de l'interpréteur Python sur ce PC
+#   - .graphify_labels.json, fichiers temporaires, futurs fichiers internes
+# Ces fichiers restent sur le disque : la mise à jour incrémentale
+# continue de fonctionner, ils ne sont simplement pas envoyés sur GitHub.
+# ---------------------------------------------------------------------
+graphify-out/*
+!graphify-out/GRAPH_REPORT.md
+!graphify-out/graph.json
+!graphify-out/graph.html
+
+# ---------------------------------------------------------------------
+# Fichiers système courants (Windows / macOS)
+# ---------------------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
