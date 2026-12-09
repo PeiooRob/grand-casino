@@ -82,3 +82,4 @@ Voir le détail chronologique dans [[Journal de développement]].
 | Aile Prestige | Structure, vestibule, galerie, atrium, accès, **architecture commune**, **Salon Rubis complet** (3 jeux, épreuve, aura, audit), **décor du Salon Saphir validé** |
 | Économie | **Économie V2 installée et validée** (01/12/2026) |
 | Documentation | Mémoire Obsidian et `CLAUDE.md` (09/12/2026) |
+| Code | Copie en lecture seule des 116 scripts actifs dans `Scripts/`, vérifiée 116 / 116 (09/12/2026) |

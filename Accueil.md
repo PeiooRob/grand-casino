@@ -25,6 +25,7 @@ Les règles de travail se trouvent dans [[CLAUDE]].
 - [[Aile Prestige - Architecture technique]] : moteur commun, registre des salons, sauvegarde, accès.
 - [[Données des joueurs]] : profil, DataStore, champs connus.
 - [[Tests et passerelles Studio]]
+- **Code source :** [Index des scripts exportés](Scripts/INDEX.md). Copie en lecture seule des 116 scripts actifs, faite le 09/12/2026.
 
 ### 🎮 Game Design
 - [[Game Design - Vue d'ensemble]]

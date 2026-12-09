@@ -1,0 +1,935 @@
+{
+ "date": "2026-12-09",
+ "source": "Roblox Studio, place 136175970921620 (Casino royal), mode Edit, lecture seule",
+ "empreinte": "FNV-1a 32 bits sur les octets UTF-8 du Source",
+ "scripts": [
+  {
+   "path": "ServerScriptService.TaillePersonnages",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/TaillePersonnages.server.luau",
+   "lignes": 19,
+   "octets": 841,
+   "fnv": "3d42933b"
+  },
+  {
+   "path": "ServerScriptService.InitLumieres",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/InitLumieres.server.luau",
+   "lignes": 11,
+   "octets": 494,
+   "fnv": "79638748"
+  },
+  {
+   "path": "ServerScriptService.Recompenses",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Recompenses.luau",
+   "lignes": 239,
+   "octets": 10324,
+   "fnv": "6c30a760"
+  },
+  {
+   "path": "ServerScriptService.JeuxArcade",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/JeuxArcade.server.luau",
+   "lignes": 822,
+   "octets": 34229,
+   "fnv": "36648c1c"
+  },
+  {
+   "path": "ServerScriptService.Profils",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Profils.luau",
+   "lignes": 223,
+   "octets": 8873,
+   "fnv": "bf884149"
+  },
+  {
+   "path": "ServerScriptService.Portefeuille",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Portefeuille.luau",
+   "lignes": 112,
+   "octets": 4788,
+   "fnv": "00b01d18"
+  },
+  {
+   "path": "ServerScriptService.Progression",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Progression.luau",
+   "lignes": 64,
+   "octets": 2566,
+   "fnv": "2c0ba736"
+  },
+  {
+   "path": "ServerScriptService.EconomieServeur",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/EconomieServeur.server.luau",
+   "lignes": 31,
+   "octets": 1675,
+   "fnv": "d50b8f3c"
+  },
+  {
+   "path": "ServerScriptService.Quotidien",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Quotidien.luau",
+   "lignes": 97,
+   "octets": 4392,
+   "fnv": "797fcce1"
+  },
+  {
+   "path": "ServerScriptService.Boutique",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Boutique.luau",
+   "lignes": 69,
+   "octets": 2452,
+   "fnv": "2a4c93e1"
+  },
+  {
+   "path": "ServerScriptService.Cosmetiques",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Cosmetiques.luau",
+   "lignes": 204,
+   "octets": 9901,
+   "fnv": "5ac6b784"
+  },
+  {
+   "path": "ServerScriptService.EconomieAPI",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/EconomieAPI.server.luau",
+   "lignes": 83,
+   "octets": 3574,
+   "fnv": "1d965957"
+  },
+  {
+   "path": "ServerScriptService.DJServeur",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/DJServeur.server.luau",
+   "lignes": 60,
+   "octets": 2361,
+   "fnv": "1e8d2a40"
+  },
+  {
+   "path": "ServerScriptService.CartesRegles",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/CartesRegles.luau",
+   "lignes": 483,
+   "octets": 17956,
+   "fnv": "82e67482"
+  },
+  {
+   "path": "ServerScriptService.JeuxCartes",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/JeuxCartes.server.luau",
+   "lignes": 398,
+   "octets": 16902,
+   "fnv": "0ef25e44"
+  },
+  {
+   "path": "ServerScriptService.CycleJourNuit",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/CycleJourNuit.server.luau",
+   "lignes": 44,
+   "octets": 1759,
+   "fnv": "68b9e5d1"
+  },
+  {
+   "path": "ServerScriptService.JardinJeux",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/JardinJeux.server.luau",
+   "lignes": 163,
+   "octets": 7196,
+   "fnv": "0d5f3d89"
+  },
+  {
+   "path": "ServerScriptService.Statistiques",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Statistiques.luau",
+   "lignes": 146,
+   "octets": 5697,
+   "fnv": "56ca40a3"
+  },
+  {
+   "path": "ServerScriptService.JournalEconomie",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/JournalEconomie.luau",
+   "lignes": 85,
+   "octets": 3055,
+   "fnv": "0e25946d"
+  },
+  {
+   "path": "ServerScriptService.AnalyseEconomie",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/AnalyseEconomie.server.luau",
+   "lignes": 34,
+   "octets": 1913,
+   "fnv": "a448dbc3"
+  },
+  {
+   "path": "ServerScriptService.BadgesJoueurs",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/BadgesJoueurs.server.luau",
+   "lignes": 73,
+   "octets": 4635,
+   "fnv": "97cfded0"
+  },
+  {
+   "path": "ServerScriptService.Missions",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Missions.luau",
+   "lignes": 242,
+   "octets": 10176,
+   "fnv": "914b9228"
+  },
+  {
+   "path": "ServerScriptService.EffetsTemporaires",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/EffetsTemporaires.luau",
+   "lignes": 81,
+   "octets": 4382,
+   "fnv": "e3d512f6"
+  },
+  {
+   "path": "ServerScriptService.Classements",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Classements.luau",
+   "lignes": 171,
+   "octets": 6871,
+   "fnv": "ba5bebe5"
+  },
+  {
+   "path": "ServerScriptService.PodiumsClassements",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/PodiumsClassements.server.luau",
+   "lignes": 63,
+   "octets": 3128,
+   "fnv": "cb7fb8b9"
+  },
+  {
+   "path": "ServerScriptService.Zones",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Zones.luau",
+   "lignes": 183,
+   "octets": 7435,
+   "fnv": "a6de1175"
+  },
+  {
+   "path": "ServerScriptService.JeuxDefis",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/JeuxDefis/init.server.luau",
+   "lignes": 1012,
+   "octets": 43161,
+   "fnv": "a4d05707"
+  },
+  {
+   "path": "ServerScriptService.JeuxDefis.CreditRush",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/JeuxDefis/CreditRush.luau",
+   "lignes": 59,
+   "octets": 2045,
+   "fnv": "f2e6b591"
+  },
+  {
+   "path": "ServerScriptService.Prestige",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Prestige.luau",
+   "lignes": 96,
+   "octets": 4544,
+   "fnv": "8d0aacff"
+  },
+  {
+   "path": "ServerScriptService.VaultAcces",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/VaultAcces.server.luau",
+   "lignes": 65,
+   "octets": 3596,
+   "fnv": "84bddbf2"
+  },
+  {
+   "path": "ServerScriptService.BoutiquePNJ",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/BoutiquePNJ.server.luau",
+   "lignes": 37,
+   "octets": 1991,
+   "fnv": "da5ad423"
+  },
+  {
+   "path": "ServerScriptService.Evenements",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/Evenements.luau",
+   "lignes": 191,
+   "octets": 8877,
+   "fnv": "7ad11352"
+  },
+  {
+   "path": "ServerScriptService.PalaceAcces",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/PalaceAcces.server.luau",
+   "lignes": 57,
+   "octets": 3601,
+   "fnv": "253424b4"
+  },
+  {
+   "path": "ServerScriptService.AscenseursTeleport",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/AscenseursTeleport.server.luau",
+   "lignes": 92,
+   "octets": 4592,
+   "fnv": "eb58b3b3"
+  },
+  {
+   "path": "ServerScriptService.LoungeVIP",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/LoungeVIP.server.luau",
+   "lignes": 87,
+   "octets": 4143,
+   "fnv": "582d76c0"
+  },
+  {
+   "path": "ServerScriptService.Compagnons",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/Compagnons.server.luau",
+   "lignes": 440,
+   "octets": 23924,
+   "fnv": "d3a06c01"
+  },
+  {
+   "path": "ServerScriptService.MurCompagnons",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/MurCompagnons.server.luau",
+   "lignes": 57,
+   "octets": 3340,
+   "fnv": "c8ea4748"
+  },
+  {
+   "path": "ServerScriptService.Titres",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/Titres.server.luau",
+   "lignes": 131,
+   "octets": 6272,
+   "fnv": "25764be8"
+  },
+  {
+   "path": "ServerScriptService.CartesMulti",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/CartesMulti/init.server.luau",
+   "lignes": 741,
+   "octets": 34529,
+   "fnv": "4a34ab57"
+  },
+  {
+   "path": "ServerScriptService.CartesMulti.Jeux.huit_americain",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/CartesMulti/Jeux/huit_americain.luau",
+   "lignes": 268,
+   "octets": 9491,
+   "fnv": "0451d2f9"
+  },
+  {
+   "path": "ServerScriptService.CartesMulti.Jeux.rami",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/CartesMulti/Jeux/rami.luau",
+   "lignes": 318,
+   "octets": 12073,
+   "fnv": "7998acba"
+  },
+  {
+   "path": "ServerScriptService.CartesMulti.Jeux.belote",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/CartesMulti/Jeux/belote.luau",
+   "lignes": 502,
+   "octets": 20015,
+   "fnv": "f0ccea80"
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/init.server.luau",
+   "lignes": 623,
+   "octets": 29723,
+   "fnv": "b129cf31"
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.DonneesAile",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/DonneesAile.luau",
+   "lignes": 176,
+   "octets": 6766,
+   "fnv": "348c78f4"
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.RubyPulse",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/RubyPulse.luau",
+   "lignes": 334,
+   "octets": 11829,
+   "fnv": "81c51e46"
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.RubyPrism",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/RubyPrism/init.luau",
+   "lignes": 254,
+   "octets": 9072,
+   "fnv": "511831fd"
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.RubyPrism.Generateur",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/RubyPrism/Generateur.luau",
+   "lignes": 322,
+   "octets": 12776,
+   "fnv": "f0868c68"
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.CrimsonCode",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/CrimsonCode.luau",
+   "lignes": 241,
+   "octets": 8720,
+   "fnv": "921d0bf0"
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.EpreuveRubis",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/EpreuveRubis.luau",
+   "lignes": 275,
+   "octets": 10539,
+   "fnv": "65aaa183"
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.SapphireTactics",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/SapphireTactics/init.luau",
+   "lignes": 355,
+   "octets": 14524,
+   "fnv": "e473ebb2"
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.SapphireTactics.SapphireTacticsIA",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/SapphireTactics/SapphireTacticsIA.luau",
+   "lignes": 270,
+   "octets": 10160,
+   "fnv": "5d6f5950"
+  },
+  {
+   "path": "ServerScriptService.AccesAilePrestige",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/AccesAilePrestige.server.luau",
+   "lignes": 150,
+   "octets": 6704,
+   "fnv": "51c9f9ec"
+  },
+  {
+   "path": "ReplicatedStorage.CasinoConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/CasinoConfig.luau",
+   "lignes": 516,
+   "octets": 34861,
+   "fnv": "5c0b8baa"
+  },
+  {
+   "path": "ReplicatedStorage.EconomieConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/EconomieConfig.luau",
+   "lignes": 201,
+   "octets": 11604,
+   "fnv": "86924ba2"
+  },
+  {
+   "path": "ReplicatedStorage.SceneGeneration.SG",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/SceneGeneration/SG.luau",
+   "lignes": 3505,
+   "octets": 137634,
+   "fnv": "0002533f"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.RubyPulseConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/RubyPulseConfig.luau",
+   "lignes": 121,
+   "octets": 5980,
+   "fnv": "439600f5"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.InterfaceLuxe",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/InterfaceLuxe.luau",
+   "lignes": 148,
+   "octets": 7134,
+   "fnv": "d1926ef2"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.RubyPulseClient",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/RubyPulseClient.luau",
+   "lignes": 711,
+   "octets": 33834,
+   "fnv": "b6d2efad"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.RubyPrismLogique",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/RubyPrismLogique.luau",
+   "lignes": 135,
+   "octets": 4411,
+   "fnv": "47d2fc99"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.RubyPrismConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/RubyPrismConfig.luau",
+   "lignes": 119,
+   "octets": 6161,
+   "fnv": "cb5268e7"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.RubyPrismClient",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/RubyPrismClient.luau",
+   "lignes": 1194,
+   "octets": 59109,
+   "fnv": "63530e26"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.CrimsonCodeConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/CrimsonCodeConfig.luau",
+   "lignes": 134,
+   "octets": 6158,
+   "fnv": "72f163d1"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.CrimsonCodeLogique",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/CrimsonCodeLogique.luau",
+   "lignes": 189,
+   "octets": 8671,
+   "fnv": "52cf054f"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.CrimsonCodeClient",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/CrimsonCodeClient.luau",
+   "lignes": 1219,
+   "octets": 57986,
+   "fnv": "b22bfbfe"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.EpreuveRubisConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/EpreuveRubisConfig.luau",
+   "lignes": 111,
+   "octets": 5363,
+   "fnv": "c411f022"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.EpreuveRubisClient",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/EpreuveRubisClient.luau",
+   "lignes": 607,
+   "octets": 31466,
+   "fnv": "14e39ffd"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.SapphireTacticsConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/SapphireTacticsConfig.luau",
+   "lignes": 184,
+   "octets": 13758,
+   "fnv": "9216e983"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.AzureNetworkConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau",
+   "lignes": 31,
+   "octets": 1658,
+   "fnv": "9ab6c7f9"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.SapphireControlConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/SapphireControlConfig.luau",
+   "lignes": 31,
+   "octets": 1650,
+   "fnv": "cc6cc5ff"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.EpreuveSaphirConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/EpreuveSaphirConfig.luau",
+   "lignes": 33,
+   "octets": 1577,
+   "fnv": "d00692c0"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.SapphireTacticsRegles",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/SapphireTacticsRegles.luau",
+   "lignes": 525,
+   "octets": 21453,
+   "fnv": "c78d00fa"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.SapphireTacticsClient",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/SapphireTacticsClient/init.luau",
+   "lignes": 866,
+   "octets": 39132,
+   "fnv": "e93c51af"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.SapphireTacticsClient.Figurines",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/SapphireTacticsClient/Figurines.luau",
+   "lignes": 217,
+   "octets": 10957,
+   "fnv": "5ecd0481"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.SapphireTacticsClient.Monde",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/SapphireTacticsClient/Monde.luau",
+   "lignes": 393,
+   "octets": 22238,
+   "fnv": "ca12157c"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.SapphireTacticsClient.Interface",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/SapphireTacticsClient/Interface.luau",
+   "lignes": 455,
+   "octets": 28072,
+   "fnv": "dfa73b46"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.SapphireTacticsClient.Animations",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/SapphireTacticsClient/Animations.luau",
+   "lignes": 290,
+   "octets": 12707,
+   "fnv": "23387e3f"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.Salons.Rubis",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/Salons/Rubis.luau",
+   "lignes": 28,
+   "octets": 1494,
+   "fnv": "7e4e767c"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.Salons.Saphir",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/Salons/Saphir.luau",
+   "lignes": 31,
+   "octets": 1931,
+   "fnv": "e066c73e"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.Salons.Registre",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/Salons/Registre.luau",
+   "lignes": 113,
+   "octets": 5252,
+   "fnv": "422372b9"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.GestionLumieres",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/GestionLumieres.client.luau",
+   "lignes": 48,
+   "octets": 2025,
+   "fnv": "72fd3a0c"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientArcade",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientArcade.client.luau",
+   "lignes": 477,
+   "octets": 26423,
+   "fnv": "c73446ff"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientEconomie",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientEconomie.client.luau",
+   "lignes": 425,
+   "octets": 28753,
+   "fnv": "4a22c419"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientDJ",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientDJ.client.luau",
+   "lignes": 64,
+   "octets": 2937,
+   "fnv": "2704dafc"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientCartes",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientCartes.client.luau",
+   "lignes": 411,
+   "octets": 26666,
+   "fnv": "b75d40f6"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientFeux",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientFeux.client.luau",
+   "lignes": 39,
+   "octets": 1603,
+   "fnv": "2419995c"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientNeons",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientNeons.client.luau",
+   "lignes": 17,
+   "octets": 899,
+   "fnv": "ba823301"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientVegas",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientVegas.client.luau",
+   "lignes": 45,
+   "octets": 1817,
+   "fnv": "81e4a990"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientJardin",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientJardin.client.luau",
+   "lignes": 44,
+   "octets": 2311,
+   "fnv": "e7ebea56"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientEntree",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientEntree.client.luau",
+   "lignes": 36,
+   "octets": 1632,
+   "fnv": "6c57ad12"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientEvenements",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientEvenements.client.luau",
+   "lignes": 116,
+   "octets": 10273,
+   "fnv": "55954767"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientGains",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientGains.client.luau",
+   "lignes": 28,
+   "octets": 2079,
+   "fnv": "bc5f04c4"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientLumiereCasino",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientLumiereCasino.client.luau",
+   "lignes": 35,
+   "octets": 1918,
+   "fnv": "5d8fea85"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientAnalyse",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientAnalyse.client.luau",
+   "lignes": 53,
+   "octets": 3985,
+   "fnv": "69850b50"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientNiveau",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientNiveau.client.luau",
+   "lignes": 38,
+   "octets": 2681,
+   "fnv": "340fd5cb"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientHud",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientHud.client.luau",
+   "lignes": 199,
+   "octets": 13558,
+   "fnv": "429540fd"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientMissions",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientMissions.client.luau",
+   "lignes": 219,
+   "octets": 13949,
+   "fnv": "c38bd08c"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientEmotes",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientEmotes.client.luau",
+   "lignes": 24,
+   "octets": 1112,
+   "fnv": "970cdc4e"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientClassements",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientClassements.client.luau",
+   "lignes": 89,
+   "octets": 7166,
+   "fnv": "8c432ea2"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientZones",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientZones.client.luau",
+   "lignes": 219,
+   "octets": 13754,
+   "fnv": "de728334"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientDefis",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientDefis.client.luau",
+   "lignes": 1138,
+   "octets": 74574,
+   "fnv": "3e8c6dd2"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientRebirth",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientRebirth.client.luau",
+   "lignes": 91,
+   "octets": 8087,
+   "fnv": "40d1d3f9"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientVault",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientVault.client.luau",
+   "lignes": 20,
+   "octets": 1903,
+   "fnv": "16e77454"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientBoutiquePNJ",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientBoutiquePNJ.client.luau",
+   "lignes": 12,
+   "octets": 643,
+   "fnv": "aed15572"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientPremierePersonne",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientPremierePersonne.client.luau",
+   "lignes": 51,
+   "octets": 2980,
+   "fnv": "12a9ae94"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientAscenseurs",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientAscenseurs.client.luau",
+   "lignes": 59,
+   "octets": 4936,
+   "fnv": "e0a01934"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientCompagnons",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientCompagnons.client.luau",
+   "lignes": 755,
+   "octets": 55679,
+   "fnv": "06de10d9"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientSignauxHud",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientSignauxHud.client.luau",
+   "lignes": 17,
+   "octets": 1152,
+   "fnv": "90d29872"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientTitres",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientTitres.client.luau",
+   "lignes": 154,
+   "octets": 10789,
+   "fnv": "4ebb372f"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientCartesMulti",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientCartesMulti.client.luau",
+   "lignes": 725,
+   "octets": 42580,
+   "fnv": "97b7b6e8"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientSalonRubis",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientSalonRubis.client.luau",
+   "lignes": 131,
+   "octets": 5535,
+   "fnv": "29e86535"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientAilePrestigeJeux",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau",
+   "lignes": 946,
+   "octets": 52100,
+   "fnv": "f584e949"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientSanctuaireRubis",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientSanctuaireRubis.client.luau",
+   "lignes": 361,
+   "octets": 17069,
+   "fnv": "3599a05e"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientAuraRubis",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientAuraRubis.client.luau",
+   "lignes": 32,
+   "octets": 1476,
+   "fnv": "a786f716"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientSalonSaphir",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientSalonSaphir.client.luau",
+   "lignes": 232,
+   "octets": 9432,
+   "fnv": "8ddf0b0c"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientAccesAile",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientAccesAile.client.luau",
+   "lignes": 109,
+   "octets": 3739,
+   "fnv": "c9cb4614"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientRendement",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientRendement.client.luau",
+   "lignes": 130,
+   "octets": 7260,
+   "fnv": "162b13cb"
+  }
+ ]
+}

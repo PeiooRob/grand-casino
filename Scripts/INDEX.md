@@ -1,0 +1,173 @@
+---
+type: architecture
+statut: verifie
+maj: 2026-12-09
+source: Export en lecture seule depuis Roblox Studio (place « Casino royal », 136175970921620), 09/12/2026
+tags: [grand-casino, architecture, statut/verifie]
+---
+
+# Index des scripts exportés
+
+Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[Architecture - Vue d'ensemble]]
+
+> [!warning] Copie en lecture seule
+> Ces fichiers sont une **copie** des scripts de Roblox Studio au **09/12/2026**. **Roblox Studio reste la référence** : modifier un fichier ici ne change pas le jeu (Script Sync n'est pas activé).
+
+## Résumé
+
+| Élément | Valeur |
+|---|---|
+| Scripts exportés | **116** (24 scripts serveur, 37 scripts client, 55 ModuleScripts) |
+| Lignes de code | 31 049 |
+| Taille totale | 1 522 308 octets |
+| Vérification | **116 / 116** fichiers identiques à Studio (taille en octets, nombre de lignes, empreinte FNV-1a 32 bits calculée dans Studio puis sur les fichiers) |
+| Données personnelles, secrets | Aucun trouvé (voir [README](README.md#contrôle-de-confidentialité)) |
+
+
+## Scripts serveur (`Script`, `.server.luau`) — 24
+
+| N° | Emplacement dans Studio | Fichier | Lignes | Octets | Empreinte |
+|---|---|---|---|---|---|
+| 1 | `ServerScriptService.TaillePersonnages` | [ServerScriptService/TaillePersonnages.server.luau](ServerScriptService/TaillePersonnages.server.luau) | 19 | 841 | `3d42933b` |
+| 2 | `ServerScriptService.InitLumieres` | [ServerScriptService/InitLumieres.server.luau](ServerScriptService/InitLumieres.server.luau) | 11 | 494 | `79638748` |
+| 3 | `ServerScriptService.JeuxArcade` | [ServerScriptService/JeuxArcade.server.luau](ServerScriptService/JeuxArcade.server.luau) | 822 | 34229 | `36648c1c` |
+| 4 | `ServerScriptService.EconomieServeur` | [ServerScriptService/EconomieServeur.server.luau](ServerScriptService/EconomieServeur.server.luau) | 31 | 1675 | `d50b8f3c` |
+| 5 | `ServerScriptService.EconomieAPI` | [ServerScriptService/EconomieAPI.server.luau](ServerScriptService/EconomieAPI.server.luau) | 83 | 3574 | `1d965957` |
+| 6 | `ServerScriptService.DJServeur` | [ServerScriptService/DJServeur.server.luau](ServerScriptService/DJServeur.server.luau) | 60 | 2361 | `1e8d2a40` |
+| 7 | `ServerScriptService.JeuxCartes` | [ServerScriptService/JeuxCartes.server.luau](ServerScriptService/JeuxCartes.server.luau) | 398 | 16902 | `0ef25e44` |
+| 8 | `ServerScriptService.CycleJourNuit` | [ServerScriptService/CycleJourNuit.server.luau](ServerScriptService/CycleJourNuit.server.luau) | 44 | 1759 | `68b9e5d1` |
+| 9 | `ServerScriptService.JardinJeux` | [ServerScriptService/JardinJeux.server.luau](ServerScriptService/JardinJeux.server.luau) | 163 | 7196 | `0d5f3d89` |
+| 10 | `ServerScriptService.AnalyseEconomie` | [ServerScriptService/AnalyseEconomie.server.luau](ServerScriptService/AnalyseEconomie.server.luau) | 34 | 1913 | `a448dbc3` |
+| 11 | `ServerScriptService.BadgesJoueurs` | [ServerScriptService/BadgesJoueurs.server.luau](ServerScriptService/BadgesJoueurs.server.luau) | 73 | 4635 | `97cfded0` |
+| 12 | `ServerScriptService.PodiumsClassements` | [ServerScriptService/PodiumsClassements.server.luau](ServerScriptService/PodiumsClassements.server.luau) | 63 | 3128 | `cb7fb8b9` |
+| 13 | `ServerScriptService.JeuxDefis` | [ServerScriptService/JeuxDefis/init.server.luau](ServerScriptService/JeuxDefis/init.server.luau) | 1012 | 43161 | `a4d05707` |
+| 14 | `ServerScriptService.VaultAcces` | [ServerScriptService/VaultAcces.server.luau](ServerScriptService/VaultAcces.server.luau) | 65 | 3596 | `84bddbf2` |
+| 15 | `ServerScriptService.BoutiquePNJ` | [ServerScriptService/BoutiquePNJ.server.luau](ServerScriptService/BoutiquePNJ.server.luau) | 37 | 1991 | `da5ad423` |
+| 16 | `ServerScriptService.PalaceAcces` | [ServerScriptService/PalaceAcces.server.luau](ServerScriptService/PalaceAcces.server.luau) | 57 | 3601 | `253424b4` |
+| 17 | `ServerScriptService.AscenseursTeleport` | [ServerScriptService/AscenseursTeleport.server.luau](ServerScriptService/AscenseursTeleport.server.luau) | 92 | 4592 | `eb58b3b3` |
+| 18 | `ServerScriptService.LoungeVIP` | [ServerScriptService/LoungeVIP.server.luau](ServerScriptService/LoungeVIP.server.luau) | 87 | 4143 | `582d76c0` |
+| 19 | `ServerScriptService.Compagnons` | [ServerScriptService/Compagnons.server.luau](ServerScriptService/Compagnons.server.luau) | 440 | 23924 | `d3a06c01` |
+| 20 | `ServerScriptService.MurCompagnons` | [ServerScriptService/MurCompagnons.server.luau](ServerScriptService/MurCompagnons.server.luau) | 57 | 3340 | `c8ea4748` |
+| 21 | `ServerScriptService.Titres` | [ServerScriptService/Titres.server.luau](ServerScriptService/Titres.server.luau) | 131 | 6272 | `25764be8` |
+| 22 | `ServerScriptService.CartesMulti` | [ServerScriptService/CartesMulti/init.server.luau](ServerScriptService/CartesMulti/init.server.luau) | 741 | 34529 | `4a34ab57` |
+| 23 | `ServerScriptService.AilePrestigeJeux` | [ServerScriptService/AilePrestigeJeux/init.server.luau](ServerScriptService/AilePrestigeJeux/init.server.luau) | 623 | 29723 | `b129cf31` |
+| 24 | `ServerScriptService.AccesAilePrestige` | [ServerScriptService/AccesAilePrestige.server.luau](ServerScriptService/AccesAilePrestige.server.luau) | 150 | 6704 | `51c9f9ec` |
+
+## Scripts client (`LocalScript`, `.client.luau`) — 37
+
+| N° | Emplacement dans Studio | Fichier | Lignes | Octets | Empreinte |
+|---|---|---|---|---|---|
+| 25 | `StarterPlayer.StarterPlayerScripts.GestionLumieres` | [StarterPlayer/StarterPlayerScripts/GestionLumieres.client.luau](StarterPlayer/StarterPlayerScripts/GestionLumieres.client.luau) | 48 | 2025 | `72fd3a0c` |
+| 26 | `StarterPlayer.StarterPlayerScripts.ClientArcade` | [StarterPlayer/StarterPlayerScripts/ClientArcade.client.luau](StarterPlayer/StarterPlayerScripts/ClientArcade.client.luau) | 477 | 26423 | `c73446ff` |
+| 27 | `StarterPlayer.StarterPlayerScripts.ClientEconomie` | [StarterPlayer/StarterPlayerScripts/ClientEconomie.client.luau](StarterPlayer/StarterPlayerScripts/ClientEconomie.client.luau) | 425 | 28753 | `4a22c419` |
+| 28 | `StarterPlayer.StarterPlayerScripts.ClientDJ` | [StarterPlayer/StarterPlayerScripts/ClientDJ.client.luau](StarterPlayer/StarterPlayerScripts/ClientDJ.client.luau) | 64 | 2937 | `2704dafc` |
+| 29 | `StarterPlayer.StarterPlayerScripts.ClientCartes` | [StarterPlayer/StarterPlayerScripts/ClientCartes.client.luau](StarterPlayer/StarterPlayerScripts/ClientCartes.client.luau) | 411 | 26666 | `b75d40f6` |
+| 30 | `StarterPlayer.StarterPlayerScripts.ClientFeux` | [StarterPlayer/StarterPlayerScripts/ClientFeux.client.luau](StarterPlayer/StarterPlayerScripts/ClientFeux.client.luau) | 39 | 1603 | `2419995c` |
+| 31 | `StarterPlayer.StarterPlayerScripts.ClientNeons` | [StarterPlayer/StarterPlayerScripts/ClientNeons.client.luau](StarterPlayer/StarterPlayerScripts/ClientNeons.client.luau) | 17 | 899 | `ba823301` |
+| 32 | `StarterPlayer.StarterPlayerScripts.ClientVegas` | [StarterPlayer/StarterPlayerScripts/ClientVegas.client.luau](StarterPlayer/StarterPlayerScripts/ClientVegas.client.luau) | 45 | 1817 | `81e4a990` |
+| 33 | `StarterPlayer.StarterPlayerScripts.ClientJardin` | [StarterPlayer/StarterPlayerScripts/ClientJardin.client.luau](StarterPlayer/StarterPlayerScripts/ClientJardin.client.luau) | 44 | 2311 | `e7ebea56` |
+| 34 | `StarterPlayer.StarterPlayerScripts.ClientEntree` | [StarterPlayer/StarterPlayerScripts/ClientEntree.client.luau](StarterPlayer/StarterPlayerScripts/ClientEntree.client.luau) | 36 | 1632 | `6c57ad12` |
+| 35 | `StarterPlayer.StarterPlayerScripts.ClientEvenements` | [StarterPlayer/StarterPlayerScripts/ClientEvenements.client.luau](StarterPlayer/StarterPlayerScripts/ClientEvenements.client.luau) | 116 | 10273 | `55954767` |
+| 36 | `StarterPlayer.StarterPlayerScripts.ClientGains` | [StarterPlayer/StarterPlayerScripts/ClientGains.client.luau](StarterPlayer/StarterPlayerScripts/ClientGains.client.luau) | 28 | 2079 | `bc5f04c4` |
+| 37 | `StarterPlayer.StarterPlayerScripts.ClientLumiereCasino` | [StarterPlayer/StarterPlayerScripts/ClientLumiereCasino.client.luau](StarterPlayer/StarterPlayerScripts/ClientLumiereCasino.client.luau) | 35 | 1918 | `5d8fea85` |
+| 38 | `StarterPlayer.StarterPlayerScripts.ClientAnalyse` | [StarterPlayer/StarterPlayerScripts/ClientAnalyse.client.luau](StarterPlayer/StarterPlayerScripts/ClientAnalyse.client.luau) | 53 | 3985 | `69850b50` |
+| 39 | `StarterPlayer.StarterPlayerScripts.ClientNiveau` | [StarterPlayer/StarterPlayerScripts/ClientNiveau.client.luau](StarterPlayer/StarterPlayerScripts/ClientNiveau.client.luau) | 38 | 2681 | `340fd5cb` |
+| 40 | `StarterPlayer.StarterPlayerScripts.ClientHud` | [StarterPlayer/StarterPlayerScripts/ClientHud.client.luau](StarterPlayer/StarterPlayerScripts/ClientHud.client.luau) | 199 | 13558 | `429540fd` |
+| 41 | `StarterPlayer.StarterPlayerScripts.ClientMissions` | [StarterPlayer/StarterPlayerScripts/ClientMissions.client.luau](StarterPlayer/StarterPlayerScripts/ClientMissions.client.luau) | 219 | 13949 | `c38bd08c` |
+| 42 | `StarterPlayer.StarterPlayerScripts.ClientEmotes` | [StarterPlayer/StarterPlayerScripts/ClientEmotes.client.luau](StarterPlayer/StarterPlayerScripts/ClientEmotes.client.luau) | 24 | 1112 | `970cdc4e` |
+| 43 | `StarterPlayer.StarterPlayerScripts.ClientClassements` | [StarterPlayer/StarterPlayerScripts/ClientClassements.client.luau](StarterPlayer/StarterPlayerScripts/ClientClassements.client.luau) | 89 | 7166 | `8c432ea2` |
+| 44 | `StarterPlayer.StarterPlayerScripts.ClientZones` | [StarterPlayer/StarterPlayerScripts/ClientZones.client.luau](StarterPlayer/StarterPlayerScripts/ClientZones.client.luau) | 219 | 13754 | `de728334` |
+| 45 | `StarterPlayer.StarterPlayerScripts.ClientDefis` | [StarterPlayer/StarterPlayerScripts/ClientDefis.client.luau](StarterPlayer/StarterPlayerScripts/ClientDefis.client.luau) | 1138 | 74574 | `3e8c6dd2` |
+| 46 | `StarterPlayer.StarterPlayerScripts.ClientRebirth` | [StarterPlayer/StarterPlayerScripts/ClientRebirth.client.luau](StarterPlayer/StarterPlayerScripts/ClientRebirth.client.luau) | 91 | 8087 | `40d1d3f9` |
+| 47 | `StarterPlayer.StarterPlayerScripts.ClientVault` | [StarterPlayer/StarterPlayerScripts/ClientVault.client.luau](StarterPlayer/StarterPlayerScripts/ClientVault.client.luau) | 20 | 1903 | `16e77454` |
+| 48 | `StarterPlayer.StarterPlayerScripts.ClientBoutiquePNJ` | [StarterPlayer/StarterPlayerScripts/ClientBoutiquePNJ.client.luau](StarterPlayer/StarterPlayerScripts/ClientBoutiquePNJ.client.luau) | 12 | 643 | `aed15572` |
+| 49 | `StarterPlayer.StarterPlayerScripts.ClientPremierePersonne` | [StarterPlayer/StarterPlayerScripts/ClientPremierePersonne.client.luau](StarterPlayer/StarterPlayerScripts/ClientPremierePersonne.client.luau) | 51 | 2980 | `12a9ae94` |
+| 50 | `StarterPlayer.StarterPlayerScripts.ClientAscenseurs` | [StarterPlayer/StarterPlayerScripts/ClientAscenseurs.client.luau](StarterPlayer/StarterPlayerScripts/ClientAscenseurs.client.luau) | 59 | 4936 | `e0a01934` |
+| 51 | `StarterPlayer.StarterPlayerScripts.ClientCompagnons` | [StarterPlayer/StarterPlayerScripts/ClientCompagnons.client.luau](StarterPlayer/StarterPlayerScripts/ClientCompagnons.client.luau) | 755 | 55679 | `06de10d9` |
+| 52 | `StarterPlayer.StarterPlayerScripts.ClientSignauxHud` | [StarterPlayer/StarterPlayerScripts/ClientSignauxHud.client.luau](StarterPlayer/StarterPlayerScripts/ClientSignauxHud.client.luau) | 17 | 1152 | `90d29872` |
+| 53 | `StarterPlayer.StarterPlayerScripts.ClientTitres` | [StarterPlayer/StarterPlayerScripts/ClientTitres.client.luau](StarterPlayer/StarterPlayerScripts/ClientTitres.client.luau) | 154 | 10789 | `4ebb372f` |
+| 54 | `StarterPlayer.StarterPlayerScripts.ClientCartesMulti` | [StarterPlayer/StarterPlayerScripts/ClientCartesMulti.client.luau](StarterPlayer/StarterPlayerScripts/ClientCartesMulti.client.luau) | 725 | 42580 | `97b7b6e8` |
+| 55 | `StarterPlayer.StarterPlayerScripts.ClientSalonRubis` | [StarterPlayer/StarterPlayerScripts/ClientSalonRubis.client.luau](StarterPlayer/StarterPlayerScripts/ClientSalonRubis.client.luau) | 131 | 5535 | `29e86535` |
+| 56 | `StarterPlayer.StarterPlayerScripts.ClientAilePrestigeJeux` | [StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau](StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau) | 946 | 52100 | `f584e949` |
+| 57 | `StarterPlayer.StarterPlayerScripts.ClientSanctuaireRubis` | [StarterPlayer/StarterPlayerScripts/ClientSanctuaireRubis.client.luau](StarterPlayer/StarterPlayerScripts/ClientSanctuaireRubis.client.luau) | 361 | 17069 | `3599a05e` |
+| 58 | `StarterPlayer.StarterPlayerScripts.ClientAuraRubis` | [StarterPlayer/StarterPlayerScripts/ClientAuraRubis.client.luau](StarterPlayer/StarterPlayerScripts/ClientAuraRubis.client.luau) | 32 | 1476 | `a786f716` |
+| 59 | `StarterPlayer.StarterPlayerScripts.ClientSalonSaphir` | [StarterPlayer/StarterPlayerScripts/ClientSalonSaphir.client.luau](StarterPlayer/StarterPlayerScripts/ClientSalonSaphir.client.luau) | 232 | 9432 | `8ddf0b0c` |
+| 60 | `StarterPlayer.StarterPlayerScripts.ClientAccesAile` | [StarterPlayer/StarterPlayerScripts/ClientAccesAile.client.luau](StarterPlayer/StarterPlayerScripts/ClientAccesAile.client.luau) | 109 | 3739 | `c9cb4614` |
+| 61 | `StarterPlayer.StarterPlayerScripts.ClientRendement` | [StarterPlayer/StarterPlayerScripts/ClientRendement.client.luau](StarterPlayer/StarterPlayerScripts/ClientRendement.client.luau) | 130 | 7260 | `162b13cb` |
+
+## ModuleScripts serveur (`.luau`, dans ServerScriptService) — 28
+
+| N° | Emplacement dans Studio | Fichier | Lignes | Octets | Empreinte |
+|---|---|---|---|---|---|
+| 62 | `ServerScriptService.Recompenses` | [ServerScriptService/Recompenses.luau](ServerScriptService/Recompenses.luau) | 239 | 10324 | `6c30a760` |
+| 63 | `ServerScriptService.Profils` | [ServerScriptService/Profils.luau](ServerScriptService/Profils.luau) | 223 | 8873 | `bf884149` |
+| 64 | `ServerScriptService.Portefeuille` | [ServerScriptService/Portefeuille.luau](ServerScriptService/Portefeuille.luau) | 112 | 4788 | `00b01d18` |
+| 65 | `ServerScriptService.Progression` | [ServerScriptService/Progression.luau](ServerScriptService/Progression.luau) | 64 | 2566 | `2c0ba736` |
+| 66 | `ServerScriptService.Quotidien` | [ServerScriptService/Quotidien.luau](ServerScriptService/Quotidien.luau) | 97 | 4392 | `797fcce1` |
+| 67 | `ServerScriptService.Boutique` | [ServerScriptService/Boutique.luau](ServerScriptService/Boutique.luau) | 69 | 2452 | `2a4c93e1` |
+| 68 | `ServerScriptService.Cosmetiques` | [ServerScriptService/Cosmetiques.luau](ServerScriptService/Cosmetiques.luau) | 204 | 9901 | `5ac6b784` |
+| 69 | `ServerScriptService.CartesRegles` | [ServerScriptService/CartesRegles.luau](ServerScriptService/CartesRegles.luau) | 483 | 17956 | `82e67482` |
+| 70 | `ServerScriptService.Statistiques` | [ServerScriptService/Statistiques.luau](ServerScriptService/Statistiques.luau) | 146 | 5697 | `56ca40a3` |
+| 71 | `ServerScriptService.JournalEconomie` | [ServerScriptService/JournalEconomie.luau](ServerScriptService/JournalEconomie.luau) | 85 | 3055 | `0e25946d` |
+| 72 | `ServerScriptService.Missions` | [ServerScriptService/Missions.luau](ServerScriptService/Missions.luau) | 242 | 10176 | `914b9228` |
+| 73 | `ServerScriptService.EffetsTemporaires` | [ServerScriptService/EffetsTemporaires.luau](ServerScriptService/EffetsTemporaires.luau) | 81 | 4382 | `e3d512f6` |
+| 74 | `ServerScriptService.Classements` | [ServerScriptService/Classements.luau](ServerScriptService/Classements.luau) | 171 | 6871 | `ba5bebe5` |
+| 75 | `ServerScriptService.Zones` | [ServerScriptService/Zones.luau](ServerScriptService/Zones.luau) | 183 | 7435 | `a6de1175` |
+| 76 | `ServerScriptService.JeuxDefis.CreditRush` | [ServerScriptService/JeuxDefis/CreditRush.luau](ServerScriptService/JeuxDefis/CreditRush.luau) | 59 | 2045 | `f2e6b591` |
+| 77 | `ServerScriptService.Prestige` | [ServerScriptService/Prestige.luau](ServerScriptService/Prestige.luau) | 96 | 4544 | `8d0aacff` |
+| 78 | `ServerScriptService.Evenements` | [ServerScriptService/Evenements.luau](ServerScriptService/Evenements.luau) | 191 | 8877 | `7ad11352` |
+| 79 | `ServerScriptService.CartesMulti.Jeux.huit_americain` | [ServerScriptService/CartesMulti/Jeux/huit_americain.luau](ServerScriptService/CartesMulti/Jeux/huit_americain.luau) | 268 | 9491 | `0451d2f9` |
+| 80 | `ServerScriptService.CartesMulti.Jeux.rami` | [ServerScriptService/CartesMulti/Jeux/rami.luau](ServerScriptService/CartesMulti/Jeux/rami.luau) | 318 | 12073 | `7998acba` |
+| 81 | `ServerScriptService.CartesMulti.Jeux.belote` | [ServerScriptService/CartesMulti/Jeux/belote.luau](ServerScriptService/CartesMulti/Jeux/belote.luau) | 502 | 20015 | `f0ccea80` |
+| 82 | `ServerScriptService.AilePrestigeJeux.DonneesAile` | [ServerScriptService/AilePrestigeJeux/DonneesAile.luau](ServerScriptService/AilePrestigeJeux/DonneesAile.luau) | 176 | 6766 | `348c78f4` |
+| 83 | `ServerScriptService.AilePrestigeJeux.RubyPulse` | [ServerScriptService/AilePrestigeJeux/RubyPulse.luau](ServerScriptService/AilePrestigeJeux/RubyPulse.luau) | 334 | 11829 | `81c51e46` |
+| 84 | `ServerScriptService.AilePrestigeJeux.RubyPrism` | [ServerScriptService/AilePrestigeJeux/RubyPrism/init.luau](ServerScriptService/AilePrestigeJeux/RubyPrism/init.luau) | 254 | 9072 | `511831fd` |
+| 85 | `ServerScriptService.AilePrestigeJeux.RubyPrism.Generateur` | [ServerScriptService/AilePrestigeJeux/RubyPrism/Generateur.luau](ServerScriptService/AilePrestigeJeux/RubyPrism/Generateur.luau) | 322 | 12776 | `f0868c68` |
+| 86 | `ServerScriptService.AilePrestigeJeux.CrimsonCode` | [ServerScriptService/AilePrestigeJeux/CrimsonCode.luau](ServerScriptService/AilePrestigeJeux/CrimsonCode.luau) | 241 | 8720 | `921d0bf0` |
+| 87 | `ServerScriptService.AilePrestigeJeux.EpreuveRubis` | [ServerScriptService/AilePrestigeJeux/EpreuveRubis.luau](ServerScriptService/AilePrestigeJeux/EpreuveRubis.luau) | 275 | 10539 | `65aaa183` |
+| 88 | `ServerScriptService.AilePrestigeJeux.SapphireTactics` | [ServerScriptService/AilePrestigeJeux/SapphireTactics/init.luau](ServerScriptService/AilePrestigeJeux/SapphireTactics/init.luau) | 355 | 14524 | `e473ebb2` |
+| 89 | `ServerScriptService.AilePrestigeJeux.SapphireTactics.SapphireTacticsIA` | [ServerScriptService/AilePrestigeJeux/SapphireTactics/SapphireTacticsIA.luau](ServerScriptService/AilePrestigeJeux/SapphireTactics/SapphireTacticsIA.luau) | 270 | 10160 | `5d6f5950` |
+
+## ModuleScripts partagés (`.luau`, dans ReplicatedStorage) — 27
+
+| N° | Emplacement dans Studio | Fichier | Lignes | Octets | Empreinte |
+|---|---|---|---|---|---|
+| 90 | `ReplicatedStorage.CasinoConfig` | [ReplicatedStorage/CasinoConfig.luau](ReplicatedStorage/CasinoConfig.luau) | 516 | 34861 | `5c0b8baa` |
+| 91 | `ReplicatedStorage.EconomieConfig` | [ReplicatedStorage/EconomieConfig.luau](ReplicatedStorage/EconomieConfig.luau) | 201 | 11604 | `86924ba2` |
+| 92 | `ReplicatedStorage.SceneGeneration.SG` | [ReplicatedStorage/SceneGeneration/SG.luau](ReplicatedStorage/SceneGeneration/SG.luau) | 3505 | 137634 | `0002533f` |
+| 93 | `ReplicatedStorage.AilePrestige.RubyPulseConfig` | [ReplicatedStorage/AilePrestige/RubyPulseConfig.luau](ReplicatedStorage/AilePrestige/RubyPulseConfig.luau) | 121 | 5980 | `439600f5` |
+| 94 | `ReplicatedStorage.AilePrestige.InterfaceLuxe` | [ReplicatedStorage/AilePrestige/InterfaceLuxe.luau](ReplicatedStorage/AilePrestige/InterfaceLuxe.luau) | 148 | 7134 | `d1926ef2` |
+| 95 | `ReplicatedStorage.AilePrestige.RubyPulseClient` | [ReplicatedStorage/AilePrestige/RubyPulseClient.luau](ReplicatedStorage/AilePrestige/RubyPulseClient.luau) | 711 | 33834 | `b6d2efad` |
+| 96 | `ReplicatedStorage.AilePrestige.RubyPrismLogique` | [ReplicatedStorage/AilePrestige/RubyPrismLogique.luau](ReplicatedStorage/AilePrestige/RubyPrismLogique.luau) | 135 | 4411 | `47d2fc99` |
+| 97 | `ReplicatedStorage.AilePrestige.RubyPrismConfig` | [ReplicatedStorage/AilePrestige/RubyPrismConfig.luau](ReplicatedStorage/AilePrestige/RubyPrismConfig.luau) | 119 | 6161 | `cb5268e7` |
+| 98 | `ReplicatedStorage.AilePrestige.RubyPrismClient` | [ReplicatedStorage/AilePrestige/RubyPrismClient.luau](ReplicatedStorage/AilePrestige/RubyPrismClient.luau) | 1194 | 59109 | `63530e26` |
+| 99 | `ReplicatedStorage.AilePrestige.CrimsonCodeConfig` | [ReplicatedStorage/AilePrestige/CrimsonCodeConfig.luau](ReplicatedStorage/AilePrestige/CrimsonCodeConfig.luau) | 134 | 6158 | `72f163d1` |
+| 100 | `ReplicatedStorage.AilePrestige.CrimsonCodeLogique` | [ReplicatedStorage/AilePrestige/CrimsonCodeLogique.luau](ReplicatedStorage/AilePrestige/CrimsonCodeLogique.luau) | 189 | 8671 | `52cf054f` |
+| 101 | `ReplicatedStorage.AilePrestige.CrimsonCodeClient` | [ReplicatedStorage/AilePrestige/CrimsonCodeClient.luau](ReplicatedStorage/AilePrestige/CrimsonCodeClient.luau) | 1219 | 57986 | `b22bfbfe` |
+| 102 | `ReplicatedStorage.AilePrestige.EpreuveRubisConfig` | [ReplicatedStorage/AilePrestige/EpreuveRubisConfig.luau](ReplicatedStorage/AilePrestige/EpreuveRubisConfig.luau) | 111 | 5363 | `c411f022` |
+| 103 | `ReplicatedStorage.AilePrestige.EpreuveRubisClient` | [ReplicatedStorage/AilePrestige/EpreuveRubisClient.luau](ReplicatedStorage/AilePrestige/EpreuveRubisClient.luau) | 607 | 31466 | `14e39ffd` |
+| 104 | `ReplicatedStorage.AilePrestige.SapphireTacticsConfig` | [ReplicatedStorage/AilePrestige/SapphireTacticsConfig.luau](ReplicatedStorage/AilePrestige/SapphireTacticsConfig.luau) | 184 | 13758 | `9216e983` |
+| 105 | `ReplicatedStorage.AilePrestige.AzureNetworkConfig` | [ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau](ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau) | 31 | 1658 | `9ab6c7f9` |
+| 106 | `ReplicatedStorage.AilePrestige.SapphireControlConfig` | [ReplicatedStorage/AilePrestige/SapphireControlConfig.luau](ReplicatedStorage/AilePrestige/SapphireControlConfig.luau) | 31 | 1650 | `cc6cc5ff` |
+| 107 | `ReplicatedStorage.AilePrestige.EpreuveSaphirConfig` | [ReplicatedStorage/AilePrestige/EpreuveSaphirConfig.luau](ReplicatedStorage/AilePrestige/EpreuveSaphirConfig.luau) | 33 | 1577 | `d00692c0` |
+| 108 | `ReplicatedStorage.AilePrestige.SapphireTacticsRegles` | [ReplicatedStorage/AilePrestige/SapphireTacticsRegles.luau](ReplicatedStorage/AilePrestige/SapphireTacticsRegles.luau) | 525 | 21453 | `c78d00fa` |
+| 109 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient` | [ReplicatedStorage/AilePrestige/SapphireTacticsClient/init.luau](ReplicatedStorage/AilePrestige/SapphireTacticsClient/init.luau) | 866 | 39132 | `e93c51af` |
+| 110 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient.Figurines` | [ReplicatedStorage/AilePrestige/SapphireTacticsClient/Figurines.luau](ReplicatedStorage/AilePrestige/SapphireTacticsClient/Figurines.luau) | 217 | 10957 | `5ecd0481` |
+| 111 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient.Monde` | [ReplicatedStorage/AilePrestige/SapphireTacticsClient/Monde.luau](ReplicatedStorage/AilePrestige/SapphireTacticsClient/Monde.luau) | 393 | 22238 | `ca12157c` |
+| 112 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient.Interface` | [ReplicatedStorage/AilePrestige/SapphireTacticsClient/Interface.luau](ReplicatedStorage/AilePrestige/SapphireTacticsClient/Interface.luau) | 455 | 28072 | `dfa73b46` |
+| 113 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient.Animations` | [ReplicatedStorage/AilePrestige/SapphireTacticsClient/Animations.luau](ReplicatedStorage/AilePrestige/SapphireTacticsClient/Animations.luau) | 290 | 12707 | `23387e3f` |
+| 114 | `ReplicatedStorage.AilePrestige.Salons.Rubis` | [ReplicatedStorage/AilePrestige/Salons/Rubis.luau](ReplicatedStorage/AilePrestige/Salons/Rubis.luau) | 28 | 1494 | `7e4e767c` |
+| 115 | `ReplicatedStorage.AilePrestige.Salons.Saphir` | [ReplicatedStorage/AilePrestige/Salons/Saphir.luau](ReplicatedStorage/AilePrestige/Salons/Saphir.luau) | 31 | 1931 | `e066c73e` |
+| 116 | `ReplicatedStorage.AilePrestige.Salons.Registre` | [ReplicatedStorage/AilePrestige/Salons/Registre.luau](ReplicatedStorage/AilePrestige/Salons/Registre.luau) | 113 | 5252 | `422372b9` |
+
+## Non exportés (inactifs) et pourquoi
+
+| Emplacement | Nombre | Raison |
+|---|---|---|
+| `ServerStorage` (tout le service) | 143 | Roblox n'exécute **jamais** un script placé dans ServerStorage. Il contient 105 archives (`AncienneVersionScripts`), les documents `DOC_` et `NOTES_`, les bibliothèques de construction, les anciennes versions et les scripts de décors rangés. Aucun script actif ne charge (`require`) un module de ServerStorage : ils y créent seulement des passerelles de test. |
+| `Workspace.GeneratedLayout` | 50 | Scripts **désactivés** (`Enabled = false`), générés par un outil de génération de scène. |
+| `Workspace.GrandCasino.RezDeChausseeNeon.Boutique` (Vincent et 2 mannequins), `Animate` | 3 | Scripts d'animation standard de Roblox fournis avec les personnages. Un LocalScript ne s'exécute pas dans le Workspace hors du personnage d'un joueur. |
+| `StarterGui`, `ReplicatedFirst`, `StarterCharacterScripts`, autres services | 0 | Aucun script. |
+
+## Remarque sur un module exporté
+- `ReplicatedStorage.SceneGeneration.SG` (3 505 lignes) est un module de l'outil de génération de scène de Roblox Studio, et non du code écrit pour le jeu. Aucun script du jeu ne le charge. Il est exporté parce qu'il se trouve dans un emplacement actif.

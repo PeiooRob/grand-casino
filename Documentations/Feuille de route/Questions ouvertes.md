@@ -23,4 +23,4 @@ Ces points ne sont **ni validés ni rejetés**. Claude ne doit pas les trancher 
 | Q-07 | Que faire des **aperçus de compagnons générés** (`ApercuCompagnonsGeneres`, 48 dossiers) ? | Statut inconnu : candidats ou modèles adoptés. |
 | Q-08 | Le **défi communautaire** : quelle unité pour l'objectif de 2 000, et quelle périodicité ? | Non relu dans le script `Evenements`. |
 | Q-09 | Faut-il **copier dans le dépôt** les images de référence (plans de l'aile, du Rubis et du Saphir, captures) ? | Elles sont dans le dossier temporaire de Claude et ont pu disparaître. Le dossier `Assets` est vide. |
-| Q-10 | Faut-il **exporter les scripts Luau** dans `Scripts/` pour les versionner avec GitHub ? | Le dossier `Scripts` est vide. Une exportation en lecture seule depuis Studio est possible. |
+| ~~Q-10~~ | ~~Faut-il **exporter les scripts Luau** dans `Scripts/` pour les versionner avec GitHub ?~~ | ✅ **Tranché le 09/12/2026** : export en lecture seule demandé par le propriétaire et réalisé (116 scripts). Voir [l'index](../../Scripts/INDEX.md). |

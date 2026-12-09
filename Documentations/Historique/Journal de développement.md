@@ -21,6 +21,17 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 09/12/2026 (après-midi) — Export du code dans `Scripts/`
+- À la demande du propriétaire : copie en **lecture seule** de tous les scripts actifs de Roblox Studio vers `Scripts/` dans le dépôt.
+- **Contenu :** 116 scripts, soit 24 Script, 37 LocalScript et 55 ModuleScript ; 31 049 lignes ; 1 522 308 octets.
+- **Organisation :** hiérarchie de Studio ; extensions `.server.luau`, `.client.luau` et `.luau`.
+- **Fichiers ajoutés :** `Scripts/INDEX.md` (emplacement d'origine de chaque script), `Scripts/README.md`, `Scripts/export-manifest.json`.
+- **Vérification :** 116 / 116 fichiers identiques à Studio (taille, lignes, empreinte FNV-1a), contrôlés dans le dossier de travail puis **relus depuis le PC**.
+- **Confidentialité :** aucun secret, aucune adresse web, aucun identifiant de joueur ; seuls des identifiants publics de ressources Roblox. Aucune ligne n'a été masquée.
+- **Non exportés**, car inactifs : `ServerStorage` (143 scripts), 50 scripts désactivés `Workspace.GeneratedLayout`, 3 scripts `Animate` des personnages décoratifs.
+- **Aucune modification** dans Studio. Script Sync n'est pas activé. Rien n'a été publié. Aucun commit.
+- Les empreintes ont dû être recalculées dans Studio : la première version de la fonction perdait en précision numérique. La comparaison finale utilise la version exacte.
+
 ### 09/12/2026 — Mémoire permanente du projet
 - Accès donné à Claude au dépôt local `grand-casino`, qui est aussi le coffre Obsidian.
 - Création de la documentation complète (8 dossiers), de la note [[Accueil]] et de `CLAUDE.md`.

@@ -186,6 +186,19 @@
   },
   "active": "1c610ca0845994f9",
   "lastOpenFiles": [
+    "Scripts/export-manifest.json",
+    "Scripts/StarterPlayer/StarterPlayerScripts/GestionLumieres.client.luau",
+    "Scripts/StarterPlayer/StarterPlayerScripts/ClientZones.client.luau",
+    "Scripts/StarterPlayer/StarterPlayerScripts/ClientVegas.client.luau",
+    "Scripts/StarterPlayer/StarterPlayerScripts/ClientVault.client.luau",
+    "Scripts/StarterPlayer/StarterPlayerScripts/ClientTitres.client.luau",
+    "Scripts/StarterPlayer/StarterPlayerScripts/ClientSignauxHud.client.luau",
+    "Scripts/StarterPlayer/StarterPlayerScripts/ClientSanctuaireRubis.client.luau",
+    "Scripts/StarterPlayer/StarterPlayerScripts/ClientSalonSaphir.client.luau",
+    "Scripts/StarterPlayer/StarterPlayerScripts/ClientSalonRubis.client.luau",
+    "Scripts/StarterPlayer/StarterPlayerScripts/ClientRendement.client.luau",
+    "Scripts/README.md",
+    "Scripts/INDEX.md",
     "Documentations/Idées/Idées - Économie et boutique.md",
     "Documentations/Idées/Idées - Technique et confort.md",
     "Documentations/Idées/Idées - Index.md",
@@ -208,17 +221,6 @@
     "Documentations/Game Design/Compagnons.md",
     "Documentations/Game Design/Classements.md",
     "Documentations/Game Design/Aile Prestige - Vue d'ensemble.md",
-    "Documentations/Game Design/Activités annexes - Jardin, Vault, Lounge, Palace, DJ.md",
-    "Documentations/Feuille de route/Tableau Kanban.md",
-    "Documentations/Feuille de route/Sapphire Tactics - Point de reprise.md",
-    "Documentations/Feuille de route/Questions ouvertes.md",
-    "Documentations/Idées",
-    "Documentations/Feuille de route",
-    "Documentations/Décisions validées",
-    "Documentations/Historique",
-    "Documentations/Bugs",
-    "Documentations/Economie",
-    "Documentations/Game Design",
-    "Documentations/Architecture"
+    "Documentations/Game Design/Activités annexes - Jardin, Vault, Lounge, Palace, DJ.md"
   ]
 }

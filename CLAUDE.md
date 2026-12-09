@@ -104,4 +104,21 @@ Pour chaque note modifiée :
 - Claude peut créer et remplacer des fichiers, mais pas les supprimer.
 - Dossiers :
   - `Documentations/` : 8 sous-dossiers ;
-  - `Assets/`, `Scripts/`, `Tests/` : vides au 09/12/2026.
+  - `Scripts/` : copie en lecture seule des 116 scripts actifs, exportée le 09/12/2026. Voir `Scripts/INDEX.md` et `Scripts/README.md` ;
+  - `Assets/`, `Tests/` : vides au 09/12/2026.
+
+## 7. Le dossier `Scripts/`
+
+- **Roblox Studio reste la seule référence du code.**
+  - `Scripts/` n'est qu'une **copie**.
+  - Aucune synchronisation n'est active : ni Script Sync, ni Rojo.
+  - Ne jamais modifier ces fichiers en pensant modifier le jeu.
+- **Pour lire le code**, `Scripts/` évite d'ouvrir Studio. Avant toute modification, il faut quand même relire le script dans Studio, car la copie peut être périmée.
+- **Après une modification de scripts dans Studio**, proposer un nouvel export pour garder la copie à jour.
+  - Il se fait en lecture seule.
+  - Chaque fichier est vérifié par sa taille, son nombre de lignes et son empreinte FNV-1a calculée dans Studio.
+  - Il faut aussi mettre à jour `Scripts/INDEX.md` et `Scripts/export-manifest.json`.
+- **Conventions des fichiers :**
+  - `.server.luau` pour un Script, `.client.luau` pour un LocalScript, `.luau` pour un ModuleScript ;
+  - `Nom/init.<ext>` pour un script qui a des enfants.
+- **Confidentialité :** n'exporter ni donnée de joueur ni secret. Faire un contrôle avant chaque export.

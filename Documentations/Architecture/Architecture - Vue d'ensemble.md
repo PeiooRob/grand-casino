@@ -80,5 +80,11 @@ Retour : [[Accueil]].
   - un verrou de session empêche qu'un joueur soit chargé sur deux serveurs ;
   - si le chargement échoue, aucun profil par défaut n'est créé en ligne.
 
+## Copie locale du code ✅
+
+- Les 116 scripts actifs sont copiés en lecture seule dans le dossier `Scripts/` du dépôt, à la date du 09/12/2026.
+- Voir l'[index des scripts](../../Scripts/INDEX.md), avec l'emplacement d'origine de chaque script dans Studio.
+- **Studio reste la référence.** Aucune synchronisation n'est active.
+
 ## Liens
 - [[Carte du monde]] · [[Aile Prestige - Architecture technique]] · [[Tests et passerelles Studio]]

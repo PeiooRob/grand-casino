@@ -72,6 +72,7 @@ kanban-plugin: basic
 - [x] Économie V2 installée et validée (01/12/2026)
 - [x] Sapphire Tactics : règles, IA, client, tests réels (01/12/2026)
 - [x] Mémoire Obsidian et CLAUDE.md (09/12/2026)
+- [x] Export en lecture seule des 116 scripts dans Scripts/ (09/12/2026)
 
 
 
