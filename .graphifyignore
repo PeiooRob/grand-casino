@@ -1,0 +1,16 @@
+# .graphifyignore du dépôt GRAND CASINO (décision D-48 du 10/12/2026)
+# Fichiers exclus de l'analyse Graphify, mais CONSERVÉS dans leurs dossiers.
+# Même syntaxe que .gitignore. Ce fichier ne supprime ni ne déplace rien.
+
+# Images de référence (Assets/References/) : sans intérêt pour le graphe,
+# coûteuses à analyser (un agent de vision par image).
+Assets/References/**/*.png
+Assets/References/**/*.jpg
+Assets/References/**/*.jpeg
+Assets/References/**/*.webp
+
+# Planches de tests et images générées dans Tests/
+Tests/**/*.png
+Tests/**/*.jpg
+Tests/**/*.jpeg
+Tests/**/*.webp

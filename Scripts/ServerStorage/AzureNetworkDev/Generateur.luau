@@ -10,7 +10,9 @@ local L = require(RS:WaitForChild("AilePrestige"):WaitForChild("AzureNetworkLogi
 local Solveur = require(script.Parent:WaitForChild("Solveur"))
 
 local G = {}
-G.VERSION = 1
+-- Version 2 (10/12/2026, etape 3) : cartes a pertes necessaires (decision J1-1). Les codes "AN1-..." du 09/12/2026
+-- ne sont plus reproductibles (Expert et Hyper ont change ; Normal et Avance donnent les memes cartes).
+G.VERSION = 2
 local LETTRE = { normal = "N", avance = "A", expert = "E", hyper = "H" }
 G.LETTRE = LETTRE
 
@@ -26,14 +28,22 @@ G.PROFILS = {
 		minValides = 3, relaisRequis = true, indice = { 13, 19 }, indiceMedian = 16 },
 	expert = { n = 7, G = { 2, 3 }, P = { 4, 6 }, R = { 2, 3 }, U = { 1, 1 }, X = { 1, 2 }, F = { 2, 4 }, pertes = true, lmax = 3,
 		jonctions = { 1, 3 }, leurres = { 2, 3 }, reserve = { 0, 2 }, portsBonus = { 0, 2 }, marge = 0.10,
-		minValides = 4, relaisRequis = true, piegeRequis = true, maxOpt = 6, indice = { 21, 29 }, indiceMedian = 25 },
+		minValides = 4, relaisRequis = true, piegeRequis = true, maxOpt = 6, indice = { 21, 29 }, indiceMedian = 25,
+		-- 0,29 des graines pour ~25 % des cartes PRODUITES (campagne du 10/12/2026 : 20,6 % produites avec 0,25)
+		partPerte = 0.29, lPerte = { 4, 6 } },
 	hyper = { n = 7, G = { 3, 3 }, P = { 5, 6 }, R = { 3, 3 }, U = { 1, 1 }, X = { 2, 2 }, F = { 2, 4 }, pertes = true, lmax = 3,
 		jonctions = { 2, 3 }, leurres = { 2, 3 }, reserve = { 0, 2 }, portsBonus = { 0, 2 }, marge = 0.15,
-		minValides = 4, relaisRequis = true, piegeRequis = true, maxOpt = 6, indice = { 24, 31 }, indiceMedian = 27 },
+		minValides = 4, relaisRequis = true, piegeRequis = true, maxOpt = 6, indice = { 24, 31 }, indiceMedian = 27,
+		-- 0,35 des graines pour ~25 % des cartes PRODUITES : les cartes a pertes echouent plus souvent a la preparation
+		-- des avaries (campagne du 10/12/2026 : 17 % produites avec 0,25)
+		partPerte = 0.35, lPerte = { 4, 6 } },
 }
 -- EQUITE DES CLASSEMENTS : indice de complexite = liens possibles + unites a livrer (campagne du 09/12/2026 :
 -- correlation 0,53 a 0,58 avec l'effort du solveur). Seules les cartes entre le 10e et le 90e centile de leur
 -- difficulte sont gardees ; le temps de reference du bonus de temps sera ajuste par carte (facteurTemps, 0,85 a 1,15).
+-- PERTES NECESSAIRES (J1-1, valide le 10/12/2026) : partPerte = part des graines Expert et Hyper dont la carte doit
+-- obliger a gerer une perte. Le temoin recoit une longue branche double (4 a 6 cases) qui ne livre que 1, et la carte
+-- n'est gardee que si TOUTES ses solutions optimales utilisent au moins un conduit a perte.
 G.ESSAIS_MAX = 80
 G.LIMITE_NOEUDS = 400000
 
@@ -47,7 +57,7 @@ local function melanger(rnd, t)
 end
 
 -- ===== 1. Construction du reseau temoin et de la carte =====
-local function construire(rnd, Pf)
+local function construire(rnd, Pf, modePerte)
 	local n = Pf.n
 	local cases, occupe = {}, {}          -- occupe[case] = arete du temoin qui la traverse
 	local aretes, parent, nbLiens = {}, {}, {}
@@ -81,11 +91,11 @@ local function construire(rnd, Pf)
 	end
 	local function ajouterFlux(q, f) for _, a in ipairs(chemin(q)) do aretes[a].f += f end end
 	-- cases atteignables en ligne droite depuis a (bouts possibles), avec croisements eventuels a transformer en echangeurs
-	local function rayon(a, d)
+	local function rayon(a, d, lmin, lmax)
 		local res, inter, croise = {}, {}, {}
 		local x, y = L.XY(n, a)
 		local h = (d == 2 or d == 4)
-		for _ = 1, Pf.lmax do
+		for pas = 1, lmax do
 			x += DX[d]; y += DY[d]
 			if not dans(x, y) then break end
 			local i = L.Index(n, x, y)
@@ -94,16 +104,16 @@ local function construire(rnd, Pf)
 			if occupe[i] and not e then
 				if aretes[occupe[i]].h == h then break end -- jamais le long d'un conduit
 				table.insert(croise, i)
-			elseif not e then
+			elseif not e and pas >= lmin then
 				table.insert(res, { fin = i, inter = table.clone(inter), croise = table.clone(croise) })
 			end
 			table.insert(inter, i)
 		end
 		return res
 	end
-	local function relier(a, b, f, inter, croise, h)
+	local function relier(a, b, f, inter, croise, h, perte)
 		for _, c in ipairs(croise) do cases[c] = { t = "X" }; nX += 1 end
-		table.insert(aretes, { a = a, b = b, f = f, h = h })
+		table.insert(aretes, { a = a, b = b, f = f, h = h, perte = perte or 0 }) -- arrivee = f - perte (f augmente ensuite)
 		local id = #aretes
 		for _, c in ipairs(inter) do if not cases[c] then occupe[c] = id end end
 		nbLiens[a] = (nbLiens[a] or 0) + 1; nbLiens[b] = (nbLiens[b] or 0) + 1
@@ -127,6 +137,29 @@ local function construire(rnd, Pf)
 	end
 	local cibleP, cibleR, cibleU = tirer(rnd, Pf.P), tirer(rnd, Pf.R), tirer(rnd, Pf.U)
 	local nR, nU = 0, 0
+	-- J1-1 : branche a perte plantee en premier (un generateur -> un phare de 1 par un double de 4 a 6 cases)
+	local perteOk = true
+	if modePerte then
+		perteOk = false
+		for _ = 1, 60 do
+			local tip = sources[rnd:NextInteger(1, #sources)]
+			local d = rnd:NextInteger(1, 4)
+			if (nbLiens[tip] or 0) < 3 and capacite(tip) >= 2 then
+				local cands = rayon(tip, d, Pf.lPerte[1], Pf.lPerte[2])
+				if #cands > 0 then
+					local c = cands[rnd:NextInteger(1, #cands)]
+					if nX + #c.croise <= maxX then
+						cases[c.fin] = { t = "P", d = 1 }
+						ajouterFlux(tip, 2)
+						parent[c.fin] = relier(tip, c.fin, 2, c.inter, c.croise, (d == 2 or d == 4), 1)
+						table.insert(phares, c.fin)
+						perteOk = true
+						break
+					end
+				end
+			end
+		end
+	end
 	-- croissance
 	local essais = 0
 	while #phares < cibleP and essais < 400 do
@@ -137,7 +170,7 @@ local function construire(rnd, Pf)
 		if (nbLiens[tip2] or 0) < (nbLiens[tip] or 0) then tip = tip2 end
 		local d = rnd:NextInteger(1, 4)
 		if (nbLiens[tip] or 0) < 3 then
-			local cands = rayon(tip, d)
+			local cands = rayon(tip, d, 1, Pf.lmax)
 			if #cands > 0 then
 				local c = cands[rnd:NextInteger(1, #cands)]
 				if nX + #c.croise <= maxX then
@@ -285,7 +318,7 @@ local function construire(rnd, Pf)
 	for _, a in ipairs(aretes) do
 		if a.f > 0 then
 			flux[a.a] = (flux[a.a] or 0) + a.f
-			debit[a.b] = (debit[a.b] or 0) + a.f
+			debit[a.b] = (debit[a.b] or 0) + (a.f - a.perte)
 		end
 	end
 	local utilises = {}
@@ -299,12 +332,13 @@ local function construire(rnd, Pf)
 			e.leurre = nil
 		end
 	end
-	return { n = n, cases = cases, pertes = Pf.pertes }, aretes, #phares, nX
+	return { n = n, cases = cases, pertes = Pf.pertes }, aretes, #phares, nX, perteOk
 end
 
 -- ===== 2. Essai complet : carte, controle du temoin, solveur, filtres =====
-local function essayer(rnd, Pf, stats)
-	local carte, aretes, nbP, nX = construire(rnd, Pf)
+local function essayer(rnd, Pf, stats, modePerte)
+	local carte, aretes, nbP, nX, perteOk = construire(rnd, Pf, modePerte)
+	if not perteOk then stats.echecs.perte += 1; return nil end
 	if nbP < Pf.P[1] then stats.echecs.croissance += 1; return nil end
 	if nX < Pf.X[1] then stats.echecs.echangeur += 1; return nil end
 	local g = L.Preparer(carte)
@@ -314,7 +348,7 @@ local function essayer(rnd, Pf, stats)
 			local id = L.Lien(g, a.a, a.b)
 			if not id then stats.echecs.incoherent += 1; return nil end
 			rT[id] = { j = a.f, de = a.a }
-			if carte.cases[a.b].t == "P" then unites += a.f end
+			if carte.cases[a.b].t == "P" then unites += a.f - a.perte end
 		end
 	end
 	local ET = L.Evaluer(g, rT)
@@ -328,6 +362,8 @@ local function essayer(rnd, Pf, stats)
 	if (S2.nbValides or 0) < Pf.minValides then stats.echecs.peuDeSolutions += 1; return nil end
 	if Pf.piegeRequis and S2.nbValides <= S2.nbOpt then stats.echecs.piege += 1; return nil end
 	if Pf.maxOpt and S2.nbOpt > Pf.maxOpt then stats.echecs.tropOptimales += 1; return nil end
+	-- J1-1 : sur une carte "a pertes", AUCUNE solution optimale ne doit pouvoir s'en passer
+	if modePerte and (not S2.enumComplet or S2.nbOptSansPerte > 0) then stats.echecs.perte += 1; return nil end
 	if Pf.relaisRequis then
 		local E = L.Evaluer(g, S1.solution)
 		local utilise = false
@@ -342,22 +378,29 @@ local function essayer(rnd, Pf, stats)
 	carte.minimum = S1.min
 	carte.meta = { nbValides = S2.nbValides, nbOpt = S2.nbOpt, enumComplet = S2.enumComplet, noeudsMin = S1.noeudsMin,
 		noeudsEnum = S2.noeudsEnum, coutTemoin = ET.cout, unites = unites, liens = #g.liens, hist = S2.hist,
-		indice = indice, facteurTemps = math.clamp(indice / Pf.indiceMedian, 0.85, 1.15) }
+		indice = indice, facteurTemps = math.clamp(indice / Pf.indiceMedian, 0.85, 1.15),
+		modePerte = modePerte or false, nbOptSansPerte = S2.nbOptSansPerte, nbValidesSansPerte = S2.nbValidesSansPerte }
 	return carte, g, S1.solution, rT
 end
 
 -- Generer(diff, graine) -> carte (avec .minimum et .meta : SERVEUR uniquement), graphe, une solution optimale, temoin, stats
 -- ou nil si aucun essai n'aboutit (le serveur passe alors a une autre graine).
-function G.Generer(diff, graine)
+-- apres (facultatif) : fonction(rnd, carte, g, sol, stats) -> true pour garder la carte (utilise par le mode Hyper :
+-- avaries et plan garanti), avec le MEME tirage aleatoire, donc toujours deterministe.
+function G.Generer(diff, graine, apres)
 	local Pf = G.PROFILS[diff]
 	assert(Pf, "difficulte inconnue : " .. tostring(diff))
 	graine = math.floor(graine) % 2147483647
 	local rnd = Random.new(graine)
 	local stats = { essais = 0, echecs = { croissance = 0, echangeur = 0, incoherent = 0, solveur = 0, peuDeSolutions = 0,
-		piege = 0, tropOptimales = 0, relais = 0, bande = 0 } }
+		piege = 0, tropOptimales = 0, relais = 0, bande = 0, perte = 0, hyper = 0 } }
+	-- J1-1 : la part de cartes a pertes est tiree une fois par graine (aucun tirage pour Normal et Avance)
+	local modePerte = false
+	if Pf.partPerte then modePerte = rnd:NextNumber() < Pf.partPerte end
 	for _ = 1, G.ESSAIS_MAX do
 		stats.essais += 1
-		local carte, g, sol, temoinR = essayer(rnd, Pf, stats)
+		local carte, g, sol, temoinR = essayer(rnd, Pf, stats, modePerte)
+		if carte and apres and not apres(rnd, carte, g, sol, stats) then stats.echecs.hyper += 1; carte = nil end
 		if carte then
 			carte.version, carte.diff, carte.graine = G.VERSION, diff, graine
 			carte.code = string.format("AN%d-%s-%08X", G.VERSION, LETTRE[diff], graine)

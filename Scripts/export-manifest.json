@@ -945,19 +945,19 @@
    "path": "ServerStorage.AzureNetworkDev.Solveur",
    "cls": "ModuleScript",
    "fichier": "Scripts/ServerStorage/AzureNetworkDev/Solveur.luau",
-   "lignes": 290,
-   "octets": 10351,
-   "fnv": "a9ad1c81",
-   "statut": "Azure Network, en developpement (etapes 1-2) ; ServerStorage : jamais execute par le jeu"
+   "lignes": 342,
+   "octets": 12995,
+   "fnv": "9e5da266",
+   "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
   },
   {
    "path": "ServerStorage.AzureNetworkDev.Generateur",
    "cls": "ModuleScript",
    "fichier": "Scripts/ServerStorage/AzureNetworkDev/Generateur.luau",
-   "lignes": 391,
-   "octets": 16984,
-   "fnv": "ed02fb51",
-   "statut": "Azure Network, en developpement (etapes 1-2) ; ServerStorage : jamais execute par le jeu"
+   "lignes": 434,
+   "octets": 19769,
+   "fnv": "f8e43c15",
+   "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
   },
   {
    "path": "ServerStorage.AzureNetworkDev.TestsAzureNetwork",
@@ -976,7 +976,43 @@
    "octets": 5134,
    "fnv": "e0497ac6",
    "statut": "Azure Network, en developpement (etapes 1-2) ; ServerStorage : jamais execute par le jeu"
+  },
+  {
+   "path": "ServerStorage.AzureNetworkDev.Avaries",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AzureNetworkDev/Avaries.luau",
+   "lignes": 322,
+   "octets": 14525,
+   "fnv": "ddb5887e",
+   "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
+  },
+  {
+   "path": "ServerStorage.AzureNetworkDev.Partie",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AzureNetworkDev/Partie.luau",
+   "lignes": 192,
+   "octets": 8498,
+   "fnv": "eb565295",
+   "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
+  },
+  {
+   "path": "ServerStorage.AzureNetworkDev.TestsHyper",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AzureNetworkDev/TestsHyper.luau",
+   "lignes": 205,
+   "octets": 11571,
+   "fnv": "79a0a335",
+   "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
+  },
+  {
+   "path": "ServerStorage.AzureNetworkDev.CampagneHyper",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AzureNetworkDev/CampagneHyper.luau",
+   "lignes": 134,
+   "octets": 5983,
+   "fnv": "f0e77261",
+   "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
   }
  ],
- "derniere_mise_a_jour": "2026-12-09 : ajout des 5 modules d Azure Network (etapes 1 et 2), place version 385"
+ "derniere_mise_a_jour": "2026-12-10 : Azure Network etape 3 (Solveur et Generateur modifies ; Avaries, Partie, TestsHyper, CampagneHyper ajoutes), place version 391"
 }

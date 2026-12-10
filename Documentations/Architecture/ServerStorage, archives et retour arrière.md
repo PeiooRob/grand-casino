@@ -79,9 +79,11 @@ Autres anciennes versions rangées à la racine de `ServerStorage` :
 | Archive | Original | Étape |
 |---|---|---|
 | `AzureNetworkConfig_AvantAzureNetwork` | `ReplicatedStorage.AilePrestige.AzureNetworkConfig` (inchangé à ce jour) | Étape 0 du plan d'Azure Network |
+| `Solveur_AvantEtape3` | `ServerStorage.AzureNetworkDev.Solveur` (version 385) | Étape 3, 10/12/2026 |
+| `Generateur_AvantEtape3` | `ServerStorage.AzureNetworkDev.Generateur` (version 385) | Étape 3, 10/12/2026 |
 
 ### Dossier de développement `AzureNetworkDev` (09/12/2026)
-`ServerStorage.AzureNetworkDev` contient les modules serveur d'Azure Network **en cours de réalisation** : `Solveur`, `Generateur`, `TestsAzureNetwork`, `CampagneAzureNetwork`.
+`ServerStorage.AzureNetworkDev` contient les modules serveur d'Azure Network **en cours de réalisation** : `Solveur`, `Generateur`, `Avaries`, `Partie` (étape 3), et les modules de test `TestsAzureNetwork`, `CampagneAzureNetwork`, `TestsHyper`, `CampagneHyper`. Il y a **110 archives** au 10/12/2026.
 - Ils ne sont jamais exécutés par le jeu.
 - Le solveur et le générateur rejoindront `AilePrestigeJeux.AzureNetwork` à l'étape 4.
 - Les modules de test restent dans ServerStorage. Ils sont à retirer avant publication (K-18).

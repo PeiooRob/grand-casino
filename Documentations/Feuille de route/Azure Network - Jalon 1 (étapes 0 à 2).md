@@ -126,6 +126,9 @@ Les fichiers sont dans `Tests/Azure Network/`, avec les données de la campagne 
 
 ## Décisions à valider au jalon 1
 
+> [!success] Validées le 10/12/2026 (D-47)
+> J1-1 à J1-4 sont validées. Pour J1-1, le propriétaire veut qu'environ 25 % des cartes Expert et Hyper nécessitent **réellement** de gérer les pertes : c'est réalisé, voir [[Azure Network - Jalon 1 bis (étape 3)]].
+
 | N° | Question | Proposition de Claude |
 |---|---|---|
 | J1-1 | **Les pertes ne servent jamais l'optimum (0 %).** Elles jouent seulement le rôle de piège | Faire produire au générateur environ 25 % de cartes Expert et Hyper où un conduit double à perte est **nécessaire** (ports de relais épuisés). La perte devient alors un vrai arbitrage |

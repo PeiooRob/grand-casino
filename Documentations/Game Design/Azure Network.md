@@ -2,7 +2,7 @@
 type: game-design
 statut: valide
 maj: 2026-12-09
-source: décisions D-42 à D-46 du propriétaire (09/12/2026, 17 h 56) ; concept validé [[Azure Network - Concept (proposition)]] ; règles détaillées rédigées par Claude le 09/12/2026 (points marqués « à valider » dans le plan)
+source: décisions D-42 à D-47 du propriétaire (09/12/2026, 17 h 56) ; concept validé [[Azure Network - Concept (proposition)]] ; règles détaillées rédigées par Claude le 09/12/2026 (points marqués « à valider » dans le plan)
 tags: [grand-casino, game-design, zone/salon-saphir, zone/aile-prestige, azure-network, statut/valide]
 ---
 
@@ -13,7 +13,7 @@ Retour : [[Salon Saphir]] · Plan : [[Azure Network - Plan de réalisation]] · 
 > [!success] Statut
 > - **Concept validé** le 09/12/2026 : décisions AN-1 à AN-10 selon les recommandations, et précisions du propriétaire (D-42, D-43).
 > - **AN-11** (défi quotidien) : prévu **plus tard**, hors première version.
-> - **Programmation en cours,** selon le [[Azure Network - Plan de réalisation|plan de réalisation]]. Le jeu n'est pas encore jouable : ses bornes sont toujours au statut `a_programmer`.
+> - **Programmation en cours,** selon le [[Azure Network - Plan de réalisation|plan de réalisation]]. Étapes 0 à 3 faites ; dernier compte rendu : [[Azure Network - Jalon 1 bis (étape 3)]]. Le jeu n'est pas encore jouable : ses bornes sont toujours au statut `a_programmer`.
 > - **Plan de réalisation et décisions PR-1 à PR-10 validés** le 09/12/2026 à 18 h 11, avec 7 précisions du propriétaire (D-46).
 > - **Étapes 0, 1 et 2 réalisées** le 09/12/2026 : voir [[Azure Network - Jalon 1 (étapes 0 à 2)]].
 
@@ -214,7 +214,18 @@ Les valeurs marquées ≈ sont des points de départ. Elles seront réglées pen
   - Si ce n'est pas le cas, l'activation est **refusée** avec un message comme : « Ce réseau ne pourra pas absorber l'avarie de la phase 3 ».
   - **Aucune solution n'est révélée.**
 - **Conséquence :** le réseau de début de chaque phase est toujours viable, et on peut toujours y revenir. Le joueur ne peut donc **jamais être bloqué**. Seul le chrono peut faire échouer la partie.
-- **Pour que l'anticipation compte**, la génération exige au moins un réseau de phase 1 **optimal mais non viable** : un piège qu'un joueur qui ne lit pas le bulletin peut choisir.
+- **Pour que l'anticipation compte**, la génération exige au moins un piège : un réseau de phase 1 **valide mais condamné**, ou **optimal mais sans suite optimale**. Ce piège guette le joueur qui ne lit pas le bulletin.
+
+### 8.5 Réalisation (étape 3, 10/12/2026)
+Modules `Avaries` et `Partie`, dans `ServerStorage.AzureNetworkDev` jusqu'à l'étape 4. Détails et mesures : [[Azure Network - Jalon 1 bis (étape 3)]].
+- **Transposition :** à chaque avarie, un conduit est gardé (même jauge, même sens) si le lien entre les mêmes extrémités existe encore ; sinon, il est coupé **sans coût**.
+- **Avaries choisies pour compter :** la faille et le nouveau phare visent les cases traversées par les réseaux optimaux ; le générateur affaibli vise un générateur réellement utilisé.
+  - Chaque avarie doit rendre invalide **tout** réseau optimal de la phase précédente.
+  - Sur les plans générés, chaque transition demande de 1 à 3 modifications.
+- **Budget par phase :** minimum de la phase + 15 % (au moins +1), annoncé dans le bulletin. À valider (JH-1).
+- **Contrôle de viabilité :** recherche exacte « à distance limitée » (3 modifications) avec le même décompte que `Difference`. Il prend 2,7 ms au pire.
+  - Un résultat « incertain » (limite de calcul atteinte) n'a jamais été observé. S'il arrivait, l'activation serait acceptée et consignée (JH-3).
+- **Codes de carte :** version 2 du générateur (`AN2-…`) depuis le 10/12/2026.
 
 ## 9. Génération, reproductibilité, équité
 
@@ -251,7 +262,11 @@ Les valeurs marquées ≈ sont des points de départ. Elles seront réglées pen
    - le nombre d'échangeurs prévu ;
    - la **bande de complexité** (voir 9.3).
 7. **Limites déterministes :** au plus 80 essais par graine et 400 000 nœuds pour le solveur, jamais une durée.
-8. **Anti-répétition par signature** et **réserve pré-générée** en tâche de fond. C'est le même principe que Ruby Prism ; il sera installé à l'étape 4.
+8. **Cartes à pertes nécessaires** (J1-1, 10/12/2026) :
+   - pour environ 25 % des cartes Expert et Hyper produites, le témoin reçoit une longue branche double (4 à 6 cases) qui ne livre que 1 ;
+   - la carte n'est gardée que si **toutes** ses solutions optimales utilisent une perte ;
+   - le tirage est compensé (29 % des graines en Expert, 35 % en Hyper), car ces cartes échouent plus souvent.
+9. **Anti-répétition par signature** et **réserve pré-générée** en tâche de fond. C'est le même principe que Ruby Prism ; il sera installé à l'étape 4.
 
 ### 9.3 Équité des classements (D-43)
 - Le score de matériel est mesuré par rapport au **minimum de la carte jouée**, pas en valeur absolue.

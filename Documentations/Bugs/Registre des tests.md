@@ -74,6 +74,31 @@ Retour : [[Bugs - Index]] · Outils : [[Tests et passerelles Studio]].
 - Vrai Rebirth (effets simulés sur une copie).
 - Écriture du classement mondial réel.
 
+## Azure Network, étape 3 : mode Hyper (10/12/2026)
+
+Ces tests ont été exécutés dans **Roblox Studio en mode édition** (aucun joueur ni profil concerné), sauf le dernier, fait en mode Play. Le détail est dans [[Azure Network - Jalon 1 bis (étape 3)]].
+
+### Réalisés ✅
+- **54 tests** de `TestsHyper`, tous réussis : avaries, transposition, faisabilité, transitions, quota (4e modification refusée), annuler et recommencer, chrono de 720 s, 11 intentions invalides, étoiles et score, solution seulement après la clôture, état public sans fuite.
+- **Campagne Hyper (300 graines, 250 cartes) :**
+  - plan valide, optimal et dans le quota pour 250 cartes sur 250 ;
+  - plan **rejoué par intentions** : 250 victoires, avec les 5 étoiles ;
+  - 400 réseaux condamnés sur 400 refusés à l'activation ;
+  - viabilité : 0 écart sur 1 833 comparaisons avec un contrôle indépendant, 0 résultat incertain ;
+  - déterminisme vérifié ;
+  - viabilité en 2,7 ms au pire, génération en 472 ms au pire.
+- **J1-1 :** Expert 25,2 % et Hyper 27,2 % de cartes à pertes. Aucune solution optimale sans perte sur ces cartes (contrôle indépendant en Expert).
+- **Non-régression :**
+  - 76 tests des règles, force brute et symétries (0 écart) ;
+  - Normal et Avancé identiques à l'étape 2 ;
+  - Expert : 0 anomalie.
+- **Mode Play :** aucune erreur, bornes `a_programmer`.
+
+### Non testés ⏳
+- Un vrai serveur Roblox.
+- Le moteur commun : versement unique des étoiles, records, classement (étape 4).
+- Toute partie humaine : il n'y a encore ni client ni interface.
+
 ## Azure Network, étapes 1 et 2 (09/12/2026)
 
 Ces tests ont été exécutés dans **Roblox Studio en mode édition** (modules appelés directement, aucun joueur ni profil concerné), sauf le dernier, fait en mode Play. Le détail est dans [[Azure Network - Jalon 1 (étapes 0 à 2)]].

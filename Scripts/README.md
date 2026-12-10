@@ -51,7 +51,7 @@ Scripts/
 | Scripts client (`LocalScript`) | 37 |
 | ModuleScripts serveur (ServerScriptService) | 28 |
 | ModuleScripts partagés (ReplicatedStorage) | 27 |
-| **Total** | **121** fichiers, 32 564 lignes, 1 586 713 octets (dont 5 modules d'Azure Network en développement ; mise à jour du 09/12/2026 : voir INDEX) |
+| **Total** | **125** fichiers, 33 512 lignes, 1 632 719 octets (dont 9 modules d'Azure Network en développement ; mise à jour du 10/12/2026 : voir INDEX) |
 
 Le détail, avec l'emplacement d'origine de chaque script, est dans [INDEX](INDEX.md). Le fichier `export-manifest.json` donne les mêmes informations dans un format lisible par un programme.
 

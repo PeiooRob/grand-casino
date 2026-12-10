@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: verifie
-maj: 2026-12-09
+maj: 2026-12-10
 source: NOTES_IdeesFutures, DOC_ dans Studio, noms des archives, dates des fichiers de travail et des captures (22/11 → 01/12/2026), résumé de conversation
 tags: [grand-casino, historique]
 ---
@@ -20,6 +20,36 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 ---
 
 ## Décembre 2026
+
+### 10/12/2026 — Graphify : mise à jour incrémentale et règles d'économie (D-48)
+- **Mise à jour incrémentale validée par le propriétaire.** Seuls les 40 fichiers modifiés ont été retraités : 13 scripts par l'analyse structurelle sans modèle de langage, 27 notes par 3 agents. Résultat : 1 810 nœuds, 4 192 liens, 104 communautés, 0 lien cassé (contre 155 le 09/12). ✅
+- **Incident maîtrisé :** le garde-fou de graphify a refusé d'écrire `graph.json`, et un nettoyage trop précoce a laissé le rapport en avance sur le graphe. Tout a été reconstruit depuis le cache, sans nouvelle analyse. Vérification faite : les 105 nœuds retirés venaient uniquement des notes réanalysées. ✅
+- **Ajouté :**
+  - `.graphifyignore` : exclut de l'analyse les images de `Assets/References/` et de `Tests/`, qui restent dans leurs dossiers ;
+  - règles d'économie dans `CLAUDE.md` § 8.4 bis ;
+  - limites d'analyse Luau dans `CLAUDE.md` § 8.3.
+- **Prochaine mise à jour de Graphify :** seulement après la finalisation complète d'Azure Network.
+- Aucun script du jeu modifié, Studio non touché.
+
+### 10/12/2026 — Azure Network : J1 validé, étape 3 (mode Hyper)
+- **Reprise vérifiée :**
+  - Studio est identique à la version 385 (121 empreintes sur 121) ;
+  - les notes du PC sont identiques ;
+  - Graphify n'a **pas encore** été mis à jour (dernière analyse le 09/12).
+- **D-47 :** J1-1 à J1-4 validées ; pertes nécessaires dans environ 25 % des cartes Expert et Hyper ; étape 3 autorisée.
+- **Archives :** `Solveur_AvantEtape3`, `Generateur_AvantEtape3`.
+- **Solveur :** recherche à distance limitée (quota), collecte des solutions, statistiques de pertes.
+- **Générateur V2 :** cartes à pertes nécessaires (codes `AN2-…`).
+  - Un défaut introduit en cours de route a été trouvé et corrigé le jour même : le débit des nœuds instables était faux sur le témoin.
+  - Part des cartes à pertes compensée : 29 % des graines en Expert, 35 % en Hyper.
+- **Nouveaux modules :**
+  - `Avaries` : 4 avaries ; chaque avarie casse tous les réseaux optimaux ; plan optimal garanti ; pièges ; viabilité ;
+  - `Partie` : jugement côté serveur, quota de 3, chrono de 720 s, étoiles, score, solution après clôture ;
+  - `TestsHyper` : 54 tests sur 54 ;
+  - `CampagneHyper` : 250 cartes, 0 anomalie.
+- **Non-régression** complète : aucun écart. **Play** sans erreur.
+- **Sauvegarde : version 391**, sans publication. 6 modules exportés. Planches 5 et 6.
+- Compte rendu : [[Azure Network - Jalon 1 bis (étape 3)]].
 
 ### 09/12/2026, 18 h 58 — Fin de séance
 - Arrêt demandé par le propriétaire. Aucune modification après la sauvegarde 385.

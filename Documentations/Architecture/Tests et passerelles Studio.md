@@ -28,6 +28,8 @@ Retour : [[Architecture - Vue d'ensemble]] · Résultats des tests : [[Registre 
 | `TestSapphireTactics` | `ServerStorage` | `scenario`, `vitesse`, `etat`, `entree`, `entreeBrute`, `jouerPourMoi`, `modifier`, `vieillirTour`, `vieillirPartie`, `sessionActive`, `dernier`. |
 | `AzureNetworkDev.TestsAzureNetwork` | `ServerStorage` (module) | Tests unitaires des règles d'Azure Network : `require(module)(L)`. Le résultat donne le nombre de tests réussis, les échecs et les mesures |
 | `AzureNetworkDev.CampagneAzureNetwork` | `ServerStorage` (module) | `ForceBrute`, `Campagne`, `Miroir`, `Rejouer(code)`. Voir [[Azure Network - Jalon 1 (étapes 0 à 2)]] |
+| `AzureNetworkDev.TestsHyper` | `ServerStorage` (module) | Tests de l'étape 3 : `require(module).Lancer(L, S, Gen, A, P)`. Il fournit aussi `Intentions(g, r0, r1)`, qui convertit un réseau cible en intentions de joueur |
+| `AzureNetworkDev.CampagneHyper` | `ServerStorage` (module) | `Lancer(L, S, Gen, A, P, T, debut, fin, etat)` : campagne Hyper (plan rejoué, pièges, viabilité comparée à un contrôle indépendant, temps). Voir [[Azure Network - Jalon 1 bis (étape 3)]] |
 | `TestArcade` | ⚠️ | Passerelle des jeux d'arcade. **Ne trouve plus de borne** depuis la V2 (voir [[Problèmes connus]]). |
 | Points de test historiques | `TestCompagnons`, `TestMur`, `TestLounge`, `TestZones`, `TestPrestige`, `TestEvenements`, `TestStatistiques`, `TestTitres` | Listés dans `NOTES_IdeesFutures`, à **retirer avant l'ouverture**. ⚠️ Leur présence actuelle n'a pas été vérifiée : ils sont absents de l'arborescence en mode Edit, donc probablement créés à l'exécution. |
 

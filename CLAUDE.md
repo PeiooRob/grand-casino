@@ -50,7 +50,7 @@ Le détail et l'historique de ces règles se trouvent dans [[Règles permanentes
 | 1 | [[Accueil]] | Plan de la documentation |
 | 2 | [[Décisions validées]] | Ce qui est acquis et ne doit pas être remis en cause |
 | 3 | [[Feuille de route]] et [[Tableau Kanban]] | Ce qui est en cours et la prochaine étape |
-| 4 | **[[Azure Network - Point de reprise]]** (chantier en cours), puis [[Azure Network - Plan de réalisation]] et [[Azure Network - Jalon 1 (étapes 0 à 2)]] ; [[Sapphire Tactics - Point de reprise]] (chantier terminé) | Où reprendre, et ce qui reste à décider |
+| 4 | **[[Azure Network - Point de reprise]]** (chantier en cours), puis [[Azure Network - Plan de réalisation]], [[Azure Network - Jalon 1 (étapes 0 à 2)]] et [[Azure Network - Jalon 1 bis (étape 3)]] ; [[Sapphire Tactics - Point de reprise]] (chantier terminé) | Où reprendre, et ce qui reste à décider |
 | 5 | [[Problèmes connus]] | Pièges et défauts connus |
 | 6 | La note du domaine concerné (Architecture, Game Design, Économie…) | Détails techniques |
 
@@ -158,8 +158,14 @@ Le propriétaire a validé ces règles le 09/12/2026 (décision D-39). Elles **s
 Elles ont été constatées sur le graphe du 09/12/2026 : 1 751 nœuds, 3 991 liens, 107 communautés.
 - **10 % des liens sont « INFERRED »**, c'est-à-dire déduits par le modèle, et 2 sont « AMBIGUOUS ». Ils sont à vérifier avant de s'en servir.
 - **Luau est mal résolu.** Des alias locaux de même nom dans des modules différents sont confondus : `K.tween()` reçoit 38 appels déduits venant de plusieurs clients. Les `require(...)` passant par `game:GetService(...)` et `:WaitForChild(...)` sont souvent non résolus et produisent des nœuds « externes ». Les liens réseau (RemoteEvent, BindableFunction) et les attributs Roblox ne sont pas vus.
+- **Analyse syntaxique partielle de Luau** (constaté le 09 et le 10/12/2026) : l'analyseur ne reconnaît pas toute la syntaxe Luau (types, certaines formes de fonctions et de tables). Il s'arrête alors dans le fichier et n'en extrait qu'une partie.
+  - 13 scripts concernés au 09/12, dont `SG.luau`, `CrimsonCodeClient.luau`, `SapphireTacticsRegles.luau`.
+  - 4 au 10/12 : `AzureNetworkLogique.luau`, `Generateur.luau`, `SapphireTacticsClient/init.luau`, et surtout `Solveur.luau`, dont **une seule fonction** est extraite.
+  - 8 fichiers ne donnent **aucun symbole** : modules de pure configuration ou de données, par exemple `AzureNetworkConfig.luau`, `Salons/Rubis.luau`, `EconomieServeur.server.luau`.
+  - **Conséquence :** pour ces fichiers, le graphe est incomplet. Lire le script lui-même.
 - Le graphe décrit **la copie `Scripts/` et la documentation à la date de l'analyse**, pas l'état actuel de Studio.
 - Une absence de lien dans le graphe ne prouve pas qu'il n'y a pas de dépendance.
+- Les chiffres ci-dessus datent du graphe du 09/12/2026. Au 10/12/2026, après la mise à jour incrémentale, le graphe compte 1 810 nœuds, 4 192 liens et 104 communautés. **On ne relance jamais une analyse pour actualiser ces chiffres** (D-48).
 
 ### 8.4 Après chaque modification dans Studio
 1. Exporter **à nouveau, en lecture seule, les scripts concernés** vers `Scripts/`. Vérifier taille, lignes et empreinte. Mettre à jour `Scripts/INDEX.md` et `Scripts/export-manifest.json`.
@@ -168,6 +174,23 @@ Elles ont été constatées sur le graphe du 09/12/2026 : 1 751 nœuds, 3 991 li
    - Utiliser la **mise à jour incrémentale** plutôt qu'une reconstruction complète. Vérifier la commande exacte dans l'aide de l'outil avant de l'utiliser.
    - Une petite correction interne à une fonction ne justifie pas de mise à jour.
    - Ne versionner que les trois résultats finaux (voir 8.6).
+
+### 8.4 bis Règles d'économie de Graphify (décision D-48 du 10/12/2026)
+Objectif : **économiser au maximum les tokens sans sacrifier la fiabilité.**
+- **Prochaine mise à jour : seulement après la finalisation complète d'Azure Network.** Aucune analyse avant.
+- **Exclusions :** les images de référence et les planches de tests sont exclues par `.graphifyignore`. Elles restent dans leurs dossiers.
+- **Code d'abord, sans modèle de langage :** l'analyse du code est structurelle (AST) et gratuite. Quand seuls des scripts ont changé, ne pas lancer d'analyse sémantique.
+- **Documents :** ne réanalyser que les notes réellement nécessaires.
+  - Le cache évite de relire les notes inchangées.
+  - Une note modifiée pour un simple détail peut attendre la mise à jour suivante.
+  - Donner aux agents la liste exacte des identifiants de notes et de scripts : le 10/12, elle a fait passer les liens cassés de 155 à 0.
+- **Commandes (Graphify 0.9.129) :**
+  - `graphify update` ne réanalyse **que le code**. Pour des notes modifiées, suivre le parcours `--update` du skill graphify.
+  - Toujours passer par l'interpréteur de `graphify-out/.graphify_python`, avec `python -m graphify ...`, car Windows bloque `graphify.exe` (contrôle d'applications). Ne pas désactiver cette protection.
+- **Protections contre la perte de données :** ne jamais les contourner à l'aveugle.
+  - Quand `to_json` refuse d'écraser `graph.json`, vérifier d'abord que les nœuds absents viennent **uniquement** des fichiers réanalysés. Seulement ensuite, forcer l'écriture.
+  - Les **fichiers temporaires ne sont supprimés qu'après vérification** que `graph.json`, `graph.html` et `GRAPH_REPORT.md` sont écrits et cohérents entre eux : même nombre de nœuds, et aucun chemin absolu dans les fichiers versionnés.
+  - Le 10/12/2026, un nettoyage lancé trop tôt avait laissé le rapport en avance sur le graphe. Tout a été reconstruit depuis le cache, sans perte.
 
 ### 8.5 Skills spécialisés
 Les utiliser quand ils sont pertinents. **Les règles de ce fichier priment toujours sur un skill.**

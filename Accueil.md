@@ -11,8 +11,8 @@ Mémoire permanente du projet Roblox **GRAND CASINO** (place « Casino royal »,
 Les règles de travail se trouvent dans [[CLAUDE]].
 
 > [!info] État au 09/12/2026
-> - Dernière sauvegarde de la place : **version 385**, le 09/12/2026. Rien n’est publié.
-> - Chantier en cours : **Azure Network**. Les étapes 0 à 2 sont faites. **Reprise :** valider J1-1 à J1-4, puis l'étape 3 (mode Hyper). Voir [[Azure Network - Point de reprise]].
+> - Dernière sauvegarde de la place : **version 391**, le 10/12/2026. Rien n’est publié.
+> - Chantier en cours : **Azure Network**. Les étapes 0 à 3 sont faites. **Reprise :** décisions JH-1 à JH-6, puis l'étape 4. Voir [[Azure Network - Point de reprise]] et [[Azure Network - Jalon 1 bis (étape 3)]].
 > - Chantier précédent : **Sapphire Tactics**, finitions faites le 09/12/2026. Voir [[Sapphire Tactics - Point de reprise]].
 > - Économie V2 installée et validée le 01/12/2026.
 

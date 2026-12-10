@@ -7,6 +7,8 @@
 -- les contraintes LOCALES sont exactes quand chaque conduit est plein (phares = demande, relais entree = sortie,
 -- generateurs <= production, noeuds instables <= debit) et s'il n'y a aucune boucle.
 -- Limites DETERMINISTES (nombre de noeuds explores, jamais une duree) : meme carte = meme resultat.
+-- Etape 3 (10/12/2026) : recherche "a distance limitee" d'un reseau de reference (quota de modifications du mode Hyper,
+-- meme decompte que AzureNetworkLogique.Difference), collecte des solutions, statistiques d'usage des pertes.
 local Solveur = {}
 local INF = math.huge
 
@@ -61,7 +63,7 @@ end
 
 -- Recherche. mode "min" : cherche le minimum (elague a cout >= meilleur).
 -- mode "enum" : enumere les reseaux valides de cout <= plafond (elague a cout > plafond), jusqu'a capEnum.
-local function chercher(S, mode, plafond, limite, capEnum)
+local function chercher(S, mode, plafond, limite, capEnum, opts)
 	local g = S.g
 	local ce, liens = g.carte.cases, g.liens
 	local nL, ordre, doms, pinL, poutL, uc = S.nL, S.ordre, S.doms, S.pin, S.pout, S.uc
@@ -77,6 +79,29 @@ local function chercher(S, mode, plafond, limite, capEnum)
 		if e.t == "P" then table.insert(phares, i) elseif e.t == "R" or e.t == "U" then table.insert(relais, i) end
 	end
 	local choix, bloque = {}, {}
+	-- distance au reseau de reference (mode Hyper) : chaque etat d'un lien coute 0, 1 ou 2 modifications
+	opts = opts or {}
+	local quotaMax = opts.quota or INF
+	local distL, ordreL = nil, nil
+	if opts.reference then
+		distL, ordreL = {}, {}
+		local ref = opts.reference
+		for id = 1, nL do
+			local s = ref[id]
+			local dl, ol = {}, {}
+			for si, st in ipairs(doms[id]) do
+				local dv
+				if st.j == 0 then dv = s and 1 or 0
+				elseif not s then dv = 1
+				else dv = ((st.j ~= s.j) and 1 or 0) + ((st.de ~= s.de) and 1 or 0) end
+				dl[si] = dv
+				table.insert(ol, si)
+			end
+			table.sort(ol, function(x, y) if dl[x] ~= dl[y] then return dl[x] < dl[y] end return x < y end)
+			distL[id], ordreL[id] = dl, ol
+		end
+	end
+	local dist = 0
 	for id = 1, nL do
 		bloque[id] = 0
 		local l = liens[id]
@@ -154,7 +179,7 @@ local function chercher(S, mode, plafond, limite, capEnum)
 		return true
 	end
 
-	local R = { min = INF, solution = nil, noeuds = 0, complet = true, nbValides = 0, nbOpt = 0, hist = {} }
+	local R = { min = INF, solution = nil, noeuds = 0, complet = true, nbValides = 0, nbOpt = 0, hist = {}, solutions = {}, meta = {} }
 	local meilleur = (mode == "min") and (plafond and plafond + 1 or INF) or plafond
 	local cout = 0
 	local function enregistrer()
@@ -184,6 +209,10 @@ local function chercher(S, mode, plafond, limite, capEnum)
 			else
 				R.nbValides += 1
 				R.hist[cout] = (R.hist[cout] or 0) + 1
+				local perte = false
+				for id2 = 1, nL do local st2 = choix[id2]; if st2 and st2.j > 0 and liens[id2].perte > 0 then perte = true; break end end
+				table.insert(R.meta, { cout, perte })
+				if opts.collecter and #R.solutions < opts.collecter then table.insert(R.solutions, { cout = cout, r = enregistrer(), perte = perte }) end
 				if cout < R.min then R.min = cout; R.nbOpt = 0; R.solution = enregistrer() end
 				if cout == R.min then R.nbOpt += 1 end
 				if R.nbValides >= capEnum then R.complet = false; arret = true end
@@ -195,14 +224,18 @@ local function chercher(S, mode, plafond, limite, capEnum)
 		local d = doms[id]
 		local dejaRetire = bloque[id] > 0 -- un lien bloque par un croisement a deja perdu son potentiel
 		if not dejaRetire then retirerPot(id) end
-		for si = 1, #d do
+		for k2 = 1, #d do
+			local si = ordreL and ordreL[id][k2] or k2
 			local st = d[si]
-			if st.j == 0 then
-				choix[id] = st
+			local dd = distL and distL[id][si] or 0
+			if dist + dd > quotaMax then
+				-- etat trop eloigne du reseau de reference : hors quota
+			elseif st.j == 0 then
+				choix[id] = st; dist += dd
 				if faisable(l.a) and faisable(l.b) then dfs(k + 1) end
-				choix[id] = nil
+				choix[id] = nil; dist -= dd
 			elseif bloque[id] == 0 then
-				choix[id] = st
+				choix[id] = st; dist += dd
 				inN[st.vers] += st.arr; outN[st.de] += st.j
 				used[l.a] += 1; used[l.b] += 1
 				cout += st.cout
@@ -230,7 +263,7 @@ local function chercher(S, mode, plafond, limite, capEnum)
 				cout -= st.cout
 				used[l.a] -= 1; used[l.b] -= 1
 				inN[st.vers] -= st.arr; outN[st.de] -= st.j
-				choix[id] = nil
+				choix[id] = nil; dist -= dd
 			end
 			if arret then break end
 		end
@@ -249,14 +282,33 @@ function Solveur.Resoudre(g, options)
 	options = options or {}
 	local S = preparer(g)
 	local limite = options.limite or 400000
-	local Rm = chercher(S, "min", g.carte.budget, limite, 0)
+	local Rm = chercher(S, "min", g.carte.budget, limite, 0, options)
 	local res = { min = Rm.min, solution = Rm.solution, complet = Rm.complet, noeudsMin = Rm.noeuds }
 	if Rm.min == INF or not Rm.complet then return res end
 	if options.plafond then
-		local Re = chercher(S, "enum", options.plafond, limite, options.capEnum or 500)
+		local Re = chercher(S, "enum", options.plafond, limite, options.capEnum or 500, options)
 		res.nbValides, res.nbOpt, res.hist, res.noeudsEnum, res.enumComplet = Re.nbValides, Re.nbOpt, Re.hist, Re.noeuds, Re.complet
+		res.solutions = Re.solutions
+		-- usage des pertes : combien de reseaux (valides / optimaux) s'en passent ?
+		local sp, vsp = 0, 0
+		for _, m in ipairs(Re.meta) do if not m[2] then vsp += 1; if m[1] == Re.min then sp += 1 end end end
+		res.nbOptSansPerte, res.nbValidesSansPerte = sp, vsp
 	end
 	return res
+end
+
+-- Enumerer(g, opts) : reseaux valides de cout <= opts.plafond, et a au plus opts.quota modifications de opts.reference.
+-- opts : plafond, reference, quota, capEnum (defaut 500), collecter (nombre de reseaux a garder), limite (noeuds)
+function Solveur.Enumerer(g, opts)
+	local S = preparer(g)
+	return chercher(S, "enum", opts.plafond or INF, opts.limite or 400000, opts.capEnum or 500, opts)
+end
+-- Existe(g, opts) : un reseau valide existe-t-il (memes options) ? -> bool, reseau, certain (false si limite atteinte)
+function Solveur.Existe(g, opts)
+	local S = preparer(g)
+	local R = chercher(S, "enum", opts.plafond or INF, opts.limite or 400000, 1, opts)
+	local certain = (R.nbValides > 0) or R.complet
+	return R.nbValides > 0, R.solution, certain, R.noeuds
 end
 
 -- Verification independante (tests) : toutes les affectations, sans elagage de cout, validees par L.Evaluer.

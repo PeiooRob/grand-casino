@@ -1,96 +1,95 @@
-# Graph Report - grand-casino  (2026-12-09)
+# Graph Report - grand-casino  (2026-12-10)
 
 ## Corpus Check
-- 170 files · ~264,500 words
+- 194 files · ~340,816 words
 - Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 1 file(s) not represented in the graph (top: (none) 1)
 
 ## Summary
-- 1751 nodes · 3991 edges · 107 communities (72 shown, 35 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 389 edges (avg confidence: 0.86)
-- Token cost: 202,267 input · 0 output
+- 1810 nodes · 4192 edges · 104 communities (72 shown, 32 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 359 edges (avg confidence: 0.85)
+- Token cost: 383,499 input · 0 output
 
 ## Community Hubs (Navigation)
 - Épreuve et Ruby Pulse client
 - Génération de scènes (SG)
-- Sapphire Tactics client
 - Crimson Code client
+- Épreuve Rubis et client commun
+- Azure Network logique et partie
 - Jeux de cartes serveur
-- Configs jeux Aile Prestige
 - Serveur Aile Prestige et titres
-- Ruby Prism et jeux de défis
+- Décisions, feuille de route, Azure Network
+- Configs jeux Aile Prestige
+- Sapphire Tactics client
 - Interface compagnons
 - Interface défis Neon
-- Docs architecture
+- Accueil et architecture
+- Sapphire Tactics client
 - Cartes multijoueur serveur
+- Azure Network outils de dev
 - Belote
 - Ruby Prism client et Rebirth
-- Simulations économiques
-- Décisions et feuille de route
-- Économie V2 et bugs
+- Économie V2
 - Huit américain
-- Accueil et vues d'ensemble
 - Données Aile Prestige
 - Rami
 - Interface cartes multi
-- Archives et registre des salons
+- Zones et accès Aile
+- Récompenses et portefeuille
+- Accueil et vues d'ensemble
 - Interfaces cartes et arcade
-- Ruby Pulse serveur
-- Concept Aile Prestige
-- CasinoConfig et zones
 - Profils joueurs
-- Épreuve du Cœur de Rubis
-- Monétisation et pay-to-win
+- Ruby Pulse serveur
+- Bugs, tests, Sapphire Tactics
+- Monétisation et idées
+- CasinoConfig et zones
 - Jeux d'arcade serveur
 - Sanctuaire Rubis client
-- Récompenses et rendement
 - Construction du monde
-- Concepts de progression sociale
 - Compagnons serveur
 - Interface économie
 - Interface missions
-- Progression et accès zones
-- Boucle Rebirth et Prestige
 - Jeux du Jardin
 - HUD
-- Zones serveur
 - Interface zones
-- Ascenseurs et mur compagnons
+- Archives et registre des salons
+- Cosmétiques et boutique
+- Boucle Rebirth et Prestige
 - Événements
-- Export des scripts
-- Neon District et arcade
-- Jeux du Salon Rubis
+- Concepts de progression sociale
 - Registre Aile Prestige
 - Figurines
 - Missions
 - Interface événements
-- Portefeuille
+- Concept Aile Prestige
+- Neon District et arcade
 - Config Épreuve Rubis
-- Cosmétiques et boutique
 - Interface classements
 - Interface titres
 - Classements DataStore
+- Archives et sauvegardes
+- Credit Rush et Vault
+- Ascenseurs et mur compagnons
 - Podiums et badges
 - Interface rendement
-- Historique et sauvegardes
 - Journal économie
 - Coffre quotidien
-- XP et VIP Lounge
 - Boutique module
 - Lounge VIP serveur
 - Salon Saphir client
-- Credit Rush logique
+- XP et VIP Lounge
 - Prestige module
-- Accès Aile client
 - Première personne
 - Salon Rubis client
+- Mur des compagnons
+- Progression XP
 - Analyse économie client
 - Néons client
+- Jeux du Salon Rubis
 - Crown Trials
-- Credit Rush (doc)
-- Nuit permanente
-- Thème Macao
-- Dépôt GitHub
+- Décisions et feuille de route
 - Espaces gardés
+- Ruby Prism 9×9
 - Badges de collection
 - Échanges entre joueurs
 - Missions compagnons
@@ -101,187 +100,187 @@
 - Biens immobiliers
 
 ## God Nodes (most connected - your core abstractions)
-1. `GRAND CASINO — Accueil` - 51 edges
+1. `Accueil` - 53 edges
 2. `K.tween()` - 40 edges
-3. `K.son()` - 39 edges
-4. `issue()` - 39 edges
-5. `K.new()` - 31 edges
-6. `Décisions validées` - 28 edges
-7. `Économie V2` - 26 edges
-8. `num()` - 25 edges
-9. `CLAUDE.md — Instructions permanentes du projet GRAND CASINO` - 25 edges
-10. `Architecture — Vue d'ensemble` - 23 edges
+3. `issue()` - 39 edges
+4. `K.son()` - 30 edges
+5. `Architecture — Vue d'ensemble` - 30 edges
+6. `Décisions validées` - 30 edges
+7. `K.new()` - 29 edges
+8. `Index des scripts exportés` - 28 edges
+9. `CLAUDE.md — Instructions permanentes` - 27 edges
+10. `Azure Network — Plan de réalisation` - 26 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Méthode de travail dans Roblox Studio (MCP, task.spawn, _G)` --semantically_similar_to--> `Conseils techniques (MCP) : expiration 30 s, copies de tables, [=[ ]=]`  [INFERRED] [semantically similar]
-  CLAUDE.md → Documentations/Architecture/Tests et passerelles Studio.md
-- `nouvelleManche()` --calls--> `L.Titre()`  [INFERRED]
-  Scripts/ServerScriptService/AilePrestigeJeux/CrimsonCode.luau → Scripts/ReplicatedStorage/AilePrestige/CrimsonCodeLogique.luau
+- `AncienneVersionScripts (archives _Avant<Etape>)` --rationale_for--> `Règles absolues du projet`  [INFERRED]
+  Documentations/Architecture/ServerStorage, archives et retour arrière.md → CLAUDE.md
 - `ST:animBouclier()` --calls--> `K.tween()`  [INFERRED]
   Scripts/ReplicatedStorage/AilePrestige/SapphireTacticsClient/Animations.luau → Scripts/ReplicatedStorage/AilePrestige/InterfaceLuxe.luau
+- `avis()` --calls--> `K.tween()`  [INFERRED]
+  Scripts/StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau → Scripts/ReplicatedStorage/AilePrestige/InterfaceLuxe.luau
+- `majSelectionMenu()` --calls--> `K.tween()`  [INFERRED]
+  Scripts/StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau → Scripts/ReplicatedStorage/AilePrestige/InterfaceLuxe.luau
 - `RP:majHud()` --calls--> `C.Palier()`  [INFERRED]
   Scripts/ReplicatedStorage/AilePrestige/RubyPulseClient.luau → Scripts/ReplicatedStorage/AilePrestige/RubyPulseConfig.luau
-- `vue()` --calls--> `liste()`  [INFERRED]
-  Scripts/ServerScriptService/Missions.luau → Scripts/ServerScriptService/AscenseursTeleport.server.luau
 
 ## Import Cycles
 - None detected.
 
 ## Hyperedges (group relationships)
-- **Chaîne unique de modification des Crédits (Économie V2)** — documentations_architecture_architecture___vue_d_ensemble_point_entree_unique_argent, scripts_serverscriptservice_portefeuille, scripts_serverscriptservice_recompenses, scripts_replicatedstorage_economieconfig, documentations_architecture_données_des_joueurs_champ_rendement [EXTRACTED 1.00]
-- **Architecture commune de l'Aile Prestige (moteur, registre, sauvegarde, client, accès)** — documentations_architecture_aile_prestige___architecture_technique_moteur_central, documentations_architecture_aile_prestige___architecture_technique_registre_des_salons, documentations_architecture_aile_prestige___architecture_technique_sauvegarde_aileprestige, documentations_architecture_aile_prestige___architecture_technique_client_commun, documentations_architecture_aile_prestige___architecture_technique_acces_physiques, documentations_architecture_aile_prestige___architecture_technique_api_module_de_jeu [EXTRACTED 1.00]
-- **Tests isolés dans Studio sans toucher au profil réel** — documentations_architecture_tests_et_passerelles_studio_profils_isoles, documentations_architecture_tests_et_passerelles_studio_testaileprestige, documentations_architecture_tests_et_passerelles_studio_testaccesaile, documentations_architecture_tests_et_passerelles_studio_testsapphiretactics, documentations_architecture_données_des_joueurs_profil_reel_proprietaire [INFERRED 0.85]
-- **Calcul d'un gain répétable : heure néon, tranches marginales, plafond 9 000, fenêtre glissante** — documentations_economie_économie_v2_heure_néon, documentations_economie_rendement_décroissant_tranches_marginales, documentations_economie_rendement_décroissant_plafond_de_sécurité_9000, documentations_economie_rendement_décroissant_fenêtre_glissante_d_rendement, documentations_economie_sources_de_revenus_et_récompenses_gains_répétables [EXTRACTED 1.00]
-- **Reprise de Sapphire Tactics : pause, correctifs non revérifiés, Remparts** — documentations_décisions_validées_décisions_validées_d_22_pause_sapphire_tactics, documentations_bugs_bugs___index_b_01_fuite_des_ouvertures_répétées, documentations_bugs_bugs___index_b_08_équilibre_remparts, documentations_feuille_de_route_sapphire_tactics___point_de_reprise_scénario_remparts, documentations_feuille_de_route_sapphire_tactics___point_de_reprise [INFERRED 0.85]
-- **Monétisation Robux cosmétique soumise à la règle pas de pay-to-win** — documentations_décisions_validées_décisions_validées_d_01_aucun_pari_pas_de_pay_to_win, documentations_economie_monétisation_robux__cosmétique__titres_payants, documentations_economie_monétisation_robux__cosmétique__compagnons_exclusifs, documentations_economie_monétisation_robux__cosmétique__statut_vip_payant, documentations_décisions_validées_décisions_validées_p_02_prix_robux_à_confirmer [INFERRED 0.85]
+- **Aile Prestige : moteur central, registre des salons et sauvegarde** — documentations_architecture_aile_prestige___architecture_technique_moteur_central, documentations_architecture_aile_prestige___architecture_technique_registre_des_salons, scripts_serverscriptservice_aileprestigejeux_donneesaile [EXTRACTED 0.95]
+- **Modules de développement Azure Network (ServerStorage.AzureNetworkDev)** — scripts_serverstorage_azurenetworkdev_solveur, scripts_serverstorage_azurenetworkdev_generateur, scripts_serverstorage_azurenetworkdev_avaries, scripts_serverstorage_azurenetworkdev_partie, scripts_replicatedstorage_aileprestige_azurenetworklogique [EXTRACTED 0.95]
+- **Chantier Sapphire Tactics : jeu, salon, point de reprise** — documentations_game_design_sapphire_tactics, documentations_game_design_salon_saphir, documentations_feuille_de_route_sapphire_tactics___point_de_reprise [EXTRACTED 0.95]
+- **Triade de suivi : Bugs - Index, Problèmes connus, Registre des tests** — documentations_bugs_bugs___index, documentations_bugs_problèmes_connus, documentations_bugs_registre_des_tests [EXTRACTED 0.95]
 - **Modèle d'un salon de l'Aile Prestige : 3 mini-jeux à étoiles, sanctuaire, épreuve, titre et aura** — documentations_game_design_salon_rubis_ruby_pulse, documentations_game_design_salon_rubis_ruby_prism, documentations_game_design_salon_rubis_crimson_code, documentations_game_design_salon_rubis_cœur_de_rubis, documentations_game_design_salon_rubis_maître_rubis, documentations_game_design_salon_rubis_aura_de_rubis [EXTRACTED 1.00]
-- **Jeux et épreuve du Salon Saphir (Tactics, Network, Control, Cœur de Saphir)** — documentations_game_design_sapphire_tactics_sapphire_tactics, documentations_game_design_salon_saphir_azure_network, documentations_game_design_salon_saphir_sapphire_control, documentations_game_design_salon_saphir_cœur_de_saphir [EXTRACTED 1.00]
-- **Rotation des jeux du tournoi de la semaine** — documentations_game_design_missions__calendrier_et_événements_tournoi_de_la_semaine, documentations_game_design_neon_district___jeux_de_défis_reactor, documentations_game_design_neon_district___jeux_de_défis_memory_heist, documentations_game_design_neon_district___jeux_de_défis_high_voltage [EXTRACTED 1.00]
-- **Journée majeure du 01/12/2026 (Saphir, accès, audit Rubis, architecture commune, Économie V2, Sapphire Tactics)** — documentations_historique_journal_de_développement_salon_saphir_decor, documentations_historique_journal_de_développement_acces_aile_prestige, documentations_historique_journal_de_développement_audit_salon_rubis, documentations_historique_journal_de_développement_architecture_commune_aile, documentations_historique_journal_de_développement_installation_economie_v2, documentations_historique_journal_de_développement_chantier_sapphire_tactics [EXTRACTED 1.00]
-- **Jeux et épreuve du Salon Rubis** — documentations_historique_journal_de_développement_ruby_pulse, documentations_historique_journal_de_développement_ruby_prism, documentations_historique_journal_de_développement_crimson_code, documentations_historique_journal_de_développement_epreuve_coeur_de_rubis [INFERRED 0.85]
+- **Documentation Azure Network (concept, règles, plan, jalons, reprise)** — documentations_game_design_azure_network___concept__proposition_, documentations_game_design_azure_network, documentations_feuille_de_route_azure_network___plan_de_réalisation, documentations_feuille_de_route_azure_network___jalon_1__étapes_0_à_2_, documentations_feuille_de_route_azure_network___jalon_1_bis__étape_3_, documentations_feuille_de_route_azure_network___point_de_reprise [EXTRACTED 1.00]
+- **Modules de développement Azure Network (étapes 1 à 3)** — scripts_replicatedstorage_aileprestige_azurenetworklogique, scripts_serverstorage_azurenetworkdev_solveur, scripts_serverstorage_azurenetworkdev_generateur, scripts_serverstorage_azurenetworkdev_avaries, scripts_serverstorage_azurenetworkdev_partie [EXTRACTED 1.00]
 - **Propositions économiques préparées dans EconomieConfig, non activées** — documentations_idées_idées___économie_et_boutique_boutique_elargie, documentations_idées_idées___économie_et_boutique_biens_immobiliers, documentations_idées_idées___économie_et_boutique_prestige_v2, scripts_replicatedstorage_economieconfig [EXTRACTED 1.00]
+- **Calcul d'un gain répétable : heure néon, tranches marginales, plafond 9 000, fenêtre glissante** — documentations_economie_économie_v2_heure_néon, documentations_economie_rendement_décroissant_tranches_marginales, documentations_economie_rendement_décroissant_plafond_de_sécurité_9000, documentations_economie_rendement_décroissant_fenêtre_glissante_d_rendement, documentations_economie_sources_de_revenus_et_récompenses_gains_répétables [EXTRACTED 1.00]
+- **Rotation des jeux du tournoi de la semaine** — documentations_game_design_missions__calendrier_et_événements_tournoi_de_la_semaine, documentations_game_design_neon_district___jeux_de_défis_reactor, documentations_game_design_neon_district___jeux_de_défis_memory_heist, documentations_game_design_neon_district___jeux_de_défis_high_voltage [EXTRACTED 1.00]
+- **Monétisation Robux cosmétique soumise à la règle pas de pay-to-win** — documentations_economie_monétisation_robux__cosmétique__titres_payants, documentations_economie_monétisation_robux__cosmétique__compagnons_exclusifs, documentations_economie_monétisation_robux__cosmétique__statut_vip_payant [INFERRED 0.85]
+- **Pilotage du projet : Feuille de route, Tableau Kanban, Questions ouvertes** — documentations_feuille_de_route_feuille_de_route, documentations_feuille_de_route_tableau_kanban, documentations_feuille_de_route_questions_ouvertes [INFERRED 0.85]
 
-## Communities (107 total, 35 thin omitted)
+## Communities (104 total, 32 thin omitted)
 
 ### Community 0 - "Épreuve et Ruby Pulse client"
-Cohesion: 0.05
-Nodes (109): CC:construireHud(), apparaitre(), blason(), ER:alerter(), ER:badge(), ER:boucle(), ER:boutonsDevant(), ER:cacherCine() (+101 more)
+Cohesion: 0.06
+Nodes (104): CC:construireHud(), apparaitre(), blason(), ER:alerter(), ER:badge(), ER:boucle(), ER:boutonsDevant(), ER:cacherCine() (+96 more)
 
 ### Community 1 - "Génération de scènes (SG)"
 Cohesion: 0.05
 Nodes (106): arc(), arr(), assetTemplate(), bindZFight(), boundAttribute(), boxSize(), buildDeck(), clearGrassUnder() (+98 more)
 
-### Community 2 - "Sapphire Tactics client"
+### Community 2 - "Crimson Code client"
+Cohesion: 0.07
+Nodes (77): CC:animerPlaques(), CC:bilanManche(), CC:boucle(), CC:brancherEntrees(), CC:caseSous(), CC:changerRune(), CC:chargerManche(), CC:construireAutel() (+69 more)
+
+### Community 3 - "Épreuve Rubis et client commun"
 Cohesion: 0.05
-Nodes (89): K.son(), angleVers(), animer(), lisse(), ST:animAttaque(), ST:animBouclier(), ST:animCapacite(), ST:animChoc() (+81 more)
+Nodes (39): Moteur central AilePrestigeJeux, Épreuve du Cœur de Rubis et Crimson Code (30/11/2026), L.Cle(), L.Preparer(), L.Tracer(), orientation(), copie(), demarrerPhase() (+31 more)
 
-### Community 3 - "Crimson Code client"
-Cohesion: 0.08
-Nodes (56): CC:animerPlaques(), CC:bilanManche(), CC:boucle(), CC:brancherEntrees(), CC:caseSous(), CC:changerRune(), CC:chargerManche(), CC:construireAutel() (+48 more)
+### Community 4 - "Azure Network logique et partie"
+Cohesion: 0.06
+Nodes (57): Chevrons lumineux pour le sens du flux, Contrôle de viabilité à l'activation, Avaries (faille, demande accrue, générateur affaibli, nouveau phare), Conduits (pose, jauge, sens, coût, pertes), Mode Hyper : réseau évolutif en 3 phases, Réseau valide (conditions d'activation), Azure Network : étapes 0 à 2 (09/12/2026), L.DepuisNom() (+49 more)
 
-### Community 4 - "Jeux de cartes serveur"
+### Community 5 - "Jeux de cartes serveur"
 Cohesion: 0.09
 Nodes (50): autre(), choisirCouleur(), copie(), finNul(), finParComptage(), flexIA(), haut(), hautR() (+42 more)
 
-### Community 5 - "Configs jeux Aile Prestige"
-Cohesion: 0.07
-Nodes (27): Forme commune d'une configuration de jeu, C.BonusManche(), C.LignesResultats(), C.Limite(), C.PointsRune(), C.Rythme(), C.Temps(), C.TexteRecord() (+19 more)
-
 ### Community 6 - "Serveur Aile Prestige et titres"
+Cohesion: 0.07
+Nodes (38): chercherBornes(), classementStore(), commencer(), distanceBorne(), donneesDe(), donnerObjet(), donnerTitre(), ecranBorne() (+30 more)
+
+### Community 7 - "Décisions, feuille de route, Azure Network"
+Cohesion: 0.07
+Nodes (42): Références visuelles — Azure Network, Traduction des références pour Roblox (Beam, Neon, sans lumière), CLAUDE.md — Instructions permanentes, Limites connues de Graphify avec Luau, Mise à jour obligatoire de la documentation, Skills spécialisés Roblox, Décisions validées, D-42 Concept d'Azure Network validé (AN-1 à AN-10) (+34 more)
+
+### Community 8 - "Configs jeux Aile Prestige"
+Cohesion: 0.07
+Nodes (28): Forme commune d'une configuration de jeu, Hyper : option A (3 réseaux) ou option B (réseau évolutif), C.BonusManche(), C.LignesResultats(), C.Limite(), C.PointsRune(), C.Rythme(), C.Temps() (+20 more)
+
+### Community 9 - "Sapphire Tactics client"
 Cohesion: 0.09
-Nodes (33): calculer(), donnees(), estProprio(), chercherBornes(), classementStore(), commencer(), distanceBorne(), donneesDe() (+25 more)
+Nodes (39): IA à 4 niveaux (Normal, Avancé, Expert, Hyper), Les 4 unités : Gardien, Lancier, Mage, Éclaireur, autre(), cle(), manh(), occupation(), R.ActionsUnite(), R.Chemin() (+31 more)
 
-### Community 7 - "Ruby Prism et jeux de défis"
-Cohesion: 0.08
-Nodes (26): L.Cle(), L.Preparer(), L.Tracer(), orientation(), G.Resoudre(), commencerEnigme(), envoyer(), etatTableau() (+18 more)
-
-### Community 8 - "Interface compagnons"
+### Community 10 - "Interface compagnons"
 Cohesion: 0.14
 Nodes (35): action(), adapterEcran(), apercu(), apercuFixe(), assurerSignal(), b(), bandeau(), bouton() (+27 more)
 
-### Community 9 - "Interface défis Neon"
+### Community 11 - "Interface défis Neon"
 Cohesion: 0.14
 Nodes (30): changer(), coins(), construireBeat(), construireDrift(), construireHack(), construireHeist(), construireHockey(), construireMoto() (+22 more)
 
-### Community 10 - "Docs architecture"
-Cohesion: 0.08
-Nodes (34): Méthode de travail dans Roblox Studio (MCP, task.spawn, _G), Aile Prestige — Architecture technique, Accès physiques aux salons Rubis et Saphir, Anti-triche de l'Aile Prestige (intentions seulement, limites d'appels), API d'un module de jeu (Demarrer, Entree, Maj, Resultat, Etoiles), Sauvegarde : champ AilePrestige du profil (DonneesAile, V = 1), Sécurité réseau (Aile Prestige, Économie, Profils), Données des joueurs (profil) (+26 more)
+### Community 12 - "Accueil et architecture"
+Cohesion: 0.12
+Nodes (32): Accueil, Convention de tags, Légende de fiabilité (✅ ⚠️ 💡 🔒), Aile Prestige — Architecture technique, API d'un module de jeu, Architecture — Vue d'ensemble, Limite des lumières (~64) et étiquettes LumiereCasino / LumiereNuit, Sécurité réseau (limites de débit, profils, verrou de session) (+24 more)
 
-### Community 11 - "Cartes multijoueur serveur"
+### Community 13 - "Sapphire Tactics client"
+Cohesion: 0.12
+Nodes (31): Sapphire Tactics : développement et finitions (01/12 et 09/12/2026), nomUnite(), ST:actionCase(), ST:annuler(), ST:appliquerEtat(), ST:apresActionJoueur(), ST:cacherQuitter(), ST:changerMode() (+23 more)
+
+### Community 14 - "Cartes multijoueur serveur"
 Cohesion: 0.16
 Nodes (32): asseoir(), avancer(), brancherJoueur(), construire(), coupOrdi(), creerPanneau(), d(), effacer3D() (+24 more)
 
-### Community 12 - "Belote"
+### Community 15 - "Azure Network outils de dev"
+Cohesion: 0.09
+Nodes (19): Azure Network, Sapphire Control, Épreuve Saphir (préparation seulement), ServerStorage.AzureNetworkDev (dossier de développement), Passerelles de test (TestAilePrestige, TestAccesAile, TestSapphireTactics), Profils de test isolés (Profils._isolerTest), K-18 Modules Azure Network provisoirement dans ServerStorage.AzureNetworkDev, Tests Azure Network étapes 1 et 2 (76 tests, 1 970 cartes), Tests Azure Network étape 3 (mode Hyper, 54 tests, campagne 300 graines), Cartes à pertes nécessaires (J1-1) (+11 more)
+
+### Community 16 - "Belote"
 Cohesion: 0.18
 Nodes (29): annoncesDe(), choisirCarte(), commencerJeu(), coul(), distribuerReste(), equipe(), evalPrise(), finDonne() (+21 more)
 
-### Community 13 - "Ruby Prism client et Rebirth"
+### Community 17 - "Ruby Prism client et Rebirth"
 Cohesion: 0.13
 Nodes (28): API commune d'un client de jeu, boule(), cylindre(), dore(), maillage(), marbre(), neon(), noirci() (+20 more)
 
-### Community 14 - "Simulations économiques"
+### Community 18 - "Économie V2"
 Cohesion: 0.08
-Nodes (26): Propositions économiques non activées, Biens immobiliers (chambre à propriété impériale), Boutique cible (150 à 250 articles), Prestige V2 (coût fixe P1 à P10), Raretés et fourchettes de prix (Commun à Impérial), Simulations et objectifs économiques, Objectifs de gains répétables par heure et par profil, Scripts Python de simulation (sim_v2.py, prestige.py) hors dépôt (+18 more)
+Nodes (27): D-12 Rendement décroissant et plafond de 9 000 par 60 min, D-15 Installation de l'Économie V2 validée, Propositions économiques non activées, Biens immobiliers (chambre à propriété impériale), Boutique cible (150 à 250 articles), Prestige V2 (coût fixe P1 à P10), Raretés et fourchettes de prix (Commun à Impérial), Rendement décroissant (+19 more)
 
-### Community 15 - "Décisions et feuille de route"
-Cohesion: 0.12
-Nodes (21): Légende de fiabilité (✅ Vérifié, ⚠️ Incertain, 💡 Idée, 🔒 Validé), CLAUDE.md — Instructions permanentes du projet GRAND CASINO, Problèmes connus (non résolus), K-03 Passerelle TestArcade ne trouve plus de borne, K-04 XP nulle au plafond de 9 000, K-05 Tranches de rendement 25 % (fin) et 10 % inaccessibles, K-11 Accès total ou de visite du propriétaire, Décisions validées (+13 more)
-
-### Community 16 - "Économie V2 et bugs"
-Cohesion: 0.09
-Nodes (23): Masquage du CasinoHud par les mini-jeux plein écran, Bugs — Index, B-01 Fuite des ouvertures répétées (12 mondes 3D, caméra bloquée), B-08 Équilibre du scénario Remparts, B-20 Heure néon souvent sans effet, B-25 EtatRendement écrivait d.Rendement sur le vrai profil, B-26 Erreur de documentation : défaite aux cartes « rapportait 250 », B-42 Lumières ignorées par le moteur (plus de 64) (+15 more)
-
-### Community 17 - "Huit américain"
+### Community 19 - "Huit américain"
 Cohesion: 0.16
 Nodes (22): couleur(), finir(), haut(), jouable(), jouerIndex(), legaux(), M.action(), M.dessus() (+14 more)
 
-### Community 18 - "Accueil et vues d'ensemble"
-Cohesion: 0.17
-Nodes (28): GRAND CASINO — Accueil, Convention de tags (projet, type, statut, zone, système), État au 09/12/2026 : sauvegarde v373, rien publié, Architecture — Vue d'ensemble, Carte du monde, Workspace.Ville, Sources de revenus et récompenses, Dépenses (puits de Crédits) (+20 more)
-
-### Community 19 - "Données Aile Prestige"
+### Community 20 - "Données Aile Prestige"
 Cohesion: 0.11
 Nodes (18): aJoue(), M.AccesAcquis(), M.AccesOk(), M.ConditionsOk(), M.Debloquer(), M.EtatRubis(), M.EtatSalon(), M.EtoilesSalon() (+10 more)
 
-### Community 20 - "Rami"
+### Community 21 - "Rami"
 Cohesion: 0.16
 Nodes (20): couleur(), defausser(), haut(), M.action(), M.analyse(), M.dessus(), M.ia(), M.nouveau() (+12 more)
 
-### Community 21 - "Interface cartes multi"
+### Community 22 - "Interface cartes multi"
 Cohesion: 0.19
 Nodes (20): bouton(), boutonQuitter(), carte(), choisirCouleur(), coulC(), dos(), ecranPartieGenerique(), ecranResultat() (+12 more)
 
-### Community 22 - "Archives et registre des salons"
-Cohesion: 0.08
-Nodes (17): Client commun ClientAilePrestigeJeux, Registre des salons (ReplicatedStorage.AilePrestige.Salons), Workspace.GrandCasino.AilePrestige (salons Rubis et Saphir), Workspace.GrandCasino (casino, 5 niveaux), Workspace.NeonDistrict, Workspace.TheVault, CasinoConfig.ZonePour (zones par coordonnées), Azure Network, Sapphire Control, Épreuve Saphir (préparation seulement) (+9 more)
+### Community 23 - "Zones et accès Aile"
+Cohesion: 0.11
+Nodes (16): Accès physiques Rubis et Saphir, Accès total du propriétaire (estProprio, module Zones), K-11 Accès total du propriétaire à retirer avant publication, Accès total du propriétaire (estProprio), calculer(), donnees(), estProprio(), ensemble() (+8 more)
 
-### Community 23 - "Interfaces cartes et arcade"
+### Community 24 - "Récompenses et portefeuille"
+Cohesion: 0.13
+Nodes (19): Point d'entrée unique pour l'argent (Portefeuille, Recompenses), Champ Rendement (fenêtre glissante de 60 min), B-21 Double versement des coffres (verrou OuvrirCoffre), E.TauxMarginal(), entier(), M.Depenser(), M.Gagner(), M.Rafraichir() (+11 more)
+
+### Community 25 - "Accueil et vues d'ensemble"
+Cohesion: 0.13
+Nodes (26): Sources de revenus et récompenses, Dépenses (puits de Crédits), Sources distinctes (hors rendement), Activités annexes - Jardin, Vault, Lounge, Palace, DJ, Jardin du casino, Classements, Classements de l'Aile Prestige, XP et évolution des compagnons (+18 more)
+
+### Community 26 - "Interfaces cartes et arcade"
 Cohesion: 0.14
 Nodes (19): button(), choisir(), clearContent(), ecranMode(), label(), make(), render(), round() (+11 more)
 
-### Community 24 - "Ruby Pulse serveur"
+### Community 27 - "Profils joueurs"
+Cohesion: 0.14
+Nodes (15): DataStore CasinoProfils_v1, Profils.ParDefaut(), completer(), copie(), getStore(), M.Charger(), M._chargerBrut(), M.Demarrer() (+7 more)
+
+### Community 28 - "Ruby Pulse serveur"
 Cohesion: 0.18
 Nodes (19): C.Juger(), C.MultPourCombo(), C.Palier(), C.PenaliteVides(), ecartType(), envoyer(), etatCommun(), M.Demarrer() (+11 more)
 
-### Community 25 - "Concept Aile Prestige"
-Cohesion: 0.14
-Nodes (23): 4 difficultés (NORMAL, AVANCÉ, EXPERT, HYPER), Aile Prestige, Salons Émeraude, Obsidienne et Salle du Trône (prévus), Sanctuaire et épreuve finale, Crimson Code, Le Cœur de Rubis, Ruby Prism, Ruby Pulse (+15 more)
+### Community 29 - "Bugs, tests, Sapphire Tactics"
+Cohesion: 0.10
+Nodes (18): Masquage du CasinoHud par les mini-jeux plein écran, Bugs - Index, B-01 Fuite de mondes 3D et moteurs Tactics, B-11 Clignotement du HUD du casino pendant Sapphire Tactics, B-42 Limite de 64 lumières (LumiereCasino, LumiereNuit), Problèmes connus (non résolus), K-04 XP nulle au plafond de 9 000 Crédits par heure, K-15 execute_luau remet le type de caméra (+10 more)
 
-### Community 26 - "CasinoConfig et zones"
-Cohesion: 0.13
-Nodes (16): Titres et cosmétiques exclusifs (Maître Rubis, Maître Saphir, aura_rubis, aura_saphir), K-13 CLASSEMENTS podium « collection » mais 4 podiums seulement, Économie d'origine par étapes, C.DansNeon(), C.DansPalace(), C.DansVault(), C.DecalageParis(), C.EstWeekend() (+8 more)
+### Community 30 - "Monétisation et idées"
+Cohesion: 0.12
+Nodes (18): Monétisation Robux (cosmétique uniquement), Compagnons exclusifs (4, 149 à 399 R$), Statut VIP payant (ZONES.vip.vipPayant), Questions ouvertes, Q-02 Statut VIP payant (risque de pay-to-win), Q-03 Suite de l'Aile Prestige après le Saphir (Émeraude, Obsidienne, Salle du Trône), Compagnons, Sécurité : le serveur est le seul juge, intentions numérotées (+10 more)
 
-### Community 27 - "Profils joueurs"
-Cohesion: 0.15
-Nodes (15): Profils.ParDefaut(), Contrôle de confidentialité, completer(), copie(), getStore(), M.Charger(), M._chargerBrut(), M.Demarrer() (+7 more)
+### Community 31 - "CasinoConfig et zones"
+Cohesion: 0.16
+Nodes (13): C.DansNeon(), C.DansPalace(), C.DansVault(), C.DecalageParis(), C.EstWeekend(), C.FinSemaine(), C.FinWeekend(), C.HeureParis() (+5 more)
 
-### Community 28 - "Épreuve du Cœur de Rubis"
-Cohesion: 0.19
-Nodes (14): copie(), demarrerPhase(), envoyer(), finirPhase(), M.Demarrer(), M.Entree(), M.Maj(), maintenant() (+6 more)
-
-### Community 29 - "Monétisation et pay-to-win"
-Cohesion: 0.13
-Nodes (19): P-02 Prix des titres payants et compagnons exclusifs (à confirmer), Monétisation Robux (cosmétique uniquement), Compagnons exclusifs (4, 149 à 399 R$), Statut VIP payant (ZONES.vip.vipPayant), Titres payants (6 pass, 99 à 799 R$), Neon District jeux 7 à 11 (Vault Breaker, The 7 Seals, Blackout, Shadow Duel, Lucky Grid), Questions ouvertes, Q-01 3e étage (Diamond Club) au niveau 35 ? (+11 more)
-
-### Community 30 - "Jeux d'arcade serveur"
+### Community 32 - "Jeux d'arcade serveur"
 Cohesion: 0.18
 Nodes (11): aiMove(), boardFull(), closeSession(), evaluate(), finish(), minimax(), quit(), setFrozen() (+3 more)
 
-### Community 31 - "Sanctuaire Rubis client"
+### Community 33 - "Sanctuaire Rubis client"
 Cohesion: 0.22
 Nodes (13): emetteur(), grandTexte(), jouerCeremonie(), jouerEveil(), masquerHud(), onde(), pieceLocale(), plan() (+5 more)
 
-### Community 32 - "Récompenses et rendement"
-Cohesion: 0.22
-Nodes (13): Champ Rendement (fenêtre glissante de 60 min), B-21 Double versement des coffres, E.TauxMarginal(), ajouter(), entierPositif(), etatDepuis(), expiration(), fenetre() (+5 more)
-
-### Community 33 - "Construction du monde"
+### Community 34 - "Construction du monde"
 Cohesion: 0.26
 Nodes (11): boule(), couvert(), cyl(), eclats(), energie(), obstacle(), part(), sanctuaire() (+3 more)
-
-### Community 34 - "Concepts de progression sociale"
-Cohesion: 0.13
-Nodes (14): DJ du Main Hall, Main Hall, Mur des compagnons, Vincent, le vendeur, Classements mondiaux du casino, Podiums du hall, Achat direct de compagnon, Collection de compagnons (+6 more)
 
 ### Community 35 - "Compagnons serveur"
 Cohesion: 0.21
@@ -295,101 +294,93 @@ Nodes (14): afficher(), appel(), arcadeOuvert(), basculer(), button(), carte(), 
 Cohesion: 0.33
 Nodes (13): borner(), carteCoffre(), charger(), coins(), contour(), fmt(), ligne(), majObjectif() (+5 more)
 
-### Community 38 - "Progression et accès zones"
-Cohesion: 0.15
-Nodes (3): M.AjouterXp(), M.NiveauPourXp(), M.RangPourNiveau()
-
-### Community 39 - "Boucle Rebirth et Prestige"
-Cohesion: 0.19
-Nodes (12): Grand Palace, Mur des légendes, Incubateur, Œufs de compagnons, Boucle de jeu, Crédits, Niveaux (100, XP = 100 + 25 × (n − 1)), Rangs (Rookie à Grand Master) (+4 more)
-
-### Community 40 - "Jeux du Jardin"
+### Community 38 - "Jeux du Jardin"
 Cohesion: 0.29
 Nodes (12): brancherCoffre(), brancherLanterne(), brancherPiece(), caseXZ(), deselect(), dire(), placer(), present() (+4 more)
 
-### Community 41 - "HUD"
+### Community 39 - "HUD"
 Cohesion: 0.20
 Nodes (7): animer(), bouton(), coins(), contour(), fmt(), majCredits(), texte()
 
-### Community 42 - "Zones serveur"
-Cohesion: 0.26
-Nodes (8): Accès total du propriétaire (estProprio), ensemble(), estProprio(), M.APlace(), M.PeutAllerEtage(), M.Verifier(), publier(), remplit()
-
-### Community 43 - "Interface zones"
+### Community 40 - "Interface zones"
 Cohesion: 0.28
 Nodes (9): ajoute(), boutonsOnglets(), carte(), coins(), debloquees(), majBarriere(), make(), texte() (+1 more)
 
-### Community 44 - "Ascenseurs et mur compagnons"
-Cohesion: 0.20
-Nodes (4): liste(), actualiser(), exposer(), socle()
+### Community 41 - "Archives et registre des salons"
+Cohesion: 0.17
+Nodes (10): Registre des salons, Workspace.GrandCasino.AilePrestige (salons Rubis et Saphir), Workspace.GrandCasino (casino, 5 niveaux), Workspace.NeonDistrict, Workspace.TheVault, CasinoConfig.ZonePour (zones par coordonnées), Décors retirés (rangés dans ServerStorage), Azure Network — Concept (proposition à valider) (+2 more)
 
-### Community 45 - "Événements"
+### Community 42 - "Cosmétiques et boutique"
+Cohesion: 0.20
+Nodes (9): DJ du Main Hall, Main Hall, Vincent, le vendeur, Podiums du hall, Aura de Rubis, Boutique (Crédits), costume(), fixer() (+1 more)
+
+### Community 43 - "Boucle Rebirth et Prestige"
+Cohesion: 0.23
+Nodes (10): Grand Palace, Mur des légendes, Incubateur, Œufs de compagnons, Boucle de jeu, Crédits, Zones à débloquer, Prestige (I à X) (+2 more)
+
+### Community 44 - "Événements"
 Cohesion: 0.29
 Nodes (9): donnees(), etat(), lireTop(), M.FinPartie(), M.MultCreditsNeon(), M.MultXp(), reclamer(), storeTournoi() (+1 more)
 
-### Community 46 - "Export des scripts"
-Cohesion: 0.27
-Nodes (10): Empreinte FNV-1a, Export du code dans Scripts/ (09/12/2026), Idées — Technique et confort, Synchronisation Studio ↔ fichiers (Script Sync ou Rojo), Index des scripts exportés, Export de 116 scripts actifs (24 serveur, 37 client, 55 modules), Scripts non exportés (ServerStorage, GeneratedLayout, Animate), Scripts — copie du code de GRAND CASINO (+2 more)
+### Community 45 - "Concepts de progression sociale"
+Cohesion: 0.22
+Nodes (11): Alfred le majordome, Mur des compagnons, VIP Lounge, Classements mondiaux du casino, Collection de compagnons, Compagnons (pets de richesse), Compagnons exclusifs Robux, Défi communautaire (+3 more)
 
-### Community 47 - "Neon District et arcade"
-Cohesion: 0.24
-Nodes (9): The Vault, Jeux d'arcade, Heure néon, Tournoi de la semaine, Credit Rush, High Voltage, Memory Heist, Neon District (+1 more)
-
-### Community 48 - "Jeux du Salon Rubis"
-Cohesion: 0.18
-Nodes (11): Accès de l'Aile Prestige (AccesAilePrestige, ClientAccesAile), Crimson Code, Épreuve du Cœur de Rubis, Moteur commun AilePrestigeJeux, Ruby Prism, Ruby Pulse, Titre Maître Rubis, Crimson Code — mode quotidien (+3 more)
-
-### Community 49 - "Registre Aile Prestige"
+### Community 47 - "Registre Aile Prestige"
 Cohesion: 0.24
 Nodes (4): R.ConfigJeu(), R.EtoilesTotales(), R.Maitrise(), R.TexteConditions()
 
-### Community 50 - "Figurines"
+### Community 48 - "Figurines"
 Cohesion: 0.51
 Nodes (9): boule(), casque(), coin(), corps(), couronne(), cyl(), F.Creer(), part() (+1 more)
 
-### Community 51 - "Missions"
+### Community 49 - "Missions"
 Cohesion: 0.40
 Nodes (8): aReclamer(), etat(), M.Evenement(), publier(), reclamer(), tirer(), valeurSucces(), vue()
 
-### Community 52 - "Interface événements"
+### Community 50 - "Interface événements"
 Cohesion: 0.35
 Nodes (9): bloc(), bouton(), charger(), coins(), duree(), majBandeau(), make(), ouvrir() (+1 more)
 
-### Community 53 - "Portefeuille"
-Cohesion: 0.33
-Nodes (5): entier(), M.Depenser(), M.Gagner(), M.Rafraichir(), noter()
+### Community 51 - "Concept Aile Prestige"
+Cohesion: 0.29
+Nodes (9): 4 difficultés (NORMAL, AVANCÉ, EXPERT, HYPER), Aile Prestige, Salons Émeraude, Obsidienne et Salle du Trône (prévus), Sanctuaire et épreuve finale, Crimson Code, Le Cœur de Rubis, Ruby Prism, Ruby Pulse (+1 more)
 
-### Community 54 - "Config Épreuve Rubis"
+### Community 52 - "Neon District et arcade"
+Cohesion: 0.24
+Nodes (7): Achat direct de compagnon, Heure néon, Tournoi de la semaine, High Voltage, Memory Heist, Neon District, Reactor
+
+### Community 53 - "Config Épreuve Rubis"
 Cohesion: 0.29
 Nodes (5): C.BilanMenu(), C.LignePrincipale(), C.LignesResultats(), C.Temps(), C.TexteRecord()
 
-### Community 55 - "Cosmétiques et boutique"
-Cohesion: 0.28
-Nodes (6): Aura de Rubis, Aura de Saphir, Boutique (Crédits), costume(), fixer(), partie()
-
-### Community 56 - "Interface classements"
+### Community 54 - "Interface classements"
 Cohesion: 0.58
 Nodes (8): afficher(), coins(), construire(), fmt(), make(), ouvrir(), texte(), valeurTexte()
 
-### Community 57 - "Interface titres"
+### Community 55 - "Interface titres"
 Cohesion: 0.36
 Nodes (5): bouton(), coins(), make(), styliser(), texte()
 
-### Community 58 - "Classements DataStore"
+### Community 56 - "Classements DataStore"
 Cohesion: 0.39
 Nodes (6): DataStores de classement (Classement_<categorie>_v1, AilePrestige_<ID>_v1), ecrire(), lireTout(), nomsPour(), store(), valeur()
 
-### Community 59 - "Podiums et badges"
+### Community 57 - "Archives et sauvegardes"
+Cohesion: 0.25
+Nodes (8): AncienneVersionScripts (archives _Avant<Etape>), Outil RetourArriere (Verifier, Restaurer), Titres payants (6 pass, 99 à 799 R$), Checklist avant publication, Nettoyage des outils de test (points Test*, ponts APTest/STTest), Versions et sauvegardes, Place Roblox « Casino royal » (placeId 136175970921620), Sauvegardes connues (v363 à v391)
+
+### Community 58 - "Credit Rush et Vault"
+Cohesion: 0.29
+Nodes (5): The Vault, Jeux d'arcade, Credit Rush, M.mult(), M.scoreParfait()
+
+### Community 60 - "Podiums et badges"
 Cohesion: 0.36
 Nodes (5): badge(), brancher(), fmt(), maj(), valeurTexte()
 
-### Community 60 - "Interface rendement"
+### Community 61 - "Interface rendement"
 Cohesion: 0.50
 Nodes (7): couleur(), demander(), duree(), fmt(), informer(), maj(), make()
-
-### Community 61 - "Historique et sauvegardes"
-Cohesion: 0.29
-Nodes (7): Chantier Sapphire Tactics (01/12/2026), Sources de cette documentation, Informations manquantes, Résumé de conversation, Place Roblox « Casino royal », Sauvegarde v363, Sauvegarde v373 (dernière connue)
 
 ### Community 62 - "Journal économie"
 Cohesion: 0.43
@@ -399,29 +390,37 @@ Nodes (5): jour(), M.Jours(), M.Noter(), M.Vider(), source()
 Cohesion: 0.52
 Nodes (5): ensemble(), jour(), M.Reclamer(), M.Statut(), position()
 
-### Community 64 - "XP et VIP Lounge"
-Cohesion: 0.33
-Nodes (4): Alfred le majordome, VIP Lounge, Week-end XP, Sources d'XP
-
-### Community 65 - "Boutique module"
+### Community 64 - "Boutique module"
 Cohesion: 0.60
 Nodes (4): M.Acheter(), M.Article(), M.Equiper(), M.Retirer()
 
-### Community 66 - "Lounge VIP serveur"
+### Community 65 - "Lounge VIP serveur"
 Cohesion: 0.53
 Nodes (4): donnees(), majAttribut(), ouvrirCoffre(), parlerAlfred()
 
-### Community 67 - "Salon Saphir client"
+### Community 66 - "Salon Saphir client"
 Cohesion: 0.47
 Nodes (3): groupe(), salon(), scanner()
 
-### Community 69 - "Prestige module"
+### Community 67 - "XP et VIP Lounge"
+Cohesion: 0.40
+Nodes (4): Week-end XP, Niveaux (100, XP = 100 + 25 × (n − 1)), Rangs (Rookie à Grand Master), Sources d'XP
+
+### Community 68 - "Prestige module"
 Cohesion: 0.60
 Nodes (3): M.Info(), M.Renaitre(), publier()
 
-### Community 71 - "Première personne"
+### Community 69 - "Première personne"
 Cohesion: 0.70
 Nodes (3): fenetreOuverte(), maj(), suivre()
+
+### Community 71 - "Mur des compagnons"
+Cohesion: 0.83
+Nodes (3): actualiser(), exposer(), socle()
+
+### Community 72 - "Progression XP"
+Cohesion: 0.83
+Nodes (3): M.AjouterXp(), M.NiveauPourXp(), M.RangPourNiveau()
 
 ### Community 73 - "Analyse économie client"
 Cohesion: 1.00
@@ -434,32 +433,30 @@ Nodes (3): appliquer(), matJour(), toutes()
 ## Ambiguous Edges - Review These
 - `ClientSalonRubis.client.luau` → `Salon Rubis (zone)`  [AMBIGUOUS]
   Documentations/Game Design/Salon Rubis.md · relation: references
-- `D-01 Aucun pari, aucune mise, pas de pay-to-win, aucun Crédit contre Robux` → `Statut VIP payant (ZONES.vip.vipPayant)`  [AMBIGUOUS]
-  Documentations/Economie/Monétisation Robux (cosmétique).md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **73 isolated node(s):** `Convention de tags (projet, type, statut, zone, système)`, `État au 09/12/2026 : sauvegarde v373, rien publié`, `Client commun ClientAilePrestigeJeux`, `Titres et cosmétiques exclusifs (Maître Rubis, Maître Saphir, aura_rubis, aura_saphir)`, `Workspace.Ville` (+68 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 352 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **35 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **108 isolated node(s):** `Test d'accès Claude`, `Profil réel du propriétaire (jamais utilisé pour tester)`, `Remotes Commande, Etat, Entree`, `Azure Network, Sapphire Control, Cœur de Saphir`, `Biens immobiliers personnalisables` (+103 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 394 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Index des scripts exportés` connect `Export des scripts` to `Récompenses et rendement`, `Génération de scènes (SG)`, `Simulations économiques`, `Décisions et feuille de route`, `Registre Aile Prestige`, `Accueil et vues d'ensemble`, `Données Aile Prestige`, `Portefeuille`, `CasinoConfig et zones`, `Profils joueurs`, `Monétisation et pay-to-win`?**
-  _High betweenness centrality (0.147) - this node is a cross-community bridge._
+- **Why does `Index des scripts exportés` connect `Azure Network outils de dev` to `Génération de scènes (SG)`, `Épreuve Rubis et client commun`, `Azure Network logique et partie`, `Serveur Aile Prestige et titres`, `Décisions, feuille de route, Azure Network`, `Accueil et architecture`, `Économie V2`, `Zones et accès Aile`, `Récompenses et portefeuille`, `Profils joueurs`, `Monétisation et idées`, `CasinoConfig et zones`?**
+  _High betweenness centrality (0.183) - this node is a cross-community bridge._
 - **Are the 38 inferred relationships involving `K.tween()` (e.g. with `CC:Demarrer()` and `CC:LancerTutoriel()`) actually correct?**
   _`K.tween()` has 38 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Convention de tags (projet, type, statut, zone, système)`, `État au 09/12/2026 : sauvegarde v373, rien publié`, `Client commun ClientAilePrestigeJeux` to the rest of the system?**
-  _73 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `Test d'accès Claude`, `Profil réel du propriétaire (jamais utilisé pour tester)`, `Remotes Commande, Etat, Entree` to the rest of the system?**
+  _108 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Épreuve et Ruby Pulse client` be split into smaller, more focused modules?**
-  _Cohesion score 0.053536821705426355 - nodes in this community are weakly interconnected._
-- **Why does `Modules partagés (ReplicatedStorage)` connect `Docs architecture` to `Épreuve et Ruby Pulse client`, `Configs jeux Aile Prestige`, `Ruby Prism client et Rebirth`, `Simulations économiques`, `Économie V2 et bugs`, `Registre Aile Prestige`, `Accueil et vues d'ensemble`, `Archives et registre des salons`, `CasinoConfig et zones`?**
-  _High betweenness centrality (0.137) - this node is a cross-community bridge._
+  _Cohesion score 0.0627763041556145 - nodes in this community are weakly interconnected._
+- **Why does `Modules partagés (ReplicatedStorage)` connect `Accueil et architecture` to `Épreuve et Ruby Pulse client`, `Configs jeux Aile Prestige`, `Azure Network outils de dev`, `Registre Aile Prestige`, `Ruby Prism client et Rebirth`, `Économie V2`, `CasinoConfig et zones`?**
+  _High betweenness centrality (0.072) - this node is a cross-community bridge._
+- **Are the 29 inferred relationships involving `K.son()` (e.g. with `CC:bilanManche()` and `CC:boucle()`) actually correct?**
+  _`K.son()` has 29 INFERRED edges - model-reasoned connections that need verification._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
 
 - **What is the exact relationship between `ClientSalonRubis.client.luau` and `Salon Rubis (zone)`?**
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
-- **What is the exact relationship between `D-01 Aucun pari, aucune mise, pas de pay-to-win, aucun Crédit contre Robux` and `Statut VIP payant (ZONES.vip.vipPayant)`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._

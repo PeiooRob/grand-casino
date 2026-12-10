@@ -28,7 +28,7 @@ Retour : [[Bugs - Index]].
 | K-15 | L'outil MCP `execute_luau` **remet le type de caméra** qu'il avait au début de l'appel (message « The execute_luau changed camera type… ») | Outil de test | Pour tester la caméra, déclencher la fermeture avec `task.delay` puis lire l'état dans un appel séparé. Ce n'est pas un bug du jeu |
 | ~~K-16~~ | ~~Studio signale « Assistant plugin version changed… »~~ | — | ✅ 09/12/2026 : Studio redémarré par le propriétaire. Nouvelle session MCP, aucun message depuis |
 | K-17 | Éblouissement en vue de dessus de Sapphire Tactics (B-05) | Cosmétique | **Contrôle visuel par le propriétaire** : les captures de Claude en Play n'affichent pas la 3D |
-| K-18 | Azure Network : le solveur et le générateur sont **provisoirement** dans `ServerStorage.AzureNetworkDev` | Organisation | Ils seront placés sous `AilePrestigeJeux.AzureNetwork` à l'étape 4. Les tests et campagnes y restent : à retirer avant publication |
+| K-18 | Azure Network : `Solveur`, `Generateur`, `Avaries` et `Partie` sont **provisoirement** dans `ServerStorage.AzureNetworkDev` | Organisation | Ils seront placés sous `AilePrestigeJeux.AzureNetwork` à l'étape 4. Les tests et campagnes (`TestsAzureNetwork`, `CampagneAzureNetwork`, `TestsHyper`, `CampagneHyper`) y restent : à retirer avant publication |
 | K-14 | Le minimum de 60 Crédits de la catégorie « defi » n'est pas imposé dans `JeuxDefis` (récompense proportionnelle) | Connu | Documenté dans la V2, section B |
 
 Quand un problème est résolu : déplacer l'entrée dans [[Bugs - Index]] avec la correction et le test, puis l'inscrire au [[Journal de développement]].

@@ -19,15 +19,16 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 |---|---|---|---|
 | 09/12/2026 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient` | Correctif B-11 : le HUD du casino ne clignote plus pendant Sapphire Tactics | 378 |
 | 09/12/2026 (soir) | 5 nouveaux modules d'Azure Network (n° 117 à 121) | Étapes 1 et 2 du [[Azure Network - Plan de réalisation\|plan]] : règles partagées, solveur, générateur, tests | 385 |
+| 10/12/2026 | `Solveur` et `Generateur` modifiés ; 4 nouveaux modules d'Azure Network (n° 122 à 125) | Étape 3 : mode Hyper (avaries, viabilité, partie serveur), cartes à pertes (J1-1) | 391 |
 
 ## Résumé
 
 | Élément | Valeur |
 |---|---|
-| Scripts exportés | **121** : 116 scripts actifs (24 serveur, 37 client, 55 ModuleScripts) + 5 ModuleScripts d'Azure Network en développement |
-| Lignes de code | 32 564 |
-| Taille totale | 1 586 713 octets |
-| Vérification | **121 / 121** fichiers identiques à Studio (taille en octets, nombre de lignes, empreinte FNV-1a 32 bits calculée dans Studio puis sur les fichiers) |
+| Scripts exportés | **125** : 116 scripts actifs (24 serveur, 37 client, 55 ModuleScripts) + 9 ModuleScripts d'Azure Network en développement |
+| Lignes de code | 33 512 |
+| Taille totale | 1 632 719 octets |
+| Vérification | **125 / 125** fichiers identiques à Studio (taille en octets, nombre de lignes, empreinte FNV-1a 32 bits calculée dans Studio puis sur les fichiers) |
 | Données personnelles, secrets | Aucun trouvé (voir [README](README.md#contrôle-de-confidentialité)) |
 
 
@@ -167,17 +168,21 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 115 | `ReplicatedStorage.AilePrestige.Salons.Saphir` | [ReplicatedStorage/AilePrestige/Salons/Saphir.luau](ReplicatedStorage/AilePrestige/Salons/Saphir.luau) | 31 | 1931 | `e066c73e` |
 | 116 | `ReplicatedStorage.AilePrestige.Salons.Registre` | [ReplicatedStorage/AilePrestige/Salons/Registre.luau](ReplicatedStorage/AilePrestige/Salons/Registre.luau) | 113 | 5252 | `422372b9` |
 
-## Azure Network, en développement (ajout du 09/12/2026)
+## Azure Network, en développement (ajouts du 09 et du 10/12/2026)
 
 Ces modules ne sont **chargés par aucun script du jeu** pour l'instant : `AzureNetworkLogique` est rangé à son emplacement définitif mais personne ne le `require` encore ; les modules du serveur restent dans `ServerStorage.AzureNetworkDev` (jamais exécuté) jusqu'à l'étape 4.
 
 | N° | Script (Studio) | Fichier | Lignes | Octets | FNV-1a |
 |---|---|---|---|---|---|
 | 117 | `ReplicatedStorage.AilePrestige.AzureNetworkLogique` | [ReplicatedStorage/AilePrestige/AzureNetworkLogique.luau](ReplicatedStorage/AilePrestige/AzureNetworkLogique.luau) | 375 | 15052 | `d6e842b9` |
-| 118 | `ServerStorage.AzureNetworkDev.Solveur` | [ServerStorage/AzureNetworkDev/Solveur.luau](ServerStorage/AzureNetworkDev/Solveur.luau) | 290 | 10351 | `a9ad1c81` |
-| 119 | `ServerStorage.AzureNetworkDev.Generateur` | [ServerStorage/AzureNetworkDev/Generateur.luau](ServerStorage/AzureNetworkDev/Generateur.luau) | 391 | 16984 | `ed02fb51` |
+| 118 | `ServerStorage.AzureNetworkDev.Solveur` | [ServerStorage/AzureNetworkDev/Solveur.luau](ServerStorage/AzureNetworkDev/Solveur.luau) | 342 | 12995 | `9e5da266` |
+| 119 | `ServerStorage.AzureNetworkDev.Generateur` | [ServerStorage/AzureNetworkDev/Generateur.luau](ServerStorage/AzureNetworkDev/Generateur.luau) | 434 | 19769 | `f8e43c15` |
 | 120 | `ServerStorage.AzureNetworkDev.TestsAzureNetwork` | [ServerStorage/AzureNetworkDev/TestsAzureNetwork.luau](ServerStorage/AzureNetworkDev/TestsAzureNetwork.luau) | 336 | 16327 | `138d7540` |
 | 121 | `ServerStorage.AzureNetworkDev.CampagneAzureNetwork` | [ServerStorage/AzureNetworkDev/CampagneAzureNetwork.luau](ServerStorage/AzureNetworkDev/CampagneAzureNetwork.luau) | 115 | 5134 | `e0497ac6` |
+| 122 | `ServerStorage.AzureNetworkDev.Avaries` | [ServerStorage/AzureNetworkDev/Avaries.luau](ServerStorage/AzureNetworkDev/Avaries.luau) | 322 | 14525 | `ddb5887e` |
+| 123 | `ServerStorage.AzureNetworkDev.Partie` | [ServerStorage/AzureNetworkDev/Partie.luau](ServerStorage/AzureNetworkDev/Partie.luau) | 192 | 8498 | `eb565295` |
+| 124 | `ServerStorage.AzureNetworkDev.TestsHyper` | [ServerStorage/AzureNetworkDev/TestsHyper.luau](ServerStorage/AzureNetworkDev/TestsHyper.luau) | 205 | 11571 | `79a0a335` |
+| 125 | `ServerStorage.AzureNetworkDev.CampagneHyper` | [ServerStorage/AzureNetworkDev/CampagneHyper.luau](ServerStorage/AzureNetworkDev/CampagneHyper.luau) | 134 | 5983 | `f0e77261` |
 
 ## Non exportés (inactifs) et pourquoi
 

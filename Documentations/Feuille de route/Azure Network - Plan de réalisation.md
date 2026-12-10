@@ -16,8 +16,10 @@ Retour : [[Feuille de route]] · Conception : [[Azure Network]] · Références 
 > | Étape | État |
 > |---|---|
 > | 0, 1, 2 | ✅ Terminées le 09/12/2026, version 385. Compte rendu : [[Azure Network - Jalon 1 (étapes 0 à 2)]] |
-> | ⛳ Jalon 1 | **En attente du propriétaire** (cartes, tests, performances, décisions J1-1 à J1-5) |
-> | 3 à 12 | Non commencées. L'étape 3 démarre seulement sur accord |
+> | ⛳ Jalon 1 | ✅ Décisions J1-1 à J1-4 validées le 10/12/2026 (D-47) |
+> | 3 | ✅ Terminée le 10/12/2026, version 391. Compte rendu : [[Azure Network - Jalon 1 bis (étape 3)]] |
+> | ⛳ Jalon 1 bis | **En attente du propriétaire** (décisions JH-1 à JH-6) |
+> | 4 à 12 | Non commencées. L'étape 4 démarre seulement sur accord |
 
 ## 1. Principes de réalisation
 
