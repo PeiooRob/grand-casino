@@ -34,7 +34,7 @@ Le détail et l'historique de ces règles se trouvent dans [[Règles permanentes
     - Les paramètres sont validés et restent tels qu'installés.
     - Ne pas toucher au Rebirth ni aux seuils de Prestige pour l'instant.
 11. **Ne pas commencer** Sapphire Control ni le Cœur de Saphir sans demande explicite.
-    - **Azure Network** : concept validé le 09/12/2026 (D-42, D-43). **Aucune programmation avant validation du plan de réalisation** (D-45).
+    - **Azure Network** : concept validé le 09/12/2026 (D-42, D-43), plan validé (D-46). Étapes 0 à 5 faites (D-47, D-49). Chaque étape suivante démarre **seulement sur accord** du propriétaire. Le jeu reste invisible (`STATUT = "a_programmer"`) jusqu'à l'étape 12 ; dans Studio, l'attribut de test `Workspace.AzureNetworkTest` doit être **absent** avant toute sauvegarde.
     - Pour son aspect visuel, consulter les références de `Assets/References/Azure Network/` : s'en inspirer, sans les reproduire (D-44).
 12. **Toujours répondre en français.** Les comptes rendus sont honnêtes et sobres.
 13. **GitHub :**
@@ -50,7 +50,7 @@ Le détail et l'historique de ces règles se trouvent dans [[Règles permanentes
 | 1 | [[Accueil]] | Plan de la documentation |
 | 2 | [[Décisions validées]] | Ce qui est acquis et ne doit pas être remis en cause |
 | 3 | [[Feuille de route]] et [[Tableau Kanban]] | Ce qui est en cours et la prochaine étape |
-| 4 | **[[Azure Network - Point de reprise]]** (chantier en cours), puis [[Azure Network - Plan de réalisation]], [[Azure Network - Jalon 1 (étapes 0 à 2)]] et [[Azure Network - Jalon 1 bis (étape 3)]] ; [[Sapphire Tactics - Point de reprise]] (chantier terminé) | Où reprendre, et ce qui reste à décider |
+| 4 | **[[Azure Network - Point de reprise]]** (chantier en cours), puis [[Azure Network - Plan de réalisation]], [[Azure Network - Jalon 1 (étapes 0 à 2)]], [[Azure Network - Jalon 1 bis (étape 3)]] et [[Azure Network - Étapes 4 et 5 (intégration au moteur)]] ; [[Sapphire Tactics - Point de reprise]] (chantier terminé) | Où reprendre, et ce qui reste à décider |
 | 5 | [[Problèmes connus]] | Pièges et défauts connus |
 | 6 | La note du domaine concerné (Architecture, Game Design, Économie…) | Détails techniques |
 

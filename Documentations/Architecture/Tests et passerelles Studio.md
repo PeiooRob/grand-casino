@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-09
+maj: 2026-12-10
 source: DOC_ArchitectureAilePrestige, DOC_EconomieGrandCasino_V2, NOTES_IdeesFutures, notes de travail Sapphire Tactics (01/12/2026)
 tags: [grand-casino, architecture, systeme/tests, statut/verifie]
 ---
@@ -28,7 +28,8 @@ Retour : [[Architecture - Vue d'ensemble]] · Résultats des tests : [[Registre 
 | `TestSapphireTactics` | `ServerStorage` | `scenario`, `vitesse`, `etat`, `entree`, `entreeBrute`, `jouerPourMoi`, `modifier`, `vieillirTour`, `vieillirPartie`, `sessionActive`, `dernier`. |
 | `AzureNetworkDev.TestsAzureNetwork` | `ServerStorage` (module) | Tests unitaires des règles d'Azure Network : `require(module)(L)`. Le résultat donne le nombre de tests réussis, les échecs et les mesures |
 | `AzureNetworkDev.CampagneAzureNetwork` | `ServerStorage` (module) | `ForceBrute`, `Campagne`, `Miroir`, `Rejouer(code)`. Voir [[Azure Network - Jalon 1 (étapes 0 à 2)]] |
-| `AzureNetworkDev.TestsHyper` | `ServerStorage` (module) | Tests de l'étape 3 : `require(module).Lancer(L, S, Gen, A, P)`. Il fournit aussi `Intentions(g, r0, r1)`, qui convertit un réseau cible en intentions de joueur |
+| `TestAzureNetwork` | BindableFunction dans `ServerStorage`, créée à l'exécution **dans Studio seulement**, par le module `AzureNetwork` | `etat` (réserve, statistiques, mode test), `graine(joueur, diff, graine)` (carte imposée pour la prochaine partie), `partie`, `intentionsPlan`, `intentionsPiege`, `intentionsSousOptimal`, `vieillir(joueur, s)`, `limitesVerification` (brider les contrôles pour tester le secours), `reserve`. Le jeu ne s'active que si l'attribut `Workspace.AzureNetworkTest = true` est posé **avant** Play ; **le retirer avant toute sauvegarde** |
+| `AzureNetworkDev.TestsHyper` | `ServerStorage` (module) | Tests des étapes 3 à 5 (dont 11 tests de la vérification de secours) : `require(module).Lancer(L, S, Gen, A, P)`. Il fournit aussi `Intentions(g, r0, r1)`, qui convertit un réseau cible en intentions de joueur |
 | `AzureNetworkDev.CampagneHyper` | `ServerStorage` (module) | `Lancer(L, S, Gen, A, P, T, debut, fin, etat)` : campagne Hyper (plan rejoué, pièges, viabilité comparée à un contrôle indépendant, temps). Voir [[Azure Network - Jalon 1 bis (étape 3)]] |
 | `TestArcade` | ⚠️ | Passerelle des jeux d'arcade. **Ne trouve plus de borne** depuis la V2 (voir [[Problèmes connus]]). |
 | Points de test historiques | `TestCompagnons`, `TestMur`, `TestLounge`, `TestZones`, `TestPrestige`, `TestEvenements`, `TestStatistiques`, `TestTitres` | Listés dans `NOTES_IdeesFutures`, à **retirer avant l'ouverture**. ⚠️ Leur présence actuelle n'a pas été vérifiée : ils sont absents de l'arborescence en mode Edit, donc probablement créés à l'exécution. |

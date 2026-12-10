@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: incertain
-maj: 2026-12-09
+maj: 2026-12-10
 source: Note de reprise (01/12/2026), notes de conception, list_roblox_studios (09/12/2026)
 tags: [grand-casino, historique, statut/incertain]
 ---
@@ -37,6 +37,10 @@ Retour : [[Journal de développement]].
 | **385** | 09/12/2026, soir | Azure Network, étapes 0 à 2 : archive de la configuration ; `AzureNetworkLogique` ; `ServerStorage.AzureNetworkDev` (Solveur, Generateur, TestsAzureNetwork, CampagneAzureNetwork). Aucun script existant modifié. Sans publication | Claude |
 | 386 à 390 | 09–10/12/2026 | ⚠️ Non faites par Claude : probablement des sauvegardes automatiques (contenu non consigné) | ⚠️ |
 | **391** | 10/12/2026, après-midi | Azure Network, étape 3 : `Solveur` et `Generateur` modifiés (archivés avant) ; `Avaries`, `Partie`, `TestsHyper`, `CampagneHyper` ajoutés dans `ServerStorage.AzureNetworkDev`. Aucun script du jeu en service modifié. Sans publication | Claude |
+| 392, 393 | 10/12/2026 | ⚠️ Non faites par Claude : probablement des sauvegardes automatiques de Team Create (contenu non consigné) | ⚠️ |
+| **394** | 10/12/2026, après-midi | Azure Network, étapes 4 et 5 : module `AilePrestigeJeux.AzureNetwork` ; `Solveur`, `Generateur`, `Avaries`, `Partie` déplacés sous lui ; `AzureNetworkConfig` et `TestsHyper` modifiés. Attribut de test retiré, jeu invisible vérifié en Play. Sans publication | Claude |
+| 395 | 10/12/2026 | ⚠️ Non faite par Claude : probablement une sauvegarde automatique (contenu non consigné) | ⚠️ |
+| **396** | 10/12/2026, après-midi | Ajout des archives `Solveur_AvantEtape4`, `Avaries_AvantEtape4`, `Partie_AvantEtape4`, `TestsHyper_AvantEtape4` (versions de l'étape 3, restaurées depuis l'export). Sans publication | Claude |
 | — | — | *(prochaine sauvegarde)* | — |
 
 ## Identifiants de session Studio (MCP)
@@ -47,6 +51,7 @@ Ils changent à chaque ouverture de Studio. Toujours appeler `list_roblox_studio
 |---|---|
 | 01/12/2026 | `949e86f6-9f10-469f-9982-0e9ead202489` |
 | 09/12/2026 | `556c41a7-a328-46cc-b5c2-dc571efd29ad` |
+| 10/12/2026 | `563811fc-3c95-433a-9cd1-5f4ccc9b8e1c` |
 
 ## Correspondance entre archives et étapes
 

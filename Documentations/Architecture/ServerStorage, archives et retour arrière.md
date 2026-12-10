@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-09
+maj: 2026-12-10
 source: Inventaire de ServerStorage et de AncienneVersionScripts lu dans Studio le 09/12/2026
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -81,11 +81,14 @@ Autres anciennes versions rangées à la racine de `ServerStorage` :
 | `AzureNetworkConfig_AvantAzureNetwork` | `ReplicatedStorage.AilePrestige.AzureNetworkConfig` (inchangé à ce jour) | Étape 0 du plan d'Azure Network |
 | `Solveur_AvantEtape3` | `ServerStorage.AzureNetworkDev.Solveur` (version 385) | Étape 3, 10/12/2026 |
 | `Generateur_AvantEtape3` | `ServerStorage.AzureNetworkDev.Generateur` (version 385) | Étape 3, 10/12/2026 |
+| `Solveur_AvantEtape4`, `Avaries_AvantEtape4`, `Partie_AvantEtape4`, `TestsHyper_AvantEtape4` | Versions de l'étape 3 (version 391) des modules d'Azure Network | Étape 4, 10/12/2026. ⚠️ Archivées **après** la modification : elles ont été restaurées depuis l'export de l'étape 3, avec des empreintes vérifiées identiques |
+
+La version d'avant l'étape 5 de `AzureNetworkConfig` est identique à `AzureNetworkConfig_AvantAzureNetwork` (empreinte `9ab6c7f9`).
 
 ### Dossier de développement `AzureNetworkDev` (09/12/2026)
-`ServerStorage.AzureNetworkDev` contient les modules serveur d'Azure Network **en cours de réalisation** : `Solveur`, `Generateur`, `Avaries`, `Partie` (étape 3), et les modules de test `TestsAzureNetwork`, `CampagneAzureNetwork`, `TestsHyper`, `CampagneHyper`. Il y a **110 archives** au 10/12/2026.
-- Ils ne sont jamais exécutés par le jeu.
-- Le solveur et le générateur rejoindront `AilePrestigeJeux.AzureNetwork` à l'étape 4.
+Depuis l'étape 4 (10/12/2026), `ServerStorage.AzureNetworkDev` ne contient plus que les modules de test : `TestsAzureNetwork`, `CampagneAzureNetwork`, `TestsHyper`, `CampagneHyper`. `Solveur`, `Generateur`, `Avaries` et `Partie` ont été **déplacés** sous `ServerScriptService.AilePrestigeJeux.AzureNetwork`.
+- Il y avait **110 archives** au 10/12/2026, puis **114** après l'ajout des 4 archives `*_AvantEtape4`.
+- Les modules de test ne sont jamais exécutés par le jeu. Seule la passerelle `TestAzureNetwork`, dans Studio, charge `TestsHyper` à la demande.
 - Les modules de test restent dans ServerStorage. Ils sont à retirer avant publication (K-18).
 
 ## Décors retirés (dossiers) ✅

@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: a-faire
-maj: 2026-12-09
+maj: 2026-12-10
 source: NOTES_IdeesFutures, DOC V2, note de reprise, inventaire Studio (09/12/2026)
 tags: [grand-casino, bug, statut/a-faire]
 ---
@@ -28,7 +28,8 @@ Retour : [[Bugs - Index]].
 | K-15 | L'outil MCP `execute_luau` **remet le type de caméra** qu'il avait au début de l'appel (message « The execute_luau changed camera type… ») | Outil de test | Pour tester la caméra, déclencher la fermeture avec `task.delay` puis lire l'état dans un appel séparé. Ce n'est pas un bug du jeu |
 | ~~K-16~~ | ~~Studio signale « Assistant plugin version changed… »~~ | — | ✅ 09/12/2026 : Studio redémarré par le propriétaire. Nouvelle session MCP, aucun message depuis |
 | K-17 | Éblouissement en vue de dessus de Sapphire Tactics (B-05) | Cosmétique | **Contrôle visuel par le propriétaire** : les captures de Claude en Play n'affichent pas la 3D |
-| K-18 | Azure Network : `Solveur`, `Generateur`, `Avaries` et `Partie` sont **provisoirement** dans `ServerStorage.AzureNetworkDev` | Organisation | Ils seront placés sous `AilePrestigeJeux.AzureNetwork` à l'étape 4. Les tests et campagnes (`TestsAzureNetwork`, `CampagneAzureNetwork`, `TestsHyper`, `CampagneHyper`) y restent : à retirer avant publication |
+| K-18 | Azure Network : modules de test et de campagne (`TestsAzureNetwork`, `CampagneAzureNetwork`, `TestsHyper`, `CampagneHyper`) dans `ServerStorage.AzureNetworkDev` ; passerelle `TestAzureNetwork` et attribut `AzureNetworkTest` (Studio uniquement) | Organisation | ✅ 10/12/2026 : `Solveur`, `Generateur`, `Avaries` et `Partie` sont maintenant sous `AilePrestigeJeux.AzureNetwork` (étape 4). Les modules de test restent à retirer avant publication. La passerelle n'est créée que dans Studio ; vérifier que l'attribut `AzureNetworkTest` est absent de `Workspace` avant toute sauvegarde |
+| K-19 | Panneau de progression **Rubis** (`ClientAilePrestigeJeux.majPanneaux`) : il additionne les étoiles de **tous** les jeux de l'Aile, Sapphire Tactics compris (et Azure Network plus tard), sur un total de « / 15 » | Moyenne (affichage) | Trouvé le 10/12/2026 en lisant le code (boucle `for _, p in pairs(jeux)`) ; non reproduit à l'écran. Défaut antérieur à Azure Network. **Non corrigé** : le client commun touche le Rubis, qui est protégé. Proposition J2-1 dans [[Azure Network - Étapes 4 et 5 (intégration au moteur)]] |
 | K-14 | Le minimum de 60 Crédits de la catégorie « defi » n'est pas imposé dans `JeuxDefis` (récompense proportionnelle) | Connu | Documenté dans la V2, section B |
 
 Quand un problème est résolu : déplacer l'entrée dans [[Bugs - Index]] avec la correction et le test, puis l'inscrire au [[Journal de développement]].

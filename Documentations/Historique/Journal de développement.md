@@ -21,6 +21,34 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 10/12/2026 (après-midi) — Azure Network : étapes 4 et 5 (intégration au moteur)
+- **D-49 :**
+  - JH-1, JH-2, JH-4 et JH-5 validées ;
+  - JH-3 avec une **vérification de secours** : jamais de validation automatique sans faisabilité confirmée, et aucune pénalité injuste ;
+  - étapes 4 et 5 autorisées.
+- **Module de jeu `AilePrestigeJeux.AzureNetwork`** pour le moteur commun.
+  - `Solveur`, `Generateur`, `Avaries` et `Partie` y sont **déplacés**.
+  - Réserve de cartes en tâche de fond, avec anti-répétition.
+  - Intentions filtrées ; intervalle minimal ; détection des réussites trop rapides et des anomalies.
+  - Solution envoyée seulement après la clôture.
+  - **Jeu invisible** tant que `STATUT ~= "actif"`. Seule exception : l'attribut de test `AzureNetworkTest`, dans Studio.
+- **Vérification de secours (JH-3) :**
+  - d'abord par le plan, puis par un contrôle élargi ;
+  - sinon refus `non_confirme`, sans pénalité ;
+  - le chrono est rendu.
+- **`AzureNetworkConfig` (étape 5) :** textes des difficultés et des étoiles 4 et 5, réglages, barème, records secondaires, limites des vérifications. **Montants inchangés.**
+- **Tests :**
+  - 76 sur 76 et 65 sur 65 en mode édition ;
+  - en Play, avec un profil de test et l'économie en registre : Normal, Expert, Hyper en 3 phases, piège, quota, chrono dépassé, triche, abandon, mort, déconnexion ;
+  - **5 versements pour 5 étoiles** ; aucune double récompense ;
+  - les 5 autres jeux de l'Aile fonctionnent.
+- **Défaut existant trouvé, non corrigé :** K-19, le panneau Rubis compte les étoiles de toute l'Aile. Le Rubis est protégé : la correction attend l'accord du propriétaire.
+- **Écart de méthode, corrigé :** les versions de l'étape 3 de `Solveur`, `Avaries`, `Partie` et `TestsHyper` n'avaient pas été archivées avant leur modification. Elles ont été restaurées depuis l'export de l'étape 3 et archivées (`*_AvantEtape4`, empreintes vérifiées).
+- **Sauvegardes :** versions 394 et 396, sans publication. Le drapeau de test est retiré.
+- **Export :** 130 fichiers ; 126 présents dans Studio, vérifiés à 126 sur 126.
+- Graphify **non mis à jour** (D-48).
+- Compte rendu : [[Azure Network - Étapes 4 et 5 (intégration au moteur)]].
+
 ### 10/12/2026 — Graphify : mise à jour incrémentale et règles d'économie (D-48)
 - **Mise à jour incrémentale validée par le propriétaire.** Seuls les 40 fichiers modifiés ont été retraités : 13 scripts par l'analyse structurelle sans modèle de langage, 27 notes par 3 agents. Résultat : 1 810 nœuds, 4 192 liens, 104 communautés, 0 lien cassé (contre 155 le 09/12). ✅
 - **Incident maîtrisé :** le garde-fou de graphify a refusé d'écrire `graph.json`, et un nettoyage trop précoce a laissé le rapport en avance sur le graphe. Tout a été reconstruit depuis le cache, sans nouvelle analyse. Vérification faite : les 105 nœuds retirés venaient uniquement des notes réanalysées. ✅

@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-09
+maj: 2026-12-10
 source: Export en lecture seule depuis Roblox Studio (place « Casino royal », 136175970921620), 09/12/2026
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -20,15 +20,16 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 09/12/2026 | `ReplicatedStorage.AilePrestige.SapphireTacticsClient` | Correctif B-11 : le HUD du casino ne clignote plus pendant Sapphire Tactics | 378 |
 | 09/12/2026 (soir) | 5 nouveaux modules d'Azure Network (n° 117 à 121) | Étapes 1 et 2 du [[Azure Network - Plan de réalisation\|plan]] : règles partagées, solveur, générateur, tests | 385 |
 | 10/12/2026 | `Solveur` et `Generateur` modifiés ; 4 nouveaux modules d'Azure Network (n° 122 à 125) | Étape 3 : mode Hyper (avaries, viabilité, partie serveur), cartes à pertes (J1-1) | 391 |
+| 10/12/2026 (après-midi) | Nouveau module `AilePrestigeJeux.AzureNetwork` (n° 126) ; `Solveur`, `Generateur`, `Avaries`, `Partie` **déplacés** sous lui (n° 127 à 130) ; `AzureNetworkConfig` (n° 105), `TestsHyper` (n° 124) modifiés | Étapes 4 et 5 : intégration au moteur commun de l'Aile, réserve de cartes, étoiles, records, sécurité, vérification de secours (JH-3). Les fichiers n° 118, 119, 122, 123 restent dans le dépôt comme **historique** de l'étape 3 (aucune suppression) | 394 (396 après archivage) |
 
 ## Résumé
 
 | Élément | Valeur |
 |---|---|
-| Scripts exportés | **125** : 116 scripts actifs (24 serveur, 37 client, 55 ModuleScripts) + 9 ModuleScripts d'Azure Network en développement |
-| Lignes de code | 33 512 |
-| Taille totale | 1 632 719 octets |
-| Vérification | **125 / 125** fichiers identiques à Studio (taille en octets, nombre de lignes, empreinte FNV-1a 32 bits calculée dans Studio puis sur les fichiers) |
+| Scripts exportés | **130** fichiers : **126** présents dans Studio (116 scripts actifs d'origine + `AzureNetworkLogique` + 5 modules serveur d'Azure Network, chargés mais **jeu invisible** tant que `STATUT ~= "actif"`, + 4 modules de test dans `ServerStorage.AzureNetworkDev`) et **4** fichiers historiques (n° 118, 119, 122, 123) |
+| Lignes de code | 35 250 (dont 33 960 pour les 126 scripts présents dans Studio) |
+| Taille totale | 1 710 293 octets (dont 1 654 506 pour les 126 scripts présents dans Studio) |
+| Vérification | **126 / 126** scripts présents dans Studio identiques (10/12/2026, version 396), aucun script actif non exporté ; les 4 fichiers historiques sont identiques à leurs archives `*_AvantEtape4` (taille en octets, nombre de lignes, empreinte FNV-1a 32 bits calculée dans Studio puis sur les fichiers) |
 | Données personnelles, secrets | Aucun trouvé (voir [README](README.md#contrôle-de-confidentialité)) |
 
 
@@ -155,7 +156,7 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 102 | `ReplicatedStorage.AilePrestige.EpreuveRubisConfig` | [ReplicatedStorage/AilePrestige/EpreuveRubisConfig.luau](ReplicatedStorage/AilePrestige/EpreuveRubisConfig.luau) | 111 | 5363 | `c411f022` |
 | 103 | `ReplicatedStorage.AilePrestige.EpreuveRubisClient` | [ReplicatedStorage/AilePrestige/EpreuveRubisClient.luau](ReplicatedStorage/AilePrestige/EpreuveRubisClient.luau) | 607 | 31466 | `14e39ffd` |
 | 104 | `ReplicatedStorage.AilePrestige.SapphireTacticsConfig` | [ReplicatedStorage/AilePrestige/SapphireTacticsConfig.luau](ReplicatedStorage/AilePrestige/SapphireTacticsConfig.luau) | 184 | 13758 | `9216e983` |
-| 105 | `ReplicatedStorage.AilePrestige.AzureNetworkConfig` | [ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau](ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau) | 31 | 1658 | `9ab6c7f9` |
+| 105 | `ReplicatedStorage.AilePrestige.AzureNetworkConfig` | [ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau](ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau) | 59 | 3543 | `adc3408e` |
 | 106 | `ReplicatedStorage.AilePrestige.SapphireControlConfig` | [ReplicatedStorage/AilePrestige/SapphireControlConfig.luau](ReplicatedStorage/AilePrestige/SapphireControlConfig.luau) | 31 | 1650 | `cc6cc5ff` |
 | 107 | `ReplicatedStorage.AilePrestige.EpreuveSaphirConfig` | [ReplicatedStorage/AilePrestige/EpreuveSaphirConfig.luau](ReplicatedStorage/AilePrestige/EpreuveSaphirConfig.luau) | 33 | 1577 | `d00692c0` |
 | 108 | `ReplicatedStorage.AilePrestige.SapphireTacticsRegles` | [ReplicatedStorage/AilePrestige/SapphireTacticsRegles.luau](ReplicatedStorage/AilePrestige/SapphireTacticsRegles.luau) | 525 | 21453 | `c78d00fa` |
@@ -170,25 +171,32 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 
 ## Azure Network, en développement (ajouts du 09 et du 10/12/2026)
 
-Ces modules ne sont **chargés par aucun script du jeu** pour l'instant : `AzureNetworkLogique` est rangé à son emplacement définitif mais personne ne le `require` encore ; les modules du serveur restent dans `ServerStorage.AzureNetworkDev` (jamais exécuté) jusqu'à l'étape 4.
+Depuis l'étape 4 (10/12/2026), le module serveur `AilePrestigeJeux.AzureNetwork` et ses 4 enfants sont **chargés** par le moteur de l'Aile, avec `AzureNetworkLogique`. Le jeu reste **invisible** : tant que `AzureNetworkConfig.STATUT ~= "actif"`, il ne se branche à aucune borne et ne génère aucune carte (seule exception : Studio, avec l'attribut `AzureNetworkTest = true` sur `Workspace`). Les modules de test restent dans `ServerStorage.AzureNetworkDev` (jamais exécuté).
+
+Les fichiers n° 118, 119, 122 et 123 sont **historiques** : versions de l'étape 3, conservées à leur ancien emplacement après le déplacement des modules. Les versions en service sont les n° 127 à 130.
 
 | N° | Script (Studio) | Fichier | Lignes | Octets | FNV-1a |
 |---|---|---|---|---|---|
 | 117 | `ReplicatedStorage.AilePrestige.AzureNetworkLogique` | [ReplicatedStorage/AilePrestige/AzureNetworkLogique.luau](ReplicatedStorage/AilePrestige/AzureNetworkLogique.luau) | 375 | 15052 | `d6e842b9` |
-| 118 | `ServerStorage.AzureNetworkDev.Solveur` | [ServerStorage/AzureNetworkDev/Solveur.luau](ServerStorage/AzureNetworkDev/Solveur.luau) | 342 | 12995 | `9e5da266` |
-| 119 | `ServerStorage.AzureNetworkDev.Generateur` | [ServerStorage/AzureNetworkDev/Generateur.luau](ServerStorage/AzureNetworkDev/Generateur.luau) | 434 | 19769 | `f8e43c15` |
+| 118 | *(historique)* `ServerStorage.AzureNetworkDev.Solveur` | [ServerStorage/AzureNetworkDev/Solveur.luau](ServerStorage/AzureNetworkDev/Solveur.luau) | 342 | 12995 | `9e5da266` |
+| 119 | *(historique)* `ServerStorage.AzureNetworkDev.Generateur` | [ServerStorage/AzureNetworkDev/Generateur.luau](ServerStorage/AzureNetworkDev/Generateur.luau) | 434 | 19769 | `f8e43c15` |
 | 120 | `ServerStorage.AzureNetworkDev.TestsAzureNetwork` | [ServerStorage/AzureNetworkDev/TestsAzureNetwork.luau](ServerStorage/AzureNetworkDev/TestsAzureNetwork.luau) | 336 | 16327 | `138d7540` |
 | 121 | `ServerStorage.AzureNetworkDev.CampagneAzureNetwork` | [ServerStorage/AzureNetworkDev/CampagneAzureNetwork.luau](ServerStorage/AzureNetworkDev/CampagneAzureNetwork.luau) | 115 | 5134 | `e0497ac6` |
-| 122 | `ServerStorage.AzureNetworkDev.Avaries` | [ServerStorage/AzureNetworkDev/Avaries.luau](ServerStorage/AzureNetworkDev/Avaries.luau) | 322 | 14525 | `ddb5887e` |
-| 123 | `ServerStorage.AzureNetworkDev.Partie` | [ServerStorage/AzureNetworkDev/Partie.luau](ServerStorage/AzureNetworkDev/Partie.luau) | 192 | 8498 | `eb565295` |
-| 124 | `ServerStorage.AzureNetworkDev.TestsHyper` | [ServerStorage/AzureNetworkDev/TestsHyper.luau](ServerStorage/AzureNetworkDev/TestsHyper.luau) | 205 | 11571 | `79a0a335` |
+| 122 | *(historique)* `ServerStorage.AzureNetworkDev.Avaries` | [ServerStorage/AzureNetworkDev/Avaries.luau](ServerStorage/AzureNetworkDev/Avaries.luau) | 322 | 14525 | `ddb5887e` |
+| 123 | *(historique)* `ServerStorage.AzureNetworkDev.Partie` | [ServerStorage/AzureNetworkDev/Partie.luau](ServerStorage/AzureNetworkDev/Partie.luau) | 192 | 8498 | `eb565295` |
+| 124 | `ServerStorage.AzureNetworkDev.TestsHyper` | [ServerStorage/AzureNetworkDev/TestsHyper.luau](ServerStorage/AzureNetworkDev/TestsHyper.luau) | 259 | 14629 | `d4aafdc8` |
 | 125 | `ServerStorage.AzureNetworkDev.CampagneHyper` | [ServerStorage/AzureNetworkDev/CampagneHyper.luau](ServerStorage/AzureNetworkDev/CampagneHyper.luau) | 134 | 5983 | `f0e77261` |
+| 126 | `ServerScriptService.AilePrestigeJeux.AzureNetwork` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/init.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/init.luau) | 319 | 13913 | `f1d45abd` |
+| 127 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Solveur` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Solveur.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Solveur.luau) | 347 | 13401 | `3f080c9d` |
+| 128 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Generateur` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Generateur.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Generateur.luau) | 434 | 19769 | `f8e43c15` |
+| 129 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Avaries` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Avaries.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Avaries.luau) | 337 | 15632 | `f2b71a59` |
+| 130 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Partie` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Partie.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Partie.luau) | 219 | 9916 | `62b034d9` |
 
 ## Non exportés (inactifs) et pourquoi
 
 | Emplacement | Nombre | Raison |
 |---|---|---|
-| `ServerStorage` (tout le service) | 143 | Roblox n'exécute **jamais** un script placé dans ServerStorage. Il contient 105 archives (`AncienneVersionScripts`), les documents `DOC_` et `NOTES_`, les bibliothèques de construction, les anciennes versions et les scripts de décors rangés. Aucun script actif ne charge (`require`) un module de ServerStorage : ils y créent seulement des passerelles de test. |
+| `ServerStorage` (tout le service) | 160 (au 10/12/2026) | Roblox n'exécute **jamais** un script placé dans ServerStorage. Il contient les archives (`AncienneVersionScripts`, dont 4 nouvelles `*_AvantEtape4` le 10/12/2026), les documents `DOC_` et `NOTES_`, les bibliothèques de construction, les anciennes versions et les scripts de décors rangés. Aucun script actif ne charge (`require`) un module de ServerStorage en jeu publié. Seule exception, **dans Studio uniquement** (`RunService:IsStudio()`) : la passerelle de test `TestAzureNetwork` du module `AzureNetwork` charge `AzureNetworkDev.TestsHyper` à la demande. |
 | `Workspace.GeneratedLayout` | 50 | Scripts **désactivés** (`Enabled = false`), générés par un outil de génération de scène. |
 | `Workspace.GrandCasino.RezDeChausseeNeon.Boutique` (Vincent et 2 mannequins), `Animate` | 3 | Scripts d'animation standard de Roblox fournis avec les personnages. Un LocalScript ne s'exécute pas dans le Workspace hors du personnage d'un joueur. |
 | `StarterGui`, `ReplicatedFirst`, `StarterCharacterScripts`, autres services | 0 | Aucun script. |

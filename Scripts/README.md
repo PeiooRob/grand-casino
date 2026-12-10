@@ -51,7 +51,7 @@ Scripts/
 | Scripts client (`LocalScript`) | 37 |
 | ModuleScripts serveur (ServerScriptService) | 28 |
 | ModuleScripts partagés (ReplicatedStorage) | 27 |
-| **Total** | **125** fichiers, 33 512 lignes, 1 632 719 octets (dont 9 modules d'Azure Network en développement ; mise à jour du 10/12/2026 : voir INDEX) |
+| **Total** | **130** fichiers, 35 250 lignes, 1 710 293 octets : **126** scripts présents dans Studio (33 960 lignes, 1 654 506 octets) + **4** fichiers historiques d'Azure Network (versions de l'étape 3 de `Solveur`, `Generateur`, `Avaries`, `Partie`, conservés à leur ancien emplacement `ServerStorage/AzureNetworkDev/` après leur déplacement de l'étape 4). Mise à jour du 10/12/2026 : voir INDEX |
 
 Le détail, avec l'emplacement d'origine de chaque script, est dans [INDEX](INDEX.md). Le fichier `export-manifest.json` donne les mêmes informations dans un format lisible par un programme.
 

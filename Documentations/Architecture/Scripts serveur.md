@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-09
+maj: 2026-12-10
 source: Inventaire de ServerScriptService lu dans Studio le 09/12/2026 (noms, nombre de lignes, en-têtes)
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -81,6 +81,7 @@ Retour : [[Architecture - Vue d'ensemble]].
 | `.CrimsonCode` | Module | 242 | Règles de Crimson Code. |
 | `.EpreuveRubis` | Module | 276 | Épreuve finale du Cœur de Rubis. |
 | `.SapphireTactics` (+ `.SapphireTacticsIA` 271) | Module | 356 | Règles serveur de Sapphire Tactics et IA. |
+| `.AzureNetwork` (+ `.Solveur` 347, `.Generateur` 434, `.Avaries` 337, `.Partie` 219) | Module | 319 | Azure Network (10/12/2026) : réserve de cartes, jugement des intentions, étoiles, records. **Invisible** tant que `STATUT ~= "actif"`. Voir [[Azure Network - Étapes 4 et 5 (intégration au moteur)]]. |
 
 > [!note] Règle d'organisation
 > Le moteur charge **tous** les `ModuleScript` enfants directs de `AilePrestigeJeux` comme des jeux. Un module d'aide (IA, générateur) doit donc être placé **sous** le module du jeu, pas à côté.

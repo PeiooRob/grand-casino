@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-09
+maj: 2026-12-10
 source: ServerStorage.DOC_ArchitectureAilePrestige (01/12/2026), en-têtes des scripts, configs des salons (lus le 09/12/2026)
 tags: [grand-casino, architecture, zone/aile-prestige, statut/verifie]
 ---
@@ -104,8 +104,13 @@ Script `ClientAilePrestigeJeux`.
 
 ## Ajouter un mini-jeu
 
-> [!note] Azure Network (09/12/2026)
-> Les règles partagées `AzureNetworkLogique` sont en place. Le solveur et le générateur sont provisoirement dans `ServerStorage.AzureNetworkDev`. Ce n'est pas encore un module de jeu : le moteur ne le charge pas. Voir [[Azure Network - Plan de réalisation]].
+> [!note] Azure Network (10/12/2026, étapes 4 et 5)
+> `AilePrestigeJeux.AzureNetwork` est un module de jeu chargé par le moteur, avec ses enfants `Solveur`, `Generateur`, `Avaries` et `Partie`.
+> - Tant que `AzureNetworkConfig.STATUT ~= "actif"`, son `ATTRIBUT` vaut `AZURE_NETWORK_EN_PREPARATION` : aucune borne n'est branchée et aucune carte n'est générée.
+> - Dans Studio seulement, l'attribut `Workspace.AzureNetworkTest = true` (posé avant Play) l'active pour les tests.
+> - Le moteur commun n'a pas été modifié. Le client commun ne transmet pas encore les messages `azure` (étape 7, J2-2).
+>
+> Voir [[Azure Network - Étapes 4 et 5 (intégration au moteur)]].
 
 1. Créer `<Jeu>Config` et `<Jeu>Client` dans `ReplicatedStorage.AilePrestige`.
 2. Créer le module de règles `ServerScriptService.AilePrestigeJeux.<Jeu>`.

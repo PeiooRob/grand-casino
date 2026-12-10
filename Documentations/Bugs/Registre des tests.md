@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-09
+maj: 2026-12-10
 source: DOC V2 sections E et F, NOTES_IdeesFutures (audit Rubis), référence de test du 01/12/2026, note de reprise Sapphire Tactics
 tags: [grand-casino, bug, systeme/tests]
 ---
@@ -73,6 +73,47 @@ Retour : [[Bugs - Index]] · Outils : [[Tests et passerelles Studio]].
 - Deux joueurs simultanés.
 - Vrai Rebirth (effets simulés sur une copie).
 - Écriture du classement mondial réel.
+
+## Azure Network, étapes 4 et 5 : intégration au moteur (10/12/2026)
+
+Tests faits dans **Roblox Studio**, en mode édition puis en mode Play. Conditions :
+- **profil de test isolé** ;
+- économie simulée en **registre** : aucun Credit réel versé ;
+- intentions envoyées par le vrai `RemoteEvent` du client.
+
+Le détail est dans [[Azure Network - Étapes 4 et 5 (intégration au moteur)]].
+
+### Réalisés ✅
+- **Mode édition :**
+  - 76 tests sur 76 pour les règles ;
+  - 65 tests sur 65 pour `TestsHyper`, dont 11 tests de la **vérification de secours** (JH-3) : secours par le plan, secours élargi, `non_confirme` sans pénalité, chrono rendu, actions bloquées pendant la vérification.
+- **Jeu invisible**, vérifié en Play avant et après les tests : 9 bornes, Azure non branché, aucune génération, console propre.
+- **Avec le drapeau de test :**
+  - 11 bornes ; réserve de 3 cartes par difficulté en environ 14 s ;
+  - partie tirée de la réserve par le vrai `RemoteFunction` ; anti-répétition vérifié.
+- **Parties :**
+  - Normal réussie, puis **seconde** Normal réussie : aucune double récompense ;
+  - Expert réussie : étoiles 2 à 4 ;
+  - Hyper en 3 phases : seule l'étoile 5 est nouvelle ;
+  - bilan : **5 versements pour 5 étoiles**.
+- **Hyper :**
+  - piège refusé `non_viable`, avec la phase annoncée ;
+  - 4e modification refusée `quota` ;
+  - chrono dépassé : aucune étoile.
+- **Triche :**
+  - 16 envois piégés et une rafale de 150 envois : champs étrangers ignorés, 93 anomalies comptées ;
+  - réussite d'un robot en 0,79 s : **non validée** (aucune étoile, aucun versement, aucun record, aucune solution).
+- **Fins de partie :** abandon (bouton), mort du personnage et déconnexion : aucun versement, aucune solution, session supprimée.
+- **Solution :** jamais dans l'état public ; envoyée seulement après la clôture.
+- **Autres jeux de l'Aile :**
+  - Ruby Pulse, Ruby Prism, Crimson Code, Sapphire Tactics : démarrage et abandon sans versement ;
+  - Épreuve du Cœur de Rubis : refusée sans étoiles ; démarrage avec un profil de test à 15 étoiles.
+
+### Non testés ⏳
+- **Écriture du classement mondial :** interdite dans Studio et pour les profils de test, afin de protéger les vraies données.
+- **Plusieurs joueurs simultanés :** un seul joueur est possible dans Studio.
+- **Interface du joueur** (étape 7) et **parties humaines** (étape 10).
+- **Vrai serveur Roblox.**
 
 ## Azure Network, étape 3 : mode Hyper (10/12/2026)
 

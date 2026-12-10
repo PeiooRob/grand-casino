@@ -199,6 +199,60 @@ function Tests.Lancer(L, S, Gen, A, P)
 				"Expert non optimal (ecart " .. ec .. ") : etoiles 1 a 3, materiel " .. tostring(R2.detail and R2.detail.materiel))
 		end
 	end
+
+	-- ===== 6. Verification de secours (JH-3) : jamais de validation sans confirmation, jamais de penalite =====
+	groupe = "secours"
+	do
+		local sauve = { A.PARAMS.limiteNoeuds, A.PARAMS.capViable, A.PARAMS.secours }
+		local def, proche, loin, condamne
+		for graine = 1, 30 do
+			def = A.Generer(graine)
+			if def then
+				proche, loin, condamne = nil, nil, nil
+				local ph = def.phases[1]
+				local E = S.Enumerer(ph.g, { plafond = ph.budget, capEnum = 500, collecter = 80 })
+				for _, s in ipairs(E.solutions) do
+					local ok = A.Viable(def, 1, s.r)
+					if ok and A.VersPlan(def, 1, s.r) then proche = proche or s.r
+					elseif ok then loin = loin or s.r
+					else condamne = condamne or s.r end
+				end
+				if proche and loin and condamne then break end
+			end
+		end
+		verif(proche and loin and condamne, "carte de test trouvee (reseau proche du plan, viable eloigne, condamne)")
+		if proche and loin and condamne then
+			local g1 = def.phases[1].g
+			local function essai(r, horloge)
+				local p = P.Nouvelle(def, 0, horloge)
+				for _, it in ipairs(intentions(g1, {}, r)) do P.Action(p, it, 1) end
+				local ok, code, info = P.Action(p, { action = "activer" }, 2)
+				return p, ok, code, info
+			end
+			A.PARAMS.limiteNoeuds = 1 -- le controle principal ne peut plus conclure
+			local p1, o1, c1 = essai(proche)
+			verif(o1 and c1 == "phase" and string.find(p1.journal[1] or "", "secours_plan"), "principal sans conclusion -> secours par le plan : accepte")
+			local p2, o2, c2 = essai(loin)
+			verif(o2 and c2 == "phase" and string.find(p2.journal[1] or "", "secours_elargi"), "principal sans conclusion -> secours elargi : viable, accepte")
+			local p3, o3, c3, i3 = essai(condamne)
+			verif(not o3 and c3 == "non_viable" and type(i3) == "number" and p3.refus == 1, "secours elargi : non viable confirme, refuse")
+			A.PARAMS.secours = { limiteNoeuds = 1, capViable = 1 } -- le secours elargi ne peut plus conclure non plus
+			local fauxTemps = 100
+			local p4, o4, c4 = essai(loin, function() fauxTemps += 7; return fauxTemps end)
+			verif(not o4 and c4 == "non_confirme" and p4.phase == 1, "faisabilite non confirmee : JAMAIS validee automatiquement")
+			verif(p4.refus == 0 and p4.nonConfirmes == 1, "non confirme : aucun refus compte, aucune penalite")
+			verif(p4.t0 == 7 and not p4.verification, "duree de la verification non decomptee du chrono (+7 s rendues)")
+			verif(P.Action(p4, { action = "recommencer" }, 3), "le joueur peut continuer a jouer apres un non_confirme")
+			local p5, o5, c5 = essai(proche)
+			verif(o5 and c5 == "phase", "meme sans aucune limite utile, le reseau proche du plan reste confirme")
+			local pv = P.Nouvelle(def, 0)
+			pv.verification = true
+			local ov, cv = P.Action(pv, { action = "poser", id = 1 }, 1)
+			verif(not ov and cv == "verification_en_cours", "pendant une verification : actions mises en attente")
+			verif(P.Maj(pv, 99999) == nil, "pendant une verification : le chrono ne fait pas perdre")
+		end
+		A.PARAMS.limiteNoeuds, A.PARAMS.capViable, A.PARAMS.secours = sauve[1], sauve[2], sauve[3]
+	end
 	return res
 end
 

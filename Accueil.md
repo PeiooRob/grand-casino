@@ -1,6 +1,6 @@
 ---
 type: accueil
-maj: 2026-12-09
+maj: 2026-12-10
 tags: [grand-casino, accueil]
 ---
 
@@ -12,7 +12,7 @@ Les règles de travail se trouvent dans [[CLAUDE]].
 
 > [!info] État au 09/12/2026
 > - Dernière sauvegarde de la place : **version 391**, le 10/12/2026. Rien n’est publié.
-> - Chantier en cours : **Azure Network**. Les étapes 0 à 3 sont faites. **Reprise :** décisions JH-1 à JH-6, puis l'étape 4. Voir [[Azure Network - Point de reprise]] et [[Azure Network - Jalon 1 bis (étape 3)]].
+> - Chantier en cours : **Azure Network**. Les étapes 0 à 5 sont faites : le jeu est branché sur le moteur de l'Aile, mais reste invisible. **Reprise :** décisions J2-1 à J2-5, puis l'étape 6. Voir [[Azure Network - Point de reprise]] et [[Azure Network - Étapes 4 et 5 (intégration au moteur)]].
 > - Chantier précédent : **Sapphire Tactics**, finitions faites le 09/12/2026. Voir [[Sapphire Tactics - Point de reprise]].
 > - Économie V2 installée et validée le 01/12/2026.
 
@@ -26,7 +26,7 @@ Les règles de travail se trouvent dans [[CLAUDE]].
 - [[Aile Prestige - Architecture technique]] : moteur commun, registre des salons, sauvegarde, accès.
 - [[Données des joueurs]] : profil, DataStore, champs connus.
 - [[Tests et passerelles Studio]]
-- **Code source :** [Index des scripts exportés](Scripts/INDEX.md). Copie en lecture seule des 116 scripts actifs, faite le 09/12/2026.
+- **Code source :** [Index des scripts exportés](Scripts/INDEX.md). Copie en lecture seule des scripts de Studio (126 au 10/12/2026, dont Azure Network), faite le 09/12/2026 et tenue à jour.
 - **Cartographie Graphify :**
   - [rapport](graphify-out/GRAPH_REPORT.md) ;
   - `graphify-out/graph.html`, la vue interactive, à ouvrir dans un navigateur.

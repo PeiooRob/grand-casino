@@ -1,7 +1,7 @@
 ---
 type: feuille-de-route
 statut: valide
-maj: 2026-12-09
+maj: 2026-12-10
 source: proposition de Claude du 09/12/2026, fondée sur [[Azure Network]], les scripts exportés (version 378) et l'architecture de Ruby Prism et de Sapphire Tactics
 tags: [grand-casino, feuille-de-route, zone/salon-saphir, azure-network, statut/valide]
 ---
@@ -18,8 +18,9 @@ Retour : [[Feuille de route]] · Conception : [[Azure Network]] · Références 
 > | 0, 1, 2 | ✅ Terminées le 09/12/2026, version 385. Compte rendu : [[Azure Network - Jalon 1 (étapes 0 à 2)]] |
 > | ⛳ Jalon 1 | ✅ Décisions J1-1 à J1-4 validées le 10/12/2026 (D-47) |
 > | 3 | ✅ Terminée le 10/12/2026, version 391. Compte rendu : [[Azure Network - Jalon 1 bis (étape 3)]] |
-> | ⛳ Jalon 1 bis | **En attente du propriétaire** (décisions JH-1 à JH-6) |
-> | 4 à 12 | Non commencées. L'étape 4 démarre seulement sur accord |
+> | ⛳ Jalon 1 bis | ✅ JH-1, JH-2, JH-4 et JH-5 validées ; JH-3 avec une vérification de secours (D-49, 10/12/2026) |
+> | 4, 5 | ✅ Terminées le 10/12/2026, versions 394 et 396. Compte rendu : [[Azure Network - Étapes 4 et 5 (intégration au moteur)]] (décisions J2-1 à J2-5 **en attente**) |
+> | 6 à 12 | Non commencées. L'étape 6 démarre seulement sur accord |
 
 ## 1. Principes de réalisation
 

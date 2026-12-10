@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: valide
-maj: 2026-12-09
+maj: 2026-12-10
 source: décisions D-42 à D-47 du propriétaire (09/12/2026, 17 h 56) ; concept validé [[Azure Network - Concept (proposition)]] ; règles détaillées rédigées par Claude le 09/12/2026 (points marqués « à valider » dans le plan)
 tags: [grand-casino, game-design, zone/salon-saphir, zone/aile-prestige, azure-network, statut/valide]
 ---
@@ -13,7 +13,7 @@ Retour : [[Salon Saphir]] · Plan : [[Azure Network - Plan de réalisation]] · 
 > [!success] Statut
 > - **Concept validé** le 09/12/2026 : décisions AN-1 à AN-10 selon les recommandations, et précisions du propriétaire (D-42, D-43).
 > - **AN-11** (défi quotidien) : prévu **plus tard**, hors première version.
-> - **Programmation en cours,** selon le [[Azure Network - Plan de réalisation|plan de réalisation]]. Étapes 0 à 3 faites ; dernier compte rendu : [[Azure Network - Jalon 1 bis (étape 3)]]. Le jeu n'est pas encore jouable : ses bornes sont toujours au statut `a_programmer`.
+> - **Programmation en cours,** selon le [[Azure Network - Plan de réalisation|plan de réalisation]]. Étapes 0 à 5 faites ; dernier compte rendu : [[Azure Network - Étapes 4 et 5 (intégration au moteur)]]. Le jeu est branché sur le moteur commun mais **pas encore jouable** : sans interface (étape 7) et invisible tant que le statut reste `a_programmer`.
 > - **Plan de réalisation et décisions PR-1 à PR-10 validés** le 09/12/2026 à 18 h 11, avec 7 précisions du propriétaire (D-46).
 > - **Étapes 0, 1 et 2 réalisées** le 09/12/2026 : voir [[Azure Network - Jalon 1 (étapes 0 à 2)]].
 
@@ -217,14 +217,20 @@ Les valeurs marquées ≈ sont des points de départ. Elles seront réglées pen
 - **Pour que l'anticipation compte**, la génération exige au moins un piège : un réseau de phase 1 **valide mais condamné**, ou **optimal mais sans suite optimale**. Ce piège guette le joueur qui ne lit pas le bulletin.
 
 ### 8.5 Réalisation (étape 3, 10/12/2026)
-Modules `Avaries` et `Partie`, dans `ServerStorage.AzureNetworkDev` jusqu'à l'étape 4. Détails et mesures : [[Azure Network - Jalon 1 bis (étape 3)]].
+Modules `Avaries` et `Partie`, sous `ServerScriptService.AilePrestigeJeux.AzureNetwork` depuis l'étape 4. Détails et mesures : [[Azure Network - Jalon 1 bis (étape 3)]].
 - **Transposition :** à chaque avarie, un conduit est gardé (même jauge, même sens) si le lien entre les mêmes extrémités existe encore ; sinon, il est coupé **sans coût**.
 - **Avaries choisies pour compter :** la faille et le nouveau phare visent les cases traversées par les réseaux optimaux ; le générateur affaibli vise un générateur réellement utilisé.
   - Chaque avarie doit rendre invalide **tout** réseau optimal de la phase précédente.
   - Sur les plans générés, chaque transition demande de 1 à 3 modifications.
-- **Budget par phase :** minimum de la phase + 15 % (au moins +1), annoncé dans le bulletin. À valider (JH-1).
+- **Budget par phase :** minimum de la phase + 15 % (au moins +1), annoncé dans le bulletin. Validé (JH-1, D-49).
 - **Contrôle de viabilité :** recherche exacte « à distance limitée » (3 modifications) avec le même décompte que `Difference`. Il prend 2,7 ms au pire.
-  - Un résultat « incertain » (limite de calcul atteinte) n'a jamais été observé. S'il arrivait, l'activation serait acceptée et consignée (JH-3).
+  - Un résultat « incertain » (limite de calcul atteinte) n'a jamais été observé.
+- **Vérification de secours (JH-3, D-49, réalisée à l'étape 4) :** si le contrôle principal ne conclut pas :
+  1. on vérifie si le réseau est à au plus 3 modifications du **plan** de la phase suivante (réponse sûre quand c'est « oui ») ;
+  2. sinon, on refait le contrôle avec des limites 10 fois plus grandes ;
+  3. si rien ne conclut, l'activation est **refusée** (`non_confirme`), sans refus compté ni pénalité. Le joueur continue.
+
+  Le chrono n'avance pas pendant la vérification : sa durée est rendue. **Un réseau non confirmé n'est jamais validé automatiquement.**
 - **Codes de carte :** version 2 du générateur (`AN2-…`) depuis le 10/12/2026.
 
 ## 9. Génération, reproductibilité, équité
@@ -297,11 +303,12 @@ Modules `Avaries` et `Partie`, dans `ServerStorage.AzureNetworkDev` jusqu'à l'�
 | 1 | Rétablir un réseau Normal ou plus | 500 / 200 |
 | 2 | Rétablir un réseau Avancé ou plus | 1 000 / 300 |
 | 3 | Rétablir un réseau Expert ou Hyper | 1 800 / 500 |
-| 4 | Expert avec le **matériel minimal exact**, ou Hyper avec **un écart total d'au plus 1** (AN-3) | 3 000 / 750 |
-| 5 | Réussir les **3 phases** d'un réseau Hyper dans le temps imparti | 4 800 / 1 200 |
+| 4 | Expert avec le **matériel minimal exact**, ou Hyper avec **un écart total d'au plus 1** (AN-3). Texte en jeu : « Matériel minimal : exact en Expert, écart d'au plus 1 en Hyper » | 3 000 / 750 |
+| 5 | Réussir les **3 phases** d'un réseau Hyper dans le temps imparti. Texte en jeu : « Hyper : rétablir les trois phases dans le temps imparti » | 4 800 / 1 200 |
 
 - **Une partie non terminée** (abandon, déconnexion, temps dépassé) rapporte 0 Crédit et aucune étoile, **sans pénalité**.
-- **Records par difficulté :** meilleur score, meilleur temps, plus petit écart de matériel.
+- **Partie non validée :** une réussite plus rapide que 0,15 s par action + 1 s, ou avec plus de 60 intentions malformées, ne rapporte ni étoile, ni record, ni solution (seuils provisoires, J2-4).
+- **Records par difficulté :** meilleur score, meilleur temps, plus petit écart de matériel, nombre de réussites (programmés à l'étape 4).
 - **Classement mondial :** meilleur score (`AilePrestige_AzureNetwork_v1`, moteur commun).
 
 ## 11. Bilan de fin de partie (D-43)

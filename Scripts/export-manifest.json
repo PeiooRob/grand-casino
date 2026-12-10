@@ -543,9 +543,10 @@
    "path": "ReplicatedStorage.AilePrestige.AzureNetworkConfig",
    "cls": "ModuleScript",
    "fichier": "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau",
-   "lignes": 31,
-   "octets": 1658,
-   "fnv": "9ab6c7f9"
+   "lignes": 59,
+   "octets": 3543,
+   "fnv": "adc3408e",
+   "statut": "Azure Network : configuration (etape 5 : textes, reglages, bareme, verification de secours) ; STATUT = a_programmer"
   },
   {
    "path": "ReplicatedStorage.AilePrestige.SapphireControlConfig",
@@ -939,7 +940,7 @@
    "lignes": 375,
    "octets": 15052,
    "fnv": "d6e842b9",
-   "statut": "Azure Network, en developpement (etapes 1-2) ; module partage, charge par aucun script pour l instant"
+   "statut": "Azure Network : regles partagees ; chargees depuis l'etape 4 par le module serveur AzureNetwork (jeu invisible tant que STATUT ~= actif)"
   },
   {
    "path": "ServerStorage.AzureNetworkDev.Solveur",
@@ -948,7 +949,8 @@
    "lignes": 342,
    "octets": 12995,
    "fnv": "9e5da266",
-   "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
+   "statut": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Solveur ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts",
+   "present_dans_studio": false
   },
   {
    "path": "ServerStorage.AzureNetworkDev.Generateur",
@@ -957,7 +959,8 @@
    "lignes": 434,
    "octets": 19769,
    "fnv": "f8e43c15",
-   "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
+   "statut": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Generateur ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts",
+   "present_dans_studio": false
   },
   {
    "path": "ServerStorage.AzureNetworkDev.TestsAzureNetwork",
@@ -984,7 +987,8 @@
    "lignes": 322,
    "octets": 14525,
    "fnv": "ddb5887e",
-   "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
+   "statut": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Avaries ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts",
+   "present_dans_studio": false
   },
   {
    "path": "ServerStorage.AzureNetworkDev.Partie",
@@ -993,16 +997,17 @@
    "lignes": 192,
    "octets": 8498,
    "fnv": "eb565295",
-   "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
+   "statut": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Partie ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts",
+   "present_dans_studio": false
   },
   {
    "path": "ServerStorage.AzureNetworkDev.TestsHyper",
    "cls": "ModuleScript",
    "fichier": "Scripts/ServerStorage/AzureNetworkDev/TestsHyper.luau",
-   "lignes": 205,
-   "octets": 11571,
-   "fnv": "79a0a335",
-   "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
+   "lignes": 259,
+   "octets": 14629,
+   "fnv": "d4aafdc8",
+   "statut": "Azure Network, tests Studio (etapes 3 a 5, dont 11 tests de la verification de secours JH-3) ; ServerStorage : jamais execute par le jeu ; aussi utilise par la passerelle de test TestAzureNetwork (Studio)"
   },
   {
    "path": "ServerStorage.AzureNetworkDev.CampagneHyper",
@@ -1012,7 +1017,52 @@
    "octets": 5983,
    "fnv": "f0e77261",
    "statut": "Azure Network, en developpement (etape 3) ; ServerStorage : jamais execute par le jeu"
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.AzureNetwork",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/AzureNetwork/init.luau",
+   "lignes": 319,
+   "octets": 13913,
+   "fnv": "f1d45abd",
+   "statut": "Azure Network (etapes 4-5) : module de jeu charge par AilePrestigeJeux ; jeu invisible (aucune borne, aucune generation) tant que AzureNetworkConfig.STATUT ~= \"actif\""
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.AzureNetwork.Solveur",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/AzureNetwork/Solveur.luau",
+   "lignes": 347,
+   "octets": 13401,
+   "fnv": "3f080c9d",
+   "statut": "Azure Network (etapes 4-5) : module de jeu charge par AilePrestigeJeux ; jeu invisible (aucune borne, aucune generation) tant que AzureNetworkConfig.STATUT ~= \"actif\""
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.AzureNetwork.Generateur",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/AzureNetwork/Generateur.luau",
+   "lignes": 434,
+   "octets": 19769,
+   "fnv": "f8e43c15",
+   "statut": "Azure Network (etapes 4-5) : module de jeu charge par AilePrestigeJeux ; jeu invisible (aucune borne, aucune generation) tant que AzureNetworkConfig.STATUT ~= \"actif\""
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.AzureNetwork.Avaries",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/AzureNetwork/Avaries.luau",
+   "lignes": 337,
+   "octets": 15632,
+   "fnv": "f2b71a59",
+   "statut": "Azure Network (etapes 4-5) : module de jeu charge par AilePrestigeJeux ; jeu invisible (aucune borne, aucune generation) tant que AzureNetworkConfig.STATUT ~= \"actif\""
+  },
+  {
+   "path": "ServerScriptService.AilePrestigeJeux.AzureNetwork.Partie",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AilePrestigeJeux/AzureNetwork/Partie.luau",
+   "lignes": 219,
+   "octets": 9916,
+   "fnv": "62b034d9",
+   "statut": "Azure Network (etapes 4-5) : module de jeu charge par AilePrestigeJeux ; jeu invisible (aucune borne, aucune generation) tant que AzureNetworkConfig.STATUT ~= \"actif\""
   }
  ],
- "derniere_mise_a_jour": "2026-12-10 : Azure Network etape 3 (Solveur et Generateur modifies ; Avaries, Partie, TestsHyper, CampagneHyper ajoutes), place version 391"
+ "derniere_mise_a_jour": "2026-12-10 : Azure Network etapes 4-5 (module AzureNetwork cree ; Solveur, Generateur, Avaries, Partie deplaces sous lui ; Solveur, Avaries, Partie, AzureNetworkConfig, TestsHyper modifies), place version 394 (puis 396 apres archivage des versions de l etape 3)"
 }
