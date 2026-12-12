@@ -1,7 +1,7 @@
 # CLAUDE.md — Instructions permanentes du projet GRAND CASINO
 
 > Ce fichier est lu **avant chaque intervention** sur le projet. Il fixe les règles de travail validées par le propriétaire du projet et indique les documents à consulter.
-> Dernière mise à jour : 09/12/2026.
+> Dernière mise à jour : 13/12/2026.
 
 ## 1. Le projet en une phrase
 
@@ -84,6 +84,7 @@ Pour chaque note modifiée :
 
 - **Connexion :**
   - Roblox Studio passe par le serveur MCP local, à travers l'app Claude sur le PC.
+  - Depuis le 13/12/2026, **Claude Code** (VS Code) y accède aussi : serveur `Roblox_Studio`, portée « local » limitée au dossier `grand-casino`, déclaré dans `~/.claude.json` (commande `cmd /c %LOCALAPPDATA%\Roblox\mcp.bat`). La configuration de Claude Desktop n'a pas changé. **Ne pas piloter Studio depuis les deux applications en même temps.**
   - L'identifiant du Studio change d'une session à l'autre : appeler d'abord `list_roblox_studios`.
 - **Appels longs :** au-delà d'environ 30 s, l'appel expire.
   - Lancer le travail lourd dans un `task.spawn`.
@@ -137,7 +138,7 @@ Le propriétaire a validé ces règles le 09/12/2026 (décision D-39). Elles **s
 - Visual Studio Code ;
 - Claude Code ;
 - Graphify ;
-- Skills personnalisés Roblox.
+- Skills : ~~32 Skills Roblox au 13/12/2026~~ → **40 Skills** depuis l'import du Pack 3 (13/12/2026) : **37 Skills Roblox** et **3 propres au projet**. Voir la section 8.5.
 
 ### 8.1 Hiérarchie des sources (de la plus fiable à la moins fiable)
 
@@ -153,6 +154,7 @@ Le propriétaire a validé ces règles le 09/12/2026 (décision D-39). Elles **s
 2. Retrouver dans Obsidian les décisions, l'historique et les fonctionnalités concernées : [[Accueil]], [[Décisions validées]], [[Feuille de route]], [[Problèmes connus]], note du domaine.
 3. Pour une question de dépendances (qui appelle quoi, quel module dépend de quel autre, impact d'une modification), consulter `graphify-out/GRAPH_REPORT.md`, puis `graphify-out/graph.json` si besoin.
 4. **Vérifier toute information importante directement dans les scripts, puis dans Roblox Studio.**
+5. Choisir et charger les Skills utiles, selon la section 8.5 (un principal, un ou deux d'appoint au plus).
 
 ### 8.3 Limites connues de Graphify
 Elles ont été constatées sur le graphe du 09/12/2026 : 1 751 nœuds, 3 991 liens, 107 communautés.
@@ -192,16 +194,131 @@ Objectif : **économiser au maximum les tokens sans sacrifier la fiabilité.**
   - Les **fichiers temporaires ne sont supprimés qu'après vérification** que `graph.json`, `graph.html` et `GRAPH_REPORT.md` sont écrits et cohérents entre eux : même nombre de nœuds, et aucun chemin absolu dans les fichiers versionnés.
   - Le 10/12/2026, un nettoyage lancé trop tôt avait laissé le rapport en avance sur le graphe. Tout a été reconstruit depuis le cache, sans perte.
 
-### 8.5 Skills spécialisés
-Les utiliser quand ils sont pertinents. **Les règles de ce fichier priment toujours sur un skill.**
+### 8.5 Utilisation intelligente des Skills (décision D-50 du 13/12/2026)
+
+> [!important] Priorité
+> **Les décisions de GRAND CASINO et les règles de ce fichier priment toujours sur les recommandations d'un Skill.** Quand un Skill propose autre chose (bibliothèque externe, monétisation, échanges entre joueurs, réécriture), la décision du projet s'applique et l'écart est signalé.
+
+**Avant chaque intervention importante :**
+1. Identifier les compétences nécessaires (code, interface, économie, décor, sécurité, tests, etc.).
+2. Sélectionner **un Skill principal**, plus au besoin **un ou deux Skills d'appoint**, avec le tableau ci-dessous. Les charger avec l'outil Skill.
+3. Appliquer leurs recommandations **compatibles** avec les décisions du projet.
+4. Indiquer en une ligne, dans le compte rendu, les Skills réellement chargés.
+5. Signaler un Skill nécessaire mais indisponible, puis continuer avec le plus proche.
+
+**Économie de quota :**
+- Ne jamais charger tous les Skills. Pas plus de **3 par intervention**, sauf besoin réel.
+- Un Skill déjà chargé dans la conversation n'est pas rechargé. Ses consignes restent en vigueur.
+- Pas de Skill pour une question simple, une correction minime ou une simple mise à jour de documentation.
+- Éviter les analyses redondantes. Ne relire que les fichiers utiles.
+- Ne pas lancer d'agents parallèles sans nécessité (le Skill `deep-research` en lance : à éviter sauf demande).
+- Graphify : appliquer la section 8.4 bis (D-48).
+- **`Roblox Game Pipeline` : réservé à l'activation manuelle du propriétaire.** Ne jamais l'utiliser de soi-même. ~~Il n'était d'ailleurs pas installé dans la session du 13/12/2026.~~ Installé depuis le Pack 3 (13/12/2026), avec `disable-model-invocation: true` : seul le propriétaire peut le lancer (D-51).
+
+#### Skills à usage réservé (décision D-51 du 13/12/2026)
+
+| Skill | Usage |
+|---|---|
+| `roblox-vfx` | Particules, effets lumineux, pouvoirs, récompenses et animations visuelles. Utilisable de soi-même quand c'est pertinent. |
+| `roblox-ui-maker` | Interfaces premium, menus, HUD et compatibilité mobile. **Toujours en respectant la direction artistique existante de GRAND CASINO** : elle sert de style de référence, à la place du style « stud » par défaut du Skill. |
+| `roblox-trailer` | Bandes-annonces et contenus promotionnels, **uniquement sur demande du propriétaire**. |
+| `roblox-game-score` | Compositions musicales, **uniquement quand ses dépendances seront disponibles** (générateur local `claude-music` / ACE-Step) **et sur demande**. |
+| `roblox-game-pipeline` | **Activation manuelle uniquement** par le propriétaire. |
+
+**Copies locales et synchronisées :** ces 5 Skills existent en double, dans `~/.claude/skills/` (copie locale) et dans la copie synchronisée. La copie locale est celle que la session utilise. Les fichiers actifs sont identiques dans les deux copies, et les correctifs Windows y sont conservés. **On garde les deux copies** (D-51). Leurs scripts Python passent par `python3`, l'environnement `roblox-skills-py313` qui contient NumPy et Pillow.
+
+#### Tableau par domaine
+
+| Domaine | Skill principal | Appoint (si utile) |
+|---|---|---|
+| Programmation Luau, refactorisation | `roblox-luau` | `roblox-ultimate-developer` |
+| Architecture, emplacement du code, réplication | `roblox-architecture` | `roblox-ultimate-developer` |
+| Création ou conception d'un mini-jeu | `casino-game-designer` | `roblox-game-systems`, `roblox-game-ux` |
+| Construction 3D, éclairage, effets du monde | `roblox-world-building` | `premium-world-builder` |
+| Décor de GRAND CASINO (ajout, retouche) | `grand-casino-ajout-decor` | `premium-world-builder`, `roblox-world-building` |
+| Plan des lieux, parcours, zones, repères | `roblox-world-level-design` | `premium-world-builder` |
+| Interfaces premium : création ou refonte de menus, HUD, écrans, compatibilité mobile (D-51) | `roblox-ui-maker` (direction artistique de GRAND CASINO) | `roblox-ui`, `roblox-game-ux` |
+| Interfaces : petite retouche ou correction d'un écran existant | `roblox-ui` | `roblox-game-ux` |
+| Expérience utilisateur, accueil des nouveaux joueurs | `roblox-game-ux` | `roblox-ui`, `roblox-input` |
+| Commandes (clavier, tactile, manette), caméras | `roblox-input` | `roblox-game-ux` |
+| Animations, personnages, interpolations | `roblox-characters-animation` | `roblox-animation-audio-feedback` |
+| Effets visuels : particules, effets lumineux, pouvoirs, récompenses, animations visuelles (D-51) | `roblox-vfx` | `roblox-animation-audio-feedback`, `roblox-world-building` |
+| Ressenti (retours visuels, sonores, récompenses) | `roblox-animation-audio-feedback` | `roblox-vfx` (effets visuels) |
+| Musiques et bruitages | `roblox-audio` | `roblox-animation-audio-feedback` |
+| Composition musicale originale (sur demande, dépendances requises) | `roblox-game-score` | `roblox-audio` |
+| Bande-annonce, contenu promotionnel (sur demande seulement) | `roblox-trailer` | — |
+| Économie de Crédits, courbes, sources et dépenses | `roblox-economy-balancing` | `casino-game-designer` |
+| Progression, missions, succès, collections, prestige | `roblox-quest-progression-systems` | `roblox-economy-balancing` |
+| Sauvegarde, classements, DataStore | `roblox-data-stores` | `roblox-security-economy` |
+| Échanges client-serveur | `roblox-networking` | `roblox-security` |
+| Sécurité, anti-triche | `roblox-security` | `roblox-security-economy`, `roblox-networking` |
+| Sécurité de l'économie (récompenses, achats, inventaire) | `roblox-security-economy` | `roblox-data-stores` |
+| Multijoueur, social (tables de cartes, classements) | `roblox-social-systems` | `roblox-security-economy` |
+| Plusieurs places ou serveurs (non utilisé à ce jour) | `roblox-teleport-matchmaking` | `roblox-data-stores` |
+| Physique, détection de contact, rayons | `roblox-physics` | — |
+| Personnages non joueurs (PNJ) | `roblox-npc-ai` | `roblox-characters-animation` |
+| Combat (non prévu dans GRAND CASINO) | `roblox-combat-systems` | `roblox-security` |
+| Optimisation, latence, mémoire | `roblox-performance` | — |
+| Optimisation et essais sur mobile | `roblox-mobile-playtest` | `roblox-performance`, `roblox-ui` |
+| Tests | `roblox-testing` | `roblox-studio-mcp` |
+| Correction de bugs | `roblox-debugger` | `roblox-code-review` |
+| Relecture de code, audit avant publication | `roblox-code-review` | `roblox-security` |
+| Pilotage de Studio par MCP | `roblox-studio-mcp` | — |
+| Fidélisation équitable | `roblox-retention-monetization` | `roblox-quest-progression-systems` |
+| Monétisation équitable (sur demande seulement) | `roblox-monetization-optimization` | `roblox-retention-monetization` |
+| Mesures et statistiques | `roblox-analytics-instrumentation` | — |
+
+#### Autres Skills de la session (hors jeu)
 
 | Skill | Quand l'utiliser |
 |---|---|
-| `roblox-ultimate-developer` | Écrire, refactoriser ou maintenir du code Luau, des systèmes, des intégrations |
-| `roblox-debugger` | Diagnostiquer une erreur, un comportement cassé, une faille, une régression ; relire du code |
-| `casino-game-designer` | Concevoir ou équilibrer un mini-jeu, l'économie de Crédits, la progression, les récompenses. Toujours **sans pari ni mise ni hasard dans les gains** (D-01) |
-| `premium-world-builder` | Décor, intérieurs, éclairage, ambiance, présentation d'interface, dans les limites de performance |
-| `grand-casino-ajout-decor` | Ajouter ou retoucher du décor dans GRAND CASINO, avec contrôle des doublons, des collisions, des passages et du rendu |
+| `docs`, `docx`, `pdf`, `pptx`, `xlsx` | Documents, présentations et tableaux demandés par le propriétaire (format nommé ou artefact) |
+| `file-reading`, `pdf-reading` | Lire un fichier joint dont le contenu n'est pas déjà visible |
+| `dataviz` | Graphique ou tableau de bord (statistiques de tests, économie) |
+| `frontend-design`, `artifact-design`, `artifact-diagramming`, `artifact-capabilities`, `artifact-emulator` | Pages et schémas publiés comme artefacts |
+| `built-in-browser`, `chrome-browser`, `claude-in-chrome` | Navigation sur un site (documentation Roblox, Creator Hub) quand la recherche web ne suffit pas |
+| `computer-use` | Agir dans une application du PC autre que Studio (Studio passe par son MCP) |
+| `deep-research` | Recherche approfondie, sur demande explicite (lance des agents) |
+| `skill-creator` | Créer ou améliorer un Skill, sur demande |
+| `video-making` | Vidéo de présentation, sur demande |
+| `product-self-knowledge` | Question sur les produits Anthropic (Claude Code, offres, limites) |
+| `explain-usage` | Question sur la consommation de la session |
+| `google-workspace`, `morning`, `import-memory`, `setup-claude`, `cowork-plugin`, `plugin-authoring` | Hors projet. `google-workspace` et `morning` demandent des connexions absentes à ce jour |
+
+#### Doublons et préséances
+- **Code :** `roblox-luau` et `roblox-architecture` sont plus précis et plus récents que `roblox-ultimate-developer` (généraliste). Utiliser ce dernier seulement en appoint.
+- **Bugs :** `roblox-debugger` pour un diagnostic ; `roblox-code-review` pour une relecture ou un audit.
+- **Sécurité :** `roblox-security` pour les échanges et l'anti-triche ; `roblox-security-economy` pour la valeur (Crédits, récompenses, sauvegarde).
+- **Décor :** `grand-casino-ajout-decor` (méthode du projet) l'emporte sur `premium-world-builder` et `roblox-world-building`.
+- **Effets visuels :** `roblox-vfx` l'emporte sur la partie « particules » de `roblox-world-building`. Les nouvelles lumières gardent l'étiquette `LumiereCasino` ou `LumiereNuit` (section 5).
+- **Interfaces :** `roblox-ui-maker` pour créer ou refaire un écran ; `roblox-ui` pour une retouche. La direction artistique de GRAND CASINO l'emporte sur le style par défaut de `roblox-ui-maker`.
+- **Économie et fidélisation :** `casino-game-designer` pour un mini-jeu ; `roblox-economy-balancing` pour les chiffres ; `roblox-retention-monetization` et `roblox-monetization-optimization` se recoupent : prendre le premier par défaut.
+- **Navigateurs :** `chrome-browser` et `claude-in-chrome` couvrent le même Chrome ; préférer le navigateur intégré (réglage du propriétaire).
+
+#### Recommandations des Skills écartées par les décisions du projet
+- **Aucun pari, aucune mise, aucun hasard dans les gains** (D-01), aucun achat de Crédits contre des Robux, aucune pression d'achat (pas d'urgence artificielle ni d'offre limitée « FOMO »), aucun avantage payant. Les passages sur les passes de jeu, les boosts payants et les offres limitées ne s'appliquent **pas** sans décision du propriétaire.
+- **Aile Prestige solo uniquement** (D-02) : pas d'échange, de don ni de commerce entre joueurs (parties « trading » et « gifting »).
+- **Sauvegarde :** le projet garde son module `Profils` (verrou de session, migrations). Ne pas introduire `ProfileStore` sans décision.
+- **Outils et bibliothèques externes** (Rojo, Wally, Knit, Jest Lua, TestEZ, Lune, run-in-roblox, Zap, Blink, React-lua, Fusion, Vide, StyLua, Selene) : **absents** du projet et de la session. Ne pas les introduire sans accord. Les tests passent par Studio et son MCP (`roblox-studio-mcp`).
+- **Réécritures :** préférer de petits changements (section 5 de ce fichier), avec archivage préalable.
+- **Mode strict `--!strict` :** l'ajouter seulement aux nouveaux modules, jamais par réécriture massive de l'existant.
+
+#### Liens vers des Skills absents
+Les Skills Roblox renvoient à 15 Skills **non installés**. On utilise alors l'équivalent indiqué :
+
+| Renvoi absent | Équivalent installé |
+|---|---|
+| `roblox-playtest-qa` | `roblox-testing`, `roblox-mobile-playtest` |
+| `roblox-performance-optimization` | `roblox-performance` |
+| `roblox-datastore-persistence` | `roblox-data-stores` |
+| `roblox-debugging-bugfix`, `roblox-triage` | `roblox-debugger` |
+| `roblox-monetization` | `roblox-monetization-optimization` |
+| `roblox-ui-implementation` | `roblox-ui` |
+| `roblox-analytics-liveops`, `roblox-liveops-roadmap` | `roblox-analytics-instrumentation`, `roblox-retention-monetization` |
+| `roblox-policy-compliance` | aucun : vérifier les règles Roblox sur le Creator Hub (recherche web) |
+| `roblox-open-cloud`, `roblox-tooling`, `roblox-ts`, `roblox-text-chat`, `roblox-to-issues` | aucun (non utilisés par le projet) |
+
+Inventaire détaillé : [[Inventaire des Skills (13-12-2026)]].
 
 ### 8.6 GitHub et publication
 - **Ne jamais publier le jeu** sans l'autorisation explicite du propriétaire.
@@ -220,7 +337,7 @@ Les utiliser quand ils sont pertinents. **Les règles de ce fichier priment touj
   - Obsidian ;
   - Graphify, uniquement si c'est utile et sans relancer d'analyse complète inutile ;
   - export des scripts ;
-  - Skills Roblox.
+  - Skills Roblox, choisis selon la section 8.5 (jamais tous à la fois).
 - **Après chaque intervention**, Claude tient à jour, sans qu'on le lui demande :
   - les scripts exportés ;
   - les notes concernées ;

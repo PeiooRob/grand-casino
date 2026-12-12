@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: verifie
-maj: 2026-12-10
+maj: 2026-12-13
 source: NOTES_IdeesFutures, DOC_ dans Studio, noms des archives, dates des fichiers de travail et des captures (22/11 → 01/12/2026), résumé de conversation
 tags: [grand-casino, historique]
 ---
@@ -20,6 +20,24 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 ---
 
 ## Décembre 2026
+
+### 13/12/2026 — Skills : Pack 3 intégré (D-51)
+- **Vérification en lecture seule** depuis Claude Code : 40 Skills synchronisés (37 Roblox, 3 propres au projet). Les copies locales et synchronisées des 5 Skills du Pack 3 sont identiques, et les correctifs Windows sont conservés. Game Pipeline est en activation manuelle. `python3` trouve NumPy et Pillow.
+- **`CLAUDE.md` (section 8.5) :** ajout des Skills à usage réservé, de lignes au tableau par domaine (VFX, UI Maker, Game Score, Trailer) et de deux préséances.
+- ~~**Claude Code n'a pas accès à Roblox Studio** (aucun outil Studio dans la session VS Code). Diagnostic remis au propriétaire ; aucune configuration MCP modifiée.~~
+- **Claude Code connecté à Roblox Studio** (accord du propriétaire) : serveur `Roblox_Studio` ajouté en portée « local » (dossier `grand-casino`). La configuration de Claude Desktop est inchangée (empreinte identique). `claude mcp list` indique « Connected ». Un appel en lecture seule à `list_roblox_studios` retrouve « Casino royal » (placeId 136175970921620, universeId 10777332487) en mode Edit. 47 outils sont exposés.
+- Aucun changement dans Studio, aucun Graphify, aucun commit.
+- Détail : [[Inventaire des Skills (13-12-2026)]], section 7.
+
+### 13/12/2026 — Skills : inventaire et règle d'utilisation (D-50)
+- **Inventaire vérifié :** 63 Skills accessibles, dont 32 Skills Roblox. Le chargement réel de `roblox-economy-balancing` fonctionne. **Roblox Game Pipeline est absent** de la session.
+- **Limites constatées :**
+  - `google-workspace` et `morning` ne sont pas utilisables, faute de connexions ;
+  - 15 Skills sont cités par les Skills Roblox mais ne sont pas installés ; un équivalent est donné pour chacun ;
+  - plusieurs recommandations sont écartées par les décisions du projet : monétisation, échanges entre joueurs, `ProfileStore`, bibliothèques externes.
+- **`CLAUDE.md` :** la section 8.5 est réécrite. Elle donne la méthode en 5 étapes, les règles d'économie de quota, un tableau par domaine, la liste des autres Skills, les préséances, les recommandations écartées et les équivalents des Skills absents.
+- Aucun script, aucun changement dans Studio, aucun commit.
+- Détail : [[Inventaire des Skills (13-12-2026)]].
 
 ### 10/12/2026 (après-midi) — Azure Network : étapes 4 et 5 (intégration au moteur)
 - **D-49 :**
