@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-10
+maj: 2026-12-13
 source: Export en lecture seule depuis Roblox Studio (place « Casino royal », 136175970921620), 09/12/2026
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -21,12 +21,14 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 09/12/2026 (soir) | 5 nouveaux modules d'Azure Network (n° 117 à 121) | Étapes 1 et 2 du [[Azure Network - Plan de réalisation\|plan]] : règles partagées, solveur, générateur, tests | 385 |
 | 10/12/2026 | `Solveur` et `Generateur` modifiés ; 4 nouveaux modules d'Azure Network (n° 122 à 125) | Étape 3 : mode Hyper (avaries, viabilité, partie serveur), cartes à pertes (J1-1) | 391 |
 | 10/12/2026 (après-midi) | Nouveau module `AilePrestigeJeux.AzureNetwork` (n° 126) ; `Solveur`, `Generateur`, `Avaries`, `Partie` **déplacés** sous lui (n° 127 à 130) ; `AzureNetworkConfig` (n° 105), `TestsHyper` (n° 124) modifiés | Étapes 4 et 5 : intégration au moteur commun de l'Aile, réserve de cartes, étoiles, records, sécurité, vérification de secours (JH-3). Les fichiers n° 118, 119, 122, 123 restent dans le dépôt comme **historique** de l'étape 3 (aucune suppression) | 394 (396 après archivage) |
+| 13/12/2026 | 5 nouveaux modules (n° 131 à 135) : `AzureNetworkClient` (avec `Monde` et `Flux`), `ModelesAzureNetwork`, `MaquetteAzureNetwork` ; manifeste : les n° 118, 119, 122, 123 portent maintenant `statut: historique`, `present_dans_studio: false` et `deplace_vers` | Étape 6 : table holographique ([[Azure Network - Étape 6 (table holographique)]]) | 402 |
 
 ## Résumé
 
 | Élément | Valeur |
 |---|---|
-| Scripts exportés | **130** fichiers : **126** présents dans Studio (116 scripts actifs d'origine + `AzureNetworkLogique` + 5 modules serveur d'Azure Network, chargés mais **jeu invisible** tant que `STATUT ~= "actif"`, + 4 modules de test dans `ServerStorage.AzureNetworkDev`) et **4** fichiers historiques (n° 118, 119, 122, 123) |
+| Mise à jour du 13/12/2026 | **135** fichiers : **131** présents dans Studio (les 126 ci-dessous + 5 modules de l'étape 6, vérifiés identiques : taille, lignes, FNV-1a) et 4 historiques. Les chiffres de lignes et d'octets ci-dessous datent du 10/12/2026 et n'incluent pas ces 5 modules (36 112 octets, 777 lignes) |
+| Scripts exportés (10/12/2026) | **130** fichiers : **126** présents dans Studio (116 scripts actifs d'origine + `AzureNetworkLogique` + 5 modules serveur d'Azure Network, chargés mais **jeu invisible** tant que `STATUT ~= "actif"`, + 4 modules de test dans `ServerStorage.AzureNetworkDev`) et **4** fichiers historiques (n° 118, 119, 122, 123) |
 | Lignes de code | 35 250 (dont 33 960 pour les 126 scripts présents dans Studio) |
 | Taille totale | 1 710 293 octets (dont 1 654 506 pour les 126 scripts présents dans Studio) |
 | Vérification | **126 / 126** scripts présents dans Studio identiques (10/12/2026, version 396), aucun script actif non exporté ; les 4 fichiers historiques sont identiques à leurs archives `*_AvantEtape4` (taille en octets, nombre de lignes, empreinte FNV-1a 32 bits calculée dans Studio puis sur les fichiers) |
@@ -191,6 +193,13 @@ Les fichiers n° 118, 119, 122 et 123 sont **historiques** : versions de l'étap
 | 128 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Generateur` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Generateur.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Generateur.luau) | 434 | 19769 | `f8e43c15` |
 | 129 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Avaries` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Avaries.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Avaries.luau) | 337 | 15632 | `f2b71a59` |
 | 130 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Partie` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Partie.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Partie.luau) | 219 | 9916 | `62b034d9` |
+| 131 | `ReplicatedStorage.AilePrestige.AzureNetworkClient` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau) | 9 | 518 | `0f9746a3` |
+| 132 | `ReplicatedStorage.AilePrestige.AzureNetworkClient.Monde` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau) | 481 | 23169 | `5d6c30ff` |
+| 133 | `ReplicatedStorage.AilePrestige.AzureNetworkClient.Flux` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/Flux.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/Flux.luau) | 86 | 3891 | `e6098d80` |
+| 134 | `ServerStorage.AzureNetworkDev.ModelesAzureNetwork` | [ServerStorage/AzureNetworkDev/ModelesAzureNetwork.luau](ServerStorage/AzureNetworkDev/ModelesAzureNetwork.luau) | 116 | 5078 | `aa82dcf7` |
+| 135 | `ServerStorage.AzureNetworkDev.MaquetteAzureNetwork` | [ServerStorage/AzureNetworkDev/MaquetteAzureNetwork.luau](ServerStorage/AzureNetworkDev/MaquetteAzureNetwork.luau) | 85 | 3468 | `5f40e434` |
+
+Étape 6 (13/12/2026) : les n° 131 à 133 ne sont chargés par **aucun** script tant que le client commun ne connaît pas le type `azure` (J2-2, étape 7). Le dossier `AzureNetworkClient.Modeles` contient 6 gabarits CSG (pas de code). Les n° 134 et 135 sont des outils Studio, jamais exécutés en jeu.
 
 ## Non exportés (inactifs) et pourquoi
 

@@ -949,8 +949,10 @@
    "lignes": 342,
    "octets": 12995,
    "fnv": "9e5da266",
-   "statut": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Solveur ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts",
-   "present_dans_studio": false
+   "statut": "historique",
+   "present_dans_studio": false,
+   "deplace_vers": "ServerScriptService.AilePrestigeJeux.AzureNetwork.Solveur",
+   "note": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Solveur ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts. [13/12/2026 : champs statut, present_dans_studio et deplace_vers ajoutes ; ce chemin n'existe plus dans Studio]"
   },
   {
    "path": "ServerStorage.AzureNetworkDev.Generateur",
@@ -959,8 +961,10 @@
    "lignes": 434,
    "octets": 19769,
    "fnv": "f8e43c15",
-   "statut": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Generateur ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts",
-   "present_dans_studio": false
+   "statut": "historique",
+   "present_dans_studio": false,
+   "deplace_vers": "ServerScriptService.AilePrestigeJeux.AzureNetwork.Generateur",
+   "note": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Generateur ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts. [13/12/2026 : champs statut, present_dans_studio et deplace_vers ajoutes ; ce chemin n'existe plus dans Studio]"
   },
   {
    "path": "ServerStorage.AzureNetworkDev.TestsAzureNetwork",
@@ -987,8 +991,10 @@
    "lignes": 322,
    "octets": 14525,
    "fnv": "ddb5887e",
-   "statut": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Avaries ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts",
-   "present_dans_studio": false
+   "statut": "historique",
+   "present_dans_studio": false,
+   "deplace_vers": "ServerScriptService.AilePrestigeJeux.AzureNetwork.Avaries",
+   "note": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Avaries ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts. [13/12/2026 : champs statut, present_dans_studio et deplace_vers ajoutes ; ce chemin n'existe plus dans Studio]"
   },
   {
    "path": "ServerStorage.AzureNetworkDev.Partie",
@@ -997,8 +1003,10 @@
    "lignes": 192,
    "octets": 8498,
    "fnv": "eb565295",
-   "statut": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Partie ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts",
-   "present_dans_studio": false
+   "statut": "historique",
+   "present_dans_studio": false,
+   "deplace_vers": "ServerScriptService.AilePrestigeJeux.AzureNetwork.Partie",
+   "note": "HISTORIQUE : version de l'etape 3 (place 391). Module deplace le 10/12/2026 (etape 4) vers ServerScriptService.AilePrestigeJeux.AzureNetwork.Partie ; fichier conserve (aucune suppression). Copie aussi archivee dans ServerStorage.AncienneVersionScripts. [13/12/2026 : champs statut, present_dans_studio et deplace_vers ajoutes ; ce chemin n'existe plus dans Studio]"
   },
   {
    "path": "ServerStorage.AzureNetworkDev.TestsHyper",
@@ -1062,7 +1070,52 @@
    "octets": 9916,
    "fnv": "62b034d9",
    "statut": "Azure Network (etapes 4-5) : module de jeu charge par AilePrestigeJeux ; jeu invisible (aucune borne, aucune generation) tant que AzureNetworkConfig.STATUT ~= \"actif\""
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.AzureNetworkClient",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau",
+   "lignes": 9,
+   "octets": 518,
+   "fnv": "0f9746a3",
+   "statut": "Azure Network etape 6 : module client minimal (chef d orchestre a l etape 7) ; charge par aucun script"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.AzureNetworkClient.Monde",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau",
+   "lignes": 481,
+   "octets": 23169,
+   "fnv": "5d6c30ff",
+   "statut": "Azure Network etape 6 : Observatoire et table holographique, construits localement ; charge par aucun script de jeu"
+  },
+  {
+   "path": "ReplicatedStorage.AilePrestige.AzureNetworkClient.Flux",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/Flux.luau",
+   "lignes": 86,
+   "octets": 3891,
+   "fnv": "e6098d80",
+   "statut": "Azure Network etape 6 : faisceaux statiques des conduits ; charge par aucun script de jeu"
+  },
+  {
+   "path": "ServerStorage.AzureNetworkDev.ModelesAzureNetwork",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AzureNetworkDev/ModelesAzureNetwork.luau",
+   "lignes": 116,
+   "octets": 5078,
+   "fnv": "aa82dcf7",
+   "statut": "Outil Studio etape 6 : construit les gabarits CSG (Modeles) ; jamais execute en jeu"
+  },
+  {
+   "path": "ServerStorage.AzureNetworkDev.MaquetteAzureNetwork",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AzureNetworkDev/MaquetteAzureNetwork.luau",
+   "lignes": 85,
+   "octets": 3468,
+   "fnv": "5f40e434",
+   "statut": "Outil Studio etape 6 : maquette de validation visuelle ; jamais execute en jeu"
   }
  ],
- "derniere_mise_a_jour": "2026-12-10 : Azure Network etapes 4-5 (module AzureNetwork cree ; Solveur, Generateur, Avaries, Partie deplaces sous lui ; Solveur, Avaries, Partie, AzureNetworkConfig, TestsHyper modifies), place version 394 (puis 396 apres archivage des versions de l etape 3)"
+ "derniere_mise_a_jour": "2026-12-13 : Azure Network etape 6 (AzureNetworkClient, Monde, Flux, ModelesAzureNetwork, MaquetteAzureNetwork crees, identiques a Studio) ; 4 entrees de l etape 3 marquees historiques (deplace_vers) ; place version 402. Precedent : 2026-12-10 : Azure Network etapes 4-5 (module AzureNetwork cree ; Solveur, Generateur, Avaries, Partie deplaces sous lui ; Solveur, Avaries, Partie, AzureNetworkConfig, TestsHyper modifies), place version 394 (puis 396 apres archivage des versions de l etape 3)"
 }

@@ -1,12 +1,23 @@
 ---
 type: feuille-de-route
 statut: en-cours
-maj: 2026-12-10
+maj: 2026-12-13
 source: fin des étapes 4 et 5 le 10/12/2026 (message du propriétaire : « arrête-toi après l'étape 5 pour me présenter ton rapport ») ; [[Azure Network - Étapes 4 et 5 (intégration au moteur)]]
 tags: [grand-casino, feuille-de-route, azure-network, zone/salon-saphir, reprise]
 ---
 
-# Azure Network — Point de reprise (après l'étape 5, 10/12/2026)
+# Azure Network — Point de reprise (après l'étape 6, 13/12/2026)
+
+> [!important] Mise à jour du 13/12/2026 : étape 6 faite, en attente du jalon 2
+> - **Étape 6 terminée** (D-52) : `AzureNetworkClient` (avec `Monde`, `Flux`, `Modeles`), outils `ModelesAzureNetwork` et `MaquetteAzureNetwork`, 4 textures et 2 matériaux originaux. Compte rendu : [[Azure Network - Étape 6 (table holographique)]].
+> - **Place : version 402**, sauvegardée le 13/12/2026 **sans publication**. Attribut `AzureNetworkTest` absent, `STATUT = "a_programmer"`, 126 scripts existants inchangés.
+> - **Maquette visible** dans `Workspace.MaquetteAzureNetwork_Etape6` (en altitude), à ranger dans `ServerStorage` après validation.
+> - **Décisions J2 tranchées** (D-52) : J2-1 reporté (K-19 conservé), J2-2 présenter la modification du client commun avant l'étape 7, J2-3 message « Réessayer » validé, J2-4 seuils provisoires (revus à l'étape 10), J2-5 lancé.
+> - **Prochaine étape :** validation visuelle (E6-1 à E6-5), puis l'étape 7 **seulement sur accord**.
+>
+> Le contenu ci-dessous décrit l'état après l'étape 5 ; il est conservé comme historique.
+
+## Historique : point de reprise après l'étape 5 (10/12/2026)
 
 Retour : [[Feuille de route]] · Plan : [[Azure Network - Plan de réalisation]] · Dernier compte rendu : [[Azure Network - Étapes 4 et 5 (intégration au moteur)]] · Précédents : [[Azure Network - Jalon 1 bis (étape 3)]], [[Azure Network - Jalon 1 (étapes 0 à 2)]] · Règles : [[Azure Network]]
 

@@ -6,8 +6,8 @@ kanban-plugin: basic
 
 ## 🔒 En attente du propriétaire
 
-- [ ] Azure Network : décisions **J2-1 à J2-5** à examiner, puis l'étape 6 (table holographique). Voir [[Azure Network - Étapes 4 et 5 (intégration au moteur)]] #zone/salon-saphir
-- [ ] Panneau de progression Rubis qui compte toutes les étoiles de l'Aile (K-19) : correction sur accord
+- [ ] Azure Network : **jalon 2**, validation visuelle de la table holographique (E6-1 à E6-5), puis l'étape 7 sur accord. Voir [[Azure Network - Étape 6 (table holographique)]] #zone/salon-saphir
+- [ ] Panneau de progression Rubis qui compte toutes les étoiles de l'Aile (K-19) : **reporté** (J2-1, D-52), conservé au registre des bugs
 - [ ] Graphify : mise à jour **après la finalisation complète d'Azure Network** seulement (D-48) — propriétaire, depuis Claude Code
 - [ ] Sapphire Control : ne pas commencer sans demande #zone/salon-saphir
 - [ ] Le Cœur de Saphir et l'effet Aura de Saphir : ne pas commencer sans demande #zone/salon-saphir
@@ -77,6 +77,7 @@ kanban-plugin: basic
 - [x] Azure Network : plan validé ; étapes 0 à 2 (règles partagées, solveur, générateur, 1 970 cartes testées), version 385 (09/12/2026)
 - [x] Azure Network : J1-1 à J1-4 validées ; étape 3 (mode Hyper, cartes à pertes, partie serveur), version 391 (10/12/2026)
 - [x] Azure Network : JH validées (D-49) ; étapes 4 et 5 (module de jeu branché sur le moteur, réserve de cartes, sécurité, vérification de secours, configuration), versions 394 et 396 (10/12/2026)
+- [x] Azure Network : J2 tranchées (D-52) ; étape 6 (table holographique, Observatoire, faisceaux statiques, textures et matériaux originaux, maquette), version 402 (13/12/2026)
 - [x] Roblox Studio redémarré (K-16, signalé par le propriétaire le 09/12/2026)
 
 

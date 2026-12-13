@@ -21,6 +21,14 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 13/12/2026 — Azure Network : étape 6, table holographique (D-52)
+- **Décisions J2** tranchées par le propriétaire (D-52) ; étape 6 lancée depuis **Claude Code** (VS Code), Studio piloté par le serveur MCP `Roblox_Studio`.
+- **Créé :** `AzureNetworkClient` avec `Monde` (Observatoire, table, éléments, caméra), `Flux` (conduits statiques) et 6 gabarits CSG ; outils `ModelesAzureNetwork` et `MaquetteAzureNetwork` ; 4 textures originales téléversées (numpy, aucune image de référence) ; 2 variantes de matériau générées (`AzureOrGuilloche` écartée).
+- **Maquette** visible dans `Workspace.MaquetteAzureNetwork_Etape6` : 533 pièces, 24 faisceaux, 1 lumière, 0 particule.
+- **Appris :** `IntersectAsync` coupe par la réunion des pièces (couper plan par plan) ; `Glass` masque le néon ; les captures sont blanches quand la fenêtre de Studio est réduite (K-20).
+- Aucun script existant modifié (126 empreintes identiques). Place sauvegardée en **version 402**, sans publication. Scripts exportés, manifeste corrigé (4 entrées historiques).
+- **Arrêt pour le jalon 2** (validation visuelle). Détail : [[Azure Network - Étape 6 (table holographique)]].
+
 ### 13/12/2026 — Skills : Pack 3 intégré (D-51)
 - **Vérification en lecture seule** depuis Claude Code : 40 Skills synchronisés (37 Roblox, 3 propres au projet). Les copies locales et synchronisées des 5 Skills du Pack 3 sont identiques, et les correctifs Windows sont conservés. Game Pipeline est en activation manuelle. `python3` trouve NumPy et Pillow.
 - **`CLAUDE.md` (section 8.5) :** ajout des Skills à usage réservé, de lignes au tableau par domaine (VFX, UI Maker, Game Score, Trailer) et de deux préséances.

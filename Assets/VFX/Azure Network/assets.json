@@ -1,0 +1,16 @@
+{
+  "projet": "GRAND CASINO - Azure Network, etape 6 (table holographique)",
+  "date": "2026-12-13",
+  "origine": "Textures originales dessinees avec numpy par textures_azure_network.py (Skill roblox-vfx). Aucune image de reference utilisee.",
+  "televersement": "upload_image (serveur MCP de Roblox Studio), sans depense, sur accord du proprietaire",
+  "textures": {
+    "AzurChevrons.png": { "asset": "rbxassetid://121813987615531", "usage": "Beam des conduits : chevron pointant vers Attachment1 (destination), fil central" },
+    "AzurHalo.png": { "asset": "rbxassetid://95434974995737", "usage": "Halos (BillboardGui) des generateurs, phares allumes, relais, obelisques" },
+    "AzurTrameHolo.png": { "asset": "rbxassetid://125921191023003", "usage": "Texture du voile holographique du plateau" },
+    "AzurLueur.png": { "asset": "rbxassetid://133761024596465", "usage": "Beam d'aura sous chaque conduit" }
+  },
+  "materiaux_generes": {
+    "AzureMarbreNuit": "MaterialVariant Marble (generate_material) : plateau, pied, socles",
+    "AzureOrGuilloche": "MaterialVariant Metal (generate_material) : non utilisee (aspect de bois a l'essai)"
+  }
+}

@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-10
+maj: 2026-12-13
 source: DOC V2 sections E et F, NOTES_IdeesFutures (audit Rubis), référence de test du 01/12/2026, note de reprise Sapphire Tactics
 tags: [grand-casino, bug, systeme/tests]
 ---
@@ -73,6 +73,23 @@ Retour : [[Bugs - Index]] · Outils : [[Tests et passerelles Studio]].
 - Deux joueurs simultanés.
 - Vrai Rebirth (effets simulés sur une copie).
 - Écriture du classement mondial réel.
+
+## Azure Network, étape 6 : table holographique (13/12/2026)
+
+Tests faits dans **Roblox Studio en mode édition** (aucun joueur, aucun profil, aucune donnée concernés). Détail : [[Azure Network - Étape 6 (table holographique)]].
+
+### Réalisés ✅
+- **Construction** de la maquette sans erreur ; les **9 conduits** de démonstration sont acceptés par `AzureNetworkLogique.Poser`.
+- **Comptage** : 533 pièces, 24 faisceaux, 1 lumière (étiquetée `LumiereCasino`), 0 particule, 56 billboards.
+- **Captures** en mode édition : vue du joueur, vue générale, gros plans des 6 éléments, pied de la table.
+- **Sens des chevrons** : pointe vers la destination (vérifié sur captures) ; défilement vers la destination estimé par deux captures à 2,5 s d'écart (⚠️ mesure approximative).
+- **Non-régression** : 126 scripts existants identiques (empreinte FNV-1a), `STATUT = "a_programmer"`, attribut `AzureNetworkTest` absent avant la sauvegarde.
+- **Export** des 5 nouveaux modules : taille, lignes et FNV-1a identiques à Studio.
+
+### Non testés ⚠️
+- Le monde en **mode Play** (pas encore branché : étape 7).
+- **Vrai téléphone** et images par seconde : seule une simulation calculée a été faite.
+- Validation visuelle du propriétaire (jalon 2).
 
 ## Azure Network, étapes 4 et 5 : intégration au moteur (10/12/2026)
 
