@@ -21,6 +21,15 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 14/12/2026 — Étape 8 réalisée (D-64), versions 436 et 437
+- **Validation** du propriétaire (D-64) : 9 maquettes, déroulement, option A (champ `Tuto` existant), avec ajustements (« Jouer directement », six messages pédagogiques, dernière énigme à deux solutions et marge de 30 à 40 %, célébration renforcée, présentations des mécaniques avancées, règles depuis le menu).
+- **Nouveaux modules** `AzureNetworkClient.Tutoriel` (six étapes sur le vrai plateau, réseau simulé côté client, main fantôme, validations automatiques, remarques sur les erreurs, indice, pause, finale) et `AzureNetworkClient.Regles` (règles complètes, présentations contextuelles : carte en Normal / Avancé, bandeau discret de 8 s en Expert / Hyper).
+- `AzureNetworkClient` : branchement du tutoriel et des règles, **repli des touches absorbées par le client commun** (B-39 : D, Ctrl+Z, Q, Espace, A, flèches ne marchaient pas, aussi en partie réelle), maintien du menu pendant le tutoriel (B-54), commande de test `gabarit`. `Interface` : ligne « Toutes les règles » dans la légende.
+- Dernière énigme : coût minimal 13 pour un budget de 18 (38 %), deux solutions vérifiées avec les vraies règles.
+- Défauts trouvés en test et corrigés avant sauvegarde : B-55 à B-58 (main décalée, conduit d'une case, diagnostic sur la colonne E, petits défauts d'affichage).
+- Serveur, profils, moteur commun et client commun **inchangés**. Proposés sans application : démarrage direct par « Jouer directement » et bouton « Règles » dans le menu (client commun), adaptation de `MENU_INACTIF` (serveur).
+- Tests en Play avec vraies entrées et captures 3D : [[Registre des tests]]. Exports de 4 scripts vérifiés. `.gitignore` : caches Python exclus.
+
 ### 14/12/2026 — Étape 8 (tutoriel) proposée, rien de programmé
 - **Validation personnelle de l'étape 7 bis** par le propriétaire après ses parties (D-63) ; aucune modification supplémentaire demandée.
 - **Étape 8 demandée au stade de la proposition** : déroulement, pédagogie, technique, mémorisation et maquettes avant toute programmation.

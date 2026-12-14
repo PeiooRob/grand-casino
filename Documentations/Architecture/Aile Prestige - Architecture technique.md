@@ -121,6 +121,17 @@ Script `ClientAilePrestigeJeux`.
 - **Nettoyage vérifié :** la vue énergie détruit son `ColorCorrectionEffect` et remet `LocalTransparencyModifier` à 0 ; les connexions passent par `self.connexions`.
 - Passerelle de test Studio `ReplicatedStorage.ANTest` (seulement avec `Workspace.AzureNetworkTest`) : `projection`, `elementSous`, `survolInfo`, `badges`, `aides`, `journal`, `verifBilan`, `simulerEcran`, `chevauchements`. **Ne jamais `require` le client depuis la console** : une seconde copie remplace la passerelle.
 
+### Tutoriel et règles d'Azure Network (étape 8, D-64, 14/12/2026) ✅
+Deux enfants de plus dans `AzureNetworkClient` (version 436) : **`Tutoriel`** et **`Regles`**. Serveur, profils, moteur commun et client commun inchangés.
+- **Branchement :** le client commun appelle `moteur:LancerTutoriel(e, rappel)` (bouchon remplacé). `AN:LancerTutoriel` crée `Tutoriel.new(an, e, rappel)` et remplace `an.envoyer` par `Tutoriel:Serveur` : les intentions (poser, jauge, inverser, retirer, annuler, activer) sont appliquées **côté client** avec les règles partagées (`AzureNetworkLogique`) et renvoyées par `an:SurMessage`. Aucune session serveur, donc aucune récompense possible. Le rappel unique envoie `RF "tuto"` (champ `Tuto` existant, option A).
+- **Première fois :** l'événement `Remotes.Etat` « ouvrir » est écouté en lecture seule (`AN.ouverture`) ; accueil si l'ouverture date de moins de 3 s et que `tuto` est faux.
+- **Jeton :** chaque passage d'étape incrémente `jeton` ; les réponses et délais anciens sont ignorés ; garde-fou de 1,5 s sur les transitions ; `Detruire` invalide tout.
+- **Mise en page :** `Tu:Disposer` est appelé par `AN:disposer(force)` ; marges de caméra propres au tutoriel (carte et fiche à gauche, diagnostic à droite) et option `marges.fovMax` (plafond du champ de vision) prise en compte par `AN.CalculerCadrage`.
+- **Touches absorbées (B-39) :** le client commun lie `APBloque` (`ContextActionService`, priorité 2999) sur W A S D Z Q, flèches, Espace, joystick gauche et A pendant tout l'écran de jeu. `AzureNetworkClient` rattrape ces seules touches par `UserInputService.InputBegan` quand elles arrivent « traitées » (ni saisie de texte, ni bouton d'interface sélectionné à la manette) et attend 50 ms pour ne jamais doubler une action reçue normalement.
+- **Maintien du menu (B-54) :** commande existante `profil` toutes les 45 s tant que le tutoriel vit (le serveur ferme un menu sans partie après `MENU_INACTIF = 150` s).
+- **Règles :** `Regles.Basculer` (touche H, boutons `regles` / `reglesFermer`) ; présentations `Regles.Intro` par mécanique, mémorisées dans `AN.introVues` pour la session.
+- Passerelle `ANTest` : `tuto` (`etat`, `bouton`, `commande`, `aller`, `resoudre`), `regles`, `toucheRepli`, `gabarit` (interface réelle disposée pour une taille d'écran donnée, tests seulement).
+
 ## 6. Titres et cosmétiques exclusifs
 
 - Titres « Maître Rubis » et « Maître Saphir » : `CasinoConfig.TITRES.gagnes`.

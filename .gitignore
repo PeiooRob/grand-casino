@@ -31,3 +31,7 @@ Assets/References/**/*.png
 Assets/References/**/*.jpg
 Assets/References/**/*.jpeg
 Assets/References/**/*.webp
+
+# Caches Python (generateurs de maquettes, scripts d'outils) : jamais versionnes (D-64, 14/12/2026)
+__pycache__/
+*.pyc

@@ -1,4 +1,4 @@
-{
+﻿{
     "date":  "2026-12-09",
     "source":  "Roblox Studio, place 136175970921620 (Casino royal), mode Edit, lecture seule",
     "empreinte":  "FNV-1a 32 bits sur les octets UTF-8 du Source",
@@ -548,7 +548,7 @@
                         "lignes":  149,
                         "octets":  9517,
                         "fnv":  "2fec74bb",
-                        "statut":  "Azure Network : configuration (etape 5 : textes, reglages, bareme, verification de secours ; etape 7c : InfoCarte et LignesResultats, affichage seul ; etape 7 bis : C.AIDES, niveaux d'assistance, sans effet sur les regles ni les recompenses) ; STATUT = a_programmer",
+                        "statut":  "Azure Network : configuration (etape 5 : textes, reglages, bareme, verification de secours ; etape 7c : InfoCarte et LignesResultats, affichage seul ; etape 7 bis : C.AIDES, niveaux d\u0027assistance, sans effet sur les regles ni les recompenses) ; STATUT = a_programmer",
                         "maj_precedentes":  "2026-12-14 v421 (D-58 : PROGRESSION, Note K-22, TexteRecord court) ; 2026-12-14 v425 (K-29 : NOTES_COULEURS, fnv d15b998f)",
                         "maj":  "2026-12-14 v431 (etape 7 bis : C.AIDES ; archive AncienneVersionScripts.AzureNetworkConfig_AvantEtape7bis)"
                     },
@@ -895,7 +895,8 @@
                         "fichier":  "Scripts/StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau",
                         "lignes":  1272,
                         "octets":  70059,
-                        "fnv":  "0f019754", "maj": "2026-12-14 v425 (K-29 : couleurs et animation de la note, option par jeu)"
+                        "fnv":  "0f019754",
+                        "maj":  "2026-12-14 v425 (K-29 : couleurs et animation de la note, option par jeu)"
                     },
                     {
                         "path":  "StarterPlayer.StarterPlayerScripts.ClientSanctuaireRubis",
@@ -1080,12 +1081,12 @@
                         "path":  "ReplicatedStorage.AilePrestige.AzureNetworkClient",
                         "cls":  "ModuleScript",
                         "fichier":  "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau",
-                        "lignes":  2135,
-                        "octets":  104720,
-                        "fnv":  "d79dd415",
+                        "lignes":  2291,
+                        "octets":  113549,
+                        "fnv":  "76fe8de3",
                         "statut":  "Azure Network etapes 7c, 7d et 7 bis : client complet (interface, prediction, apercu, diagnostic, transition, Hyper, victoire, commandes ; 7 bis : selection 3D par silhouette, glissement souris et doigt, badges de role, etat du reseau, legende, vue energie, aides progressives) ; charge par le client commun si le jeu est actif, ou dans Studio avec AzureNetworkTest",
                         "maj_precedentes":  "2026-12-14 v417 (correctifs avant l\u0027etape 8, fnv 02e7f5ee)",
-                        "maj":  "2026-12-14 v431 (etape 7 bis ; archive AncienneVersionScripts.AzureNetworkClient_AvantEtape7bis)"
+                        "maj":  "2026-12-14 v437 (etape 8 : tutoriel, regles, repli des touches bloquees B-39, maintien du menu B-54)"
                     },
                     {
                         "path":  "ReplicatedStorage.AilePrestige.AzureNetworkClient.Monde",
@@ -1111,12 +1112,12 @@
                         "path":  "ReplicatedStorage.AilePrestige.AzureNetworkClient.Interface",
                         "cls":  "ModuleScript",
                         "fichier":  "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/Interface.luau",
-                        "lignes":  964,
-                        "octets":  58793,
-                        "fnv":  "218a5985",
+                        "lignes":  973,
+                        "octets":  59586,
+                        "fnv":  "29fd080a",
                         "statut":  "Azure Network etape 7c : interface 2D (compteurs, actions, fiche, diagnostic, messages, transition, confirmation) ; mode barres ou colonnes selon l ecran ; planche d icones rbxassetid://118715633970357 ; etape 7 bis : etat du reseau, legende, vue energie, pastilles",
                         "maj_precedentes":  "2026-12-14 v417 (correctifs avant l\u0027etape 8, fnv 737ee6dc)",
-                        "maj":  "2026-12-14 v431 (etape 7 bis ; archive AncienneVersionScripts.Interface_AvantEtape7bis)"
+                        "maj":  "2026-12-14 v436 (etape 8 : ligne Toutes les regles dans la legende)"
                     },
                     {
                         "path":  "ReplicatedStorage.AilePrestige.AzureNetworkClient.Aides",
@@ -1152,7 +1153,8 @@
                         "fichier":  "Scripts/ServerScriptService/ModeTestStudio.server.luau",
                         "lignes":  182,
                         "octets":  10389,
-                        "fnv":  "80a00f57", "maj": "2026-12-14 v423 (commande marque)"
+                        "fnv":  "80a00f57",
+                        "maj":  "2026-12-14 v423 (commande marque)"
                     },
                     {
                         "path":  "ReplicatedStorage.AilePrestige.ProgressionDifficultes",
@@ -1162,7 +1164,25 @@
                         "octets":  3412,
                         "fnv":  "e555d6b1",
                         "maj":  "2026-12-14 v421 (nouveau : progression des difficultes D-58, partage)"
+                    },
+                    {
+                        "path":  "ReplicatedStorage.AilePrestige.AzureNetworkClient.Tutoriel",
+                        "cls":  "ModuleScript",
+                        "fichier":  "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/Tutoriel.luau",
+                        "lignes":  1047,
+                        "octets":  54343,
+                        "fnv":  "055eb422",
+                        "maj":  "2026-12-14 v436 (nouveau : tutoriel interactif, etape 8, D-64)"
+                    },
+                    {
+                        "path":  "ReplicatedStorage.AilePrestige.AzureNetworkClient.Regles",
+                        "cls":  "ModuleScript",
+                        "fichier":  "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/Regles.luau",
+                        "lignes":  298,
+                        "octets":  16888,
+                        "fnv":  "6991d30e",
+                        "maj":  "2026-12-14 v436 (nouveau : regles completes et presentations des mecaniques, etape 8, D-64)"
                     }
                 ],
-    "derniere_mise_a_jour":  "2026-12-14 (correctifs avant l\u0027etape 8, version 417)"
+    "derniere_mise_a_jour":  "2026-12-14 (etape 8 d\u0027Azure Network, versions 436 et 437)"
 }

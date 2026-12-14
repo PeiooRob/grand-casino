@@ -404,6 +404,27 @@ Voir aussi [[Références visuelles - Azure Network]].
 - **Panneaux :** ils ne couvrent pas les tours (état du réseau réduit puis replié, légende à droite ou repliée), restent repliables, et le joueur peut toujours les rouvrir.
 - **Commandes inchangées :** Tab, clic droit, LB, RB, Y ; nouvelles touches clavier L et V seulement.
 
+### 12.5 Tutoriel interactif et règles (étape 8, D-64, 14/12/2026) ✅
+- **Accueil** à la première ouverture de la borne (tant que le champ existant `Tuto` est faux) : « Jouer directement », « Commencer le tutoriel », « Toutes les règles ». Le tutoriel reste accessible depuis le menu (bouton TUTORIEL, touche T). Durée visée 1 à 3 minutes, sans chronomètre.
+- **Six étapes sur le vrai plateau 3D** (cartes 5 × 5 propres au tutoriel, vérifiées avec les vraies règles) :
+
+| Étape | Exercice | Message mis en avant |
+|---|---|---|
+| 1 Les trois rôles | Choisir le générateur C2, le relais C4, le phare B2 | Source, transport, destination |
+| 2 Poser un conduit | C2 → A2 (2 cases) | Un générateur peut conserver de l'énergie inutilisée |
+| 3 Simple ou double | Le phare demande 2 : passer le conduit en double | Le coût dépend de la longueur et de la capacité (2 cases × 2 = 4) |
+| 4 Relais | Alimenter 3 phares par le relais C4 | Toute énergie reçue par un relais doit être redistribuée ; tous les relais ne sont pas obligatoires (E2 facultatif) |
+| 5 Diagnostiquer | Réseau à 11 / 12 qui ne marche pas : diagnostic, retirer C4 → E4, reconnecter | Retirer un conduit permet de récupérer le matériel |
+| 6 Votre premier réseau | 3 phares, budget 18, deux solutions au coût minimal 13 (marge 38 %) ; activer | Chaque phare doit recevoir exactement sa demande |
+
+- **Guidage :** main fantôme animée vers la tour, le conduit ou le bouton attendu ; objectifs cochés automatiquement ; erreurs volontaires commentées (faits et règle, jamais la solution) ; bouton **Indice** à l'étape 6 ; commandes inutiles masquées selon l'étape ; compteurs du haut propres à chaque exercice.
+- **Contrôle :** Recommencer (R), Passer l'étape (P), Quitter le tutoriel (Q, ouvre une pause : Continuer, Recommencer, Passer, Indice, Quitter) ; transitions courtes avec un garde-fou de 1,5 s : un passage d'étape ne peut jamais bloquer.
+- **Finale :** vague lumineuse sur les conduits, bandeau « RÉSEAU RÉTABLI » qui s'ouvre avec un reflet, trois notes, paillettes dorées ; boutons Toutes les règles, Revoir le tutoriel, Jouer.
+- **Aucune récompense :** le réseau du tutoriel est simulé côté client, sans session serveur : ni Crédits, ni XP, ni étoile, ni record, ni classement, ni déblocage. Seul le champ existant `Tuto` est mis à vrai (option A).
+- **Règles complètes** : panneau à droite (touche H, ligne « Toutes les règles » de la légende, boutons du tutoriel) : objectif, éléments, conduits, circulation, mécaniques avancées.
+- **Présentations des mécaniques avancées** à leur première apparition dans la session (échangeurs, pertes d'énergie, nœuds instables, avaries) : en Normal et Avancé, petite carte (Compris, Toutes les règles) qui s'efface à la première action ; en Expert et Hyper, bandeau discret de 8 s qui n'arrête ni le jeu ni le chronomètre.
+- ⚠️ « Jouer directement » ramène au menu (démarrage direct = modification du client commun, présentée). Rejouer une étape précise : reporté.
+
 ## 13. Hors première version
 - **AN-11, défi quotidien :** même carte pour tous, grâce à la graine du jour. La génération par graine le rend facile à ajouter plus tard.
 - **Épreuve du Cœur de Saphir :** une phase « network » y est envisagée. Non programmée (D-21, D-41).

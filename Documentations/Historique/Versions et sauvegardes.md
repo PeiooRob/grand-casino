@@ -60,6 +60,9 @@ Retour : [[Journal de développement]].
 | **425** | 14/12/2026 | K-29 (D-61) : `ClientAilePrestigeJeux` (`0f019754`, option `NOTES_COULEURS`), `AzureNetworkConfig` (`d15b998f`). Archives `_AvantEtapeCouleursNoteK29` (2). `ModeTestStudio` **activé** (accord du propriétaire). Attribut de test absent, `STATUT = a_programmer`, attribut `ToutesDifficultes` absent. Sans publication | Claude |
 | 426 à 430 | 14/12/2026 | ⚠️ Non faites par Claude ; contenu non vérifié | ⚠️ inconnu |
 | **431** | 14/12/2026 | Étape 7 bis d'Azure Network (D-62) : `AzureNetworkClient` (`d79dd415`), `AzureNetworkClient.Interface` (`218a5985`), `AzureNetworkConfig` (`2fec74bb`, `C.AIDES`), **nouveau** `AzureNetworkClient.Aides` (`78fced5c`). Archives `_AvantEtape7bis` (4). Serveur et client commun inchangés. `ModeTestStudio` **activé** (accord du propriétaire). Attribut de test absent, `STATUT = a_programmer`, attribut `ToutesDifficultes` absent. Sans publication | Claude |
+| 432 à 435 | 14/12/2026 | ⚠️ Non faites par Claude dans cette session (essais du propriétaire ou sauvegardes automatiques) ; contenu non vérifié | ⚠️ inconnu |
+| **436** | 14/12/2026 | Étape 8 d'Azure Network (D-64) : `AzureNetworkClient` (`925d13ba`), `AzureNetworkClient.Interface` (`29fd080a`), **nouveaux** `AzureNetworkClient.Tutoriel` (`055eb422`) et `AzureNetworkClient.Regles` (`6991d30e`). Archives `_AvantEtape8` (4 ; `AzureNetworkClient` et `Interface` identiques à la version 431). Serveur, profils et client commun (`0f019754`) inchangés. `ModeTestStudio` **activé**. Attribut de test absent, `STATUT = a_programmer`, attribut `ToutesDifficultes` absent. Sans publication | Claude |
+| **437** | 14/12/2026 | Commentaire renuméroté dans `AzureNetworkClient` (B-40 → B-54, numéro déjà pris) : `76fe8de3`. Mêmes contrôles. Sans publication | Claude |
 | — | — | *(prochaine sauvegarde)* | — |
 
 ## Identifiants de session Studio (MCP)

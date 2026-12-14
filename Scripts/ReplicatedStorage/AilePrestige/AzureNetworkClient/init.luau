@@ -31,16 +31,23 @@ local Ai = require(script:WaitForChild("Aides"))
 --   * Badges par role (module Aides), fiches au survol, apercu avec capacite, cout reel et consequences, glissement
 --     souris et doigt (confirmation conservee au toucher), etat du reseau cliquable, bilan d'energie, vue energie,
 --     legende, assistance progressive (CFG.AIDES) et reglage du joueur (session), phrase guidee (premiere partie Normal).
+-- Etape 8 (14/12/2026, maquettes 8 validees, D-64) : tutoriel interactif (module Tutoriel : six etapes, serveur simule
+-- LOCAL, sans aucun echange avec le serveur de jeu, donc sans recompense possible), regles completes (touche H) et
+-- presentations courtes des mecaniques avancees a leur decouverte (module Regles). Serveur, client commun et profils
+-- inchanges : la fin du tutoriel passe par la commande "tuto" existante du client commun (option A).
+local Tu = require(script:WaitForChild("Tutoriel"))
+local Re = require(script:WaitForChild("Regles"))
 
 local AN = {}
 AN.__index = AN
-AN.ETAPE = "7bis"
+AN.ETAPE = "8"
+AN.introVues = {}          -- (8) mecaniques deja presentees dans cette session de jeu (sans sauvegarde)
 AN.reglageAides = "auto"   -- "auto" (par defaut), "toujours", "reduites" : memorise pour la session de jeu, sans effet sur le score
 AN.guideFait = false       -- phrase guidee : premiere partie Normal de la session
 AN.TOLERANCE = 14          -- pixels autour de la silhouette d'une tour (au toucher : 22)
 AN.SEUIL_GLISSER = 16      -- pixels avant qu'un appui devienne un glissement
 AN.MODE3D = true
-AN.TUTORIEL_PROPRE = true -- le tutoriel interactif viendra a l'etape 8 (en attendant : passe sans rien afficher)
+AN.TUTORIEL_PROPRE = true -- tutoriel interactif propre au jeu (etape 8, module Tutoriel)
 AN.SONS = {
 	souffle = "rbxassetid://9120718279", selection = "rbxasset://sounds/clickfast.wav", erreur = "rbxassetid://9119592127",
 	pose = "rbxasset://sounds/electronicpingshort.wav", victoire = "rbxassetid://9114619050",
@@ -59,6 +66,20 @@ local function mmss(t)
 	return string.format("%02d:%02d", t // 60, t % 60)
 end
 local function pluriel(n, mot) return n .. " " .. mot .. ((n > 1) and "s" or "") end
+
+-- (8) premiere ouverture : le client commun lance le tutoriel de lui-meme quand le profil ne l'a pas encore vu.
+-- Ce module ecoute (en lecture seule) le meme message "ouvrir" pour proposer alors l'accueil (Commencer / Jouer directement).
+do
+	local rem = AP:FindFirstChild("Remotes")
+	local re = rem and rem:FindFirstChild("Etat")
+	if re and RunService:IsClient() then
+		re.OnClientEvent:Connect(function(d)
+			if type(d) == "table" and d.type == "ouvrir" and d.jeu == CFG.ID then
+				AN.ouverture = { t = os.clock(), tuto = type(d.profil) == "table" and d.profil.tuto == true }
+			end
+		end)
+	end
+end
 
 -- ================= carte publique (serveur) -> carte de AzureNetworkLogique =================
 function AN.CarteDepuisPublique(pub)
@@ -99,7 +120,7 @@ function AN.new(racine, appareil)
 		table.insert(self.connexions, self.gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 			task.defer(function()
 				if self.detruit then return end
-				self.marges = self.ui:Disposer()
+				self.marges = self:disposer()
 				self.cadre = nil
 				self:majInterface()
 			end)
@@ -108,6 +129,19 @@ function AN.new(racine, appareil)
 	self.connexion = RunService.RenderStepped:Connect(function(dt) self:boucle(dt) end)
 	self:brancherEntrees()
 	return self
+end
+
+-- (8) disposition de l'interface, puis des calques de l'etape 8 (tutoriel, regles, presentations) qui en dependent
+function AN:disposer(force)
+	local avant = self.ui.ecran
+	local m = self.ui:Disposer(force)
+	if self.ui.ecran ~= avant or force then
+		if self.tuto then m = self.tuto:Disposer(m, true) end
+		Re.Disposer(self)
+	elseif self.tuto and self.tuto.marges then
+		m = self.tuto.marges
+	end
+	return m
 end
 
 -- meme methode que Sapphire Tactics (B-01, B-11) : autres interfaces masquees, HUD du casino masque par son contenu,
@@ -149,14 +183,16 @@ end
 -- comme Sapphire Tactics (cacherQuitter), sans modifier le client commun.
 function AN:cacherQuitter()
 	for _, o in ipairs(self.scene:GetChildren()) do
-		if o:IsA("TextButton") and o:FindFirstChild("Libelle") and o.Libelle.Text == "QUITTER" then o.Visible = false end
+		if o:IsA("TextButton") and o:FindFirstChild("Libelle") and (o.Libelle.Text == "QUITTER" or (self.tuto and o.Libelle.Text == "PASSER")) then o.Visible = false end
 	end
 end
 
 function AN:majAppareil(a)
 	if a == self.appareil then return end
 	self.appareil = a
-	self.ui:MajAppareil(a)
+	self.ui.appareil = a -- (8) equivaut a Interface:MajAppareil, puis les calques de l'etape 8 sont refaits
+	self.marges = self:disposer(true)
+	self.cadre = nil
 	self:majInterface()
 end
 
@@ -206,8 +242,14 @@ function AN:aides()
 	elseif AN.reglageAides == "reduites" then base = A.REDUITES
 	else base = niv[self.diff or 1] end
 	base = base or niv[1] or {}
+	if self.tuto then base = niv[1] or base end -- (8) tutoriel : aides du mode Normal, quel que soit le reglage
 	local r = table.clone(base)
 	r.conseils = (base.conseils and (self.diff or 1) == 1) or false
+	if self.tuto then
+		r.conseils = false -- la carte du tutoriel guide ; ni rappel differe, ni phrase guidee
+		r.legende = "repliee"
+		if not self.tuto:EtatVisible() then r.etat = "aucun" end
+	end
 	return r
 end
 
@@ -234,6 +276,7 @@ end
 -- la partie a-t-elle officiellement commence (et le client peut-il agir) ?
 function AN:pret()
 	return not self.fini and not self.passerEnAttente and heure() >= (self.depart or 0) and not self.transition
+		and not (self.tuto and self.tuto.bloque) -- (8) accueil, pause, transition ou etape reussie du tutoriel
 end
 
 function AN:recevoirEtat(etat)
@@ -691,7 +734,7 @@ function AN:selectionner(i)
 		return
 	end
 	self.curseur = i
-	if self.sel and self.sel ~= i then
+	if self.sel and self.sel ~= i and not (self.tuto and self.tuto.selectionSeule) then -- (8) etape 1 : choisir seulement
 		local id = L.Lien(self.g, self.sel, i)
 		if not id then
 			self.ui:Toast(self:pourquoiPasDeLien(self.sel, i), "erreur")
@@ -1011,7 +1054,7 @@ function AN:majInterface()
 	-- astuce contextuelle (nouveaux joueurs) ; disparait quand le joueur a compris
 	local aides = self:aides()
 	local astuce
-	if self.fini then astuce = nil
+	if self.fini or self.tuto then astuce = nil -- (8) dans le tutoriel, la carte du tutoriel tient ce role
 	elseif self.guide and aides.conseils and self.poses < 3 and not E.valide then
 		-- (7 bis) phrase guidee de la premiere partie Normal (en attendant le tutoriel de l'etape 8)
 		if self.poses == 0 and not self.sel then astuce = "Les générateurs (hexagone or, éclair) produisent l'énergie. " .. self:verbe() .. " l'un d'eux."
@@ -1052,7 +1095,7 @@ function AN:majAides(aides)
 	if cle ~= self.cleEtat then self.cleEtat = cle; ui:EtatReseau(defEtat) end
 	local types = {}
 	for _, e in pairs(self.carte.cases) do types[e.t] = true end
-	local defLeg = (not self.fini) and { ouverte = self.legendeOuverte, types = types, reglage = AN.reglageAides, pertes = self.carte.pertes } or nil
+	local defLeg = (not self.fini and not self.tuto) and { ouverte = self.legendeOuverte, types = types, reglage = AN.reglageAides, pertes = self.carte.pertes } or nil
 	local cleL = defLeg and (tostring(defLeg.ouverte) .. defLeg.reglage .. tostring(defLeg.pertes) .. table.concat((function()
 		local t = {} for k in pairs(types) do t[#t + 1] = k end table.sort(t) return t end)())) or "-"
 	if cleL ~= self.cleLegende then self.cleLegende = cleL; ui:Legende(defLeg) end
@@ -1263,7 +1306,7 @@ function AN:definitionFiche()
 		end
 		local cause = aides.cause and etat and etat ~= "ok" and Ai.Cause(e, N)
 		if cause then table.insert(lignes, { cause, T.doux, "info", petit = true }) end
-		if self.sel == i then
+		if self.sel == i and not (self.tuto and self.tuto.selectionSeule) then
 			table.insert(lignes, { self:verbe() .. " une tour cerclée d'azur, ou glissez jusqu'à elle, pour la relier.", T.doux, "7b:doigt", petit = true })
 		end
 		local x, y = L.XY(self.carte.n, i)
@@ -1286,6 +1329,12 @@ function AN:surBouton(n)
 		return
 	end
 	if self.confirmation then return end
+	-- (8) tutoriel d'abord (pause, etapes, accueil, final), puis regles et presentations (disponibles partout)
+	if self.tuto and self.tuto:SurBouton(n) then return end
+	if n == "regles" then Re.Basculer(self); return end
+	if n == "reglesFermer" then Re.Fermer(self); return end
+	if n == "introCompris" then Re.FermerIntro(self); return end
+	if n == "introRegles" then Re.FermerIntro(self); if not Re.Ouvert(self) then Re.Basculer(self) end; return end
 	if n == "passer" then self:passer(); return end
 	if n == "toujoursPasser" then AN.toujoursPasser = true; self:passer(); return end
 	if n == "quitter" then self:demanderConfirmation("quitter"); return end
@@ -1407,6 +1456,7 @@ function AN:victoire()
 	K.son(AN.SONS.victoire, 0.4, 1)
 	self:recentrer() -- vue complete (la derniere rangee reste visible au-dessus de la barre)
 	local chrono = self.ui.cache.chrono
+	if self.tuto then self.tuto:Victoire(); self:majInterface(); return end -- (8) celebration propre au tutoriel
 	task.delay(0.45, function()
 		if self.detruit then return end
 		local l = E.phares.allumes .. " / " .. E.phares.total .. " phares alimentés   ·   matériel " .. E.cout
@@ -1497,7 +1547,7 @@ function AN:majSurvol()
 		self:majReperes()
 		if not self.sel and not self.selLien then self.ui:Fiche(self:definitionFiche()) end
 	end
-	if not self.sel then return end
+	if not self.sel or (self.tuto and self.tuto.selectionSeule) then return end
 	local id = i and i ~= self.sel and L.Lien(self.g, self.sel, i)
 	if id and not self.reseau[id] then self:montrerApercu(id, self.sel)
 	elseif self.apercu and self.appareil ~= "tactile" then self:effacerApercu(); self:majInterface() end
@@ -1531,6 +1581,7 @@ function AN.CalculerCadrage(monde, vp, marges)
 	end
 	local aspect = vp.X / vp.Y
 	local fovMax = (vp.Y < 400) and 76 or 64 -- tres petits ecrans : un peu plus large plutot qu'un repere sous un panneau
+	if marges.fovMax then fovMax = math.max(fovMax, marges.fovMax) end -- (8) tutoriel : carte a gauche et diagnostic a droite
 	local haut, bas = marges.haut + 0.015, 1 - marges.bas - 0.015
 	local gauche, droite = marges.gauche + 0.01, 1 - marges.droite - 0.01
 	local centreV, centreH = (haut + bas) / 2, (gauche + droite) / 2
@@ -1571,7 +1622,7 @@ function AN:majCamera(dt)
 	local vp = cam.ViewportSize
 	if vp.X < 10 then return end
 	local m = self.marges or {}
-	local cle = math.floor(vp.X) .. "x" .. math.floor(vp.Y) .. "@" .. self.monde.n .. ":" .. tostring(m.haut) .. tostring(m.gauche)
+	local cle = math.floor(vp.X) .. "x" .. math.floor(vp.Y) .. "@" .. self.monde.n .. ":" .. tostring(m.haut) .. tostring(m.gauche) .. tostring(m.droite) .. tostring(m.bas)
 	if not self.cadre or self.cadre.cle ~= cle then
 		self.cadre = AN.CalculerCadrage(self.monde, vp, self.marges)
 		self.cadre.cle = cle
@@ -1653,7 +1704,15 @@ function AN:boucle(dt)
 			local l = Ai.LignesEtat(self.carte, self.g, self.eval, "phrases", function(i) return nom(self, i) end)[1]
 			if l then self.rappelTexte = "Point à regarder : " .. l[1] .. "."; self:majInterface() end
 		end
+		-- (8) tutoriel ; presentations des mecaniques avancees (une fois la partie commencee, jamais dans le tutoriel)
+		if self.tuto then self.tuto:Maj()
+		else
+			if not self.introFaite and self.etatServeur and self:pret() then self.introFaite = true; Re.Intro(self) end
+			Re.Maj(self)
+		end
+		if self.detruit then return end
 	end
+	if self.tuto then self.tuto:Image() end
 	-- (7 bis) destinations compatibles : contour qui respire (calcul leger, a chaque image)
 	local C3 = self.contours
 	if C3 and self.sel then
@@ -1690,6 +1749,9 @@ local TOUCHES = {
 	-- (7 bis) touches libres (ni Tab, ni clic droit, ni LB, RB, Y) : legende et vue energie
 	Legende = { { KC.L } },
 	VueEnergie = { { KC.V } },
+	-- (8) touches libres : regles completes (dans l'etape 6 du tutoriel : indice) et "passer l'etape" du tutoriel
+	Aide = { { KC.H } },
+	PasserEtape = { { KC.P } },
 }
 AN.TOUCHES = TOUCHES
 
@@ -1717,6 +1779,13 @@ end
 -- reponse commune a chaque commande (confirmation et transition d'abord)
 function AN:commande(nomCmd)
 	if self.detruit then return end
+	-- (8) regles ouvertes : Retour arriere / B les referme ; puis le tutoriel ; H ouvre ou ferme les regles
+	if nomCmd == "Deselectionner" and Re.Ouvert(self) and not self.confirmation then Re.Fermer(self); return end
+	if self.tuto and not self.confirmation then
+		if self.tuto:Commande(nomCmd) then return end
+	end
+	if nomCmd == "Aide" then if not self.confirmation then self:surBouton("regles") end; return end
+	if nomCmd == "PasserEtape" then return end
 	if self.confirmation then
 		if nomCmd == "Activer" or nomCmd == "Choisir" then self:surBouton("confirmerOui")
 		elseif nomCmd == "Deselectionner" then self:surBouton("confirmerNon") end
@@ -1766,6 +1835,7 @@ function AN:brancherEntrees()
 	ctx.Priority = 2500
 	ctx.Sink = false
 	self.actions = {}
+	self.actionRecue = {}
 	for nomA, liste in pairs(TOUCHES) do
 		local a = Instance.new("InputAction")
 		a.Name = nomA
@@ -1782,18 +1852,54 @@ function AN:brancherEntrees()
 		table.insert(self.connexions, a.Pressed:Connect(function()
 			-- une saisie de texte (chat) ne declenche rien
 			if UIS:GetFocusedTextBox() then return end
+			self.actionRecue[nomA] = os.clock()
 			self:commande(nomA)
 		end))
 	end
 	ctx.Parent = Players.LocalPlayer:WaitForChild("PlayerScripts")
 	self.contexte = ctx
+	-- (8, B-39) le client commun fige le personnage pendant tout l'ecran de jeu (ContextActionService "APBloque",
+	-- priorite 2999 : W A S D Z Q, fleches, Espace, joystick gauche, A). Ces touches sont alors "traitees" et n'atteignent
+	-- jamais les actions ci-dessus : D (jauge), Ctrl+Z (annuler), Q (quitter), Espace et A (choisir), fleches (curseur).
+	-- Repli : ces seules touches, marquees traitees, declenchent ici la meme commande (jamais pendant une saisie de texte).
+	-- Quand elles ne sont pas bloquees, l'action ci-dessus les recoit et ce repli ne fait rien (gp = false) : pas de doublon.
+	local BLOQUEES = { [KC.W] = true, [KC.A] = true, [KC.S] = true, [KC.D] = true, [KC.Z] = true, [KC.Q] = true, [KC.Up] = true, [KC.Down] = true,
+		[KC.Left] = true, [KC.Right] = true, [KC.Space] = true, [KC.ButtonA] = true }
+	local parTouche = {}
+	for nomA, liste in pairs(TOUCHES) do
+		for _, t in ipairs(liste) do
+			if BLOQUEES[t[1]] then parTouche[t[1]] = parTouche[t[1]] or {}; table.insert(parTouche[t[1]], { nomA, t[2] }) end
+		end
+	end
+	self.toucheRepli = 0
+	table.insert(self.connexions, UIS.InputBegan:Connect(function(io, gp)
+		if not gp or self.detruit or UIS:GetFocusedTextBox() then return end
+		local l = parTouche[io.KeyCode]
+		if not l then return end
+		-- manette : A sur un bouton d'interface selectionne reste au bouton
+		if io.KeyCode == KC.ButtonA and game:GetService("GuiService").SelectedObject then return end
+		local t0 = os.clock()
+		for _, b in ipairs(l) do
+			local mod = b[2]
+			local ok = (mod == nil) or UIS:IsKeyDown(mod) or (mod == KC.LeftControl and UIS:IsKeyDown(KC.RightControl))
+			if ok then
+				-- l'action peut aussi l'avoir recue (touche non bloquee) : on attend 50 ms pour ne jamais doubler
+				task.delay(0.05, function()
+					if self.detruit or (self.actionRecue[b[1]] or 0) >= t0 - 0.05 then return end
+					self.toucheRepli += 1
+					self:commande(b[1])
+				end)
+				return
+			end
+		end
+	end))
 	table.insert(self.connexions, UIS.InputBegan:Connect(function(io, gp)
 		if gp or self.detruit then return end
 		if io.UserInputType == Enum.UserInputType.MouseButton1 or io.UserInputType == Enum.UserInputType.Touch then
 			local pos = Vector2.new(io.Position.X, io.Position.Y)
 			self.appui = { pos = pos, t = os.clock(), entree = io }
 			-- (7 bis) un appui sur une tour peut devenir un glissement vers une destination
-			if self:pret() and not self.confirmation and not self.fini then
+			if self:pret() and not self.confirmation and not self.fini and not (self.tuto and self.tuto.selectionSeule) then
 				local i = self:elementSous(pos)
 				local e = i and self.carte.cases[i]
 				if e and L.NOEUD[e.t] then self.glisse = { source = i, pos = pos, actif = false, entree = io } end
@@ -1837,8 +1943,41 @@ function AN:brancherEntrees()
 end
 
 -- ================= tutoriel (etape 8) =================
+-- Contrat du client commun (TUTORIEL_PROPRE) : e.passer = true pour arreter ; rappel(passe) une seule fois a la fin.
+-- Le tutoriel joue LOCALEMENT (module Tutoriel, serveur simule) : aucune intention n'est envoyee au serveur de jeu.
+-- Si l'ecran est ferme pendant le tutoriel (joueur eloigne), le moteur est detruit et le rappel n'est jamais appele.
 function AN:LancerTutoriel(e, rappel)
-	task.defer(function() if rappel then rappel(true) end end)
+	if self.detruit then return end
+	self.tuto = Tu.new(self, e, rappel)
+	self.diff = 1
+	self.intervalleMin = 0.05
+	self.depart = heure() - 1
+	self.envoyer = function(d) if self.tuto and not self.detruit then self.tuto:Serveur(d) end end
+	self.ui:Difficulte("TUTORIEL  ·  sans enjeu")
+	self:cacherQuitter()
+	task.defer(function()
+		if self.detruit then return end
+		local o = AN.ouverture
+		AN.ouverture = nil
+		local premier = o ~= nil and (os.clock() - o.t) < 3 and not o.tuto
+		self:cacherQuitter()
+		self.tuto:Demarrer(premier)
+		self:majInterface()
+	end)
+	task.delay(0.25, function() if not self.detruit then self:cacherQuitter() end end)
+	-- (8, B-54) le serveur ferme un menu sans partie apres 150 s (MENU_INACTIF), meme si le joueur joue le tutoriel.
+	-- La commande existante "profil" (lecture seule) rafraichit son horloge : un appel toutes les 45 s tant que le tutoriel vit.
+	local tu = self.tuto
+	task.spawn(function()
+		local rem = AP:FindFirstChild("Remotes")
+		local rf = rem and rem:FindFirstChild("Commande")
+		if not rf then return end
+		while true do
+			task.wait(45)
+			if self.detruit or not self.tuto or self.tuto ~= tu or tu.termine then return end
+			pcall(function() rf:InvokeServer("profil") end)
+		end
+	end)
 end
 
 -- ================= fin =================
@@ -1847,6 +1986,8 @@ function AN:Arreter() self.fini = true end
 function AN:Detruire()
 	if self.detruit then return end
 	self.detruit = true
+	if self.tuto then pcall(self.tuto.Detruire, self.tuto) end -- (8) jetons invalides : aucun rappel tardif
+	self.regles, self.intro = nil, nil
 	if self.connexion then self.connexion:Disconnect() end
 	for _, c in ipairs(self.connexions) do c:Disconnect() end
 	if self.contexte then self.contexte:Destroy() end
@@ -1906,7 +2047,8 @@ if RunService:IsStudio() then
 			-- chaque element (socle et pastille) est-il a l'ecran et hors des panneaux de l'interface ?
 			local cam = workspace.CurrentCamera
 			local panneaux = {}
-			for _, nomP in ipairs({ "Compteurs", "Actions", "Marque", "ProchaineAvarie", "Astuce", "EtatReseau", "Legende", "Fiche", "VueEnergie", "Pastille_vue", "Pastille_legende", "Diagnostic" }) do
+			for _, nomP in ipairs({ "Compteurs", "Actions", "Marque", "ProchaineAvarie", "Astuce", "EtatReseau", "Legende", "Fiche", "VueEnergie", "Pastille_vue", "Pastille_legende", "Diagnostic",
+				"TutorielCarte", "ReglesPanneau", "IntroMecanique" }) do
 				local r = rect(s.ui.ecran and s.ui.ecran:FindFirstChild(nomP))
 				if r then panneaux[nomP] = r end
 			end
@@ -2103,6 +2245,20 @@ if RunService:IsStudio() then
 			return j
 		end
 		if cmd == "reglageAides" then s:surBouton("aides_" .. a) return s:aides() end
+		-- (8) tutoriel, regles et presentations
+		if cmd == "tuto" then return s.tuto and s.tuto:Test(a, b) end
+		if cmd == "toucheRepli" then return s.toucheRepli end
+		if cmd == "gabarit" then
+			-- (8, tests) interface REELLE (tutoriel compris) disposee pour un ecran a = Vector2 (ex. 844 x 390), en haut a gauche ;
+			-- la camera garde l'ecran reel. nil = retour a l'ecran reel.
+			s.guiReel = s.guiReel or s.ui.gui
+			s.ui.gui = a and { AbsoluteSize = a } or s.guiReel
+			s.marges = s:disposer(true)
+			s.cadre = nil
+			return s.ui.mode
+		end
+		if cmd == "regles" then return { ouvert = Re.Ouvert(s), intro = s.intro and { mecas = s.intro.mecas, discret = s.intro.discret, ferme = s.intro.ferme == true } or nil,
+			vues = (function() local t = {} for k in pairs(AN.introVues) do t[#t + 1] = k end table.sort(t) return t end)() } end
 		if cmd == "rappelMaintenant" then s.derniereAction = os.clock() - 1000 return true end
 		if cmd == "verifBilan" then
 			-- a reseaux aleatoires (poses valides selon les regles partagees) : la conservation tient-elle toujours ?

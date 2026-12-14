@@ -147,6 +147,38 @@ Play Studio, `ModeTestStudio` activé, profil de test isolé de l'Aile (niveau 6
 - Formats autres que 1215 × 764 **en Play** : simulés seulement. En vue rapprochée, des tours de bord peuvent passer sous la barre d'actions, les compteurs ou la fiche (la tour localisée reste dégagée ; « Recentrer » rend la vue d'ensemble).
 - Images par seconde mesurées (seul un relevé des objets 3D : 433 pièces, 34 panneaux, 1 lumière, 0 particule en Normal).
 
+### Étape 8 : tutoriel interactif, règles, mécaniques avancées (14/12/2026, D-64, versions 436 et 437)
+
+Play Studio, `ModeTestStudio` activé, profil de test isolé en mémoire (nouveau joueur : 50 000 Crédits de test, 0 XP), fenêtre 1215 × 764, **Studio au premier plan : captures avec la scène 3D**. Captures `Tests/Azure Network/Etape 8/` (T8_01 à T8_39).
+
+**Réalisés avec de vraies entrées (souris et clavier) ✅**
+- Accueil à la première ouverture (T8_01) ; « Commencer le tutoriel » par vrai clic.
+- Étape 1 : vrais clics C2, C4, B2 (T8_02, T8_03) ; main fantôme sur la bonne tour (correctif B-55).
+- Étape 2 : vrai glisser C2 → A2 (T8_05). Étape 3 : vrai clic sur le conduit de 2 cases, vraie touche **D** (B-39, B-56).
+- Étape 4 : trois vrais glisser, erreur volontaire commentée « un relais ne crée pas d'énergie » (T8_08), vrai clic sur le conduit puis D → réussite à 9 (T8_10).
+- Étape 5 : vraie touche **F** (diagnostic), vrai clic + **Suppr**, vrai **Ctrl+Z** (réseau rétabli à 11), retrait puis vrai glisser simple → 9/12 (T8_12).
+- Étape 6 : vraies touches **H** (indice) et **Q** (pause, T8_13) ; Entrée (Continuer, Activer).
+- Finale (T8_14), vraie touche **R** (Revoir → étape 1), **Q puis Q** (quitter → menu, T8_15) ; réouverture : le menu s'ouvre sans relancer le tutoriel (option A mémorisée, T8_16).
+- Vraie partie Normal lancée depuis le menu après le tutoriel (T8_17) : **H** (règles, T8_18), vrai glisser, **D** (double, T8_21), **Ctrl+Z**, **Q** (confirmation d'abandon, T8_22). Le défaut des touches (B-39) existait donc aussi en partie réelle.
+- « Jouer directement » par **Retour arrière** → menu (T8_37). Menu → tutoriel par **T** : étape 1 sans accueil.
+- Avancé : présentation « Échangeurs » (T8_31), vrai clic sur **Compris** → fermée ; partie suivante : pas de nouvelle présentation (T8_32). Expert : bandeau discret, chronomètre non arrêté, disparu seul après 8 s (T8_36, puis à gauche T8_38).
+
+**Réalisés par la passerelle de test (fonctions du jeu, sans geste réel) ✅**
+- Étape 6 : les **deux solutions** posées par `tuto resoudre` (A et B) sont valides avec les vraies règles, coût minimal **13** pour un budget de 18 (marge 38 %).
+- Aller à une étape, pause, finale ; `chevauchements` : 0 tour hors écran ou sous un panneau (étapes 1 et 5, diagnostic ouvert, T8_23, T8_26).
+- Tablette : appareil tactile sur l'écran réel (consignes tactiles, aperçu et main sur « Poser », T8_25).
+- Téléphone : commande de test `gabarit` 844 × 390 (interface réelle du tutoriel disposée pour ce format, caméra restée sur l'écran réel) : carte, pause et finale lisibles, en-tête corrigé (T8_27 à T8_29, T8_39).
+- **Aucune récompense** : photo du profil avant et après tutoriel complet, Revoir et Quitter : **aucune différence** (Crédits, XP, statistiques, Aile Prestige) ; menu toujours « Aucune partie ».
+- **Nettoyage** après Quitter : 0 contexte de commandes, caméra `Custom` (70°), aucune interface du tutoriel ni plateau restant.
+- **Maintien du menu (B-54)** : tutoriel toujours ouvert après 173 s (fermé à 150 s auparavant).
+- Code : 4 modules compilés dans Studio ; sources identiques à Studio (taille, lignes, FNV-1a). Client commun inchangé (`0f019754`), archives identiques à la version 431.
+
+**Non testés ⚠️**
+- Vrai téléphone, vraie tablette, vrai toucher, **manette** (touches affichées et repli de `ButtonA` : code seulement).
+- Présentations des **avaries** (Hyper) et des **nœuds instables** seuls : Expert les a montrées avec les pertes ; Hyper non joué.
+- Son de la finale (écoute réelle : intervention du propriétaire) ; images par seconde non mesurées.
+- Rejouer chaque étape séparément : reporté au Kanban (D-64).
+
 ### Vérifications avant les essais du propriétaire (14/12/2026, D-60, version 423)
 
 Essais en **Play Studio, `ModeTestStudio` activé** (profil chargé du magasin en mémoire : un seul appel `J_<id>`, 1 profil actif, attributs `CasinoSansSauvegarde` et `ModeTestStudio` posés). Captures 15 à 18 : `Tests/Azure Network/Progression D-58 (captures)/`.

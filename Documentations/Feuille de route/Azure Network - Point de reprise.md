@@ -6,10 +6,20 @@ source: fin des étapes 4 et 5 le 10/12/2026 (message du propriétaire : « arr�
 tags: [grand-casino, feuille-de-route, azure-network, zone/salon-saphir, reprise]
 ---
 
-# Azure Network — Point de reprise (étape 8 proposée, 14/12/2026)
+# Azure Network — Point de reprise (étape 8 faite, 14/12/2026)
 
-> [!important] 14/12/2026 : étape 7 bis validée par le propriétaire après ses parties (D-63) ; étape 8 (tutoriel) **proposée, en attente d'accord**
-> - **Rien n'est programmé** pour l'étape 8 ; Studio inchangé depuis la version 431 ; aucune sauvegarde de place.
+> [!important] 14/12/2026 : étape 8 (tutoriel) validée (D-64) et **faite**, versions 436 et 437 ; **validation personnelle du propriétaire attendue avant l'étape 9**
+> - **Ajouté :** modules `AzureNetworkClient.Tutoriel` (accueil « Jouer directement / Commencer le tutoriel / Toutes les règles », six étapes sur le vrai plateau, main fantôme, validations automatiques, remarques sur les erreurs, indice, pause, finale renforcée) et `AzureNetworkClient.Regles` (règles complètes, touche H ; présentations des échangeurs, pertes, nœuds instables et avaries : carte en Normal / Avancé, bandeau de 8 s en Expert / Hyper). Dernière énigme : deux solutions au coût 13, budget 18 (38 %).
+> - **Corrigé :** vraies touches D, Ctrl+Z, Q, Espace, A et flèches qui ne marchaient pas, **aussi en partie réelle** (B-39, absorbées par le blocage du personnage du client commun) ; tutoriel fermé par le serveur à 150 s (B-54, contourné côté client) ; défauts trouvés en test (B-55 à B-58).
+> - **Inchangés :** serveur, profils (option A : champ `Tuto` existant), moteur commun, client commun (`0f019754`), règles, génération, équilibrage, économie. Aucun Crédit, XP, étoile, record ni déblocage (photo du profil identique).
+> - **Testé :** en Play avec de vraies entrées et captures 3D (`Tests/Azure Network/Etape 8/`, 39 captures) ; tablette et téléphone **simulés** (appareil tactile, gabarit 844 × 390). Détail : [[Registre des tests]].
+> - **Non vérifié :** vrai téléphone, vraie tablette, manette, son de la finale, présentation des avaries (Hyper non joué).
+> - **Proposé, non appliqué (accord nécessaire) :** client commun : « Jouer directement » qui lance aussitôt une partie (aujourd'hui : retour au menu, K-34) et bouton « RÈGLES » dans le menu ; serveur : `MENU_INACTIF` adapté pendant un tutoriel (K-33).
+> - Au Kanban : rejouer une étape précise (D-64) ; conduits d'une case difficiles à cliquer en partie (K-32).
+> - `ModeTestStudio` toujours **activé**. **Prochaine étape :** essais du propriétaire. Ne pas commencer l'étape 9.
+
+> [!note] Historique : 14/12/2026 : étape 7 bis validée par le propriétaire après ses parties (D-63) ; étape 8 (tutoriel) ~~**proposée, en attente d'accord**~~ validée ensuite (D-64)
+> - ~~**Rien n'est programmé** pour l'étape 8~~ Programmée ensuite (ci-dessus) ; Studio inchangé depuis la version 431 ; aucune sauvegarde de place.
 > - Maquettes (9 pages) : `Assets/UI/Azure Network/maquettes-8/` (`build.py`, rendus PNG dans `rendus/`).
 > - **Déroulement proposé** : carte d'accueil à la première découverte (Commencer / Plus tard) ; 1 Découverte (cliquer générateur, relais, phare) ; 2 Première connexion (G6 en C2, phare 1 en B2) ; 3 Simple ou double (phare B2 passe à 2, passer le conduit en double) ; 4 Relais (carte de la capture, deux solutions dont une sans E2 : relais facultatif) ; 5 Ressources (erreur volontaire C4→E4 en double, diagnostic, matériel 12, « énergie non envoyée » inutile à distribuer) ; 6 Mise en pratique (G5, phares 1/2/2, matériel 16, solution unique, activer le réseau) ; fin (vague de victoire, aucune récompense).
 > - **Cartes vérifiées dans Studio** (lecture seule, vraies règles `AzureNetworkLogique`, recherche exhaustive) : étape 2 et 3 une solution (coût 1, puis 2) ; étapes 4 et 5 deux solutions (coût 9) ; étape 6 une solution (coût 15/16).

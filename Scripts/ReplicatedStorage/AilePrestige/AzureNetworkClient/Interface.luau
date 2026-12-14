@@ -10,6 +10,8 @@
 -- Etape 7 bis (14/12/2026, maquettes 7 bis validees) : legende des roles (repliable, reglage des aides), etat du reseau en
 -- direct (lignes cliquables qui localisent la tour), bilan d'energie, vue energie, pastilles Etat / Legende sur telephone.
 -- Les panneaux ne couvrent jamais une tour (verifie a l'ecran) ; seules leurs lignes et boutons captent les appuis.
+-- Etape 8 (14/12/2026, D-64) : ligne « Toutes les regles » (touche H) en bas de la legende ; rien d'autre ne change ici
+-- (le tutoriel et les regles construisent leurs propres calques, modules Tutoriel et Regles).
 local TweenService = game:GetService("TweenService")
 local AP = script.Parent.Parent
 local K = require(AP:WaitForChild("InterfaceLuxe"))
@@ -132,7 +134,7 @@ end
 -- touches affichees selon l'appareil
 local CHIPS = {
 	clavier = { annuler = "Ctrl+Z", recommencer = "R", activer = "Entrée", recentrer = "C", diagnostic = "F", quitter = "Q",
-		jauge = "D", inverser = "I", retirer = "Suppr", poser = "clic", passer = "Espace", legende = "L", vue = "V" },
+		jauge = "D", inverser = "I", retirer = "Suppr", poser = "clic", passer = "Espace", legende = "L", vue = "V", regles = "H" },
 	manette = { annuler = "LB", recommencer = "Y", activer = "RB", recentrer = "L3", diagnostic = "Select", quitter = "B",
 		jauge = "X", inverser = "Y", retirer = "R3", poser = "A", passer = "A" },
 }
@@ -641,6 +643,13 @@ function I:Legende(def)
 		marge(b, u(9))
 		texte(b, r[2], u(S.legTxt - 1), actif and T.texte or T.doux, P_G, { Size = v2(0, self:ut(32)), AutomaticSize = Enum.AutomaticSize.X })
 	end
+	-- (8) regles completes (panneau du module Regles, facultatif et non bloquant)
+	ordre += 1
+	local rr = self:ligneBouton(lg, "regles", ordre, self:ut(30), larg)
+	icone(rr, "7b:aide", u(15), T.azurp, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, u(2), 0.5, 0) })
+	local chR = self:chip("regles")
+	texte(rr, "Toutes les règles" .. (chR and ("   " .. chR) or ""), u(S.legTxt), T.azurp, P_G, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, u(26), 0.5, 0),
+		Size = v2(larg - u(30), ts + 4), TextXAlignment = Enum.TextXAlignment.Left })
 end
 -- pixels reels par unite de l'interface
 function I:ecranEchelle()
