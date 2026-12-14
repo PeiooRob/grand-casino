@@ -6,9 +6,34 @@ source: fin des étapes 4 et 5 le 10/12/2026 (message du propriétaire : « arr�
 tags: [grand-casino, feuille-de-route, azure-network, zone/salon-saphir, reprise]
 ---
 
-# Azure Network — Point de reprise (progression des difficultés D-58 faite, 14/12/2026)
+# Azure Network — Point de reprise (étape 7 bis faite, 14/12/2026)
 
-> [!important] 14/12/2026 (nuit, fin) : progression des difficultés faite (D-58, D-59), version 421
+> [!important] 14/12/2026 : étape 7 bis validée (D-62) et réalisée, version 431
+> - **Sélection (K-30 corrigé)** : rayon dans le repère des entrées, sans décalage fixe ; toute la tour est sélectionnable, du socle au badge, avec tolérance (14 px, 22 au toucher). 30/30 vrais clics corrects.
+> - **Lisibilité** : badges de rôle (générateur hexagonal avec éclair, relais losange saphir avec ports, nœud instable losange doré, phare rond avec anneau reçu / demande), fiches avec rôle, coordonnées, énergie engagée / disponible, ports utilisés et « k à envoyer ». Modèles 3D conservés. Nouvelle planche de pictogrammes `rbxassetid://109309205433856` (source : `Assets/UI/Azure Network/icones/planche_7bis.py`).
+> - **Connexions** : destinations compatibles cerclées, aperçu avec conséquences, simple ou double ; **glissement** souris et doigt en plus du clic ; au toucher, carte de pose avec confirmation ; un glissement relâché ailleurs ne pose rien.
+> - **Aides** (réglage dans la légende : Auto par défaut, Toujours, Réduites ; sans effet sur scores, étoiles, récompenses, progression) : état du réseau cliquable, bilan d'énergie, légende, vue énergie (touche V), légende (touche L), phrase guidée en première partie Normal, rappel après 60 s (Normal), conseils en Normal seulement. Diagnostic : « Voir » localise la tour.
+> - **Panneaux** : ne couvrent pas les tours (état du réseau réduit ou replié, légende à droite ou repliée, toujours rouvrable).
+> - **Non modifiés** : serveur, client commun, règles, génération, équilibrage, économie, progression. Modules touchés : `AzureNetworkClient`, `Interface`, `AzureNetworkConfig` (`C.AIDES`), nouveau `Aides` ; archives `*_AvantEtape7bis` (4).
+> - **Limites connues** : réglage des aides et phrase guidée mémorisés pour la session seulement ; vue énergie et légende sans bouton de manette ; captures 3D à refaire avec Studio au premier plan ; vrai téléphone non testé ; en vue rapprochée, des tours de bord peuvent passer sous un panneau (« Recentrer » règle).
+> - `ModeTestStudio` toujours **activé**. **Prochaine étape :** essais du propriétaire ; l'étape 8 (tutoriel) **seulement sur accord**.
+
+> [!note] Historique : 14/12/2026 (nuit) : étape 7 bis demandée (ergonomie et compréhension), propositions présentées, ~~en attente d'accord~~ validées (D-62)
+> - Diagnostic mesuré du décalage de sélection (K-30) ; propositions et 7 maquettes : `Assets/UI/Azure Network/maquettes-7bis/`.
+> - ~~Rien n'est programmé.~~ Programmé ensuite (version 431, ci-dessus).
+
+> [!note] Historique : 14/12/2026 (soir) : couleurs du losange faites (K-29, D-61), version 425
+> - Option du client commun `NOTES_COULEURS` (désactivée par défaut), activée pour Azure Network seulement : S or animé, A saphir, B argent, C bronze, tiret gris fixe. Cinq autres jeux vérifiés inchangés ; animations arrêtées à la fermeture du bilan.
+> - `ModeTestStudio` toujours **activé** pour les essais du propriétaire.
+> - **Prochaine étape :** parties personnelles du propriétaire. L'étape 8 (tutoriel) **seulement sur accord**.
+
+> [!note] Historique : 14/12/2026 (clôture) : version 421 validée (D-60), vérifications faites, mode test activé, version 423
+> - Vérifié en Play : Expert gagné → HYPER débloqué ; acquis de 8 anciens profils fictifs conservés ; vitrine des compagnons jamais écrite pour un profil de test (témoin positif en mémoire). K-28 corrigé (textes courts, capture 18).
+> - **`ModeTestStudio` activé** pour les essais du propriétaire : F5 → devant la borne, 0 étoile, NORMAL seul ; progression gardée pendant la session, remise à zéro à la suivante. Ne pas le désactiver sans accord.
+> - **En attente d'accord** : couleurs du losange par lettre (K-29), modification du client commun présentée le 14/12/2026.
+> - **Prochaine étape :** parties personnelles du propriétaire. L'étape 8 (tutoriel) **seulement sur accord**.
+
+> [!note] Historique : 14/12/2026 (nuit, fin) : progression des difficultés faite (D-58, D-59), version 421
 > - **Fait, pour Azure Network seulement** (accord D-59) : NORMAL ouvert ; une victoire **validée par le serveur** ouvre la difficulté suivante, pour toujours (champ `Ouvertes` du profil de jeu). Rien après une défaite, un abandon ou un chronomètre expiré. Étoiles, récompenses et économie **inchangées**.
 > - **Architecture réutilisable** : module partagé `ReplicatedStorage.AilePrestige.ProgressionDifficultes` ; un jeu y participe en déclarant `CONFIG.PROGRESSION`. Seul `AzureNetworkConfig` le déclare : les cinq autres jeux sont inchangés (re-testés).
 > - **Moteur** `AilePrestigeJeux` : refus `verrou_difficulte` au départ (menu, Rejouer, demande directe), déblocage dans `terminer`, `ouvertes` dans le résumé du profil, options de test `toutesDifficultes` et `donnees`. **Client commun** : cartes assombries avec cadenas et condition, sélection protégée, cérémonie au bilan, ouverture animée du cadenas au menu.

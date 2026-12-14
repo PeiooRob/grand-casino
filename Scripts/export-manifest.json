@@ -287,10 +287,10 @@
                         "path":  "ServerScriptService.Compagnons",
                         "cls":  "Script",
                         "fichier":  "Scripts/ServerScriptService/Compagnons.server.luau",
-                        "lignes":  445,
-                        "octets":  24366,
-                        "fnv":  "760bbc99",
-                        "maj":  "2026-12-14 v421 (K-27 : vitrine jamais ecrite pour un profil de test)"
+                        "lignes":  464,
+                        "octets":  25432,
+                        "fnv":  "99c8f382",
+                        "maj":  "2026-12-14 v423 (passerelle Studio TestVitrineCompagnons)"
                     },
                     {
                         "path":  "ServerScriptService.MurCompagnons",
@@ -545,11 +545,12 @@
                         "path":  "ReplicatedStorage.AilePrestige.AzureNetworkConfig",
                         "cls":  "ModuleScript",
                         "fichier":  "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau",
-                        "lignes":  121,
-                        "octets":  7091,
-                        "fnv":  "cfcc62eb",
-                        "statut":  "Azure Network : configuration (etape 5 : textes, reglages, bareme, verification de secours ; etape 7c : InfoCarte et LignesResultats, affichage seul) ; STATUT = a_programmer",
-                        "maj":  "2026-12-14 v421 (D-58 : PROGRESSION, Note K-22, TexteRecord court)"
+                        "lignes":  149,
+                        "octets":  9517,
+                        "fnv":  "2fec74bb",
+                        "statut":  "Azure Network : configuration (etape 5 : textes, reglages, bareme, verification de secours ; etape 7c : InfoCarte et LignesResultats, affichage seul ; etape 7 bis : C.AIDES, niveaux d'assistance, sans effet sur les regles ni les recompenses) ; STATUT = a_programmer",
+                        "maj_precedentes":  "2026-12-14 v421 (D-58 : PROGRESSION, Note K-22, TexteRecord court) ; 2026-12-14 v425 (K-29 : NOTES_COULEURS, fnv d15b998f)",
+                        "maj":  "2026-12-14 v431 (etape 7 bis : C.AIDES ; archive AncienneVersionScripts.AzureNetworkConfig_AvantEtape7bis)"
                     },
                     {
                         "path":  "ReplicatedStorage.AilePrestige.SapphireControlConfig",
@@ -892,10 +893,9 @@
                         "path":  "StarterPlayer.StarterPlayerScripts.ClientAilePrestigeJeux",
                         "cls":  "LocalScript",
                         "fichier":  "Scripts/StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau",
-                        "lignes":  1153,
-                        "octets":  63910,
-                        "fnv":  "c398141c",
-                        "maj":  "2026-12-14 v421 (D-58 : cadenas, ceremonie, animation)"
+                        "lignes":  1272,
+                        "octets":  70059,
+                        "fnv":  "0f019754", "maj": "2026-12-14 v425 (K-29 : couleurs et animation de la note, option par jeu)"
                     },
                     {
                         "path":  "StarterPlayer.StarterPlayerScripts.ClientSanctuaireRubis",
@@ -1080,11 +1080,12 @@
                         "path":  "ReplicatedStorage.AilePrestige.AzureNetworkClient",
                         "cls":  "ModuleScript",
                         "fichier":  "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau",
-                        "lignes":  1592,
-                        "octets":  74723,
-                        "fnv":  "02e7f5ee",
-                        "statut":  "Azure Network etapes 7c et 7d : client complet (interface, prediction, apercu, diagnostic, transition, Hyper, victoire, commandes) ; charge par le client commun si le jeu est actif, ou dans Studio avec AzureNetworkTest",
-                        "maj":  "2026-12-14 (correctifs avant l\u0027etape 8 ; archives : AncienneVersionScripts.*_AvantEtape7Correctifs)"
+                        "lignes":  2135,
+                        "octets":  104720,
+                        "fnv":  "d79dd415",
+                        "statut":  "Azure Network etapes 7c, 7d et 7 bis : client complet (interface, prediction, apercu, diagnostic, transition, Hyper, victoire, commandes ; 7 bis : selection 3D par silhouette, glissement souris et doigt, badges de role, etat du reseau, legende, vue energie, aides progressives) ; charge par le client commun si le jeu est actif, ou dans Studio avec AzureNetworkTest",
+                        "maj_precedentes":  "2026-12-14 v417 (correctifs avant l\u0027etape 8, fnv 02e7f5ee)",
+                        "maj":  "2026-12-14 v431 (etape 7 bis ; archive AncienneVersionScripts.AzureNetworkClient_AvantEtape7bis)"
                     },
                     {
                         "path":  "ReplicatedStorage.AilePrestige.AzureNetworkClient.Monde",
@@ -1110,11 +1111,22 @@
                         "path":  "ReplicatedStorage.AilePrestige.AzureNetworkClient.Interface",
                         "cls":  "ModuleScript",
                         "fichier":  "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/Interface.luau",
-                        "lignes":  713,
-                        "octets":  43088,
-                        "fnv":  "737ee6dc",
-                        "statut":  "Azure Network etape 7c : interface 2D (compteurs, actions, fiche, diagnostic, messages, transition, confirmation) ; mode barres ou colonnes selon l ecran ; planche d icones rbxassetid://118715633970357",
-                        "maj":  "2026-12-14 (correctifs avant l\u0027etape 8 ; archives : AncienneVersionScripts.*_AvantEtape7Correctifs)"
+                        "lignes":  964,
+                        "octets":  58793,
+                        "fnv":  "218a5985",
+                        "statut":  "Azure Network etape 7c : interface 2D (compteurs, actions, fiche, diagnostic, messages, transition, confirmation) ; mode barres ou colonnes selon l ecran ; planche d icones rbxassetid://118715633970357 ; etape 7 bis : etat du reseau, legende, vue energie, pastilles",
+                        "maj_precedentes":  "2026-12-14 v417 (correctifs avant l\u0027etape 8, fnv 737ee6dc)",
+                        "maj":  "2026-12-14 v431 (etape 7 bis ; archive AncienneVersionScripts.Interface_AvantEtape7bis)"
+                    },
+                    {
+                        "path":  "ReplicatedStorage.AilePrestige.AzureNetworkClient.Aides",
+                        "cls":  "ModuleScript",
+                        "fichier":  "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/Aides.luau",
+                        "lignes":  353,
+                        "octets":  20012,
+                        "fnv":  "78fced5c",
+                        "statut":  "Azure Network etape 7 bis (nouveau) : pictogrammes (planche rbxassetid://109309205433856), badges de role, selection par silhouette (NoeudSous), bilan d\u0027energie, lignes de l\u0027etat du reseau ; affichage seul, aucune regle",
+                        "maj":  "2026-12-14 v431 (cree a l\u0027etape 7 bis ; version intermediaire archivee : AncienneVersionScripts.Aides_AvantEtape7bis)"
                     },
                     {
                         "path":  "ServerStorage.AzureNetworkDev.ModelesAzureNetwork",
@@ -1138,10 +1150,9 @@
                         "path":  "ServerScriptService.ModeTestStudio",
                         "cls":  "Script",
                         "fichier":  "Scripts/ServerScriptService/ModeTestStudio.server.luau",
-                        "lignes":  175,
-                        "octets":  10056,
-                        "fnv":  "89b7078b",
-                        "maj":  "2026-12-14 v421 (D-58 : nouveau joueur par defaut, attribut ToutesDifficultes, reconnexion isolee)"
+                        "lignes":  182,
+                        "octets":  10389,
+                        "fnv":  "80a00f57", "maj": "2026-12-14 v423 (commande marque)"
                     },
                     {
                         "path":  "ReplicatedStorage.AilePrestige.ProgressionDifficultes",

@@ -7,9 +7,13 @@
 -- Les tailles suivent un facteur f (au moins ~0,8 point physique par unite) : zones tactiles de 44 points au moins.
 -- I:Disposer() renvoie les marges a laisser libres pour la camera (fractions de l'ecran).
 -- Ce module n'envoie rien au serveur : il appelle rappel(nom, valeur) et le client decide.
+-- Etape 7 bis (14/12/2026, maquettes 7 bis validees) : legende des roles (repliable, reglage des aides), etat du reseau en
+-- direct (lignes cliquables qui localisent la tour), bilan d'energie, vue energie, pastilles Etat / Legende sur telephone.
+-- Les panneaux ne couvrent jamais une tour (verifie a l'ecran) ; seules leurs lignes et boutons captent les appuis.
 local TweenService = game:GetService("TweenService")
 local AP = script.Parent.Parent
 local K = require(AP:WaitForChild("InterfaceLuxe"))
+local Ai = require(script.Parent:WaitForChild("Aides"))
 
 local I = {}
 I.__index = I
@@ -37,9 +41,11 @@ local function v2(x, y) return UDim2.fromOffset(x, y) end
 -- tailles de base (multipliees par f)
 local TAILLES = {
 	barres = { pad = 28, capH = 70, val = 28, lab = 14, ico = 24, dockH = 86, btnH = 60, btnTxt = 17, kbd = 12, actH = 64, actTxt = 19,
-		fichW = 370, fichTxt = 16, fichTitre = 14, toast = 17, astuce = 16, quit = 15, marque = 18, marqueSub = 14, cartW = 380 },
+		fichW = 370, fichTxt = 16, fichTitre = 14, toast = 17, astuce = 16, quit = 15, marque = 18, marqueSub = 14, cartW = 380,
+		etatW = 330, etatTxt = 14, legW = 330, legTxt = 13, vueH = 46 },
 	colonnes = { pad = 14, statW = 116, statH = 52, val = 21, lab = 13, ico = 20, btnW = 168, btnH = 56, btnTxt = 15, kbd = 11, actH = 64,
-		actTxt = 16, fichW = 240, fichTxt = 14, fichTitre = 13, toast = 15, astuce = 13, quit = 14, marque = 13, marqueSub = 12, cartW = 240 },
+		actTxt = 16, fichW = 240, fichTxt = 14, fichTitre = 13, toast = 15, astuce = 13, quit = 14, marque = 13, marqueSub = 12, cartW = 240,
+		etatW = 260, etatTxt = 13, legW = 300, legTxt = 13, vueH = 50 },
 }
 
 -- ================= briques =================
@@ -51,6 +57,11 @@ local function texte(parent, txt, taille, couleur, police, props)
 	return t
 end
 local function icone(parent, nom, taille, couleur, props)
+	if string.sub(nom, 1, 3) == "7b:" then -- pictogrammes de l'etape 7 bis (planche Aides)
+		local i = Ai.Picto(parent, string.sub(nom, 4), couleur or T.azurp, { Size = v2(taille, taille) })
+		for kk, v in pairs(props or {}) do i[kk] = v end
+		return i
+	end
 	local k = ICONES[nom] or 20
 	local i = K.new("ImageLabel", { BackgroundTransparency = 1, Image = I.PLANCHE, ImageRectSize = Vector2.new(96, 96),
 		ImageRectOffset = Vector2.new((k % 8) * 96, (k // 8) * 96), ImageColor3 = couleur or T.azurp, Size = v2(taille, taille),
@@ -121,7 +132,7 @@ end
 -- touches affichees selon l'appareil
 local CHIPS = {
 	clavier = { annuler = "Ctrl+Z", recommencer = "R", activer = "Entrée", recentrer = "C", diagnostic = "F", quitter = "Q",
-		jauge = "D", inverser = "I", retirer = "Suppr", poser = "clic", passer = "Espace" },
+		jauge = "D", inverser = "I", retirer = "Suppr", poser = "clic", passer = "Espace", legende = "L", vue = "V" },
 	manette = { annuler = "LB", recommencer = "Y", activer = "RB", recentrer = "L3", diagnostic = "Select", quitter = "B",
 		jauge = "X", inverser = "Y", retirer = "R3", poser = "A", passer = "A" },
 }
@@ -163,6 +174,7 @@ function I:construire()
 	self.ecran = e
 	local z = self.z
 	local pad = u(S.pad)
+	self.pad = pad
 	-- (14/12/2026) l'ecran commun ignore la barre du haut de Roblox (IgnoreGuiInset) : la colonne de gauche (marque,
 	-- compteurs, carte d'avarie) descend sous cette barre pour ne pas passer sous les boutons du systeme.
 	local GS = game:GetService("GuiService")
@@ -279,6 +291,7 @@ function I:construire()
 		K.new("Frame", { LayoutOrder = 5, BackgroundColor3 = T.filet, BackgroundTransparency = 0.55, BorderSizePixel = 0, Size = v2(1, u(40)) }, dock)
 		bAction(dock, "recentrer", "recentrer", "Recentrer", 6, nil, u(S.btnH))
 		bAction(dock, "diagnostic", "diagnostic", "Diagnostic", 7, nil, u(S.btnH))
+		bAction(dock, "vue", "7b:oeil", "Vue énergie", 8, nil, u(S.btnH))   -- (7 bis) vue energie facultative
 		z.dock = dock
 	else
 		local col = K.new("Frame", { Name = "Actions", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0.5), Position = v2(W - pad, H / 2 + u(28)),
@@ -290,6 +303,14 @@ function I:construire()
 		bAction(col, "recentrer", "recentrer", "Recentrer", 4, u(S.btnW), u(S.btnH))
 		bAction(col, "diagnostic", "diagnostic", "Diagnostic", 5, u(S.btnW), u(S.btnH))
 		z.dock = col
+		-- (7 bis) telephone : pastilles Legende et Vue energie a gauche de QUITTER (memes 56 unites, au moins 44 points)
+		z.pastilles = {}
+		for k, def in ipairs({ { "vue", "7b:oeil" }, { "legende", "7b:aide" } }) do
+			local p = self:bouton(e, def[1], { Name = "Pastille_" .. def[1], AnchorPoint = Vector2.new(1, 0),
+				Position = v2(W - pad - k * (u(56) + u(8)), pad), Size = v2(u(56), u(56)) })
+			icone(p, def[2], u(24), T.azurp, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5) })
+			z.pastilles[def[1]] = p
+		end
 	end
 	-- halo du bouton Activer (reseau qui semble pret)
 	local act = z.boutons.activer.bouton
@@ -330,6 +351,25 @@ function I:construire()
 	marge(z.diag, u(20), u(20), u(18), u(18))
 	liste(z.diag, Enum.FillDirection.Vertical, u(6), nil, Enum.VerticalAlignment.Top)
 
+	-- (7 bis) etat du reseau en direct (PC et tablette : en haut a droite ; telephone : compte sur le bouton Diagnostic)
+	if mode == "barres" then
+		z.etat = verre(e, { Name = "EtatReseau", Visible = false, AnchorPoint = Vector2.new(1, 0), Position = v2(W - pad, u(30) + self:ut(50) + u(12)),
+			Size = v2(u(S.etatW), 0), AutomaticSize = Enum.AutomaticSize.Y, Active = false }, u(16))
+		marge(z.etat, u(14), u(14), u(10), u(12))
+		liste(z.etat, Enum.FillDirection.Vertical, u(2), nil, Enum.VerticalAlignment.Top)
+	end
+	-- (7 bis) legende des roles : en haut a gauche (sous la carte d'avarie en Hyper) ; sur telephone, panneau ouvert a la demande
+	z.legende = verre(e, { Name = "Legende", Visible = false, Size = v2(u(S.legW), 0), AutomaticSize = Enum.AutomaticSize.Y, Active = false, ZIndex = 4 }, u(16), mode ~= "barres")
+	marge(z.legende, u(14), u(14), u(8), u(10))
+	liste(z.legende, Enum.FillDirection.Vertical, u(3), nil, Enum.VerticalAlignment.Top)
+	-- (7 bis) bandeau de la vue energie (bilan global)
+	z.vue = verre(e, { Name = "VueEnergie", Visible = false, AnchorPoint = Vector2.new(0.5, 0), Size = v2(0, u(S.vueH)), AutomaticSize = Enum.AutomaticSize.X,
+		Position = (mode == "barres") and v2(W / 2, u(22) + u(S.capH) + u(10)) or v2(W / 2, pad), Active = false }, u(S.vueH / 2), true)
+	marge(z.vue, u(18), u(18), 0, 0)
+	liste(z.vue, Enum.FillDirection.Horizontal, u(10))
+	icone(z.vue, "7b:oeil", u(20), T.azurp)
+	z.vueTexte = texte(z.vue, "", u(S.astuce), T.texte, P_G, { Size = v2(0, u(S.astuce + 6)), AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = 2 })
+
 	-- calques plein ecran : banniere, confirmation, transition d'entree
 	z.voile = K.new("Frame", { Name = "Voile", BackgroundColor3 = RGB(3, 6, 16), BackgroundTransparency = 1, BorderSizePixel = 0, Size = v2(W, H), Visible = false, ZIndex = 5 }, e)
 
@@ -353,6 +393,9 @@ function I:restaurer()
 	if c.avarie then self:ProchaineAvarie(c.avarie.titre, c.avarie.texte) end
 	if c.fiche then self:Fiche(c.fiche) end
 	if c.diagOuvert and c.diag then self:Diagnostic(c.diag, true) end
+	if c.legende then self:Legende(c.legende) end
+	if c.etat then self:EtatReseau(c.etat) end
+	if c.vue then self:VueEnergie(c.vue) end
 	if c.transition then self:Transition(true, c.transition[1], c.transition[2], c.transition[3]) end
 end
 
@@ -471,8 +514,193 @@ end
 function I:ProchaineAvarie(titre, txt)
 	self.cache.avarie = titre and { titre = titre, texte = txt } or nil
 	local c = self.z.avarie
+	local avant = c.Visible
 	c.Visible = titre ~= nil and not self.enTransition
 	if titre then self.z.avarieTitre.Text = titre; self.z.avarieTexte.Text = txt or "" end
+	-- (7 bis) la legende se place sous la carte d'avarie (taille connue a l'image suivante)
+	local cle = tostring(c.Visible) .. (titre or "") .. (txt or "")
+	if avant ~= c.Visible or cle ~= self.cleAvarie then
+		self.cleAvarie = cle
+		task.defer(function() if not self.detruit and self.cache.legende and self.z.legende then self:Legende(self.cache.legende) end end)
+	end
+end
+
+-- ================= (7 bis) legende, etat du reseau, vue energie =================
+local function vider(o)
+	for _, x in ipairs(o:GetChildren()) do
+		if not (x:IsA("UIListLayout") or x:IsA("UIPadding") or x:IsA("UICorner") or x:IsA("UIStroke") or x:IsA("UIGradient")) then x:Destroy() end
+	end
+end
+-- bouton discret d'une ligne (fond transparent ; le contour s'allume au survol)
+function I:ligneBouton(parent, nom, ordre, hauteur, largeur)
+	local b = self:bouton(parent, nom, { LayoutOrder = ordre, Size = v2(largeur, hauteur), BackgroundTransparency = 1 })
+	local tr = b:FindFirstChildOfClass("UIStroke")
+	if tr then tr.Transparency = 1; b.MouseLeave:Connect(function() tr.Transparency = 1 end) end
+	return b
+end
+
+local TEXTES_LEGENDE = {
+	G = "<b>Générateur</b> · produit l'énergie. Chiffre : encore disponible / production",
+	R = "<b>Relais</b> · transporte : tout ce qu'il reçoit repart. Losanges : ports utilisés",
+	U = "<b>Nœud instable</b> · transporte, sans dépasser son maximum",
+	P = "<b>Phare</b> · reçoit exactement sa demande. Anneau : reçu / demande",
+	X = "<b>Échangeur</b> · deux conduits s'y croisent",
+	F = "<b>Faille</b> · infranchissable",
+}
+-- petite forme de role (meme dessin que les badges du plateau)
+local function formeRole(parent, t, taille, ordre)
+	local f = K.new("Frame", { BackgroundTransparency = 1, Size = v2(taille, taille), LayoutOrder = ordre or 0 }, parent)
+	local fo = Ai.FORMES[t]
+	if fo then
+		Ai.Picto(f, fo.plein, Ai.C.nuit, { ZIndex = 1 })
+		Ai.Picto(f, fo.contour or "rond_contour", fo.coul, { ZIndex = 2 })
+		Ai.Picto(f, fo.picto, fo.pictoCoul, { Size = UDim2.fromScale(0.56, 0.56), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), ZIndex = 3 })
+	else
+		Ai.Picto(f, (t == "X") and "echangeur" or "faille", T.doux)
+	end
+	return f
+end
+
+-- def = { ouverte, types = { G = true, ... }, reglage = "auto"|"toujours"|"reduites", pertes } ; nil = masquee
+function I:Legende(def)
+	self.cache.legende = def
+	local z = self.z
+	local lg = z.legende
+	if not lg then return end
+	vider(lg)
+	-- PC : si une fiche ouverte la chevaucherait, elle passe en bas a droite et y reste (self.legendeDroite, mesure
+	-- apres mise en page) ; elle n'est jamais repliee a la place du joueur : la legende reste toujours consultable
+	-- (legendeAuto : repliee par le client parce qu'elle couvrirait une tour ; un appui sur l'en-tete la rouvre)
+	local ouverte = def and def.ouverte and not (self.mode == "barres" and self.legendeAuto)
+	lg.Visible = def ~= nil and not self.enTransition and (self.mode == "barres" or def.ouverte)
+		and not (self.mode == "barres" and self.legendeDroite and self.cache.diagOuvert)
+	if not lg.Visible then return end
+	local u, S = self.u, TAILLES[self.mode]
+	local larg = u(S.legW - 28)
+	local ts = u(S.legTxt)
+	if self.mode == "barres" then
+		-- en bas a gauche, au-dessus de la hauteur du bandeau d'actions (zone deja laissee libre par la camera)
+		lg.AnchorPoint = Vector2.new(self.legendeDroite and 1 or 0, 1)
+		lg.Position = v2(self.legendeDroite and (self.W - self.pad) or self.pad, self.H - u(24) - u(S.dockH) - u(14))
+	else
+		lg.AnchorPoint = Vector2.new(0, 0)
+		lg.Position = v2(self.pad, self.pad)
+	end
+	-- en-tete : replier / deplier
+	local tete = self:ligneBouton(lg, "legende", 1, self:ut(30), larg)
+	icone(tete, "7b:aide", u(16), T.orp, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, u(2), 0.5, 0) })
+	texte(tete, "LÉGENDE", u(S.legTxt), T.orp, P_B, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, u(26), 0.5, 0), Size = v2(u(120), ts + 4), TextXAlignment = Enum.TextXAlignment.Left })
+	local ch = self:chip("legende")
+	texte(tete, (ouverte and "masquer" or "afficher") .. (ch and ("  " .. ch) or ""), u(S.legTxt - 2), T.doux, P_N,
+		{ AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -u(4), 0.5, 0), Size = v2(u(120), ts + 4), TextXAlignment = Enum.TextXAlignment.Right })
+	if not ouverte then lg.Size = v2(u(190), 0); tete.Size = v2(u(162), self:ut(30)); return end
+	lg.Size = v2(u(S.legW), 0)
+	if self.mode == "barres" and not self.legendeDroite then
+		task.defer(function()
+			local fi = self.z.fiche
+			if self.detruit or self.legendeDroite or not lg.Visible or not fi or not fi.Visible then return end
+			local a0, a1 = fi.AbsolutePosition, fi.AbsolutePosition + fi.AbsoluteSize
+			local b0, b1 = lg.AbsolutePosition, lg.AbsolutePosition + lg.AbsoluteSize
+			if a0.X < b1.X and b0.X < a1.X and a0.Y < b1.Y and b0.Y < a1.Y then self.legendeDroite = true; self:Legende(self.cache.legende) end
+		end)
+	end
+	local ordre = 1
+	for _, t in ipairs({ "G", "R", "U", "P", "X", "F" }) do
+		if def.types and def.types[t] then
+			ordre += 1
+			local row = K.new("Frame", { BackgroundTransparency = 1, Size = v2(larg, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = ordre }, lg)
+			formeRole(row, t, u(22)).Position = v2(0, u(1))
+			texte(row, TEXTES_LEGENDE[t], ts, T.texte, P_N, { Position = v2(u(30), 0), Size = v2(larg - u(30), 0), AutomaticSize = Enum.AutomaticSize.Y,
+				TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left })
+		end
+	end
+	ordre += 1
+	K.new("Frame", { BackgroundColor3 = T.filet, BackgroundTransparency = 0.7, BorderSizePixel = 0, Size = v2(larg, 1), LayoutOrder = ordre }, lg)
+	ordre += 1
+	local rc = K.new("Frame", { BackgroundTransparency = 1, Size = v2(larg, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = ordre }, lg)
+	icone(rc, "double", u(20), T.azurp, { Position = v2(u(1), u(1)) })
+	texte(rc, "<b>Conduit simple</b> porte 1, <b>double</b> porte 2. Coût = cases × capacité."
+		.. (def.pertes and " Dès 4 cases, il perd 1 en route." or ""), ts, T.texte, P_N,
+		{ Position = v2(u(30), 0), Size = v2(larg - u(30), 0), AutomaticSize = Enum.AutomaticSize.Y, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left })
+	ordre += 1
+	local rk = K.new("Frame", { BackgroundTransparency = 1, Size = v2(larg, ts + u(8)), LayoutOrder = ordre }, lg)
+	liste(rk, Enum.FillDirection.Horizontal, u(6))
+	for k, c in ipairs({ { "ok", Ai.C.ok, "satisfait" }, { "manque", Ai.C.ambre, "manque" }, { "surplus", Ai.C.alerte, "trop" } }) do
+		icone(rk, "7b:" .. c[1], u(15), c[2], { LayoutOrder = k * 2 - 1 })
+		texte(rk, c[3] .. "   ", ts, c[2], P_G, { Size = v2(0, ts + 4), AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = k * 2 })
+	end
+	-- reglage des aides (sans effet sur le score, les etoiles, les recompenses ni la progression)
+	ordre += 1
+	local ra = K.new("Frame", { BackgroundTransparency = 1, Size = v2(larg, self:ut(32) + u(2)), LayoutOrder = ordre }, lg)
+	liste(ra, Enum.FillDirection.Horizontal, u(5))
+	texte(ra, "AIDES", u(S.legTxt - 2), T.orp, P_B, { Size = v2(u(44), ts + 4), TextXAlignment = Enum.TextXAlignment.Left })
+	for k, r in ipairs({ { "auto", "Auto" }, { "toujours", "Toujours" }, { "reduites", "Réduites" } }) do
+		local actif = (def.reglage or "auto") == r[1]
+		local b = self:bouton(ra, "aides_" .. r[1], { LayoutOrder = k, Size = v2(0, self:ut(32)), AutomaticSize = Enum.AutomaticSize.X,
+			BackgroundTransparency = actif and 0 or 0.35, BackgroundColor3 = actif and RGB(30, 74, 140) or T.nuit2 })
+		marge(b, u(9))
+		texte(b, r[2], u(S.legTxt - 1), actif and T.texte or T.doux, P_G, { Size = v2(0, self:ut(32)), AutomaticSize = Enum.AutomaticSize.X })
+	end
+end
+-- pixels reels par unite de l'interface
+function I:ecranEchelle()
+	return (self.ecran and self.ecran.AbsoluteSize.Y > 1) and (self.ecran.AbsoluteSize.Y / self.H) or (self.s or 1)
+end
+
+-- def = { lignes = { { texte, couleur, picto, i } }, bilan = texte ou nil, compte = n, replie = bool, maxL = n } ; nil = masque
+function I:EtatReseau(def)
+	self.cache.etat = def
+	local z = self.z
+	if self.mode ~= "barres" then
+		-- telephone : le nombre de points s'affiche sur le bouton Diagnostic (le diagnostic complet donne le detail)
+		local b = z.boutons and z.boutons.diagnostic
+		if b and b.texte then b.texte.Text = (def and (def.compte or 0) > 0) and ("Diagnostic · " .. def.compte) or "Diagnostic" end
+		return
+	end
+	local et = z.etat
+	if not et then return end
+	vider(et)
+	et.Visible = def ~= nil and not self.enTransition and not self.cache.diagOuvert
+	if not et.Visible then return end
+	local u, S = self.u, TAILLES[self.mode]
+	local larg = u(S.etatW - 28)
+	local ts = u(S.etatTxt)
+	local tete = self:ligneBouton(et, "etatReplier", 1, self:ut(28), larg)
+	texte(tete, "ÉTAT DU RÉSEAU" .. ((def.compte or 0) > 0 and ("  ·  " .. def.compte .. " point" .. (def.compte > 1 and "s" or "")) or ""), ts - u(1), T.orp, P_B,
+		{ AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, u(4), 0.5, 0), Size = v2(larg - u(70), ts + 4), TextXAlignment = Enum.TextXAlignment.Left })
+	texte(tete, def.replie and "afficher" or "masquer", ts - u(2), T.doux, P_N,
+		{ AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -u(4), 0.5, 0), Size = v2(u(70), ts + 4), TextXAlignment = Enum.TextXAlignment.Right })
+	if def.replie then return end
+	local maxL = def.maxL or 6 -- (7 bis) reduit par le client si le panneau couvrirait une tour
+	for k, l in ipairs(def.lignes or {}) do
+		if k > maxL then
+			texte(et, "… et " .. (#def.lignes - maxL) .. " autre(s) : voir le diagnostic", ts - u(1), T.doux, P_N,
+				{ Size = v2(larg, ts + u(6)), LayoutOrder = 2 + k, TextXAlignment = Enum.TextXAlignment.Left })
+			break
+		end
+		local row = l[4] and self:ligneBouton(et, "loc" .. l[4], 1 + k, self:ut(26), larg)
+			or K.new("Frame", { BackgroundTransparency = 1, Size = v2(larg, self:ut(26)), LayoutOrder = 1 + k }, et)
+		icone(row, "7b:" .. (l[3] or "ok"), u(15), l[2], { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, u(4), 0.5, 0) })
+		texte(row, l[1], ts, l[2], P_N, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, u(26), 0.5, 0), Size = v2(larg - u(30), ts + 4),
+			TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd })
+	end
+	if def.bilan then
+		K.new("Frame", { BackgroundColor3 = T.filet, BackgroundTransparency = 0.72, BorderSizePixel = 0, Size = v2(larg, 1), LayoutOrder = 50 }, et)
+		texte(et, def.bilan, ts - u(1), T.doux, P_N, { Size = v2(larg, 0), AutomaticSize = Enum.AutomaticSize.Y, TextWrapped = true,
+			TextXAlignment = Enum.TextXAlignment.Left, LayoutOrder = 51 })
+	end
+end
+
+function I:VueEnergie(txt)
+	self.cache.vue = txt
+	local z = self.z
+	if not z.vue then return end
+	z.vue.Visible = txt ~= nil and not self.enTransition
+	if txt then z.vueTexte.Text = txt end
+	local p = z.pastilles and z.pastilles.vue
+	if p then p.BackgroundColor3 = txt and RGB(30, 74, 140) or T.nuit2 end
+	local b = z.boutons and z.boutons.vue
+	if b then b.bouton.BackgroundColor3 = txt and RGB(30, 74, 140) or T.nuit2 end
 end
 
 -- ================= fiche =================
@@ -482,6 +710,21 @@ function I:Fiche(def)
 	local fi = self.z.fiche
 	for _, x in ipairs(fi:GetChildren()) do if not (x:IsA("UIListLayout") or x:IsA("UIPadding") or x:IsA("UICorner") or x:IsA("UIStroke") or x:IsA("UIGradient")) then x:Destroy() end end
 	fi.Visible = def ~= nil
+	-- (7 bis) PC : la legende passe a droite si la fiche ouverte la chevaucherait (mesure apres mise en page)
+	if self.mode == "barres" and self.cache.legende then
+		if def then
+			local id = (self.idFiche or 0) + 1
+			self.idFiche = id
+			task.defer(function()
+				if self.detruit or self.idFiche ~= id or not fi.Visible or not self.z.legende or self.legendeDroite then return end
+				local lg = self.z.legende
+				if not lg.Visible then return end
+				local a0, a1 = fi.AbsolutePosition, fi.AbsolutePosition + fi.AbsoluteSize
+				local b0, b1 = lg.AbsolutePosition, lg.AbsolutePosition + lg.AbsoluteSize
+				if a0.X < b1.X and b0.X < a1.X and a0.Y < b1.Y and b0.Y < a1.Y then self.legendeDroite = true; self:Legende(self.cache.legende) end
+			end)
+		end
+	end
 	if not def then return end
 	local u, S = self.u, TAILLES[self.mode]
 	local largeur = u(S.fichW - 36)
@@ -568,6 +811,11 @@ function I:Diagnostic(def, force)
 	local d = self.z.diag
 	for _, x in ipairs(d:GetChildren()) do if not (x:IsA("UIListLayout") or x:IsA("UIPadding") or x:IsA("UICorner") or x:IsA("UIStroke") or x:IsA("UIGradient")) then x:Destroy() end end
 	d.Visible = def ~= nil
+	-- (7 bis) le diagnostic complet remplace l'etat du reseau (meme coin de l'ecran) tant qu'il est ouvert
+	if self.z.etat then self.z.etat.Visible = (def == nil) and self.cache.etat ~= nil and not self.enTransition end
+	if def == nil and self.cache.etat and self.mode == "barres" then self:EtatReseau(self.cache.etat) end
+	-- (7 bis) legende passee a droite : masquee sous le diagnostic ouvert (meme cote), reaffichee a sa fermeture
+	if self.legendeDroite and self.cache.legende and self.mode == "barres" then self:Legende(self.cache.legende) end
 	if not def then return end
 	local u, S = self.u, TAILLES[self.mode]
 	local larg = d.Size.X.Offset - u(40)
@@ -670,13 +918,16 @@ function I:Transition(visible, titre, sous, toujoursPasser)
 	if self.transition then self.transition:Destroy(); self.transition = nil end
 	self.enTransition = visible
 	self.cache.transition = visible and { titre, sous, toujoursPasser } or nil
-	for _, n in ipairs({ "Compteurs", "Actions", "ProchaineAvarie", "Astuce" }) do
+	for _, n in ipairs({ "Compteurs", "Actions", "ProchaineAvarie", "Astuce", "EtatReseau", "Legende", "VueEnergie", "Pastille_vue", "Pastille_legende" }) do
 		local o = self.ecran:FindFirstChild(n)
 		if o then o.Visible = not visible end
 	end
 	if not visible then
 		if self.z.astuce then self.z.astuce.Visible = self.cache.astuce ~= nil and self.cache.astuce ~= "" end
 		if self.z.avarie then self.z.avarie.Visible = self.cache.avarie ~= nil end
+		self:Legende(self.cache.legende)
+		self:EtatReseau(self.cache.etat)
+		self:VueEnergie(self.cache.vue)
 		return
 	end
 	local t = K.new("Frame", { Name = "Transition", BackgroundTransparency = 1, Size = v2(W, H), ZIndex = 10 }, self.ecran)

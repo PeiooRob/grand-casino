@@ -20,10 +20,25 @@ local CFG = require(AP:WaitForChild("AzureNetworkConfig"))
 local Wm = require(script:WaitForChild("Monde"))
 local Fx = require(script:WaitForChild("Flux"))
 local UI = require(script:WaitForChild("Interface"))
+local Ai = require(script:WaitForChild("Aides"))
+-- Etape 7 bis (14/12/2026, maquettes 7 bis validees) : ergonomie et comprehension, sans rien changer aux regles,
+-- a la generation, a l'equilibrage, aux recompenses ni a la progression (le serveur n'est pas touche).
+--   * Selection (K-30) : les positions des entrees (InputObject.Position) sont dans le repere de l'ecran SOUS la barre
+--     Roblox ; elles sont maintenant traitees avec ScreenPointToRay / WorldToScreenPoint (meme repere, barre prise en compte
+--     par le moteur, sans decalage fixe) au lieu de ViewportPointToRay. La tour entiere (socle -> cristal -> badge) est
+--     selectionnable, avec une petite tolerance ; a egalite, la tour la plus proche de la camera.
+--   * Survol (contour azur), selection (contour or, son par type), destinations compatibles (contour azur qui respire).
+--   * Badges par role (module Aides), fiches au survol, apercu avec capacite, cout reel et consequences, glissement
+--     souris et doigt (confirmation conservee au toucher), etat du reseau cliquable, bilan d'energie, vue energie,
+--     legende, assistance progressive (CFG.AIDES) et reglage du joueur (session), phrase guidee (premiere partie Normal).
 
 local AN = {}
 AN.__index = AN
-AN.ETAPE = "7d"
+AN.ETAPE = "7bis"
+AN.reglageAides = "auto"   -- "auto" (par defaut), "toujours", "reduites" : memorise pour la session de jeu, sans effet sur le score
+AN.guideFait = false       -- phrase guidee : premiere partie Normal de la session
+AN.TOLERANCE = 14          -- pixels autour de la silhouette d'une tour (au toucher : 22)
+AN.SEUIL_GLISSER = 16      -- pixels avant qu'un appui devienne un glissement
 AN.MODE3D = true
 AN.TUTORIEL_PROPRE = true -- le tutoriel interactif viendra a l'etape 8 (en attendant : passe sans rien afficher)
 AN.SONS = {
@@ -74,6 +89,8 @@ function AN.new(racine, appareil)
 	self.dernierEnvoi = 0
 	self.poses = 0
 	self.kBadge = 1
+	self.derniereAction = os.clock()
+	self.badges = {}
 	self:preparerEcran()
 	self.scene = K.new("Frame", { Name = "SceneAzure", BackgroundTransparency = 1, Size = UDim2.fromOffset(1920, 1080) }, racine)
 	self.ui = UI.new(self.scene, self.appareil, function(nom) if not self.detruit then self:surBouton(nom) end end)
@@ -155,6 +172,9 @@ function AN:Demarrer(info, envoyer)
 	self.depart = info.depart or heure()
 	local D = CFG.DIFFICULTES[info.diff]
 	self.ui:Difficulte((D and D.nom or "") .. (self.hyper and "  ·  3 PHASES" or ""))
+	-- (7 bis) legende ouverte d'emblee si l'assistance le prevoit (PC ; sur telephone : pastille « ? ») ; phrase guidee
+	self.legendeOuverte = self:aides().legende == "ouverte" and self.ui.mode == "barres"
+	if self.diff == 1 and not AN.guideFait then self.guide = true end
 	self:recevoirEtat(info.etat)
 	self:reconstruire()
 	self:cacherQuitter()
@@ -174,6 +194,21 @@ function AN:Demarrer(info, envoyer)
 		end
 	end
 	self:majInterface()
+end
+
+-- (7 bis) aides visuelles actives : par difficulte en mode automatique (CFG.AIDES), toutes, ou reduites.
+-- Les conseils contextuels (rappel, phrase guidee) restent reserves au mode Normal dans tous les cas.
+function AN:aides()
+	local A = CFG.AIDES or {}
+	local niv = A.NIVEAUX or {}
+	local base
+	if AN.reglageAides == "toujours" then base = niv[1]
+	elseif AN.reglageAides == "reduites" then base = A.REDUITES
+	else base = niv[self.diff or 1] end
+	base = base or niv[1] or {}
+	local r = table.clone(base)
+	r.conseils = (base.conseils and (self.diff or 1) == 1) or false
+	return r
 end
 
 -- passer la transition : une seule intention, le serveur avance le depart (jamais ne le recule)
@@ -267,7 +302,33 @@ function AN:construireMonde()
 	self.monde = Wm.Construire(workspace, Wm.ORIGINE, self.carte, { nom = "AzureNetworkMonde" })
 	self.curseur = self:premierNoeud()
 	self:creerReperes()
+	self:creerBadgesRoles()
 	self:majBadges(true)
+	if self.vue then self:appliquerVue(true) end
+end
+
+-- (7 bis) badges par role (remplacent les pastilles chiffrees de l'etape 6, masquees et conservees dans le monde local)
+function AN:creerBadgesRoles()
+	local m = self.monde
+	for _, x in ipairs(m.habillage:GetChildren()) do
+		if x:IsA("BillboardGui") and x.Name == "Badge" then x.Enabled = false end
+	end
+	self.badges = {}
+	for i, e in pairs(self.carte.cases) do
+		if L.NOEUD[e.t] then self.badges[i] = Ai.CreerBadge(Wm, m, m.habillage, i, e) end
+	end
+	-- contours 3D : survol (azur), selection (or), destinations compatibles (azur qui respire), localisation (diagnostic)
+	local function contour(nom, coul, remplissage)
+		local h = Instance.new("Highlight")
+		h.Name = nom; h.Enabled = false; h.DepthMode = Enum.HighlightDepthMode.Occluded
+		h.OutlineColor = coul; h.OutlineTransparency = 0.05
+		h.FillColor = coul; h.FillTransparency = remplissage or 1
+		h.Parent = m.modele
+		return h
+	end
+	self.contours = { survol = contour("Survol", Color3.fromRGB(150, 214, 255), 0.88), sel = contour("Selection", Color3.fromRGB(240, 212, 150), 0.8),
+		loc = contour("Localisation", T.ambre, 0.7), cibles = {} }
+	for k = 1, 4 do self.contours.cibles[k] = contour("Destination" .. k, T.azur, 1) end
 end
 
 function AN:premierNoeud()
@@ -311,9 +372,11 @@ function AN:creerReperes()
 	self.reperes = { dossier = dos, sel = disque(dos, "Selection", 5.5, T.orp, 0.55), curseur = disque(dos, "Curseur", 5.9, Color3.fromRGB(200, 220, 255), 0.72),
 		avarie = disque(dos, "Avarie", 6.1, T.ambre, 0.45), cibles = {}, etats = {}, diag = {} }
 	for k = 1, 4 do self.reperes.cibles[k] = disque(dos, "Cible" .. k, 5.5, T.azur, 0.55) end
+	self.reperes.loc = disque(dos, "Localisation", 6.3, T.ambre, 0.35)
 	-- symbole d'etat a cote de la pastille de chaque element (couleur + forme)
+	-- (7 bis) remplace par l'etiquette d'etat des badges par role : plus cree (boucle conservee, desactivee)
 	local hauteurs = { G = 6.56, P = 4.96, R = 4.56, U = 4.46 }
-	for i, e in pairs(self.carte.cases) do
+	for i, e in pairs(false and self.carte.cases or {}) do
 		if L.NOEUD[e.t] then
 			local b = Instance.new("BillboardGui")
 			b.Name = "Etat"; b.LightInfluence = 0; b.AlwaysOnTop = false; b.MaxDistance = 250; b.Enabled = false
@@ -344,6 +407,21 @@ end
 function AN:majElements()
 	local R, E = self.reperes, self.eval
 	if not R or not E then return end
+	-- (7 bis) badges par role : informations dynamiques ; pendant une selection (aide « destinations »), les elements
+	-- qui ne peuvent pas etre relies a l'element choisi sont attenues
+	local compatibles = self:destinationsCompatibles()
+	local attenuer = self.sel ~= nil and self:aides().destinations and not self.fini
+	for i, bd in pairs(self.badges or {}) do
+		local e = self.carte.cases[i]
+		Ai.MajBadge(bd, e, E.noeuds[i], attenuer and i ~= self.sel and not compatibles[i])
+	end
+	for i, e in pairs(self.carte.cases) do
+		if e.t == "P" then
+			local N = E.noeuds[i]
+			local allume = N and N.etat == "ok" or false
+			if (self.allumes[i] or false) ~= allume then self:reconstruirePhare(i, allume) end
+		end
+	end
 	for i, b in pairs(R.etats) do
 		local N = E.noeuds[i]
 		local e = self.carte.cases[i]
@@ -395,9 +473,22 @@ function AN:reconstruirePhare(i, allume)
 	ancien:Destroy()
 	m.elements[i] = nouveau
 	local extras = {}
-	for _, x in ipairs(m.habillage:GetChildren()) do if not avant[x] then table.insert(extras, x); self:echelleBillboard(x) end end
+	for _, x in ipairs(m.habillage:GetChildren()) do
+		if not avant[x] then
+			table.insert(extras, x); self:echelleBillboard(x)
+			if x:IsA("BillboardGui") and x.Name == "Badge" then x.Enabled = false end -- (7 bis) remplace par le badge du role
+		end
+	end
+	if self.contours then -- (7 bis) les contours suivent le nouveau modele du phare
+		for _, h in ipairs({ self.contours.survol, self.contours.sel, self.contours.loc, table.unpack(self.contours.cibles) }) do
+			if h.Adornee == ancien then h.Adornee = nouveau end
+		end
+	end
 	self.extrasPhare[i] = extras
 	self.allumes[i] = allume
+	if self.vue then -- (7 bis) vue energie active : le nouveau modele du phare s'estompe aussi
+		for _, p in ipairs(nouveau:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = 0.55 end end
+	end
 	if allume and not self.fini then
 		for _, p in ipairs(nouveau:GetDescendants()) do
 			if p:IsA("BasePart") and p.Material == Enum.Material.Neon then
@@ -419,17 +510,58 @@ function AN:majReperes()
 	-- cibles possibles depuis l'element choisi (liens existants dans la carte, pas encore poses)
 	local k = 0
 	if self.sel then
-		for d = 1, 4 do
-			local id = self.g.parNoeud[self.sel] and self.g.parNoeud[self.sel][d]
-			if id and not self.reseau[id] then
-				k += 1
-				if R.cibles[k] then placerDisque(R.cibles[k], Wm.Point(m, L.Vers(self.g.liens[id], self.sel)), true) end
-			end
+		-- (7 bis) seulement les destinations ou un conduit peut vraiment etre pose maintenant
+		for i in pairs(self:destinationsCompatibles()) do
+			k += 1
+			if R.cibles[k] then placerDisque(R.cibles[k], Wm.Point(m, i), true) end
 		end
 	end
 	for j = k + 1, #R.cibles do placerDisque(R.cibles[j], nil, false) end
 	local av = self.surbrillanceAvarie
 	placerDisque(R.avarie, av and Wm.Point(m, av.case), av ~= nil and os.clock() < av.fin)
+	-- (7 bis) contours 3D : survol, selection, destinations compatibles, localisation demandee par le diagnostic
+	local C3 = self.contours
+	if C3 then
+		local function poser(h, i, actif)
+			local el = actif and i and m.elements[i] or nil
+			h.Adornee = el
+			h.Enabled = el ~= nil
+		end
+		local survol = (not self.fini) and self.survol or nil
+		poser(C3.sel, self.sel, self.sel ~= nil and not self.fini)
+		poser(C3.survol, survol, survol ~= nil and survol ~= self.sel)
+		local kk = 0
+		if self.sel and not self.fini and self:aides().destinations then
+			for i in pairs(self:destinationsCompatibles()) do
+				kk += 1
+				if C3.cibles[kk] then poser(C3.cibles[kk], i, i ~= survol) end
+			end
+		end
+		for j = kk + 1, #C3.cibles do poser(C3.cibles[j], nil, false) end
+		-- disques azur au sol : seulement si l'aide « destinations » est active
+		if not self:aides().destinations then for j = 1, #R.cibles do placerDisque(R.cibles[j], nil, false) end end
+		local loc = self.localisation
+		local actif = loc ~= nil and os.clock() < loc.fin
+		poser(C3.loc, loc and loc.i, actif)
+		if actif then C3.loc.OutlineColor = loc.couleur; C3.loc.FillColor = loc.couleur; R.loc.Color = loc.couleur end
+		placerDisque(R.loc, loc and Wm.Point(m, loc.i), actif)
+	end
+end
+
+-- (7 bis) destinations compatibles depuis l'element choisi : liens de la carte, pas encore poses, et posables maintenant
+-- (le meme controle que le serveur : AzureNetworkLogique.Verifier). Renvoie { [index] = idLien }.
+function AN:destinationsCompatibles()
+	local res = {}
+	if not self.sel or not self.g or not self.reseau then return res end
+	for d = 1, 4 do
+		local id = self.g.parNoeud[self.sel] and self.g.parNoeud[self.sel][d]
+		if id and not self.reseau[id] then
+			local lien = self.g.liens[id]
+			local de = lien.fixe or self.sel
+			if L.Verifier(self.g, self.reseau, id, 1, de) then res[L.Vers(lien, self.sel)] = id end
+		end
+	end
+	return res
 end
 
 -- E6-2 : pastilles adaptees a l'ecran (leur taille suit l'ecart des noeuds a l'ecran ; jamais de chevauchement)
@@ -473,6 +605,8 @@ function AN:envoyerIntention(action, champs, predire)
 	local maintenant = os.clock()
 	if maintenant - self.dernierEnvoi < self.intervalleMin * 1.5 then return false end
 	self.dernierEnvoi = maintenant
+	self.derniereAction = maintenant
+	self.rappelTexte = nil
 	self.seq += 1
 	local data = { action = action, seq = self.seq }
 	for k, v in pairs(champs or {}) do data[k] = v end
@@ -574,8 +708,90 @@ function AN:selectionner(i)
 	self.sel = i
 	self.selLien = nil
 	self:effacerApercu()
-	K.son(AN.SONS.selection, 0.25, 1.3)
+	self.derniereAction = os.clock()
+	self:retourSelection(i)
+	self:majElements() -- attenuation immediate des elements non compatibles
 	self:majInterface()
+end
+
+-- (7 bis) retour immediat a la selection : son discret propre au role, petit rebond du badge
+local HAUTEUR_SON = { G = 1.12, R = 1.3, U = 1.3, P = 1.48 }
+function AN:retourSelection(i)
+	local e = self.carte.cases[i]
+	K.son(AN.SONS.selection, 0.22, (e and HAUTEUR_SON[e.t]) or 1.3)
+	local bd = self.badges and self.badges[i]
+	if bd and bd.pop then
+		bd.pop.Scale = 1.22
+		TweenService:Create(bd.pop, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	end
+end
+
+-- ================= (7 bis) glissement d'une tour a une destination (souris et doigt) =================
+-- Souris : relacher sur une destination compatible pose le conduit (comme le second clic).
+-- Doigt : relacher ouvre la carte de pose (confirmation obligatoire). Relacher ailleurs, ou un pincement : rien n'est construit.
+function AN:suivreGlisse(pos)
+	local gl = self.glisse
+	if not gl or self.detruit then return end
+	if not gl.actif then
+		if (pos - gl.pos).Magnitude < AN.SEUIL_GLISSER or self.pincement then return end
+		if not self:pret() or self.confirmation then self.glisse = nil; return end
+		gl.actif = true
+		if self.sel ~= gl.source then
+			self.selLien = nil
+			self:effacerApercu()
+			self.sel = gl.source
+			self.curseur = gl.source
+			self:retourSelection(gl.source)
+		end
+		self:majElements()
+		self:majInterface()
+	end
+	local i = self:elementSous(pos)
+	local cible = (i and i ~= gl.source and self:destinationsCompatibles()[i]) and i or nil
+	if cible ~= gl.cible then
+		gl.cible = cible
+		if cible then self:montrerApercu(L.Lien(self.g, gl.source, cible), gl.source) else self:effacerApercu(); self:majInterface() end
+		self.survol = cible
+		self:majReperes()
+	end
+end
+
+function AN:finGlisse(pos)
+	local gl = self.glisse
+	self.glisse = nil
+	if not gl or self.detruit then return end
+	local i = self:elementSous(pos)
+	local id = i and i ~= gl.source and self:destinationsCompatibles()[i]
+	if not id then
+		self:effacerApercu()
+		self.survol = nil
+		local e = i and i ~= gl.source and self.carte.cases[i]
+		if e and L.NOEUD[e.t] then
+			local lid = L.Lien(self.g, gl.source, i)
+			local t
+			if not lid then t = self:pourquoiPasDeLien(gl.source, i)
+			elseif self.reseau[lid] then t = self:texteRefus("existe")
+			else
+				local _, code, x = L.Verifier(self.g, self.reseau, lid, 1, self.g.liens[lid].fixe or gl.source)
+				t = self:texteRefus(code, x, lid)
+			end
+			if t then self.ui:Toast(t .. " Rien n'a été posé.", "info") end
+		end
+		self:majInterface()
+		return
+	end
+	self.derniereAction = os.clock()
+	self.curseur = i
+	if self.appareil == "tactile" then
+		self:montrerApercu(id, gl.source) -- confirmation : Poser ou Annuler sur la carte de pose
+	else
+		self:poser(id, gl.source)
+	end
+end
+
+function AN:annulerGlisse()
+	if self.glisse and self.glisse.actif then self:effacerApercu(); self.survol = nil; self:majInterface() end
+	self.glisse = nil
 end
 
 function AN:choisirLien(id)
@@ -589,6 +805,7 @@ function AN:deselectionner()
 	self.sel, self.selLien = nil, nil
 	self:effacerApercu()
 	self.jaugeApercu = 1
+	self:majElements()
 	self:majInterface()
 end
 
@@ -628,10 +845,13 @@ function AN:poser(id, depuis)
 	end
 	if self:envoyerIntention("poser", { id = id, j = j, de = de }, true) then
 		self.poses += 1
+		self.derniereAction = os.clock()
+		self.rappelTexte = nil
 		K.son(AN.SONS.pose, 0.18, 1.1)
 		self.sel = nil
 		self:effacerApercu()
 		self.jaugeApercu = 1
+		self:majElements()
 		self:majInterface()
 	end
 end
@@ -678,13 +898,17 @@ function AN:texteProbleme(p)
 	elseif p.code == "phare_trop" then return "Phare " .. n .. " surchargé", "Reçoit " .. p.v .. ", demande exactement " .. p.d .. ".", T.alerte, p.i, "attention"
 	elseif p.code == "surregime" then return "Générateur " .. n .. " en surrégime", "Ses conduits demandent " .. p.v .. " pour " .. p.d .. " produits.", T.alerte, p.i, "attention"
 	elseif p.code == "deficit" then return "Relais " .. n .. " à court d'énergie", "Reçoit " .. p.v .. " mais doit en redistribuer " .. p.d .. ".", T.ambre, p.i, "manque"
-	elseif p.code == "fuite" then return "Énergie perdue en " .. n, "Reçoit " .. p.v .. " mais n'en redistribue que " .. p.d .. ".", T.alerte, p.i, "attention"
+	elseif p.code == "fuite" then return "Énergie bloquée en " .. n, "Reçoit " .. p.v .. " mais n'en envoie que " .. p.d .. " : " .. (p.v - p.d) .. " reste à envoyer.", T.ambre, p.i, "manque"
 	elseif p.code == "surchauffe" then return "Nœud instable " .. n .. " en surchauffe", "Reçoit " .. p.v .. " pour un débit maximum de " .. p.d .. ".", T.alerte, p.i, "attention"
 	elseif p.code == "ports" then return "Trop de conduits sur " .. n, p.v .. " conduits pour " .. p.d .. " ports.", T.alerte, p.i, "attention"
 	elseif p.code == "croisement" then
 		local a = self.g.liens[p.lien]
 		return "Deux conduits se croisent", "Hors d'un échangeur, deux conduits ne peuvent pas se croiser.", T.alerte, a and a.a, "attention"
-	elseif p.code == "boucle" then return "Le réseau forme une boucle", "L'énergie ne doit pas tourner en rond : coupez la boucle.", T.alerte, nil, "attention"
+	elseif p.code == "boucle" then
+		-- (7 bis) un element de la boucle, pour pouvoir la localiser
+		local i
+		for _, x in pairs(self.eval and self.eval.liens or {}) do if x.boucle then i = x.de; break end end
+		return "Le réseau forme une boucle", "L'énergie ne doit pas tourner en rond : coupez la boucle.", T.alerte, i, "attention"
 	elseif p.code == "budget" then return "Matériel dépassé", p.v .. " utilisés pour " .. p.d .. " disponibles.", T.alerte, nil, "attention"
 	end
 	return "Problème", tostring(p.code), T.alerte, p.i, "attention"
@@ -785,18 +1009,153 @@ function AN:majInterface()
 		ui:ProchaineAvarie(nil)
 	end
 	-- astuce contextuelle (nouveaux joueurs) ; disparait quand le joueur a compris
+	local aides = self:aides()
 	local astuce
 	if self.fini then astuce = nil
+	elseif self.guide and aides.conseils and self.poses < 3 and not E.valide then
+		-- (7 bis) phrase guidee de la premiere partie Normal (en attendant le tutoriel de l'etape 8)
+		if self.poses == 0 and not self.sel then astuce = "Les générateurs (hexagone or, éclair) produisent l'énergie. " .. self:verbe() .. " l'un d'eux."
+		elseif self.sel and self.poses == 0 then astuce = "Les tours cerclées d'azur peuvent être reliées : " .. string.lower(self:verbe()) .. " l'une d'elles, ou glissez jusqu'à elle."
+		else astuce = "Chaque phare (rond azur) doit recevoir exactement sa demande. L'état du réseau indique ce qui manque." end
+	elseif self.rappelTexte and aides.conseils then astuce = self.rappelTexte
 	elseif self.sel then astuce = self:verbe() .. " un élément cerclé pour le relier à " .. nom(self, self.sel) .. "."
 	elseif self.poses == 0 and not self.selLien then astuce = self:verbe() .. " un générateur, puis un élément aligné, pour poser un conduit."
 	elseif E.valide then astuce = "Le réseau semble prêt : activez-le."
 	elseif etat.quota and (etat.modifications or 0) == 0 and self.poses < 6 then
 		astuce = "Phase " .. etat.phase .. " : au plus " .. etat.quota .. " modifications par rapport au début de la phase."
 	end
+	if self.guide and (self.poses >= 3 or E.valide) then self.guide = false; AN.guideFait = true end
 	ui:Astuce(astuce)
 	ui:Fiche(self:definitionFiche())
 	if ui:DiagnosticOuvert() and not self.diagServeur then self:ouvrirDiagnostic() end
+	self:majAides(aides)
 	self:majReperes()
+end
+
+-- (7 bis) etat du reseau, bilan d'energie, legende et vue energie (reconstruits seulement s'ils changent)
+function AN:majAides(aides)
+	local ui, E = self.ui, self.eval
+	aides = aides or self:aides()
+	local bilan = Ai.Bilan(self.carte, self.g, E)
+	self.bilan = bilan
+	local defEtat
+	if aides.etat ~= "aucun" and not self.fini then
+		local lignes = Ai.LignesEtat(self.carte, self.g, E, aides.etat, function(i) return nom(self, i) end)
+		local replie = self.etatReplie or (self.etatAuto == "replie" and not self.etatForce)
+		defEtat = { lignes = lignes, compte = #E.problemes, replie = replie or nil, bilan = aides.bilan and Ai.TexteBilan(bilan) or nil,
+			maxL = (not self.etatForce) and self.etatMaxL or nil }
+	elseif ui.mode ~= "barres" and not self.fini then
+		defEtat = { lignes = {}, compte = #E.problemes }
+	end
+	local cle = defEtat and (tostring(defEtat.compte) .. tostring(defEtat.replie) .. tostring(defEtat.maxL) .. (defEtat.bilan or "") .. (function()
+		local t = {} for _, l in ipairs(defEtat.lignes) do t[#t + 1] = l[1] end return table.concat(t, "|") end)()) or "-"
+	if cle ~= self.cleEtat then self.cleEtat = cle; ui:EtatReseau(defEtat) end
+	local types = {}
+	for _, e in pairs(self.carte.cases) do types[e.t] = true end
+	local defLeg = (not self.fini) and { ouverte = self.legendeOuverte, types = types, reglage = AN.reglageAides, pertes = self.carte.pertes } or nil
+	local cleL = defLeg and (tostring(defLeg.ouverte) .. defLeg.reglage .. tostring(defLeg.pertes) .. table.concat((function()
+		local t = {} for k in pairs(types) do t[#t + 1] = k end table.sort(t) return t end)())) or "-"
+	if cleL ~= self.cleLegende then self.cleLegende = cleL; ui:Legende(defLeg) end
+	local vue = self.vue and not self.fini and (aides.bilan and Ai.TexteBilan(bilan, true) or "conduits et nombres seuls") or nil
+	if vue ~= self.cleVue then self.cleVue = vue; ui:VueEnergie(vue and ("VUE ÉNERGIE   ·   " .. vue) or nil) end
+end
+
+-- (7 bis) le panneau d'etat ne doit jamais couvrir une tour (grandes cartes, tablette, vue rapprochee) :
+-- mesure reelle a l'ecran ; s'il couvre une tour, il perd une ligne, puis se replie (le diagnostic complet reste disponible).
+-- Un joueur qui le rouvre lui-meme le garde ouvert (self.etatForce).
+function AN:etatCouvreTour(cadre)
+	local et = cadre or (self.ui and self.ui.z and self.ui.z.etat)
+	if not et or not et.Visible or not self.carte or not self.monde then return false end
+	local cam = workspace.CurrentCamera
+	local p0, t = et.AbsolutePosition, et.AbsoluteSize
+	local dy = (self.gui and self.gui.IgnoreGuiInset) and 0 or GuiService:GetGuiInset().Y
+	for i, e in pairs(self.carte.cases) do
+		if L.NOEUD[e.t] then
+			for _, h in ipairs({ 0.3, Ai.HAUT[e.t] or 4, Ai.BADGE[e.t] or 4.5 }) do
+				local p, vis = cam:WorldToViewportPoint(Wm.Point(self.monde, i) + V(0, h, 0))
+				local x, y = p.X, p.Y - dy
+				if vis and x >= p0.X - 10 and x <= p0.X + t.X + 10 and y >= p0.Y - 10 and y <= p0.Y + t.Y + 10 then return true end
+			end
+		end
+	end
+	return false
+end
+
+function AN:ajusterEtat()
+	local ui = self.ui
+	if not ui or ui.mode ~= "barres" then return end
+	-- retour a la vue d'ensemble : on retente l'affichage complet une fois
+	local zm = math.floor(self.zoomVoulu * 100 + 0.5)
+	if zm ~= self.zoomEtat then
+		self.zoomEtat = zm
+		local refaire = false
+		if not self.etatForce and (self.etatMaxL or self.etatAuto) then self.etatMaxL = nil; self.etatAuto = nil; refaire = true end
+		if ui.legendeAuto then ui.legendeAuto = false; self.cleLegende = nil; refaire = true end
+		if refaire then self:majAides(); return end
+	end
+	-- legende ouverte qui couvrirait une tour : repliee (le joueur peut la rouvrir : self.legendeForce)
+	local lg = ui.z and ui.z.legende
+	if self.legendeOuverte and not self.legendeForce and not ui.legendeAuto and lg and lg.Visible and self:etatCouvreTour(lg) then
+		ui.legendeAuto = true
+		self.cleLegende = nil
+		self:majAides()
+		return
+	end
+	if self.etatForce or self.etatReplie then return end
+	if self.etatAuto == "replie" or not self:etatCouvreTour() then return end
+	local def = ui.cache.etat
+	local n = def and def.lignes and #def.lignes or 0
+	local actuel = math.min(self.etatMaxL or 6, n)
+	if actuel > 0 then self.etatMaxL = actuel - 1 else self.etatAuto = "replie" end
+	self:majAides()
+end
+
+-- (7 bis) localiser une tour citee par le diagnostic ou l'etat du reseau : contour et disque colores 3 s, vue rapprochee
+function AN:localiser(i)
+	if not i or not self.carte or not self.carte.cases[i] then return end
+	local N = self.eval and self.eval.noeuds[i]
+	local etat = N and Ai.EtatNoeud(self.carte.cases[i], N)
+	self.localisation = { i = i, fin = os.clock() + 3, couleur = (etat and Ai.COUL_ETAT[etat]) or T.azur }
+	self.curseur = i
+	self.zoomVoulu = 0.82
+	K.son(AN.SONS.selection, 0.2, 1.0)
+	if self.sel ~= i then self.sel = nil; self.selLien = nil; self:effacerApercu(); self:selectionner(i) end
+	self:majReperes()
+end
+
+-- (7 bis) vue energie : le decor s'efface (transparence locale), les tours s'estompent, il reste les nombres et les flux
+function AN:appliquerVue(actif)
+	local m = self.monde
+	if not m then return end
+	local decor = m.modele:FindFirstChild("Decor")
+	local plateau = m.modele:FindFirstChild("Plateau")
+	for _, d in ipairs({ decor, plateau }) do
+		if d then
+			local t = (d == decor) and 0.82 or 0.55
+			for _, p in ipairs(d:GetDescendants()) do
+				if p:IsA("BasePart") then p.LocalTransparencyModifier = actif and t or 0 end
+			end
+		end
+	end
+	for _, x in ipairs(m.habillage:GetChildren()) do
+		if x:IsA("BillboardGui") and (x.Name == "Halo") then x.Enabled = not actif end
+	end
+	local cam = workspace.CurrentCamera
+	if actif and not self.correction then
+		local cc = Instance.new("ColorCorrectionEffect")
+		cc.Name = "AzureVueEnergie"; cc.Brightness = -0.08; cc.Contrast = 0.12; cc.Saturation = -0.35; cc.TintColor = Color3.fromRGB(210, 228, 255)
+		cc.Parent = cam
+		self.correction = cc
+	elseif not actif and self.correction then
+		self.correction:Destroy(); self.correction = nil
+	end
+end
+
+function AN:basculerVue()
+	self.vue = not self.vue
+	self:appliquerVue(self.vue)
+	K.son(AN.SONS.selection, 0.18, self.vue and 0.9 or 0.8)
+	self:majAides()
 end
 
 function AN:definitionFiche()
@@ -807,25 +1166,44 @@ function AN:definitionFiche()
 		local cout = lien.L * a.j
 		local lignes = {}
 		local budget = self.carte.budget
-		table.insert(lignes, { "Coût : +" .. cout .. " matériel  ·  " .. E.cout .. " → " .. (E.cout + cout) .. (budget and (" / " .. budget) or ""), T.texte, "materiel" })
+		local aides = self:aides()
+		-- (7 bis) capacite et cout reel, toujours affiches ; consequences selon l'assistance (faits, jamais la solution)
+		table.insert(lignes, { "Simple porte 1, double porte 2. Ici : " .. lien.L .. " case" .. (lien.L > 1 and "s" or "") .. " × " .. a.j
+			.. " = coût " .. cout .. ".", T.texte, (a.j == 2) and "double" or "simple" })
+		local depasse = budget and (E.cout + cout > budget)
+		table.insert(lignes, { "Matériel : " .. E.cout .. " → " .. (E.cout + cout) .. (budget and (" / " .. budget) or ""), depasse and T.alerte or T.doux, "materiel", petit = true })
+		if lien.perte > 0 then table.insert(lignes, { "Conduit de " .. lien.L .. " cases : perd 1 en route (arrive " .. math.max(0, a.j - 1) .. ").", T.ambre, "info", petit = true }) end
 		if not a.ok then
 			table.insert(lignes, { self:texteRefus(a.code, a.x, a.id) or "Impossible.", T.alerte, "non" })
-		else
+		elseif aides.consequences == "completes" then
 			local b = L.Vers(lien, a.de)
+			local Na0, Na = E.noeuds[a.de], a.apres.noeuds[a.de]
 			local Nb = a.apres.noeuds[b]
-			local eb = self.carte.cases[b]
-			if eb.t == "P" and Nb then
-				if Nb.etat == "ok" then table.insert(lignes, { "Le phare " .. nom(self, b) .. " serait alimenté.", T.ok, "ok" })
-				elseif Nb.etat == "trop" then table.insert(lignes, { nom(self, b) .. " recevrait " .. Nb.entree .. " pour une demande de " .. eb.d .. ".", T.alerte, "attention" })
-				else table.insert(lignes, { nom(self, b) .. " recevrait " .. Nb.entree .. " sur " .. eb.d .. ".", T.ambre, "manque" }) end
+			local ea, eb = self.carte.cases[a.de], self.carte.cases[b]
+			table.insert(lignes, { "APRÈS LA POSE", T.orp, nil, petit = true })
+			if ea.t == "G" then
+				local d0, d1 = ea.p - Na0.demande, ea.p - Na.demande
+				table.insert(lignes, { "Générateur " .. nom(self, a.de) .. " : " .. math.max(d0, 0) .. " → " .. math.max(d1, 0) .. " disponible" .. (d1 > 1 and "s" or ""),
+					(d1 < 0) and T.alerte or T.texte, (d1 < 0) and "7b:surplus" or "7b:eclair" })
+				if d1 < 0 then table.insert(lignes, { "Surrégime : ses conduits demanderaient " .. Na.demande .. " pour " .. ea.p .. ".", T.alerte, "7b:surplus", petit = true }) end
+			else
+				table.insert(lignes, { nom(self, a.de) .. " enverrait " .. Na.demande .. " pour " .. Na.entree .. " reçu" .. (Na.entree > 1 and "s" or ""),
+					(Na.demande > Na.entree) and T.ambre or T.texte, (Na.demande > Na.entree) and "7b:manque" or "7b:relais" })
 			end
-			local Na = a.apres.noeuds[a.de]
-			if Na and Na.etat == "trop" and self.carte.cases[a.de].t == "G" then
-				table.insert(lignes, { "Le générateur " .. nom(self, a.de) .. " serait en surrégime.", T.alerte, "attention" })
+			if Nb then
+				local etat = Ai.EtatNoeud(eb, Nb)
+				if eb.t == "P" then
+					local txt = "Phare " .. nom(self, b) .. " recevrait " .. Nb.entree .. " / " .. eb.d
+						.. ((Nb.etat == "ok") and " : satisfait" or ((Nb.etat == "trop") and (" : " .. (Nb.entree - eb.d) .. " de trop") or ""))
+					table.insert(lignes, { txt, Ai.COUL_ETAT[etat] or T.ambre, "7b:" .. (Ai.SYMB_ETAT[etat] or "manque") })
+				else
+					local txt = nom(self, b) .. " recevrait " .. Nb.entree .. ((Nb.entree > Nb.demande) and (", " .. (Nb.entree - Nb.demande) .. " à redistribuer") or "")
+					if eb.t == "U" and Nb.surchauffe then txt = nom(self, b) .. " recevrait " .. Nb.entree .. " pour un maximum de " .. eb.max end
+					table.insert(lignes, { txt, (eb.t == "U" and Nb.surchauffe) and T.alerte or T.texte, (eb.t == "U" and Nb.surchauffe) and "7b:surplus" or "7b:relais" })
+				end
 			end
-			if lien.perte > 0 then table.insert(lignes, { "Conduit long : perd 1 unité en route.", T.ambre, "info", petit = true }) end
 		end
-		local segments = { { "apercuJ1", "Simple · " .. lien.L, "simple", a.j == 1, nil, "jauge" }, { "apercuJ2", "Double · " .. (lien.L * 2), "double", a.j == 2 } }
+		local segments = { { "apercuJ1", "Simple · coût " .. lien.L, "simple", a.j == 1, nil, "jauge" }, { "apercuJ2", "Double · coût " .. (lien.L * 2), "double", a.j == 2 } }
 		local boutons = { { "deselectionner", "Annuler", nil, nil, nil } }
 		if a.ok then table.insert(boutons, 1, { "poser", "Poser", "ok", "or", nil, "poser" }) end
 		return { titre = "NOUVEAU CONDUIT", coin = nom(self, a.de) .. " → " .. nom(self, L.Vers(lien, a.de)), lignes = lignes, segments = segments, boutons = boutons }
@@ -860,26 +1238,36 @@ function AN:definitionFiche()
 		table.insert(boutons, { "retirer", "Retirer", "retirer", nil, "rouge", "retirer" })
 		return { titre = "CONDUIT", coin = nom(self, s.de) .. " → " .. nom(self, L.Vers(lien, s.de)), lignes = lignes, segments = segments, boutons = boutons }
 	end
-	if self.sel then
-		local i = self.sel
+	-- (7 bis) fiche d'un element choisi, ou survole (souris, curseur de la manette) : role, chiffres utiles, coordonnees
+	local i = self.sel or ((not self.fini) and self.survol)
+	if i and self.carte.cases[i] and E.noeuds[i] then
 		local e, N = self.carte.cases[i], E.noeuds[i]
-		local lignes = {}
+		local aides = self:aides()
+		local etat = Ai.EtatNoeud(e, N)
+		local lignes = { { Ai.ROLES[e.t] or "", T.azurp, "7b:" .. Ai.FORMES[e.t].picto, petit = true } }
 		if e.t == "P" then
 			table.insert(lignes, { "Demande " .. e.d .. "  ·  reçoit " .. N.entree, T.texte, "phare" })
-			if N.etat == "ok" then table.insert(lignes, { "Alimenté exactement.", T.ok, "ok" })
-			elseif N.etat == "manque" then table.insert(lignes, { "Manque " .. (e.d - N.entree) .. ".", T.ambre, "manque" })
-			else table.insert(lignes, { "Surchargé : " .. (N.entree - e.d) .. " de trop.", T.alerte, "attention" }) end
+			if N.etat == "ok" then table.insert(lignes, { "Alimenté exactement.", T.ok, "7b:ok" })
+			elseif N.etat == "manque" then table.insert(lignes, { "Manque " .. (e.d - N.entree) .. ".", T.ambre, "7b:manque" })
+			else table.insert(lignes, { "Surchargé : " .. (N.entree - e.d) .. " de trop.", T.alerte, "7b:surplus" }) end
 		elseif e.t == "G" then
-			table.insert(lignes, { "Production " .. e.p .. "  ·  distribuée " .. N.sortie, T.texte, "activer" })
-			if N.etat == "trop" then table.insert(lignes, { "Ses conduits demandent " .. N.demande .. " : trop pour " .. e.p .. ".", T.alerte, "attention" })
-			else table.insert(lignes, { "Réserve : " .. (e.p - N.sortie) .. ".", T.doux, "info", petit = true }) end
+			local dispo = e.p - N.demande
+			table.insert(lignes, { "Production " .. e.p .. "  ·  engagée " .. N.demande .. "  ·  disponible " .. math.max(dispo, 0), T.texte, "7b:eclair" })
+			if N.etat == "trop" then table.insert(lignes, { "Ses conduits demandent " .. N.demande .. " : trop pour " .. e.p .. ".", T.alerte, "7b:surplus" }) end
 		else
-			table.insert(lignes, { "Reçoit " .. N.entree .. "  ·  redistribue " .. N.sortie .. "  ·  ports " .. N.ports .. "/" .. L.Ports(e), T.texte, "inverser" })
-			if e.t == "U" then table.insert(lignes, { "Débit maximum : " .. e.max .. ".", N.surchauffe and T.alerte or T.doux, N.surchauffe and "attention" or "info", petit = not N.surchauffe }) end
-			if N.etat == "manque" then table.insert(lignes, { "Doit redistribuer " .. N.demande .. " : il manque " .. (N.demande - N.entree) .. ".", T.ambre, "manque" })
-			elseif N.etat == "trop" and not N.surchauffe then table.insert(lignes, { "Énergie perdue : " .. (N.entree - N.sortie) .. ".", T.alerte, "attention" }) end
+			table.insert(lignes, { "Ports : " .. N.ports .. " utilisé" .. (N.ports > 1 and "s" or "") .. " sur " .. L.Ports(e) .. " (un conduit par port)", T.texte, "7b:relais" })
+			table.insert(lignes, { "Reçoit " .. N.entree .. "  ·  envoie " .. N.sortie, T.texte, "7b:fleche" })
+			if e.t == "U" then table.insert(lignes, { "Débit maximum : " .. e.max .. ".", N.surchauffe and T.alerte or T.doux, N.surchauffe and "7b:surplus" or "info", petit = not N.surchauffe }) end
+			if (N.fuite or 0) > 0 and not N.surchauffe then table.insert(lignes, { N.fuite .. " à envoyer : cette énergie reste bloquée ici.", T.ambre, "7b:manque" })
+			elseif N.etat == "manque" and N.demande > 0 then table.insert(lignes, { "Doit envoyer " .. N.demande .. " : il manque " .. (N.demande - N.entree) .. ".", T.ambre, "7b:manque" }) end
 		end
-		table.insert(lignes, { self:verbe() .. " un élément cerclé pour le relier.", T.doux, "info", petit = true })
+		local cause = aides.cause and etat and etat ~= "ok" and Ai.Cause(e, N)
+		if cause then table.insert(lignes, { cause, T.doux, "info", petit = true }) end
+		if self.sel == i then
+			table.insert(lignes, { self:verbe() .. " une tour cerclée d'azur, ou glissez jusqu'à elle, pour la relier.", T.doux, "7b:doigt", petit = true })
+		end
+		local x, y = L.XY(self.carte.n, i)
+		table.insert(lignes, 2, { "Colonne " .. string.char(64 + x) .. ", rangée " .. y, T.doux, nil, petit = true })
 		return { titre = (NOMS_TYPES[e.t] or "") .. "  " .. nom(self, i), lignes = lignes }
 	end
 	return nil
@@ -918,7 +1306,28 @@ function AN:surBouton(n)
 	elseif n == "retirer" then self:actionLien("retirer")
 	elseif string.sub(n, 1, 4) == "voir" then
 		local i = self.diagCibles and self.diagCibles[tonumber(string.sub(n, 5))]
-		if i then self.curseur = i; self.zoomVoulu = 0.8; self.sel = nil; self:selectionner(i) end
+		if i then self:localiser(i) end -- (7 bis) localise la tour concernee
+	elseif string.sub(n, 1, 3) == "loc" then self:localiser(tonumber(string.sub(n, 4)))
+	elseif n == "legende" then if self.legendeOuverte and self.ui.legendeAuto then
+			self.ui.legendeAuto = false; self.legendeForce = true -- repliee automatiquement : le joueur la rouvre
+		else
+			-- ouverte expres par le joueur : jamais repliee automatiquement ensuite (il la referme quand il veut)
+			self.legendeOuverte = not self.legendeOuverte; self.legendeForce = self.legendeOuverte
+		end
+		self.cleLegende = nil
+		self:majAides()
+	elseif n == "etatReplier" then
+		local def = self.ui.cache.etat
+		if def and def.replie then self.etatReplie = false; self.etatForce = (self.etatAuto ~= nil or self.etatMaxL ~= nil) -- le joueur le veut ouvert
+		elseif self.etatForce or not self.etatMaxL then self.etatReplie = true; self.etatForce = false
+		else self.etatForce = true end -- lignes reduites automatiquement : un appui les affiche toutes
+		self:majAides()
+	elseif n == "vue" then self:basculerVue()
+	elseif string.sub(n, 1, 6) == "aides_" then
+		AN.reglageAides = string.sub(n, 7)
+		K.son(AN.SONS.selection, 0.2, 1.2)
+		self:majElements()
+		self:majInterface()
 	end
 end
 
@@ -963,6 +1372,8 @@ function AN:victoire()
 	if self.fini then return end
 	self.fini = true
 	self:fermerDiagnostic()
+	if self.vue then self.vue = false; self:appliquerVue(false) end -- (7 bis) la vague de victoire se voit en entier
+	self.glisse, self.survol, self.localisation = nil, nil, nil
 	self.sel, self.selLien = nil, nil
 	self:effacerApercu()
 	local E = self.eval
@@ -1006,9 +1417,12 @@ function AN:victoire()
 end
 
 -- ================= pointage (souris, toucher) : plan du plateau, sans lancer de rayon =================
+-- (7 bis, K-30) pos = position d'une entree (InputObject.Position, repere de l'ecran SOUS la barre Roblox) :
+-- ScreenPointToRay utilise ce repere (ViewportPointToRay attendait le repere de la fenetre entiere : decalage de la
+-- hauteur de la barre, 58 pixels dans Studio).
 function AN:pointPlateau(pos)
 	local cam = workspace.CurrentCamera
-	local rayon = cam:ViewportPointToRay(pos.X, pos.Y)
+	local rayon = cam:ScreenPointToRay(pos.X, pos.Y)
 	local y0 = Wm.ORIGINE.Y + 0.5
 	if math.abs(rayon.Direction.Y) < 1e-4 then return nil end
 	local t = (y0 - rayon.Origin.Y) / rayon.Direction.Y
@@ -1043,22 +1457,47 @@ function AN:conduitSous(p)
 	return meilleur
 end
 
+-- (7 bis) element vise : d'abord la silhouette ENTIERE des tours (socle, corps, cristal, badge), puis la case au sol
+-- (echangeurs, failles). Meme fonction pour le survol, le clic, le toucher et le glissement.
+function AN:elementSous(pos)
+	if not self.carte or not self.monde or not pos then return nil end
+	local tol = (self.appareil == "tactile") and 22 or AN.TOLERANCE
+	local i = Ai.NoeudSous(workspace.CurrentCamera, self.monde, self.carte, Wm, pos, tol)
+	if i then return i, self:pointPlateau(pos) end
+	return self:caseSous(pos)
+end
+
 function AN:appuiEcran(pos)
 	if not self.monde or self.confirmation then return end
 	if not self:pret() then if self.transition then self:passer() end; return end
-	local i, p = self:caseSous(pos)
+	self.derniereAction = os.clock()
+	self.rappelTexte = nil
+	local i, p = self:elementSous(pos)
+	if self.journal then table.insert(self.journal, { math.floor(pos.X + 0.5), math.floor(pos.Y + 0.5), i or 0 }) end -- tests Studio
 	if i and self.carte.cases[i] then self:selectionner(i); self.curseur = i; return end
 	local id = self:conduitSous(p)
 	if id then self.sel = nil; self:choisirLien(id); return end
 	self:deselectionner() -- appui dans le vide : deselection simple
 end
 
--- apercu au survol (souris) ou sous le curseur (manette, fleches)
+-- apercu au survol (souris) ou sous le curseur (manette, fleches) ; (7 bis) survol memorise pour le contour et la fiche
 function AN:majSurvol()
-	if not self.sel or self.fini or not self:pret() then return end
+	if self.fini or not self:pret() or not self.carte then
+		if self.survol then self.survol = nil; self:majReperes() end
+		return
+	end
 	local i
-	if self.appareil == "clavier" and not self.curseurClavier and self.souris then i = self:caseSous(self.souris)
+	if self.glisse and self.glisse.actif then i = self.glisse.cible
+	elseif self.appareil == "clavier" and not self.curseurClavier and self.souris then i = self:elementSous(self.souris)
 	elseif self.appareil ~= "tactile" then i = self.curseur end
+	local e = i and self.carte.cases[i]
+	local survol = (e and L.NOEUD[e.t]) and i or nil
+	if survol ~= self.survol then
+		self.survol = survol
+		self:majReperes()
+		if not self.sel and not self.selLien then self.ui:Fiche(self:definitionFiche()) end
+	end
+	if not self.sel then return end
 	local id = i and i ~= self.sel and L.Lien(self.g, self.sel, i)
 	if id and not self.reseau[id] then self:montrerApercu(id, self.sel)
 	elseif self.apercu and self.appareil ~= "tactile" then self:effacerApercu(); self:majInterface() end
@@ -1204,6 +1643,22 @@ function AN:boucle(dt)
 		self:majSurvol()
 		if self.attente[1] and os.clock() - self.attente[1].t > 2 then self:reconstruire() end
 		if self.surbrillanceAvarie and os.clock() > self.surbrillanceAvarie.fin then self.surbrillanceAvarie = nil; self:majReperes() end
+		if self.localisation and os.clock() > self.localisation.fin then self.localisation = nil; self:majReperes() end
+		self.tEtat = (self.tEtat or 0) + 1
+		if self.tEtat >= 3 then self.tEtat = 0; self:ajusterEtat() end
+		-- (7 bis) rappel doux (conseils : Normal seulement) apres un moment sans action : un fait, jamais la solution
+		local delai = (CFG.AIDES and CFG.AIDES.RAPPEL) or 60
+		if not self.rappelTexte and self.eval and not self.eval.valide and not self.fini and self:pret() and not self.sel
+			and os.clock() - (self.derniereAction or 0) > delai and self:aides().conseils then
+			local l = Ai.LignesEtat(self.carte, self.g, self.eval, "phrases", function(i) return nom(self, i) end)[1]
+			if l then self.rappelTexte = "Point à regarder : " .. l[1] .. "."; self:majInterface() end
+		end
+	end
+	-- (7 bis) destinations compatibles : contour qui respire (calcul leger, a chaque image)
+	local C3 = self.contours
+	if C3 and self.sel then
+		local a = 0.2 + 0.3 * (0.5 + 0.5 * math.sin(os.clock() * 4.2))
+		for _, h in ipairs(C3.cibles) do if h.Enabled then h.OutlineTransparency = a end end
 	end
 	self.tGuis = (self.tGuis or 0) + (dt or 0)
 	if self.tGuis > 0.25 then self.tGuis = 0; self:masquerAutresInterfaces() end
@@ -1232,6 +1687,9 @@ local TOUCHES = {
 	CurseurBas = { { KC.DPadDown }, { KC.Down } },
 	CurseurGauche = { { KC.DPadLeft }, { KC.Left } },
 	CurseurDroite = { { KC.DPadRight }, { KC.Right } },
+	-- (7 bis) touches libres (ni Tab, ni clic droit, ni LB, RB, Y) : legende et vue energie
+	Legende = { { KC.L } },
+	VueEnergie = { { KC.V } },
 }
 AN.TOUCHES = TOUCHES
 
@@ -1239,6 +1697,13 @@ function AN:deplacerCurseur(dx, dy)
 	if not self.carte then return end
 	self.curseurClavier = true
 	local n = self.carte.n
+	-- (7 bis) curseur aimante : un element est choisi -> la fleche va droit a la destination compatible dans ce sens
+	if self.sel then
+		local d = (dy < 0 and 1) or (dx > 0 and 2) or (dy > 0 and 3) or 4
+		local id = self.g.parNoeud[self.sel] and self.g.parNoeud[self.sel][d]
+		local cible = id and self:destinationsCompatibles()[L.Vers(self.g.liens[id], self.sel)] and L.Vers(self.g.liens[id], self.sel)
+		if cible and cible ~= self.curseur then self.curseur = cible; self:majReperes(); return end
+	end
 	local x, y = L.XY(n, self.curseur or self:premierNoeud())
 	for _ = 1, n do
 		x, y = x + dx, y + dy
@@ -1264,6 +1729,8 @@ function AN:commande(nomCmd)
 	end
 	if nomCmd == "Quitter" then self:surBouton("quitter"); return end
 	if self.fini then return end
+	if nomCmd == "Legende" then self:surBouton("legende"); return end
+	if nomCmd == "VueEnergie" then self:surBouton("vue"); return end
 	if nomCmd == "Annuler" then self:envoyerIntention("annuler")
 	elseif nomCmd == "Activer" then self:activer()
 	elseif nomCmd == "Recommencer" then self:surBouton("recommencer")
@@ -1323,9 +1790,16 @@ function AN:brancherEntrees()
 	table.insert(self.connexions, UIS.InputBegan:Connect(function(io, gp)
 		if gp or self.detruit then return end
 		if io.UserInputType == Enum.UserInputType.MouseButton1 or io.UserInputType == Enum.UserInputType.Touch then
-			self.appui = { pos = Vector2.new(io.Position.X, io.Position.Y), t = os.clock() }
+			local pos = Vector2.new(io.Position.X, io.Position.Y)
+			self.appui = { pos = pos, t = os.clock(), entree = io }
+			-- (7 bis) un appui sur une tour peut devenir un glissement vers une destination
+			if self:pret() and not self.confirmation and not self.fini then
+				local i = self:elementSous(pos)
+				local e = i and self.carte.cases[i]
+				if e and L.NOEUD[e.t] then self.glisse = { source = i, pos = pos, actif = false, entree = io } end
+			end
 		elseif io.UserInputType == Enum.UserInputType.MouseButton2 then
-			if not self.confirmation then self:deselectionner() end
+			if not self.confirmation then self:annulerGlisse(); self:deselectionner() end
 		end
 	end))
 	table.insert(self.connexions, UIS.InputEnded:Connect(function(io)
@@ -1333,7 +1807,10 @@ function AN:brancherEntrees()
 		if io.UserInputType == Enum.UserInputType.MouseButton1 or io.UserInputType == Enum.UserInputType.Touch then
 			local a = self.appui
 			self.appui = nil
-			if not self.pincement and (Vector2.new(io.Position.X, io.Position.Y) - a.pos).Magnitude < 14 and os.clock() - a.t < 0.6 then
+			local fin = Vector2.new(io.Position.X, io.Position.Y)
+			if self.glisse and self.glisse.actif then self:finGlisse(fin); return end
+			self.glisse = nil
+			if not self.pincement and (fin - a.pos).Magnitude < 14 and os.clock() - a.t < 0.6 then
 				self.curseurClavier = false
 				self:appuiEcran(a.pos)
 			end
@@ -1341,17 +1818,18 @@ function AN:brancherEntrees()
 	end))
 	table.insert(self.connexions, UIS.InputChanged:Connect(function(io, gp)
 		if self.detruit then return end
-		if io.UserInputType == Enum.UserInputType.MouseMovement then
-			self.souris = Vector2.new(io.Position.X, io.Position.Y)
-			self.curseurClavier = false
-			return
+		if io.UserInputType == Enum.UserInputType.MouseMovement or io.UserInputType == Enum.UserInputType.Touch then
+			local pos = Vector2.new(io.Position.X, io.Position.Y)
+			if io.UserInputType == Enum.UserInputType.MouseMovement then self.souris = pos; self.curseurClavier = false end
+			if self.glisse and (io.UserInputType == Enum.UserInputType.MouseMovement or io == self.glisse.entree) then self:suivreGlisse(pos) end
+			if io.UserInputType == Enum.UserInputType.MouseMovement then return end
 		end
 		if gp then return end
 		if io.UserInputType == Enum.UserInputType.MouseWheel then self:zoomer(io.Position.Z * 0.07) end
 	end))
 	table.insert(self.connexions, UIS.TouchPinch:Connect(function(_, echelle, _, etat, gp)
 		if gp or self.detruit then return end
-		if etat == Enum.UserInputState.Begin then self.pincement = true; self.zoomPincement = self.zoomVoulu
+		if etat == Enum.UserInputState.Begin then self.pincement = true; self.zoomPincement = self.zoomVoulu; self:annulerGlisse()
 		elseif etat == Enum.UserInputState.Change and self.zoomPincement then
 			self.zoomVoulu = math.clamp(self.zoomPincement / math.max(0.2, echelle), AN.ZOOM_MIN, 1)
 		else self.pincement = false; self.zoomPincement = nil end
@@ -1373,6 +1851,9 @@ function AN:Detruire()
 	for _, c in ipairs(self.connexions) do c:Disconnect() end
 	if self.contexte then self.contexte:Destroy() end
 	self:effacerApercu()
+	-- (7 bis) vue energie (correction de couleur sur la camera) et glissement en cours ; badges et contours partent avec le monde
+	if self.correction then self.correction:Destroy(); self.correction = nil end
+	self.glisse, self.vue = nil, nil
 	for _, c in pairs(self.conduits or {}) do pcall(Fx.Effacer, c.conduit) end
 	if self.monde then Wm.Detruire(self.monde) end
 	if self.ui then self.ui:Detruire() end
@@ -1425,7 +1906,7 @@ if RunService:IsStudio() then
 			-- chaque element (socle et pastille) est-il a l'ecran et hors des panneaux de l'interface ?
 			local cam = workspace.CurrentCamera
 			local panneaux = {}
-			for _, nomP in ipairs({ "Compteurs", "Actions", "Marque", "ProchaineAvarie", "Astuce" }) do
+			for _, nomP in ipairs({ "Compteurs", "Actions", "Marque", "ProchaineAvarie", "Astuce", "EtatReseau", "Legende", "Fiche", "VueEnergie", "Pastille_vue", "Pastille_legende", "Diagnostic" }) do
 				local r = rect(s.ui.ecran and s.ui.ecran:FindFirstChild(nomP))
 				if r then panneaux[nomP] = r end
 			end
@@ -1460,6 +1941,11 @@ if RunService:IsStudio() then
 			ui2:MajChrono("12:00", false, "temps restant")
 			ui2:ProchaineAvarie("PROCHAINE AVARIE  ·  PHASE 2", "Générateur affaibli en G5 : production 4 → 3.")
 			ui2:Astuce("Touchez un générateur, puis un élément aligné, pour poser un conduit.")
+			-- (7 bis) etat du reseau (6 lignes + bilan) et legende ouverte (PC) : les cas les plus encombrants
+			local lignesT = {}
+			for k = 1, 7 do lignesT[k] = { "Phare B" .. k .. " : 0 / 2, manque 2", T.ambre, "manque", k } end
+			ui2:EtatReseau({ lignes = lignesT, compte = 7, bilan = "Énergie : livrée 3 / 9  ·  manque 6  ·  surplus 1  ·  perdue en route 1  ·  bloquée 1  ·  produite 7" })
+			ui2:Legende({ ouverte = (b ~= "tactile"), types = { G = true, R = true, U = true, P = true, X = true, F = true }, reglage = "auto", pertes = true })
 			task.wait(0.1)
 			-- panneaux temporaires (fiche, diagnostic, confirmation) : seulement pour mesurer leurs boutons
 			local function mesurerTemporaires()
@@ -1491,7 +1977,7 @@ if RunService:IsStudio() then
 				return { p.X, p.Y, p.X + t.X, p.Y + t.Y }
 			end
 			local panneaux = {}
-			for _, n in ipairs({ "Compteurs", "Actions", "Marque", "ProchaineAvarie", "Astuce" }) do
+			for _, n in ipairs({ "Compteurs", "Actions", "Marque", "ProchaineAvarie", "Astuce", "EtatReseau", "Legende", "Pastille_vue", "Pastille_legende" }) do
 				local o = e:FindFirstChild(n)
 				local r = o and rectTel(o)
 				if r then panneaux[n] = r end
@@ -1579,6 +2065,63 @@ if RunService:IsStudio() then
 			return { n = s.carte.n, cases = t, budget = s.carte.budget, liens = #s.g.liens }
 		end
 		if cmd == "stats3d" then return Wm.Stats(s.monde) end
+		-- (7 bis) mesures : projection (repere des entrees), element vise, contours, badges, aides, bilan
+		if cmd == "projection" then
+			local p = workspace.CurrentCamera:WorldToScreenPoint(Wm.Point(s.monde, a) + V(0, b or 0.5, 0))
+			return { p.X, p.Y, p.Z }
+		end
+		if cmd == "inset" then local g = GuiService:GetGuiInset() return { g.X, g.Y, workspace.CurrentCamera.ViewportSize.X, workspace.CurrentCamera.ViewportSize.Y } end
+		if cmd == "elementSous" then return (s:elementSous(Vector2.new(a, b))) end
+		if cmd == "survolInfo" then
+			local C3 = s.contours
+			local function nomA(h) return h and h.Enabled and h.Adornee and h.Adornee.Name or nil end
+			local cib = {}
+			for _, h in ipairs(C3 and C3.cibles or {}) do if h.Enabled then cib[#cib + 1] = nomA(h) end end
+			return { survol = s.survol, sel = s.sel, contourSel = C3 and nomA(C3.sel), contourSurvol = C3 and nomA(C3.survol), cibles = cib,
+				loc = C3 and nomA(C3.loc), apercu = s.apercu and s.apercu.id, glisse = s.glisse and { s.glisse.source, s.glisse.actif, s.glisse.cible } or nil,
+				fiche = s.ui.cache.fiche and s.ui.cache.fiche.titre, souris = s.souris and { s.souris.X, s.souris.Y } or nil }
+		end
+		if cmd == "badges" then
+			local t = {}
+			for i, bd in pairs(s.badges or {}) do
+				t[nom(s, i)] = { valeur = bd.valeur.Text, tag = bd.tag.Visible and bd.tagTexte.Text or nil, attenue = bd.racine.GroupTransparency > 0.1,
+					trait = bd.trait.Color:ToHex(), enabled = bd.b.Enabled, taille = { bd.b.Size.X.Offset, bd.b.Size.Y.Offset } }
+			end
+			local anciens = 0
+			for _, x in ipairs(s.monde.habillage:GetChildren()) do if x:IsA("BillboardGui") and x.Name == "Badge" and x.Enabled then anciens += 1 end end
+			return { badges = t, anciensVisibles = anciens }
+		end
+		if cmd == "aides" then return { reglage = AN.reglageAides, niveau = s:aides(), legende = s.legendeOuverte, guide = s.guide, guideFait = AN.guideFait,
+			rappel = s.rappelTexte, vue = s.vue, correction = s.correction ~= nil, etatUI = s.ui.cache.etat and #(s.ui.cache.etat.lignes or {}) or nil,
+			legendeUI = s.ui.cache.legende ~= nil, bilan = s.bilan, texteBilan = s.bilan and Ai.TexteBilan(s.bilan),
+			etatMaxL = s.etatMaxL, etatAuto = s.etatAuto, etatForce = s.etatForce, etatCouvre = s:etatCouvreTour(),
+			legendeAuto = s.ui.legendeAuto, legendeForce = s.legendeForce, legendeCouvre = s.ui.z.legende and s:etatCouvreTour(s.ui.z.legende) } end
+		if cmd == "journal" then -- appuis reels recus (position de l'entree, element vise)
+			if a == "debut" then s.journal = {} return true end
+			local j = s.journal
+			s.journal = nil
+			return j
+		end
+		if cmd == "reglageAides" then s:surBouton("aides_" .. a) return s:aides() end
+		if cmd == "rappelMaintenant" then s.derniereAction = os.clock() - 1000 return true end
+		if cmd == "verifBilan" then
+			-- a reseaux aleatoires (poses valides selon les regles partagees) : la conservation tient-elle toujours ?
+			local rng = Random.new(a or 7)
+			local essais, incoherents, boucles = 0, 0, 0
+			for _ = 1, (b or 400) do
+				local r = {}
+				for _ = 1, rng:NextInteger(1, 8) do
+					local id = rng:NextInteger(1, #s.g.liens)
+					local lien = s.g.liens[id]
+					L.Poser(s.g, r, id, rng:NextInteger(1, 2), lien.fixe or ((rng:NextNumber() < 0.5) and lien.a or lien.b))
+				end
+				local E2 = L.Evaluer(s.g, r)
+				local bl = Ai.Bilan(s.carte, s.g, E2)
+				essais += 1
+				if bl.boucle then boucles += 1 elseif not bl.coherent then incoherents += 1 end
+			end
+			return { essais = essais, incoherents = incoherents, boucles = boucles }
+		end
 	end
 	local rs = game:GetService("ReplicatedStorage")
 	local ancien = rs:FindFirstChild("ANTest")

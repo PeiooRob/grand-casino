@@ -544,6 +544,108 @@ commencerPartie = function(diff)
 	GuiService.SelectedObject = nil
 end
 
+-- ================= NOTE DU BILAN (K-29, 14/12/2026) =================
+-- Couleur et animation de la lettre selon le rang. Option par jeu, desactivee par defaut :
+--   CONFIG.NOTES_COULEURS = true  -> styles ci-dessous ; = { S = {...}, ... } -> remplace les styles des lettres donnees.
+-- Sans l'option, la lettre garde le rendu dore d'origine (autres jeux inchanges).
+local function degrade(a, b, c, d2)
+	return ColorSequence.new({ ColorSequenceKeypoint.new(0, a), ColorSequenceKeypoint.new(0.45, b), ColorSequenceKeypoint.new(0.55, c), ColorSequenceKeypoint.new(1, d2) })
+end
+local rgb = Color3.fromRGB
+local STYLES_NOTE = {
+	S = { degrade = degrade(rgb(255, 250, 222), rgb(255, 212, 104), rgb(212, 146, 40), rgb(255, 238, 172)), contour = rgb(78, 38, 4), filet = rgb(255, 214, 120),
+		reflet = 0, periode = 2.4, pulsation = true, eclats = true, halo = rgb(255, 204, 96) },
+	A = { degrade = degrade(rgb(218, 236, 255), rgb(98, 166, 255), rgb(34, 88, 206), rgb(164, 208, 255)), contour = rgb(8, 22, 64), filet = rgb(112, 172, 255),
+		reflet = 0.4, periode = 4.5 },
+	B = { degrade = degrade(rgb(255, 255, 255), rgb(214, 218, 228), rgb(140, 146, 160), rgb(234, 238, 246)), contour = rgb(34, 36, 46), filet = rgb(204, 208, 220) },
+	C = { degrade = degrade(rgb(255, 210, 168), rgb(208, 134, 72), rgb(136, 74, 34), rgb(232, 166, 106)), contour = rgb(52, 22, 6), filet = rgb(198, 126, 70) },
+	["-"] = { couleur = rgb(150, 150, 156), contour = rgb(28, 28, 32), filet = rgb(112, 112, 120), fixe = true },
+}
+local animNotesActives = 0 -- animations de lettre en cours (lu par la passerelle de test)
+local dernierBilan = nil     -- dernier bilan affiche (passerelle de test : apercu des autres lettres)
+
+local function styleDeNote(lettre)
+	local opt = cfg and cfg.NOTES_COULEURS
+	if not opt then return nil end
+	if type(opt) == "table" and opt[lettre] then return opt[lettre] end
+	return STYLES_NOTE[lettre] or STYLES_NOTE["-"]
+end
+
+local function decorerNote(e, f, gem, tg, note, st)
+	local centre = note.Position
+	local ancien = tg:FindFirstChildOfClass("UIGradient"); if ancien then ancien:Destroy() end
+	tg.Color = st.filet
+	if st.couleur then
+		note.TextColor3 = st.couleur
+	else
+		note.TextColor3 = Color3.new(1, 1, 1)
+		K.new("UIGradient", { Rotation = 90, Color = st.degrade }, note)
+	end
+	K.contour(note, st.contour, 3)
+	gem.ZIndex = 2; note.ZIndex = 3
+	if st.fixe then return end -- tiret : ni apparition ni animation
+	local en = K.new("UIScale", { Scale = 0.2 }, note)
+	K.tween(en, st.pulsation and 0.7 or 0.6, { Scale = 1 }, Enum.EasingStyle.Back)
+	if not st.reflet then return end
+	-- reflet : copie blanche de la lettre, visible seulement dans une bande qui balaie
+	local reflet = K.texte(note, note.Text, 150, { Size = UDim2.fromScale(1, 1), FontFace = note.FontFace, TextColor3 = Color3.new(1, 1, 1), ZIndex = 4 })
+	local bande = K.new("UIGradient", { Rotation = 20, Offset = Vector2.new(-1.2, 0), Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.4, 1), NumberSequenceKeypoint.new(0.5, st.reflet),
+		NumberSequenceKeypoint.new(0.6, 1), NumberSequenceKeypoint.new(1, 1) }) }, reflet)
+	local halo, rayons, rayons2
+	if st.halo then
+		-- halo rond et etoile a huit branches (deux carres croises) qui tourne lentement derriere le losange
+		halo = K.cercle(f, 330, centre, st.halo, { BackgroundTransparency = 1, ZIndex = 1 })
+		rayons = K.losange(f, 350, centre, st.halo, { BackgroundTransparency = 1, ZIndex = 1 })
+		rayons2 = K.losange(f, 350, centre, st.halo, { BackgroundTransparency = 1, ZIndex = 1, Rotation = 0 })
+		K.tween(halo, 0.6, { BackgroundTransparency = 0.8 })
+		K.tween(rayons, 0.6, { BackgroundTransparency = 0.86 })
+		K.tween(rayons2, 0.6, { BackgroundTransparency = 0.86 })
+	end
+	local function eclat(rayon, duree)
+		local a = math.random() * math.pi * 2
+		local r = rayon or (130 + math.random() * 60)
+		local p0 = centre + v2(math.cos(a) * r, math.sin(a) * r)
+		local g = K.losange(f, 9 + math.random(0, 7), p0, (math.random() < 0.4) and K.C.orClair or st.halo, { ZIndex = 3 })
+		K.tween(g, duree or 0.9, { Position = p0 + v2(math.cos(a) * 46, math.sin(a) * 46 - 18), BackgroundTransparency = 1, Size = v2(2, 2) }, Enum.EasingStyle.Quart)
+		game:GetService("Debris"):AddItem(g, (duree or 0.9) + 0.1)
+	end
+	if st.eclats then
+		task.delay(0.32, function()
+			if not f.Parent or ecranResultats ~= e then return end
+			for _ = 1, 16 do eclat(70 + math.random() * 50, 0.8) end
+			K.son("rbxassetid://9114619050", 0.4, 1.25)
+		end)
+	end
+	animNotesActives += 1
+	local t0 = os.clock()
+	local prochainEclat = 1.0
+	local cx
+	cx = RunService.RenderStepped:Connect(function()
+		-- fin du bilan (menu, rejouer, quitter, fermeture) : l'animation s'arrete d'elle-meme
+		if not f.Parent or ecranResultats ~= e or not note.Parent then
+			cx:Disconnect()
+			animNotesActives -= 1
+			return
+		end
+		local t = os.clock() - t0
+		local u = (t - 0.6) % st.periode
+		bande.Offset = Vector2.new((t < 0.6 or u > 0.9) and -1.2 or (-1.2 + 2.4 * u / 0.9), 0)
+		if st.pulsation and t > 0.8 then
+			local s = math.sin((t - 0.8) * math.pi * 2 / 1.6)
+			en.Scale = 1 + 0.035 * s
+			halo.Size = v2(330 + 26 * s, 330 + 26 * s)
+			halo.BackgroundTransparency = 0.8 - 0.06 * s
+			rayons.Rotation = 45 + (t - 0.8) * 14
+			rayons2.Rotation = (t - 0.8) * 14
+		end
+		if st.eclats and t >= prochainEclat then
+			prochainEclat = t + 0.22
+			eclat()
+		end
+	end)
+end
+
 -- ================= RESULTATS =================
 afficherResultats = function(d)
 	etat = "resultats"
@@ -561,13 +663,20 @@ afficherResultats = function(d)
 	K.texte(f, cfg.TITRE .. "   ·   " .. D.nom, 28, { Position = v2(960, 166), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(1200, 34), TextColor3 = D.couleur })
 	ornement(f, 198, 640)
 	-- note
+	dernierBilan = d
 	local gem = K.losange(f, 250, v2(470, 440), K.C.rubisSombre)
 	local tg = K.trait(gem, K.C.or_, 5, 0); K.or_(tg, 45)
 	K.new("UIGradient", { Rotation = 45, Color = ColorSequence.new(Color3.fromRGB(150, 16, 50), Color3.fromRGB(40, 2, 14)) }, gem)
 	local note = K.texte(f, res.note or "-", 150, { Position = v2(470, 440), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(300, 170), FontFace = K.POLICE_CHIFFRES, TextColor3 = Color3.new(1, 1, 1) })
-	K.or_(note); K.contour(note, Color3.fromRGB(60, 6, 20), 3)
-	local en = K.new("UIScale", { Scale = 0.2 }, note)
-	K.tween(en, 0.6, { Scale = 1 }, Enum.EasingStyle.Back)
+	-- (K-29) style par lettre seulement pour un jeu qui declare NOTES_COULEURS ; sinon rendu dore d'origine, inchange
+	local styleNote = styleDeNote(res.note or "-")
+	if styleNote then
+		decorerNote(e, f, gem, tg, note, styleNote)
+	else
+		K.or_(note); K.contour(note, Color3.fromRGB(60, 6, 20), 3)
+		local en = K.new("UIScale", { Scale = 0.2 }, note)
+		K.tween(en, 0.6, { Scale = 1 }, Enum.EasingStyle.Back)
+	end
 	if not res.valide then
 		K.texte(f, (res.motifInvalide or "Partie non validée : régularité de frappe anormale.") .. "\nAucun record ni étoile.", 22, { Position = v2(470, 640), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(560, 60), TextWrapped = true, TextColor3 = K.C.rouge })
 	elseif res.abandon then
@@ -904,6 +1013,16 @@ if RunService:IsStudio() then
 			return { ouvertes = profil and profil.ouvertes, cartes = cartes, attente = attenteDeblocage, choisie = diffChoisie, etat = etat }
 		end
 		if cmd == "jouerBrut" then return RF:InvokeServer("commencer", a) end
+		-- (K-29) animations de lettre en cours ; apercu du dernier bilan avec une autre lettre (affichage local seulement, rien n'est envoye)
+		if cmd == "noteAnim" then return animNotesActives end
+		if cmd == "bilanNote" then
+			if not dernierBilan or etat ~= "resultats" then return false end
+			local d = table.clone(dernierBilan)
+			d.res = table.clone(dernierBilan.res); d.res.note = a
+			d.debloquee = nil; d.nouvelles = {}; d.recompenses = {}
+			afficherResultats(d)
+			return true
+		end
 		if cmd == "fermer" then fermerTout(true) return true end
 		if cmd == "tuto" then task.spawn(lancerTutoriel, false) return true end
 		if cmd == "hud" then return moteur and { score = moteur.score, combo = moteur.combo, prec = moteur.prec, c = moteur.c } end

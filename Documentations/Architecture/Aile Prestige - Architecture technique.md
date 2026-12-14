@@ -55,7 +55,14 @@ local M = { ID = C.ID, CONFIG = C, SALON = C.SALON, ATTRIBUT = C.ATTRIBUT_BORNE,
 -- optionnels : Record(r, res), ValeurClassement(res), ApresPartie(ctx), Acces(...)
 -- res.termine = victoire (statistiques), res.valide, res.score, res.note
 -- facultatif dans CONFIG : PROGRESSION = { condition = "victoire", recordVictoire = true } (D-58)
+-- facultatif dans CONFIG : NOTES_COULEURS = true (ou table { S = style, ... }) : lettre du bilan coloree et animee (K-29, D-61)
 ```
+
+### Couleurs de la lettre du bilan (K-29, D-61, 14/12/2026) ✅
+- Client commun `ClientAilePrestigeJeux` : `STYLES_NOTE`, `styleDeNote`, `decorerNote`, appelés par `afficherResultats`. **Désactivé par défaut** : un jeu sans `CONFIG.NOTES_COULEURS` garde le rendu doré d'origine. Seul Azure Network l'active.
+- S : dégradé or, reflet balayant (copie blanche de la lettre), pulsation, halo, étoile à huit branches, éclats ; A : saphir et reflet léger ; B argent ; C bronze ; « - » gris fixe.
+- Une seule connexion `RenderStepped` par bilan ; elle se coupe dès que le cadre du bilan n'existe plus ou qu'un autre bilan l'a remplacé (menu, rejouer, quitter, fermeture).
+- Passerelle de test (Studio) : `noteAnim` (animations en cours), `bilanNote` (réaffiche le dernier bilan avec une autre lettre, localement).
 
 ### Progression des difficultés (D-58, 14/12/2026) ✅
 - Module partagé `ReplicatedStorage.AilePrestige.ProgressionDifficultes` (sans état), lu par le moteur et par le client commun : `Active`, `Liste`, `EstOuverte`, `Remplie`, `Suivante`, `Condition`.
@@ -104,6 +111,15 @@ Script `ClientAilePrestigeJeux`.
 - Types de messages traités : `prism`, `enigme`, `cc`, `manche`, `epreuve`, `tactics`, `azure`.
 - Depuis le 14/12/2026 (D-58) : cadenas des difficultés fermées, refus `verrou_difficulte`, cérémonie « Nouvelle difficulté » au bilan.
 - Depuis le 01/12/2026, `ouvrir(d)` ferme d'abord l'écran précédent. C'est la correction d'une fuite de mondes 3D : voir [[Bugs - Index]].
+
+### Client d'Azure Network (étape 7 bis, D-62, 14/12/2026) ✅
+`ReplicatedStorage.AilePrestige.AzureNetworkClient` (chargé par le client commun pour le type `azure`) et ses enfants `Monde`, `Flux`, `Interface` et, depuis la version 431, **`Aides`** (affichage seul, aucune règle).
+- **Repère des entrées :** `InputObject.Position` et `Camera:WorldToScreenPoint` / `ScreenPointToRay` partagent le même repère (barre Roblox exclue) ; `GetMouseLocation()` et `WorldToViewportPoint` incluent la barre. Ne jamais ajouter de décalage fixe (K-30). Pour comparer un panneau (`AbsolutePosition`) à une tour, retirer `GuiService:GetGuiInset().Y` de `WorldToViewportPoint` si l'écran n'ignore pas la barre.
+- **Sélection :** `Aides.NoeudSous` projette quelques disques par tour (socle à badge) et choisit la tour de devant ; repli sur la case du sol.
+- **Contours :** objets `Highlight` (survol, sélection, localisation, 4 destinations) parentés au modèle du plateau, détruits avec lui.
+- **Aides :** niveaux dans `AzureNetworkConfig.C.AIDES` (par difficulté, plus `REDUITES`) ; réglage du joueur `AN.reglageAides`, mémorisé pour la session seulement.
+- **Nettoyage vérifié :** la vue énergie détruit son `ColorCorrectionEffect` et remet `LocalTransparencyModifier` à 0 ; les connexions passent par `self.connexions`.
+- Passerelle de test Studio `ReplicatedStorage.ANTest` (seulement avec `Workspace.AzureNetworkTest`) : `projection`, `elementSous`, `survolInfo`, `badges`, `aides`, `journal`, `verifBilan`, `simulerEcran`, `chevauchements`. **Ne jamais `require` le client depuis la console** : une seconde copie remplace la passerelle.
 
 ## 6. Titres et cosmétiques exclusifs
 

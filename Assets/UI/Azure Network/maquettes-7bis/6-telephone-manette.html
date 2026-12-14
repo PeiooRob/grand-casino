@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Téléphone et manette</title><style>
+:root{--nuit:rgba(7,13,32,.74);--nuit2:rgba(9,17,42,.9);--filet:rgba(200,166,108,.45);--or:#c8a66c;--orp:#e6cc94;
+--saphir:#2f6ff0;--azur:#56b6ff;--azurp:#b5e2ff;--texte:#eef2fa;--doux:#9fb0cf;--alerte:#ff6f5e;--ambre:#f2b64b;--vert:#8fe3c9;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#03060d;font-family:"Montserrat","Segoe UI",sans-serif;color:var(--texte)}
+.page{display:flex;width:1640px;height:764px}
+.scene{position:relative;width:1215px;height:764px;overflow:hidden;background:url(fond_plateau_normal.jpg) no-repeat;flex:none}
+.notes{width:425px;height:764px;padding:26px 26px;background:linear-gradient(180deg,#0a1230,#060a1a);border-left:1px solid var(--filet);overflow:hidden}
+.notes h1{font-size:13px;letter-spacing:.3em;color:var(--orp);font-weight:600}
+.notes h2{font-size:21px;font-weight:600;margin:8px 0 14px;line-height:1.25}
+.notes ol{list-style:none;counter-reset:n}
+.notes li{counter-increment:n;position:relative;padding-left:34px;margin-bottom:12px;font-size:13.2px;line-height:1.45;color:#d6deee}
+.notes li::before{content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:1px solid var(--or);
+ color:var(--orp);font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.notes li b{color:#fff;font-weight:600}
+.notes .pied{position:absolute;bottom:20px;font-size:11.5px;color:var(--doux);width:373px;line-height:1.4}
+.abs{position:absolute}
+.ico{display:block;flex:none}
+.verre{background:var(--nuit);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--filet);
+ box-shadow:0 10px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.voile{position:absolute;inset:0;background:rgba(2,5,14,.42)}
+.num{position:absolute;width:24px;height:24px;border-radius:50%;background:#e6cc94;color:#1a1408;font-size:13px;font-weight:700;
+ display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(0,0,0,.55);transform:translate(-50%,-50%);z-index:50}
+/* nouveaux badges : la forme dit le role, la couleur dit l'etat */
+.bd{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;height:34px;padding:0 11px 0 8px;
+ font-weight:700;font-size:16px;white-space:nowrap;background:#0a1430;box-shadow:0 0 0 3px #0a1430,0 4px 14px rgba(0,0,0,.6)}
+.bd small{font-size:11.5px;font-weight:600;opacity:.85}
+.bd.g{color:#1a1408;background:linear-gradient(180deg,#f0dcaa,#c8a66c);box-shadow:0 0 0 3px #0a1430,0 0 18px rgba(230,204,148,.45);
+ clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%);padding:0 16px 0 13px}
+.bd.p{border-radius:17px;border:2px solid var(--azur);color:var(--azurp)}
+.bd.p.ok{border-color:var(--vert);color:var(--vert)}
+.bd.p.am{border-color:var(--ambre);color:var(--ambre)}
+.bd.p.ro{border-color:var(--alerte);color:var(--alerte);box-shadow:0 0 0 3px #0a1430,0 0 16px rgba(255,111,94,.55)}
+.bd.r{border-radius:6px;border:2px solid #6f8fe0;color:#c9d6ff;background:#0b1640}
+.bd.r.am{border-color:var(--ambre);color:var(--ambre)}
+.bd.r.ro{border-color:var(--alerte);color:var(--alerte)}
+.ports{display:flex;gap:3px}.ports i{width:7px;height:7px;transform:rotate(45deg);border:1.5px solid currentColor}.ports i.f{background:currentColor}
+.jauge{width:26px;height:26px;border-radius:50%;flex:none}
+.fiche{width:300px;border-radius:16px;padding:14px 16px 13px;font-size:13.5px;line-height:1.45}
+.fiche h3{font-size:12.5px;letter-spacing:.2em;color:var(--orp);font-weight:600;display:flex;align-items:center;gap:8px}
+.fiche h3 em{margin-left:auto;font-style:normal;color:var(--doux);letter-spacing:.06em;font-weight:500}
+.fiche p{margin-top:7px}
+.fiche .d{color:var(--doux);font-size:12.5px}
+.fiche .l{display:flex;justify-content:space-between;margin-top:5px;font-size:13px}
+.fiche .l span:first-child{color:var(--doux)}
+.fiche hr{border:0;border-top:1px solid rgba(200,166,108,.25);margin:9px 0}
+.choix{display:flex;gap:8px;margin-top:9px}
+.choix div{flex:1;border:1px solid var(--filet);border-radius:11px;padding:7px 9px;font-size:12.5px}
+.choix div.on{background:rgba(86,182,255,.16);border-color:var(--azur)}
+.choix b.t{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:3px}.choix div{white-space:nowrap}
+.ok{color:var(--vert)}.am{color:var(--ambre)}.ro{color:var(--alerte)}.az{color:var(--azurp)}.or{color:var(--orp)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 8px;border-radius:9px;border:1px solid currentColor}
+.legende{left:22px;top:128px;width:178px;border-radius:14px;padding:11px 12px;font-size:12px}
+.legende .t{font-size:10.5px;letter-spacing:.22em;color:var(--orp);margin-bottom:8px}
+.legende .r{display:flex;align-items:center;gap:8px;margin:6px 0;color:#dfe6f4}
+.legende .r small{display:block;color:var(--doux);font-size:10.5px}
+.astuce{left:50%;top:632px;transform:translateX(-50%);min-width:470px;justify-content:center;font-size:13.5px;color:#dfe6f4;padding:8px 18px;border-radius:18px;display:flex;gap:9px;align-items:center;white-space:nowrap;background:#0a1430 !important}
+.cache{position:absolute;background:#081127;border-radius:14px;filter:blur(2px)}
+</style></head>
+<body><div class="page"><div class="scene"><div class="voile" style="background:rgba(2,5,14,.86)"></div>
+<div class="abs" style="left:40px;top:60px;width:860px;height:406px;border-radius:44px;background:#000;box-shadow:0 0 0 3px #222,0 20px 60px rgba(0,0,0,.7);padding:8px">
+<div style="position:relative;width:844px;height:390px;border-radius:36px;overflow:hidden;background:url(fond_plateau_normal.jpg) center/620px 390px no-repeat,#05091a">
+<svg class="abs" style="left:112px;top:0" width="620" height="390" viewBox="0 0 1215 764"><defs>
+<filter id="lueur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="flou8"><feGaussianBlur stdDeviation="8"/></filter>
+<marker id="chev" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l6 4-6 4" fill="none" stroke="#b5e2ff" stroke-width="1.8"/></marker>
+</defs><ellipse cx="627" cy="213" rx="58" ry="21" fill="none" stroke="#e6cc94" stroke-width="4" opacity="1.0" stroke-dasharray="none" filter="url(#lueur)"/><rect x="607.0" y="121.13526570048309" width="40" height="82" rx="20.0" fill="none" stroke="#e6cc94" stroke-width="4" opacity="1.0" stroke-dasharray="none" filter="url(#lueur)"/>
+<ellipse cx="631" cy="395" rx="66" ry="24" fill="none" stroke="#56b6ff" stroke-width="3.4" opacity="1.0" stroke-dasharray="none" filter="url(#lueur)"/><rect x="613.0" y="347.3140096618357" width="36" height="36" rx="18.0" fill="none" stroke="#56b6ff" stroke-width="3.4" opacity="1.0" stroke-dasharray="none" filter="url(#lueur)"/><line x1="627" y1="207" x2="631" y2="389" stroke="#b5e2ff" stroke-width="3.6" stroke-dasharray="10 8" opacity="1" filter="url(#lueur)"/><line x1="628.52" y1="276.15999999999997" x2="628.56" y2="277.98" stroke="transparent" marker-end="url(#chev)"/><line x1="629.48" y1="319.84000000000003" x2="629.52" y2="321.65999999999997" stroke="transparent" marker-end="url(#chev)"/><g><rect x="614.0" y="286.0" width="30" height="22" rx="11" fill="#0a1430" stroke="#b5e2ff" stroke-width="1.5"/><text x="629.0" y="302.0" text-anchor="middle" font-size="13" font-weight="700" fill="#b5e2ff" font-family="Montserrat,Segoe UI">1</text></g></svg>
+<div class="abs verre" style="left:520px;top:150px;width:300px;border-radius:16px;padding:10px 12px;font-size:12px">
+<div style="display:flex;justify-content:space-between;color:var(--orp);font-size:10.5px;letter-spacing:.16em">C2 → C4 · 2 CASES<span style="color:var(--doux)">matériel 14 → 12</span></div>
+<div class="choix" style="margin-top:7px"><div class="on" style="padding:9px"><b class="t"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b5e2ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg>Simple</b>porte 1 · coût 2</div>
+<div style="padding:9px"><b class="t"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b5e2ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16"/></svg>Double</b>porte 2 · coût 4</div></div>
+<div style="margin-top:8px;height:40px;border-radius:20px;background:linear-gradient(180deg,#ecd6a4,#c8a66c);color:#1a1408;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:.1em">POSER</div></div>
+</div></div>
+<div class="abs verre" style="left:930px;top:60px;width:255px;border-radius:18px;padding:16px;font-size:13px;line-height:1.5">
+<div style="font-size:10.5px;letter-spacing:.22em;color:var(--orp);margin-bottom:10px">MANETTE</div>
+<div style="display:grid;grid-template-columns:34px 1fr;gap:8px 8px;align-items:center">
+<span class="tag az" style="justify-content:center">A</span><span>choisir · poser</span>
+<span class="tag az" style="justify-content:center">B</span><span>annuler le choix</span>
+<span class="tag az" style="justify-content:center">X</span><span>simple ↔ double</span>
+<span class="tag az" style="justify-content:center">Y</span><span>fiche de l'élément</span>
+<span class="tag az" style="justify-content:center">LB RB</span><span>destination compatible précédente / suivante</span>
+<span class="tag az" style="justify-content:center">◀▶</span><span>curseur aimanté d'une tour à l'autre</span></div>
+<p style="color:var(--doux);font-size:12px;margin-top:10px">Le curseur ne s'arrête jamais sur une case vide : il saute de tour en tour.</p></div>
+<div class="abs verre" style="left:40px;top:500px;width:1145px;border-radius:18px;padding:14px 18px;font-size:13px;display:flex;gap:26px">
+<div style="flex:1"><b class="or">Téléphone</b><br>Toucher = choisir ; les destinations compatibles s'allument ; toucher la destination ouvre la carte de pose (Simple / Double / Poser) : <b>aucune pose sans confirmation</b>, donc aucune erreur de doigt.</div>
+<div style="flex:1"><b class="or">Zones tactiles</b><br>Toute la tour + 12 px de tolérance, au moins 44 points ; en cas de doute entre deux tours voisines, rien n'est posé et les deux s'allument pour choisir.</div>
+<div style="flex:1"><b class="or">Toucher long</b><br>Ouvre la fiche de l'élément (rôle et chiffres), à la place du survol de la souris.</div></div>
+<div class="num" style="left:560px;top:140px">1</div><div class="num" style="left:930px;top:60px">2</div><div class="num" style="left:40px;top:500px">3</div></div>
+<div class="notes" style="position:relative"><h1>6 · APPAREILS</h1><h2>Téléphone et manette</h2><ol><li><b>Carte de pose compacte</b> sur téléphone : le choix simple ou double et son coût réel tiennent sur une ligne, avec un bouton POSER de 40 points. Elle se place du côté opposé à la tour choisie.</li><li><b>Manette</b> : le curseur saute d'une tour à l'autre, et LB / RB parcourent seulement les destinations compatibles. Plus besoin de viser.</li><li><b>Doigt imprécis</b> : en cas de doute entre deux tours, on demande au lieu de deviner. Aucune pose n'est faite sans confirmation sur téléphone.</li><li>Ces commandes complètent celles de l'étape 7 (déjà branchées sur le système d'actions de Roblox), sans les remplacer.</li></ol>
+<div class="pied">Maquette de l'étape 7 bis, sur une vraie capture du plateau Normal. Rien n'est programmé ; règles, cartes, équilibrage, récompenses et progression inchangés.</div></div></div></body></html>

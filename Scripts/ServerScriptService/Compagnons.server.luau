@@ -81,6 +81,25 @@ local function sauverVitrine(player, C)
 	derniereVitrine[player] = cle
 	task.spawn(function() pcall(function() vitrine:SetAsync(tostring(player.UserId), { id = id, brillant = br, evo = ev, nom = player.DisplayName }) end) end)
 end
+-- (14/12/2026) passerelle de TEST de la vitrine, Studio uniquement : le magasin de la vitrine peut etre remplace, pour la
+-- session de test, par un magasin EN MEMOIRE (aucune ecriture reelle), puis la sauvegarde de la vitrine peut etre appelee.
+if game:GetService("RunService"):IsStudio() then
+	local SSt = game:GetService("ServerStorage")
+	local bfv = SSt:FindFirstChild("TestVitrineCompagnons") or Instance.new("BindableFunction")
+	bfv.Name = "TestVitrineCompagnons"; bfv.Parent = SSt
+	local appelsMemoire = nil
+	bfv.OnInvoke = function(cmd, player, a)
+		if cmd == "magasinMemoire" then
+			-- a partir d'ici et jusqu'a l'arret de Play, la vitrine n'ecrit plus que dans cette table en memoire
+			appelsMemoire = {}
+			vitrine = { SetAsync = function(_, cle, valeur) table.insert(appelsMemoire, { cle = cle, valeur = valeur }) end }
+			return true
+		end
+		if cmd == "appels" then return appelsMemoire and table.clone(appelsMemoire) or nil end
+		if cmd == "sauver" then derniereVitrine[player] = nil; sauverVitrine(player, a); return true end
+		return nil
+	end
+end
 -- ===== Recompenses de collection (titres, trophee des 18, aura doree) =====
 local RE_Collection = remote("RemoteEvent", "Collection")
 -- L'aura est portee par une piece invisible soudee au personnage mais rangee HORS du personnage :

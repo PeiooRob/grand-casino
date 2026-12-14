@@ -91,6 +91,77 @@ Tests faits dans **Roblox Studio en mode édition** (aucun joueur, aucun profil,
 - **Vrai téléphone** et images par seconde : seule une simulation calculée a été faite.
 - Validation visuelle du propriétaire (jalon 2). → ✅ Direction artistique et structure validées le 14/12/2026 (D-53), finition demandée.
 
+### Mesure du décalage de sélection K-30 (14/12/2026, avant l'étape 7 bis)
+
+Play Studio, mode test, partie Normal (fenêtre 1215 × 764, barre Roblox 58 px, caméra inclinée de 58°, champ de vision 64). Pour chaque nœud, cinq hauteurs (0,5 à 6 studs) projetées à l'écran, puis un appui envoyé par la commande de test `toucher`, une fois avec la position que donne vraiment la souris (écran moins 58 px), une fois avec la position d'écran exacte. Lecture seule : rien n'a été modifié.
+
+**Résultats ✅ (mesurés)**
+- Position réelle de la souris : appui au pied d'une tour = **aucune sélection** pour les 6 tours ; appui sur la case vide **devant** = sélection de la tour située derrière.
+- Position d'écran exacte : la tour est sélectionnée de 0,5 à 2 studs de hauteur seulement ; à 3,5 studs et plus, rien, ou la tour de la rangée de derrière.
+
+**Non testés ⚠️**
+- ~~Vraie souris et vrai téléphone (le toucher suit le même chemin dans le code).~~ Vraie souris testée à l'étape 7 bis (ci-dessous) ; vrai téléphone toujours non testé.
+
+### Couleurs du losange K-29 (14/12/2026, D-61, version 425)
+
+Play Studio, `ModeTestStudio` activé (profil en mémoire, profil de test de l'Aile). Captures et vidéo : `Tests/Azure Network/Losange K-29 (captures)/`.
+
+**Réalisés ✅**
+- **Rang S, victoire réelle** (Normal, plan optimal, intentions réelles) : lettre or, reflet qui balaie la lettre, pulsation, halo, étoile à huit branches qui tourne, éclats dorés et son (capture 01, vidéo 12). La cérémonie « Nouvelle difficulté » passe par-dessus puis laisse l'animation visible (capture 11, première version).
+- **Rangs A, B, C** : affichés sur ce même bilan réel par la passerelle de test `bilanNote`, qui **remplace seulement la lettre** (affichage local, rien d'envoyé au serveur) : bleu saphir avec léger reflet, argent, bronze (captures 02 à 04). Ce ne sont pas des parties réellement notées A, B ou C.
+- **Tiret gris, abandon réel** : gris, sans dégradé ni animation (capture 05).
+- **Arrêt des animations** (compteur `noteAnim` du client) : 1 pendant un bilan S, 0 après MENU, après REJOUER (partie relancée) et après QUITTER (écran fermé, aucun reste de lettre) ; un nouveau bilan arrête le précédent (compteur resté à 1) ; 0 pour B, C et le tiret.
+- **Cinq autres jeux** (Ruby Pulse, Ruby Prism, Crimson Code, Sapphire Tactics, Épreuve du Rubis) : partie lancée puis abandonnée ; lettre avec le dégradé doré d'origine, contour d'origine, aucun reflet, aucune animation ajoutée (captures 06 à 10). Leur configuration ne déclare pas `NOTES_COULEURS`.
+- Console sans erreur. Serveur, règles, récompenses et économie non modifiés (aucun script serveur touché).
+
+**Non testés ⚠️**
+- Parties réellement notées A, B ou C (rendu vérifié par la passerelle seulement).
+- Son et fluidité sur un vrai téléphone ; manette.
+
+### Étape 7 bis : sélection, connexions, aides (14/12/2026, D-62, version 431)
+
+Play Studio, `ModeTestStudio` activé, profil de test isolé de l'Aile (niveau 60, toutes difficultés), économie simulée. Fenêtre 1215 × 764, barre Roblox 58 px. Captures : `Tests/Azure Network/Etape 7bis/` (01 à 09).
+
+**Repère des coordonnées ✅ (mesuré)** : l'outil d'entrée de Studio envoie les coordonnées dans le repère des entrées (`InputObject.Position`, barre Roblox exclue) ; `GetMouseLocation()` donne la même position **+ 58 px**. Le code compare `InputObject.Position` à `Camera:WorldToScreenPoint` / `ScreenPointToRay` (même repère) : **aucun décalage fixe**, l'écart suit `GuiService` tout seul. Un premier essai, envoyé avec +58 px par erreur de méthode (27/30), est **écarté**.
+
+**Réalisés avec de vrais clics de souris ✅**
+- **Sélection** : 30 clics réels sur 6 tours × 5 hauteurs (socle à badge), Normal 5×5 : **30/30** bonne tour.
+- **Glissement souris** B3 → B5 : aperçu pendant le glissement (fiche « Nouveau conduit »), conduit posé au relâchement. B3 → E2 (non aligné) : **rien posé**, message « … ne sont pas alignés … Rien n'a été posé. »
+- **Méthode classique** (clic source, clic destination) : pose directe, inchangée depuis l'étape 7 (aperçu au survol).
+- **Mode tactile forcé** (`appareil tactile`, gestes à la souris) : glissement → carte de pose avec confirmation, **rien posé** ; vrai clic sur **Poser** (63 × 44) → posé. Appui source puis destination → aperçu seulement.
+- **Diagnostic** : vrai clic sur « Voir » (Phare B4, Hyper) → contour, sélection, vue rapprochée.
+- **Victoire réelle** Normal (plan du serveur de test) → écran de résultats S, profil isolé (capture 06). Console sans erreur.
+
+**Réalisés par la passerelle de test (mêmes fonctions du jeu, sans geste réel) ✅**
+- Sélection à 3 zooms : Normal 71/72 ; Hyper 7×7 151/153. Les 3 écarts sont des **socles masqués** par la tour de devant (D5 devant D4 ; badge de B3 devant le socle de B1 au zoom maximal) : l'élément visible gagne, comportement voulu.
+- Bilan : 600 réseaux aléatoires, **0 incohérence** (produite = livrée + surplus + perdue + bloquée + non envoyée ; « surrégime » affiché si négatif). Texte vérifié sur 3 cas.
+- Réglages Auto / Toujours / Réduites ; rappel après inactivité (« Point à regarder : Phare B1 : 0 / 1, manque 1. », aucune solution) ; vue énergie allumée puis éteinte (effet de couleur détruit, 0 pièce estompée) ; lignes de l'état du réseau → localisation.
+- Formats simulés (`simulerEcran`, interface réelle construite hors écran) : 844 × 390 et 667 × 375 tactile → boutons ≥ **44 points**, aucune tour masquée ; 1366 × 768, 1920 × 1080, 2560 × 1080 → aucune tour masquée ; **1024 × 768 tactile** : le panneau d'état (cas chargé, 7 lignes) couvrait E2 et E3 → **corrigé** (lignes réduites puis panneau replié s'il couvre une tour, mesure réelle à l'écran) et vérifié en Hyper avec la vue rapprochée.
+- Légende : passe à droite si une fiche la chevauche ; repliée automatiquement si elle couvrirait une tour (rouvrable ; une ouverture volontaire est respectée) ; masquée sous le diagnostic quand elle est à droite (défaut vu en capture 04, corrigé).
+- Touches : L et V non utilisées ailleurs ; Tab, clic droit, LB, RB, Y inchangés.
+- Profil : photo comparée à chaque fin de session : seuls le temps actif et deux tables vides de l'Aile diffèrent (profil en mémoire du mode test, jamais sauvegardé).
+
+**Non testés ⚠️**
+- **Captures 3D** : la scène sort blanche (Studio en arrière-plan) ; l'interface est réelle. Captures 3D à refaire Studio au premier plan.
+- Vrai téléphone, vrai toucher, pincement, manette (curseur aimanté vers les destinations : code seulement).
+- Formats autres que 1215 × 764 **en Play** : simulés seulement. En vue rapprochée, des tours de bord peuvent passer sous la barre d'actions, les compteurs ou la fiche (la tour localisée reste dégagée ; « Recentrer » rend la vue d'ensemble).
+- Images par seconde mesurées (seul un relevé des objets 3D : 433 pièces, 34 panneaux, 1 lumière, 0 particule en Normal).
+
+### Vérifications avant les essais du propriétaire (14/12/2026, D-60, version 423)
+
+Essais en **Play Studio, `ModeTestStudio` activé** (profil chargé du magasin en mémoire : un seul appel `J_<id>`, 1 profil actif, attributs `CasinoSansSauvegarde` et `ModeTestStudio` posés). Captures 15 à 18 : `Tests/Azure Network/Progression D-58 (captures)/`.
+
+**Réalisés ✅**
+- **Victoire en Expert → Hyper** : profil de test avec `Ouvertes = {avance, expert}` ; partie Expert gagnée par les intentions réelles (coût 19/19, 0 refus, 0 anomalie, score 4 171, lettre S) ; cérémonie « NOUVELLE DIFFICULTÉ HYPER » au bilan (capture 16), cadenas HYPER qui s'ouvre au menu (capture 17) ; serveur : `Ouvertes = {avance, expert, hyper}`. Étoiles 1 à 4 versées une fois chacune au registre de test (500/200, 1 000/300, 1 800/500, 3 000/750), comme le prévoient les règles existantes.
+- **Conservation des acquis, 8 anciens profils fictifs** (données injectées, puis écriture JSON et relecture `Profils._chargerBrut` / `_donneesDepuis` dans le magasin en mémoire, puis `commencer` serveur sur les 4 difficultés) : sans donnée Azure → NORMAL seul ; record NORMAL → +AVANCÉ ; record AVANCÉ → jusqu'à EXPERT ; record EXPERT → tout ; record HYPER seul → tout ; records NORMAL et AVANCÉ avec `Ouvertes` partiel → jusqu'à EXPERT ; 5 parties sans record → NORMAL seul ; toutes les étoiles sans record → NORMAL seul (étoiles conservées). 8 sur 8 conformes ; reconnexion sans erreur.
+- **Vitrine publique des compagnons (K-27)** : magasin de vitrine remplacé, pour la session Play seulement, par un magasin **en mémoire** (passerelle Studio `TestVitrineCompagnons`) ; aucune écriture réelle possible. Tous marqueurs présents : 0 écriture. **Témoin positif** (tous marqueurs retirés) : 1 écriture (clé = identifiant du joueur), ce qui prouve que le test voit bien les écritures. Chaque garde seule (`CasinoSansSauvegarde`, `CasinoProfilTest`, `ModeTestStudio`, marque `ModeTestStudio` du profil) : 0 écriture. Marqueurs rétablis ensuite.
+- **K-28 sur téléphone** (Galaxy A06, 705×338, toutes difficultés ouvertes) : les quatre textes et la ligne Hyper tiennent dans les cartes (capture 18). Largeurs mesurées à 27 px : 329, 421, 427, 408 px, et 392 px pour la ligne Hyper, pour 440 px disponibles.
+- **Départ du mode test** (nouvelle session Play, sans option) : joueur à 3,4 studs de la borne `AzureNetwork_1`, 0/5 étoile, NORMAL seul ouvert (capture 15).
+
+**Non testés ⚠️**
+- Le lancement par la touche F5 du propriétaire lui-même (Play lancé par le MCP, même chemin).
+- Couleurs du losange par lettre : **non programmées** (voir [[Problèmes connus]], K-29).
+
 ### Progression des difficultés D-58 et correctifs K-22, K-26, K-27 (14/12/2026, D-59, version 421)
 
 Tous les essais en **Play Studio, mode test `ModeTestStudio` activé pendant l'essai** (profil chargé depuis le magasin en mémoire, profil de test de l'Aile, aucun vrai magasin touché). Captures : `Tests/Azure Network/Progression D-58 (captures)/`.
@@ -111,7 +182,7 @@ Tous les essais en **Play Studio, mode test `ModeTestStudio` activé pendant l'e
 **Non testés ⚠️**
 - Vraie reconnexion (quitter puis revenir) : impossible avec un seul client Studio et un magasin en mémoire qui disparaît à l'arrêt ; seul le chemin de sauvegarde et de relecture a été rejoué.
 - Manette : navigation entre cartes (les flèches et la croix sautent les cartes verrouillées par lecture du code, non essayées avec une manette).
-- Garde de la vitrine des compagnons (K-27) : vérifiée par lecture du code seulement.
+- Garde de la vitrine des compagnons (K-27) : vérifiée par lecture du code seulement. → ✅ testée en Play le 14/12/2026 (version 423, ci-dessus).
 - Son de l'animation : non écouté.
 - Profils réels antérieurs à D-58 avec records Azure : aucun n'existe (jeu invisible) ; la conservation des acquis n'a été vérifiée que par la logique pure.
 ### Correctifs avant l'étape 8 (14/12/2026, version 417)

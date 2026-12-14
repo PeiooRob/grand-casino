@@ -14,10 +14,11 @@ C.TALENT = "LOGIQUE"
 C.STATUT = "a_programmer"
 
 C.DIFFICULTES = {
-	{ id = "normal", nom = "NORMAL", texte = "Relier les premiers nœuds d'énergie", couleur = Color3.fromRGB(140, 235, 255) },
+	-- (14/12/2026, K-28) textes raccourcis : sur telephone (texte agrandi a 27 px), ils depassaient la carte (440 px)
+	{ id = "normal", nom = "NORMAL", texte = "Relier les premiers nœuds", couleur = Color3.fromRGB(140, 235, 255) },
 	{ id = "avance", nom = "AVANCÉ", texte = "Flux croisés, relais et échangeurs", couleur = Color3.fromRGB(70, 220, 255) },
-	{ id = "expert", nom = "EXPERT", texte = "Pertes d'énergie et nœuds instables", couleur = Color3.fromRGB(40, 150, 240) },
-	{ id = "hyper", nom = "HYPER", texte = "Trois phases, avaries annoncées, 12 min", couleur = Color3.fromRGB(242, 208, 128) },
+	{ id = "expert", nom = "EXPERT", texte = "Pertes d'énergie, nœuds instables", couleur = Color3.fromRGB(40, 150, 240) },
+	{ id = "hyper", nom = "HYPER", texte = "Trois phases, avaries annoncées", couleur = Color3.fromRGB(242, 208, 128) },
 }
 
 C.ETOILES = {
@@ -68,7 +69,7 @@ end
 -- (14/12/2026, etape 7c) ligne d'information des cartes de difficulte du menu commun (sans elle, le menu ne s'ouvrait pas)
 function C.InfoCarte(D)
 	if D.id == "hyper" then
-		return "3 phases   ·   " .. C.Temps(C.REGLAGES.LIMITE_HYPER) .. "   ·   " .. C.REGLAGES.QUOTA .. " modifications par phase"
+		return C.Temps(C.REGLAGES.LIMITE_HYPER) .. "   ·   " .. C.REGLAGES.QUOTA .. " modifications par phase"   -- (K-28) "3 phases" figure deja dans le texte
 	elseif D.id == "expert" then
 		return "Le temps compte dans le score"
 	end
@@ -98,6 +99,33 @@ end
 --   condition = "victoire" : une victoire VALIDEE par le serveur a une difficulte ouvre la suivante, pour toujours ;
 --   recordVictoire = true : les records d'Azure Network n'existent que pour des victoires (conservation des acquis).
 C.PROGRESSION = { condition = "victoire", recordVictoire = true }
+
+-- (14/12/2026, K-29, accord du proprietaire) lettre du losange du bilan coloree et animee selon le rang :
+-- S or lumineux (reflet, pulsation, eclats), A bleu saphir (leger eclat), B argent, C bronze, « - » gris fixe.
+-- Option du client commun, desactivee par defaut : seuls les jeux qui la declarent l'utilisent.
+C.NOTES_COULEURS = true
+
+-- (14/12/2026, etape 7 bis, maquette 5 validee avec ajustements) assistance visuelle, AFFICHAGE SEULEMENT :
+-- aucun effet sur les regles, le score, les etoiles, les recompenses ni la progression. Aucune aide ne donne la solution.
+-- Toujours disponibles, quel que soit le niveau : cout, capacite et apercu du conduit, badges dynamiques, legende (touche L),
+-- diagnostic complet (touche F, bouton Diagnostic). Reglage du joueur (legende) : "auto" (par defaut), "toujours", "reduites".
+--   destinations : surbrillance des destinations compatibles (toutes difficultes en automatique, D du 14/12/2026)
+--   consequences : "completes" (source, destination, materiel) ou "materiel" (cout et materiel seulement)
+--   etat         : etat du reseau en direct ("phrases", "symboles" ou "aucun")
+--   cause        : phrase courte qui explique la regle a l'origine d'une erreur
+--   legende      : "ouverte" ou "repliee" au debut de la partie (toujours consultable)
+--   bilan        : bilan d'energie (livree, manque, surplus, perdue, bloquee, produite)
+--   conseils     : rappel apres RAPPEL s sans action et phrase guidee : reserves au mode Normal dans tous les cas
+C.AIDES = {
+	NIVEAUX = {
+		{ destinations = true, consequences = "completes", etat = "phrases", cause = true, legende = "ouverte", bilan = true, conseils = true },   -- Normal
+		{ destinations = true, consequences = "completes", etat = "phrases", cause = true, legende = "repliee", bilan = true, conseils = false },  -- Avance
+		{ destinations = true, consequences = "materiel", etat = "symboles", cause = false, legende = "repliee", bilan = true, conseils = false }, -- Expert
+		{ destinations = true, consequences = "materiel", etat = "aucun", cause = false, legende = "repliee", bilan = false, conseils = false },   -- Hyper
+	},
+	REDUITES = { destinations = false, consequences = "materiel", etat = "aucun", cause = false, legende = "repliee", bilan = false, conseils = false },
+	RAPPEL = 60,
+}
 
 function C.LignesResultats(res)
 	local l = {}

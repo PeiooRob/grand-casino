@@ -381,6 +381,29 @@ Voir aussi [[Références visuelles - Azure Network]].
   - pas de vraies lumières ou très peu (limite d'environ 64) ;
   - nombre de pièces limité.
 
+### 12.4 Ergonomie et compréhension (étape 7 bis, D-62, 14/12/2026) ✅
+- **Sélection :** toute la tour (socle, fût, cristal, badge) répond, avec une tolérance de 14 px (22 au toucher) ; si deux tours se recouvrent, celle de devant gagne.
+- **Badges de rôle** (modèles 3D inchangés) : générateur = hexagone or avec **éclair**, « disponible / production » ; relais = losange saphir, losanges des **ports** utilisés, « k à envoyer » ; nœud instable = losange doré ; phare = rond azur avec **anneau reçu / demande**. Étiquette d'état (manque, trop, ports, surchauffe, équilibré) avec couleur **et** symbole.
+- **Fiches :** rôle en une phrase, **coordonnées** (« Colonne X, rangée Y »), production engagée / disponible, ports, cause du problème (selon le niveau d'aide).
+- **Connexions :** destinations compatibles cerclées ; aperçu avec coût (cases × capacité), capacité, conséquences « après la pose » ; simple ou double ; **glissement** souris et doigt en plus du clic ; au toucher, carte de pose et confirmation (Poser ≥ 44 points) ; glissement relâché ailleurs = rien n'est posé, avec la raison.
+- **Aides** (réglage dans la légende : **Auto** par défaut, Toujours, Réduites ; aucun effet sur score, étoiles, récompenses ni progression ; aucune ne donne la solution) :
+
+| Aide (Auto) | Normal | Avancé | Expert | Hyper |
+|---|---|---|---|---|
+| Destinations compatibles en surbrillance | ✓ | ✓ | ✓ | ✓ |
+| Coût, capacité, aperçu | complet | complet | matériel | matériel |
+| Légende (touche L) | ouverte | repliée | repliée | repliée |
+| État du réseau | phrases | phrases | symboles | — (diagnostic) |
+| Cause du problème | ✓ | ✓ | — | — |
+| Bilan d'énergie | ✓ | ✓ | ✓ | — |
+| Conseils contextuels, rappel après 60 s | ✓ | — | — | — |
+| Diagnostic complet (F), « Voir » localise | ✓ | ✓ | ✓ | ✓ |
+
+- **Bilan d'énergie :** livrée / attendue, manque, surplus, perdue en route, bloquée dans les relais, non envoyée, surrégime, produite ; la somme retombe toujours sur la production ; pas de bilan en cas de boucle.
+- **Vue énergie** (touche V, facultative) : décor estompé, il reste conduits et nombres. **Phrase guidée** lors de la première partie Normal. **Son discret** à la sélection, propre à chaque rôle.
+- **Panneaux :** ils ne couvrent pas les tours (état du réseau réduit puis replié, légende à droite ou repliée), restent repliables, et le joueur peut toujours les rouvrir.
+- **Commandes inchangées :** Tab, clic droit, LB, RB, Y ; nouvelles touches clavier L et V seulement.
+
 ## 13. Hors première version
 - **AN-11, défi quotidien :** même carte pour tous, grâce à la graine du jour. La génération par graine le rend facile à ajouter plus tard.
 - **Épreuve du Cœur de Saphir :** une phase « network » y est envisagée. Non programmée (D-21, D-41).

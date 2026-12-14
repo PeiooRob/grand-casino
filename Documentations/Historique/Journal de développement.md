@@ -21,6 +21,32 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 14/12/2026 — Étape 7 bis réalisée (D-62), version 431
+- **Validation** du propriétaire (D-62) : 7 maquettes et réalisation complète, avec ajustements (glissement, éclair des générateurs, trois réglages d'aides, diagnostic interactif, bilan honnête, 44 points au toucher, panneaux qui ne masquent pas les tours).
+- **Sélection (K-30, B-29)** : `ScreenPointToRay` (repère des entrées) et sélection par silhouette dans le nouveau module `Aides` (`NoeudSous`). Le repère réel de l'outil de test a été mesuré : un premier essai à +58 px était faux et a été refait (30/30).
+- **Interface** : badges de rôle, pictogrammes (planche générée par `Assets/UI/Azure Network/icones/planche_7bis.py`, téléversée), contours (Highlight) de sélection, survol, destinations et localisation ; état du réseau, légende, vue énergie, réglage des aides (`C.AIDES` dans `AzureNetworkConfig`).
+- **Défauts trouvés et corrigés pendant la passe** : B-35 (état du réseau sur les tours), B-36 (légende jamais consultable), B-37 (légende sur le diagnostic), B-38 (bilan qui ne retombait pas sur la production).
+- **Non modifiés** : serveur, client commun, règles, génération, équilibrage, économie, progression. Archives `*_AvantEtape7bis` (4). Tests : [[Registre des tests]] ; captures : `Tests/Azure Network/Etape 7bis/` (3D blanche : Studio en arrière-plan).
+- Sauvegarde **version 431**, sans publication ; `ModeTestStudio` laissé activé ; attribut de test retiré. Arrêt avant l'étape 8.
+
+### 14/12/2026 (nuit) — Étape 7 bis demandée : diagnostic, propositions et maquettes (rien de programmé)
+- Retour du propriétaire après ses essais : types de tours difficiles à distinguer, chiffres peu clairs, simple et double mal compris, erreurs en partie comprises, partie Normal non terminée, sélection décalée.
+- **Cause du décalage mesurée** en Play (K-30, B-29) : mélange de repères (58 px) et clic projeté sur le sol.
+- Propositions et 7 maquettes HTML : `Assets/UI/Azure Network/maquettes-7bis/` (rendus PNG dans `rendus/`). **En attente d'accord** ; Studio non modifié, aucune sauvegarde.
+
+### 14/12/2026 (soir) — Couleurs du losange K-29 (D-61)
+- **Client commun** `ClientAilePrestigeJeux` : styles de lettre par rang (S or animé, A saphir, B argent, C bronze, tiret gris fixe), activés par jeu avec `CONFIG.NOTES_COULEURS` (désactivée par défaut). Animation arrêtée d'elle-même dès que le bilan disparaît. Passerelle de test : `noteAnim`, `bilanNote`.
+- `AzureNetworkConfig` : `C.NOTES_COULEURS = true`. Aucun autre jeu ne la déclare.
+- Archives `*_AvantEtapeCouleursNoteK29` (2). Export : 2 fichiers, identiques à Studio. **Place : version 425**, sans publication. `ModeTestStudio` reste activé.
+
+### 14/12/2026 (clôture) — Vérifications de la version 421, K-28, mode test activé (D-60)
+- Vérifié en Play : victoire en Expert → Hyper débloqué ; 8 anciens profils fictifs conservent leurs acquis ; vitrine des compagnons sans écriture pour un profil de test (témoin positif dans un magasin en mémoire).
+- **K-28 corrigé** : textes des cartes raccourcis dans `AzureNetworkConfig`.
+- Passerelle Studio `TestVitrineCompagnons` dans `Compagnons` ; commande `marque` dans `ModeTestStudio` (essais seulement).
+- **`ModeTestStudio` activé** à la demande du propriétaire pour ses essais (F5 : devant la borne, 0 étoile, NORMAL seul ; progression gardée pendant la session, remise à zéro à la suivante).
+- Couleurs du losange par lettre : absentes ; modification du client commun **présentée, non faite** (K-29).
+- Archives `*_AvantEtapeVerifD58` (3). Export : 3 fichiers, identiques à Studio. **Place : version 423**, sans publication.
+
 ### 14/12/2026 (fin) — Azure Network : progression des difficultés programmée (D-59), K-22, K-26, K-27
 - **Nouveau module partagé** `ReplicatedStorage.AilePrestige.ProgressionDifficultes` (sans état) ; Azure Network y participe par `C.PROGRESSION` ; aucun autre jeu.
 - **Moteur `AilePrestigeJeux`** : refus `verrou_difficulte` au départ ; déblocage permanent dans `terminer` (victoire validée seulement), `retour.debloquee` ; `ouvertes` dans le résumé ; passerelle de test `toutesDifficultes` et `donnees`.

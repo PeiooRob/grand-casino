@@ -161,8 +161,15 @@ local function reconnexion(player)
 	return { ok = okE and bf:Invoke("estTest", player) == true, cle = cle }
 end
 
-bfm.OnInvoke = function(cmd, player)
+bfm.OnInvoke = function(cmd, player, a)
 	if cmd == "reconnexion" then return reconnexion(player) end
+	-- (tests de la vitrine des compagnons) pose ou retire la marque du profil EN MEMOIRE ; jamais d'effet sur un vrai profil
+	if cmd == "marque" then
+		local d = Profils.Donnees(player)
+		if not (d and table.find(appels, "J_" .. player.UserId)) then return false end
+		d[MARQUE] = (a == true) or nil
+		return d[MARQUE] == true
+	end
 	local cles = {}
 	for k in pairs(memoire) do cles[#cles + 1] = k end
 	local profils = {}
