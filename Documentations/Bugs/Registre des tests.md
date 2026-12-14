@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-13
+maj: 2026-12-14
 source: DOC V2 sections E et F, NOTES_IdeesFutures (audit Rubis), référence de test du 01/12/2026, note de reprise Sapphire Tactics
 tags: [grand-casino, bug, systeme/tests]
 ---
@@ -89,7 +89,35 @@ Tests faits dans **Roblox Studio en mode édition** (aucun joueur, aucun profil,
 ### Non testés ⚠️
 - Le monde en **mode Play** (pas encore branché : étape 7).
 - **Vrai téléphone** et images par seconde : seule une simulation calculée a été faite.
-- Validation visuelle du propriétaire (jalon 2).
+- Validation visuelle du propriétaire (jalon 2). → ✅ Direction artistique et structure validées le 14/12/2026 (D-53), finition demandée.
+
+### Étape 7a (14/12/2026, D-55)
+**Réalisés ✅** (Play dans Studio, profil isolé, économie simulée « registre »)
+- Partie normale 5×5 et Hyper 7×7 ouvertes par la borne. Pose, jauge, annulation et retrait acceptés. Refus attendus `fixe` et `lien_inconnu` reçus.
+- Pointage, zoom plafonné, curseur, recentrage.
+- Fermeture : caméra, champ de vision 70, HUD, personnage restaurés ; aucun reste ; 3 ouvertures successives ; réapparition en pleine partie.
+- Non-régression du client commun : Ruby Pulse, Ruby Prism, Crimson Code, Sapphire Tactics, Épreuve du Rubis.
+- Données : 0 écriture réelle ; photo du vrai profil restaurée, 0 différence.
+- Cadrage `CalculerCadrage` **calculé** pour 4 formats d'écran (grille entre 13 et 85 % de la hauteur).
+
+**Non testés ⚠️**
+- Le nouveau cadrage en Play après réinstallation.
+- Vrai clavier, manette et téléphone : seuls des appels directs ont été faits.
+- Prédiction client corrigée en cas de refus, et transition d'entrée (prévues en 7c).
+
+### Finition visuelle (14/12/2026, D-53)
+**Réalisés ✅**
+- **Reconstruction** de la maquette sans erreur ; les 9 conduits sont acceptés.
+- **Comptage :** 651 pièces, 24 faisceaux, 1 lumière, 0 particule, 56 billboards, 18 textures.
+- **Captures** AN-E6F-1 à 7 : joueur, vue générale, mur, voûte, générateur, relais, faille.
+  - Première série : la vue générale était placée hors des murs, et la texture du mur n'était pas encore chargée.
+  - Les deux ont été refaites.
+- **Vérifié :** `STATUT = "a_programmer"`, attribut `AzureNetworkTest` absent avant la sauvegarde. Export de `Monde.luau` identique à Studio (FNV `5b9f9c4f`, 26 839 octets, 535 lignes).
+
+**Non testés ⚠️**
+- Le **contrôle complet des 126 empreintes n'a pas été refait**. Seul `Monde` a été modifié ; `Flux` et `MaquetteAzureNetwork` ont été vérifiés inchangés.
+- Le mode Play, un vrai téléphone, les images par seconde, la simulation mobile (reportée à l'étape 7, E6-2).
+- La validation des nouvelles captures par le propriétaire.
 
 ## Azure Network, étapes 4 et 5 : intégration au moteur (10/12/2026)
 

@@ -1,7 +1,7 @@
 ---
 type: feuille-de-route
 statut: en-cours
-maj: 2026-12-13
+maj: 2026-12-14
 source: NOTES_IdeesFutures, DOC_EconomieGrandCasino_V2 (sections F et I), note de reprise Sapphire Tactics, inventaire Studio
 tags: [grand-casino, feuille-de-route, statut/en-cours]
 ---
@@ -44,7 +44,7 @@ Voir [[Registre des tests]].
 - [ ] Après publication seulement : changement de serveur réel, écriture des classements « Fortune cumulée » et Aile Prestige.
 
 ### P2 — Salon Saphir (🔒 sur demande du propriétaire uniquement)
-- [ ] **Azure Network** : concept et plan validés le 09/12/2026 ([[Azure Network]], [[Azure Network - Plan de réalisation]]). **Étapes 0 à 5 faites** : [[Azure Network - Jalon 1 (étapes 0 à 2)]], [[Azure Network - Jalon 1 bis (étape 3)]], [[Azure Network - Étapes 4 et 5 (intégration au moteur)]]. Le jeu est branché sur le moteur de l'Aile mais reste invisible. ~~Il reste les étapes 6 à 12, sur accord (décisions J2-1 à J2-5 en attente).~~ **13/12/2026 : J2 tranchées et étape 6 construite** (D-52, version 402) : [[Azure Network - Étape 6 (table holographique)]]. **Jalon 2 : validation visuelle en attente.** Il reste les étapes 7 à 12, sur accord. **Reprise :** [[Azure Network - Point de reprise]].
+- [ ] **Azure Network** : concept et plan validés le 09/12/2026 ([[Azure Network]], [[Azure Network - Plan de réalisation]]). **Étapes 0 à 5 faites** : [[Azure Network - Jalon 1 (étapes 0 à 2)]], [[Azure Network - Jalon 1 bis (étape 3)]], [[Azure Network - Étapes 4 et 5 (intégration au moteur)]]. Le jeu est branché sur le moteur de l'Aile mais reste invisible. ~~Il reste les étapes 6 à 12, sur accord (décisions J2-1 à J2-5 en attente).~~ **13/12/2026 : J2 tranchées et étape 6 construite** (D-52, version 402) : [[Azure Network - Étape 6 (table holographique)]]. ~~**Jalon 2 : validation visuelle en attente.**~~ **14/12/2026 : direction artistique et structure validées, finition visuelle faite** (D-53, version 404) ; ~~**validation des nouvelles captures en attente.**~~ jalon 2 validé (D-54). **Étapes 7a et 7b faites** (D-55, version 408) : [[Azure Network - Étape 7 (interface et commandes)]] ; **validation des maquettes en attente**, puis 7c et 7d sur accord. Il reste ensuite les étapes 8 à 12, sur accord. **Reprise :** [[Azure Network - Point de reprise]].
 - [ ] 🔒 **Sapphire Control** : config prête, à programmer.
 - [ ] 🔒 **Le Cœur de Saphir** : épreuve finale, titre Maître Saphir, **effet visuel de l'Aura de Saphir à créer**.
 - [ ] Thème Saphir du menu et des résultats communs (facultatif ; vérifier l'absence d'impact sur le Rubis).

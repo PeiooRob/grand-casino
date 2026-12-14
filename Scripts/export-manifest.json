@@ -889,9 +889,10 @@
    "path": "StarterPlayer.StarterPlayerScripts.ClientAilePrestigeJeux",
    "cls": "LocalScript",
    "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau",
-   "lignes": 946,
-   "octets": 52100,
-   "fnv": "f584e949"
+   "lignes": 950,
+   "octets": 52499,
+   "fnv": "17cd178f",
+   "maj": "2026-12-14 (etape 7a, J2-2 A et B ; archive : AncienneVersionScripts.ClientAilePrestigeJeux_AvantEtape7, f584e949)"
   },
   {
    "path": "StarterPlayer.StarterPlayerScripts.ClientSanctuaireRubis",
@@ -1075,18 +1076,20 @@
    "path": "ReplicatedStorage.AilePrestige.AzureNetworkClient",
    "cls": "ModuleScript",
    "fichier": "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau",
-   "lignes": 9,
-   "octets": 518,
-   "fnv": "0f9746a3",
-   "statut": "Azure Network etape 6 : module client minimal (chef d orchestre a l etape 7) ; charge par aucun script"
+   "lignes": 531,
+   "octets": 23137,
+   "fnv": "5b8e56b5",
+   "statut": "Azure Network etape 7a : chef d orchestre du client (cycle de vie, camera, commandes) ; charge par le client commun si le jeu est actif, ou dans Studio avec AzureNetworkTest",
+   "maj": "2026-12-14 (archive : AncienneVersionScripts.AzureNetworkClient_AvantEtape7, 0f9746a3)"
   },
   {
    "path": "ReplicatedStorage.AilePrestige.AzureNetworkClient.Monde",
    "cls": "ModuleScript",
    "fichier": "Scripts/ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau",
-   "lignes": 481,
-   "octets": 23169,
-   "fnv": "5d6c30ff",
+   "lignes": 535,
+   "octets": 26839,
+   "fnv": "5b9f9c4f",
+   "maj": "2026-12-14 (finition visuelle de l'etape 6 ; version precedente archivee : AncienneVersionScripts.Monde_AvantFinitionEtape6, 481 lignes, 5d6c30ff)",
    "statut": "Azure Network etape 6 : Observatoire et table holographique, construits localement ; charge par aucun script de jeu"
   },
   {

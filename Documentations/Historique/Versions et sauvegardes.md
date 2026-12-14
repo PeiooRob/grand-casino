@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: incertain
-maj: 2026-12-13
+maj: 2026-12-14
 source: Note de reprise (01/12/2026), notes de conception, list_roblox_studios (09/12/2026)
 tags: [grand-casino, historique, statut/incertain]
 ---
@@ -43,6 +43,11 @@ Retour : [[Journal de développement]].
 | **396** | 10/12/2026, après-midi | Ajout des archives `Solveur_AvantEtape4`, `Avaries_AvantEtape4`, `Partie_AvantEtape4`, `TestsHyper_AvantEtape4` (versions de l'étape 3, restaurées depuis l'export). Sans publication | Claude |
 | 397 à 401 | 10–13/12/2026 | ⚠️ Non faites par Claude : probablement des sauvegardes automatiques de Team Create (contenu non consigné) | ⚠️ |
 | **402** | 13/12/2026 | Azure Network, étape 6 : `AzureNetworkClient` (`Monde`, `Flux`, dossier `Modeles`), outils `ModelesAzureNetwork` et `MaquetteAzureNetwork`, variantes `AzureMarbreNuit` et `AzureOrGuilloche` dans `MaterialService`, maquette visible `Workspace.MaquetteAzureNetwork_Etape6`. Aucun script existant modifié (126 empreintes identiques). Attribut de test absent. Sans publication. Sauvegarde faite depuis **Claude Code** (outil `save_place`, emplacement « TeamCreate ») | Claude |
+| 403 | entre le 13 et le 14/12/2026 | Version non faite par Claude (sauvegarde du propriétaire ou automatique de Studio) ; contenu non vérifié | ⚠️ inconnu |
+| **404** | 14/12/2026 | Azure Network, finition de l'étape 6 (D-53) : `AzureNetworkClient.Monde` modifié (archive `Monde_AvantFinitionEtape6`) ; maquette reconstruite ; l'ancienne est rangée dans `ServerStorage.AzureNetworkDev.MaquetteAzureNetwork_Etape6_v402`. Attribut de test absent, `STATUT = a_programmer`. Sans publication | Claude |
+| 405, 406 | 14/12/2026 | Versions non faites par Claude (sauvegardes du propriétaire ou automatiques de Studio) ; contenu non vérifié | ⚠️ inconnu |
+| **407** | 14/12/2026 | Azure Network, étape 7a (D-55) : client commun `ClientAilePrestigeJeux` modifié (archive `ClientAilePrestigeJeux_AvantEtape7`) ; `AzureNetworkClient` (archive `AzureNetworkClient_AvantEtape7`) ; maquette `MaquetteAzureNetwork_Etape6` rangée dans `ServerStorage.AzureNetworkDev`. Attribut de test absent, `STATUT = a_programmer`. Sans publication | Claude |
+| **408** | 14/12/2026 | Azure Network, étape 7a : `AzureNetworkClient` avec le cadrage `CalculerCadrage` (FNV `5b8e56b5`). Attribut de test absent. Sans publication | Claude |
 | — | — | *(prochaine sauvegarde)* | — |
 
 ## Identifiants de session Studio (MCP)

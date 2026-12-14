@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-13
+maj: 2026-12-14
 source: Export en lecture seule depuis Roblox Studio (place « Casino royal », 136175970921620), 09/12/2026
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -22,6 +22,8 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 10/12/2026 | `Solveur` et `Generateur` modifiés ; 4 nouveaux modules d'Azure Network (n° 122 à 125) | Étape 3 : mode Hyper (avaries, viabilité, partie serveur), cartes à pertes (J1-1) | 391 |
 | 10/12/2026 (après-midi) | Nouveau module `AilePrestigeJeux.AzureNetwork` (n° 126) ; `Solveur`, `Generateur`, `Avaries`, `Partie` **déplacés** sous lui (n° 127 à 130) ; `AzureNetworkConfig` (n° 105), `TestsHyper` (n° 124) modifiés | Étapes 4 et 5 : intégration au moteur commun de l'Aile, réserve de cartes, étoiles, records, sécurité, vérification de secours (JH-3). Les fichiers n° 118, 119, 122, 123 restent dans le dépôt comme **historique** de l'étape 3 (aucune suppression) | 394 (396 après archivage) |
 | 13/12/2026 | 5 nouveaux modules (n° 131 à 135) : `AzureNetworkClient` (avec `Monde` et `Flux`), `ModelesAzureNetwork`, `MaquetteAzureNetwork` ; manifeste : les n° 118, 119, 122, 123 portent maintenant `statut: historique`, `present_dans_studio: false` et `deplace_vers` | Étape 6 : table holographique ([[Azure Network - Étape 6 (table holographique)]]) | 402 |
+| 14/12/2026 | `AzureNetworkClient.Monde` réexporté (finition visuelle) ; ancienne version archivée dans Studio : `AncienneVersionScripts.Monde_AvantFinitionEtape6` (481 lignes, `5d6c30ff`) | Finition de l'étape 6 ([[Azure Network - Étape 6 (table holographique)]]) | 404 |
+| 14/12/2026 | `ClientAilePrestigeJeux` (J2-2 A : type `azure` ; J2-2 B : chargement d'Azure Network en Studio avec `AzureNetworkTest` seulement) et `AzureNetworkClient` (étape 7a) réexportés ; archives : `ClientAilePrestigeJeux_AvantEtape7`, `AzureNetworkClient_AvantEtape7` | Étape 7a d'Azure Network | 407 |
 
 ## Résumé
 
@@ -99,7 +101,7 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 53 | `StarterPlayer.StarterPlayerScripts.ClientTitres` | [StarterPlayer/StarterPlayerScripts/ClientTitres.client.luau](StarterPlayer/StarterPlayerScripts/ClientTitres.client.luau) | 154 | 10789 | `4ebb372f` |
 | 54 | `StarterPlayer.StarterPlayerScripts.ClientCartesMulti` | [StarterPlayer/StarterPlayerScripts/ClientCartesMulti.client.luau](StarterPlayer/StarterPlayerScripts/ClientCartesMulti.client.luau) | 725 | 42580 | `97b7b6e8` |
 | 55 | `StarterPlayer.StarterPlayerScripts.ClientSalonRubis` | [StarterPlayer/StarterPlayerScripts/ClientSalonRubis.client.luau](StarterPlayer/StarterPlayerScripts/ClientSalonRubis.client.luau) | 131 | 5535 | `29e86535` |
-| 56 | `StarterPlayer.StarterPlayerScripts.ClientAilePrestigeJeux` | [StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau](StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau) | 946 | 52100 | `f584e949` |
+| 56 | `StarterPlayer.StarterPlayerScripts.ClientAilePrestigeJeux` | [StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau](StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau) | 950 | 52499 | `17cd178f` |
 | 57 | `StarterPlayer.StarterPlayerScripts.ClientSanctuaireRubis` | [StarterPlayer/StarterPlayerScripts/ClientSanctuaireRubis.client.luau](StarterPlayer/StarterPlayerScripts/ClientSanctuaireRubis.client.luau) | 361 | 17069 | `3599a05e` |
 | 58 | `StarterPlayer.StarterPlayerScripts.ClientAuraRubis` | [StarterPlayer/StarterPlayerScripts/ClientAuraRubis.client.luau](StarterPlayer/StarterPlayerScripts/ClientAuraRubis.client.luau) | 32 | 1476 | `a786f716` |
 | 59 | `StarterPlayer.StarterPlayerScripts.ClientSalonSaphir` | [StarterPlayer/StarterPlayerScripts/ClientSalonSaphir.client.luau](StarterPlayer/StarterPlayerScripts/ClientSalonSaphir.client.luau) | 232 | 9432 | `8ddf0b0c` |
@@ -193,8 +195,8 @@ Les fichiers n° 118, 119, 122 et 123 sont **historiques** : versions de l'étap
 | 128 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Generateur` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Generateur.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Generateur.luau) | 434 | 19769 | `f8e43c15` |
 | 129 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Avaries` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Avaries.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Avaries.luau) | 337 | 15632 | `f2b71a59` |
 | 130 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Partie` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Partie.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Partie.luau) | 219 | 9916 | `62b034d9` |
-| 131 | `ReplicatedStorage.AilePrestige.AzureNetworkClient` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau) | 9 | 518 | `0f9746a3` |
-| 132 | `ReplicatedStorage.AilePrestige.AzureNetworkClient.Monde` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau) | 481 | 23169 | `5d6c30ff` |
+| 131 | `ReplicatedStorage.AilePrestige.AzureNetworkClient` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau) | 531 | 23137 | `5b8e56b5` |
+| 132 | `ReplicatedStorage.AilePrestige.AzureNetworkClient.Monde` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau) | 535 | 26839 | `5b9f9c4f` |
 | 133 | `ReplicatedStorage.AilePrestige.AzureNetworkClient.Flux` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/Flux.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/Flux.luau) | 86 | 3891 | `e6098d80` |
 | 134 | `ServerStorage.AzureNetworkDev.ModelesAzureNetwork` | [ServerStorage/AzureNetworkDev/ModelesAzureNetwork.luau](ServerStorage/AzureNetworkDev/ModelesAzureNetwork.luau) | 116 | 5078 | `aa82dcf7` |
 | 135 | `ServerStorage.AzureNetworkDev.MaquetteAzureNetwork` | [ServerStorage/AzureNetworkDev/MaquetteAzureNetwork.luau](ServerStorage/AzureNetworkDev/MaquetteAzureNetwork.luau) | 85 | 3468 | `5f40e434` |

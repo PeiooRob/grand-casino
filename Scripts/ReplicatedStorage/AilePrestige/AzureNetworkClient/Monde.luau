@@ -17,6 +17,9 @@ W.TEXTURES = {
 	halo = "rbxassetid://95434974995737",
 	trame = "rbxassetid://125921191023003",
 	lueur = "rbxassetid://133761024596465",
+	-- finition du 14/12/2026
+	constellations = "rbxassetid://86433885286173",
+	artDeco = "rbxassetid://103253582042821",
 }
 local S = W.S
 local V = Vector3.new
@@ -27,8 +30,13 @@ local MODELES = script.Parent:WaitForChild("Modeles")
 
 -- Palette (theme Saphir)
 local C = {
-	or_ = Color3.fromRGB(226, 186, 98),
-	orSombre = Color3.fromRGB(160, 120, 52),
+	-- or : finition du 14/12/2026 (avant : 226,186,98 et 160,120,52, trop jaune) -> or champagne, or pale, bronze
+	or_ = Color3.fromRGB(200, 166, 108),
+	orPale = Color3.fromRGB(222, 196, 144),      -- filets polis (MAT.orLisse)
+	orSombre = Color3.fromRGB(116, 86, 50),      -- bronze patine : bases et pieds
+	argent = Color3.fromRGB(178, 188, 208),      -- platine froid : liseré des failles
+	fissure = Color3.fromRGB(198, 184, 255),     -- lilas pale : fissures des failles (ni azur, ni rouge, ni ambre)
+	abime = Color3.fromRGB(3, 3, 6),
 	teinte = Color3.fromRGB(236, 238, 246),      -- teinte neutre
 	teinteNoir = Color3.fromRGB(120, 122, 136),  -- assombrit la variante de marbre noir
 	teinteChamp = Color3.fromRGB(64, 68, 84),    -- champ de jeu : noir profond, pour faire ressortir les faisceaux
@@ -52,8 +60,10 @@ W.COULEURS = C
 local MAT = {
 	noir = { Enum.Material.Marble, "PrestigeMarbreNoir2" },
 	nuit = { Enum.Material.Marble, "AzureMarbreNuit" },
-	or_ = { Enum.Material.Metal, "" }, -- la variante AzureOrGuilloche generee rendait un aspect de bois : non utilisee
-	orLisse = { Enum.Material.Metal, "" },
+	-- { materiau, variante, reflet } : la variante AzureOrGuilloche generee rendait un aspect de bois : non utilisee
+	or_ = { Enum.Material.Metal, "", 0.12 },      -- or champagne satine
+	orLisse = { Enum.Material.Metal, "", 0.16 }, -- or poli : teinte orPale et reflet plus fort
+	bronze = { Enum.Material.Metal, "", 0.06 },
 	verre = { Enum.Material.Glass, "" },
 	neon = { Enum.Material.Neon, "" },
 	metal = { Enum.Material.Metal, "" },
@@ -77,8 +87,11 @@ local function piece(parent, gabarit, cf, taille, couleur, m, props)
 	p.CastShadow = taille.Magnitude > 4
 	p.Size = taille; p.CFrame = cf; p.Color = couleur
 	m = m or MAT.lisse
+	-- nuances de l'or : les filets polis prennent l'or pale
+	if m == MAT.orLisse and couleur == C.or_ then p.Color = C.orPale end
 	p.Material = m[1]
 	if m[2] ~= "" then p.MaterialVariant = m[2] end
+	if m[3] then p.Reflectance = m[3] end
 	for k, v in pairs(props or {}) do p[k] = v end
 	p.Parent = parent
 	return p
@@ -104,11 +117,15 @@ end
 local function gemme(parent, cf, l, h, couleur, m, props)
 	return piece(parent, "Gemme", cf, V(l, h, l), couleur, m, props)
 end
--- Cristal de saphir : verre taille + coeur lumineux (le « jumeau » sombre/clair donne la profondeur)
+-- Cristal de saphir (finition du 14/12/2026) : trois couches.
+--   1. enveloppe translucide a reflets (pas de Glass : il masque le neon interieur) ;
+--   2. jumeau sombre tourne de 22,5 degres : double le nombre de facettes visibles et donne la profondeur ;
+--   3. coeur neon : la lumiere interieure.
 local function cristal(parent, cf, l, h, couleurVerre, couleurCoeur, coeurTransp)
-	gemme(parent, cf, l, h, couleurVerre, MAT.verre, { Transparency = 0.18, Reflectance = 0.12 })
+	gemme(parent, cf, l, h, couleurVerre, MAT.lisse, { Transparency = 0.4, Reflectance = 0.32, CastShadow = false })
+	gemme(parent, cf * ANG(0, RAD(22.5), 0), l * 0.9, h * 0.93, C.saphirSombre, MAT.lisse, { Transparency = 0.5, Reflectance = 0.1, CastShadow = false })
 	if couleurCoeur then
-		gemme(parent, cf, l * 0.5, h * 0.5, couleurCoeur, MAT.neon, { Transparency = coeurTransp or 0.25 })
+		gemme(parent, cf, l * 0.46, h * 0.5, couleurCoeur, MAT.neon, { Transparency = math.max(0, (coeurTransp or 0.25) - 0.15), CastShadow = false })
 	end
 end
 
@@ -203,7 +220,7 @@ local E = {}
 function E.G(monde, d, c, e) -- Generateur d'azur : pilier-turbine
 	socle(d, c)
 	local y = W.HAUT_SOCLE
-	cylY(d, c + V(0, y + 0.15, 0), 0.3, 2.5, C.or_, MAT.or_)
+	cylY(d, c + V(0, y + 0.15, 0), 0.3, 2.5, C.orSombre, MAT.bronze)
 	-- manchon translucide (pas de Glass : il masque le neon place derriere)
 	octo(d, c + V(0, y + 1.9, 0), 1.55, 3.2, C.saphir, MAT.lisse, { Transparency = 0.62, CastShadow = false })
 	cylY(d, c + V(0, y + 1.9, 0), 2.9, 0.72, C.azur, MAT.neon, { Transparency = 0 })
@@ -220,7 +237,7 @@ end
 function E.P(monde, d, c, e, allume) -- Phare : lanterne a petales qui s'ouvre une fois alimentee
 	socle(d, c)
 	local y = W.HAUT_SOCLE
-	cylY(d, c + V(0, y + 0.12, 0), 0.24, 1.9, C.or_, MAT.or_)
+	cylY(d, c + V(0, y + 0.12, 0), 0.24, 1.9, C.orSombre, MAT.bronze)
 	octo(d, c + V(0, y + 0.64, 0), 0.8, 0.8, C.teinteNoir, MAT.noir)
 	cylY(d, c + V(0, y + 1.1, 0), 0.16, 1.35, C.or_, MAT.or_)
 	octo(d, c + V(0, y + 1.95, 0), 1.25, 1.6, C.verreHolo, MAT.lisse, { Transparency = 0.66, CastShadow = false })
@@ -289,13 +306,19 @@ function E.X(monde, d, c) -- Echangeur : canal bas nord-sud, pont de verre est-o
 		piece(d, "Part", CF(c + V(0, 1.22, z)), V(3.5, 0.1, 0.08), C.or_, MAT.orLisse)
 	end
 end
-function E.F(monde, d, c) -- Faille : socle brise et eclats d'obsidienne, sans lumiere
+function E.F(monde, d, c) -- Faille : abime noir cerne de platine, fissures lilas pales, eclats d'obsidienne
+	-- finition du 14/12/2026 : contraste discret (platine froid + lilas pale), distinct de l'azur du reseau
+	-- et du rouge/ambre reserves aux alertes. Aucune vraie lumiere.
 	octo(d, c + V(0, 0.17, 0), 4.2, 0.34, C.teinteNoir, MAT.noir, nil, RAD(22.5))
+	cadre(d, c + V(0, 0.36, 0), 4.3, 0.08, C.argent, MAT.metal, { Reflectance = 0.3 })
+	octo(d, c + V(0, 0.345, 0), 3.5, 0.02, C.abime, MAT.lisse, nil, RAD(22.5))
+	for _, f in ipairs({ { 35, 3.4 }, { 100, 2.4 }, { 160, 2.0 }, { 250, 2.6 } }) do
+		piece(d, "Part", CF(c + V(0, 0.37, 0)) * ANG(0, RAD(f[1]), 0) * CF(f[2] / 4, 0, 0), V(f[2], 0.02, 0.07), C.fissure, MAT.neon, { Transparency = 0.45, CastShadow = false })
+	end
 	local eclats = { { 0.4, 0.2, 2.6, 0.9, 12, 30 }, { -0.9, 0.6, 1.8, 0.75, -20, 110 }, { 0.9, -0.9, 1.5, 0.6, 24, 200 }, { -0.5, -1.0, 2.1, 0.7, -14, 280 }, { 1.2, 0.9, 1.1, 0.5, 30, 340 } }
 	for _, k in ipairs(eclats) do
-		gemme(d, CF(c + V(k[1], 0.45, k[2])) * ANG(0, RAD(k[6]), RAD(k[5])) * ANG(math.pi, 0, 0), k[4], k[3], C.obsidienne, MAT.basalte)
+		gemme(d, CF(c + V(k[1], 0.45, k[2])) * ANG(0, RAD(k[6]), RAD(k[5])) * ANG(math.pi, 0, 0), k[4], k[3], C.obsidienne, MAT.lisse, { Reflectance = 0.22 })
 	end
-	piece(d, "Part", CF(c + V(0, 0.36, 0)) * ANG(0, RAD(35), 0), V(3.8, 0.04, 0.32), Color3.fromRGB(4, 4, 8), MAT.lisse)
 end
 W.ELEMENTS = E
 
@@ -368,17 +391,33 @@ local function observatoire(monde, d)
 		-- mur
 		local m = at(72 * math.cos(a), 32, 72 * math.sin(a))
 		local face = CFrame.lookAt(m, V(O.X, m.Y, O.Z))
-		piece(d, "Part", face, V(60, 64, 2), C.teinteMur, MAT.noir)
+		local mur = piece(d, "Part", face, V(60, 64, 2), C.teinteMur, MAT.noir)
+		-- finition du 14/12/2026 : panneau Art deco grave (filets d'or) et constellations discretes,
+		-- decalees d'un mur a l'autre pour casser la repetition
+		local deco = Instance.new("Texture")
+		deco.Face = Enum.NormalId.Front; deco.Texture = W.TEXTURES.artDeco
+		deco.StudsPerTileU = 60; deco.StudsPerTileV = 64; deco.Color3 = C.or_; deco.Transparency = 0.3
+		deco.Parent = mur
+		local ciel = Instance.new("Texture")
+		ciel.Face = Enum.NormalId.Front; ciel.Texture = W.TEXTURES.constellations
+		ciel.StudsPerTileU = 44; ciel.StudsPerTileV = 44; ciel.OffsetStudsU = 13 * k; ciel.OffsetStudsV = 7 * k
+		ciel.Color3 = C.azurPale; ciel.Transparency = 0.5
+		ciel.Parent = mur
 		piece(d, "Part", face * CF(0, -20, -1.15), V(58, 0.7, 0.3), C.or_, MAT.or_)
 		piece(d, "Part", face * CF(0, 22, -1.15), V(58, 0.7, 0.3), C.or_, MAT.or_)
+		-- deux colonnes cannelees en relief (marbre noir et filet d'or poli)
+		for _, x in ipairs({ -24, 24 }) do
+			piece(d, "Part", face * CF(x, 1, -1.35), V(2.6, 41, 0.7), C.teinteNoir, MAT.noir)
+			piece(d, "Part", face * CF(x, 1, -1.75), V(0.22, 41, 0.12), C.or_, MAT.orLisse)
+		end
 		anneau(d, face * CF(0, 2, -1.2) * ANG(0, math.pi / 2, 0), 15, 0.3, C.or_, MAT.or_)
 		anneau(d, face * CF(0, 2, -1.15) * ANG(0, math.pi / 2, 0), 11, 0.2, C.azur, MAT.neon, { Transparency = 0.55 })
-		gemme(d, face * CF(0, 2, -1.6) * ANG(math.pi / 2, 0, 0), 2.4, 3.4, C.saphir, MAT.verre, { Transparency = 0.15, Reflectance = 0.15 })
+		cristal(d, face * CF(0, 2, -1.6) * ANG(math.pi / 2, 0, 0), 2.4, 3.4, C.saphir, C.azurPale, 0.4)
 		-- pilastre
 		local b = RAD(45 * k + 22.5)
 		local pp = at(74.5 * math.cos(b), 32, 74.5 * math.sin(b))
 		octo(d, pp, 4.6, 64, C.teinteNoir, MAT.noir, nil, -b)
-		octo(d, pp + V(0, -31, 0), 5.6, 1.2, C.or_, MAT.or_, nil, -b)
+		octo(d, pp + V(0, -31, 0), 5.6, 1.2, C.orSombre, MAT.bronze, nil, -b)
 		octo(d, pp + V(0, 31, 0), 5.6, 1.2, C.or_, MAT.or_, nil, -b)
 		local vers = (V(O.X, pp.Y, O.Z) - pp).Unit
 		piece(d, "Part", CF(pp + vers * 2.35), V(0.35, 54, 0.35), C.azur, MAT.neon, { Transparency = 0.35 })
@@ -390,11 +429,24 @@ local function observatoire(monde, d)
 		halo(monde, ob + V(0, 13.7, 0), 4, C.azur, 0.6)
 	end
 	-- plafond et lustre de cristal (seule vraie lumiere)
-	octo(d, at(0, 64.5, 0), 152, 1, C.teinteMur, MAT.noir)
+	local plafond = octo(d, at(0, 64.5, 0), 152, 1, C.teinteMur, MAT.noir)
+	local voute = Instance.new("Texture")
+	voute.Face = Enum.NormalId.Bottom; voute.Texture = W.TEXTURES.constellations
+	voute.StudsPerTileU = 56; voute.StudsPerTileV = 56; voute.Color3 = C.azurPale; voute.Transparency = 0.45
+	voute.Parent = plafond
 	cadreFin(d, at(0, 63.9, 0), 60, 0.3, C.or_, MAT.or_)
+	-- cristaux suspendus (finition du 14/12/2026) : hors du champ de la camera, entre la table et les obelisques
+	for k = 0, 7 do
+		local a = RAD(45 * k)
+		local hauteur = (k % 2 == 0) and 20 or 27
+		local p = O + V(34 * math.cos(a), hauteur, 34 * math.sin(a))
+		local haut = V(p.X, F + 64, p.Z)
+		piece(d, "Part", CF((p + haut) / 2 + V(0, 1, 0)), V(0.1, (haut - p).Magnitude - 2, 0.1), C.or_, MAT.orLisse)
+		cristal(d, CF(p) * ANG(0, a, 0), 1.3, 2.4, C.saphir, C.azurPale, 0.3)
+	end
 	local L = O + V(0, 26, 0) -- rondiste du lustre : pendeloque, pointe vers le bas
-	gemme(d, CF(L), 6, 8.5, C.saphir, MAT.verre, { Transparency = 0.22, Reflectance = 0.15 })
-	local coeur = gemme(d, CF(L), 2.8, 4, C.azurPale, MAT.neon, { Transparency = 0.3 })
+	cristal(d, CF(L), 6, 8.5, C.saphir, nil)
+	local coeur = gemme(d, CF(L), 2.8, 4, C.azurPale, MAT.neon, { Transparency = 0.15 })
 	anneauH(d, L, 6.6, 0.4, C.or_, MAT.or_)
 	for k = 0, 3 do
 		local a = RAD(45 + 90 * k)
@@ -457,12 +509,14 @@ function W.Detruire(monde)
 end
 
 -- Vue du joueur : 3/4 plongeante depuis le sud (rangee 7 au premier plan, A a gauche)
+-- Finition du 14/12/2026 : plus proche et plus plongeante (avant : ext*0.98+3, ext*0.86+5, cible z 1.5, FOV 52 ;
+-- environ 48 degres de plongee). Maintenant environ 58 degres.
 function W.Cadrage(monde)
 	local ext = (monde.n - 1) * S
 	local O = monde.origine
-	local pos = O + V(0, ext * 0.98 + 3, ext * 0.86 + 5)
-	local cible = O + V(0, -1, 1.5)
-	return CFrame.lookAt(pos, cible), 52
+	local pos = O + V(0, ext * 0.98 + 3, ext * 0.6 + 4)
+	local cible = O + V(0, -1, 1.2)
+	return CFrame.lookAt(pos, cible), 50
 end
 
 function W.Stats(monde)

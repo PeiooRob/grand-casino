@@ -31,7 +31,10 @@ do
 			local liste = table.clone(S.jeux or {})
 			if S.epreuve then liste[#liste + 1] = S.epreuve end
 			for _, j in ipairs(liste) do
-				if j.statut == "actif" and not JEUX[j.id] and j.config and j.client and AP:FindFirstChild(j.config) and AP:FindFirstChild(j.client) then
+				-- (14/12/2026, etape 7, J2-2 B) exception de TEST limitee a Azure Network : dans Studio seulement, et seulement si
+				-- Workspace.AzureNetworkTest vaut true. En production, ou sans l'attribut, rien ne change. Aucun autre jeu concerne.
+				local testAzure = j.id == "AzureNetwork" and RunService:IsStudio() and workspace:GetAttribute("AzureNetworkTest") == true
+				if (j.statut == "actif" or testAzure) and not JEUX[j.id] and j.config and j.client and AP:FindFirstChild(j.config) and AP:FindFirstChild(j.client) then
 					local okC, cfgJ = pcall(require, AP[j.config])
 					local okM, mot = pcall(require, AP[j.client])
 					if okC and okM then JEUX[j.id] = { config = cfgJ, moteur = mot, pulse = j.pulse == true }
@@ -653,7 +656,7 @@ RE_Etat.OnClientEvent:Connect(function(d)
 	elseif t == "j" then if moteur and etat == "jeu" and d.sid == sessionId then moteur:SurJuge(d) end
 	elseif t == "vide" then if moteur and etat == "jeu" and d.sid == sessionId then moteur:SurVide(d) end
 	elseif t == "notes" then if moteur and etat == "jeu" and d.sid == sessionId then moteur:AjouterNotes(d.liste) end
-	elseif t == "prism" or t == "enigme" or t == "cc" or t == "manche" or t == "epreuve" or t == "tactics" then if moteur and moteur.SurMessage and etat == "jeu" and d.sid == sessionId then task.spawn(moteur.SurMessage, moteur, d) end
+	elseif t == "prism" or t == "enigme" or t == "cc" or t == "manche" or t == "epreuve" or t == "tactics" or t == "azure" then if moteur and moteur.SurMessage and etat == "jeu" and d.sid == sessionId then task.spawn(moteur.SurMessage, moteur, d) end
 	elseif t == "salon" then
 		_G.APDonneesSalon = d.jeux
 		if majPanneaux then majPanneaux() end

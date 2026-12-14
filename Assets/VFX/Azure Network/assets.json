@@ -7,7 +7,9 @@
     "AzurChevrons.png": { "asset": "rbxassetid://121813987615531", "usage": "Beam des conduits : chevron pointant vers Attachment1 (destination), fil central" },
     "AzurHalo.png": { "asset": "rbxassetid://95434974995737", "usage": "Halos (BillboardGui) des generateurs, phares allumes, relais, obelisques" },
     "AzurTrameHolo.png": { "asset": "rbxassetid://125921191023003", "usage": "Texture du voile holographique du plateau" },
-    "AzurLueur.png": { "asset": "rbxassetid://133761024596465", "usage": "Beam d'aura sous chaque conduit" }
+    "AzurLueur.png": { "asset": "rbxassetid://133761024596465", "usage": "Beam d'aura sous chaque conduit" },
+    "AzurConstellations.png": { "asset": "rbxassetid://86433885286173", "usage": "Finition 14/12/2026 : constellations inventees sur les murs et le plafond de l'Observatoire (python3 textures_azure_network.py finition)" },
+    "AzurArtDeco.png": { "asset": "rbxassetid://103253582042821", "usage": "Finition 14/12/2026 : panneau Art deco (arche a gradins, eventail) sur les murs de l'Observatoire" }
   },
   "materiaux_generes": {
     "AzureMarbreNuit": "MaterialVariant Marble (generate_material) : plateau, pied, socles",

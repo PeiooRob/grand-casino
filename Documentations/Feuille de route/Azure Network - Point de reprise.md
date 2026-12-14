@@ -1,14 +1,46 @@
 ---
 type: feuille-de-route
 statut: en-cours
-maj: 2026-12-13
+maj: 2026-12-14
 source: fin des étapes 4 et 5 le 10/12/2026 (message du propriétaire : « arrête-toi après l'étape 5 pour me présenter ton rapport ») ; [[Azure Network - Étapes 4 et 5 (intégration au moteur)]]
 tags: [grand-casino, feuille-de-route, azure-network, zone/salon-saphir, reprise]
 ---
 
-# Azure Network — Point de reprise (après l'étape 6, 13/12/2026)
+# Azure Network — Point de reprise (étapes 7a et 7b faites, 14/12/2026)
 
-> [!important] Mise à jour du 13/12/2026 : étape 6 faite, en attente du jalon 2
+> [!important] 14/12/2026 (fin) : étapes 7a et 7b faites, en attente de validation des maquettes (D-55)
+> - **7a fait :**
+>   - client commun `ClientAilePrestigeJeux` modifié (J2-2 A : `azure` ajouté au masquage du HUD ; J2-2 B : exception de test limitée à Azure Network, `RunService:IsStudio()` et `AzureNetworkTest == true`) ; archive `ClientAilePrestigeJeux_AvantEtape7` ;
+>   - `AzureNetworkClient` (init) : cycle de vie, caméra scriptée adaptée à l'écran (`CalculerCadrage`), sélection et pointage, zoom limité, recentrage, désélection, commandes PC, manette et tactile (Input Action System) ; archive `AzureNetworkClient_AvantEtape7`.
+> - **7b fait :** 8 maquettes HTML sur la vraie capture de la table 404, dans `Assets/UI/Azure Network/maquettes/` (`index.html`, source `build.py`, rendus `rendus/*.png`).
+> - **Place : version 408**, sauvegardée **sans publication** (la 407 aussi par Claude ; 405 et 406 non faites par Claude). Attribut `AzureNetworkTest` absent, `STATUT = "a_programmer"`.
+> - **Prochaine étape :** validation des maquettes par le propriétaire, puis 7c et 7d **seulement sur accord**. Points à présenter avant 7c :
+>   - retouche du serveur, **dans le module AzureNetwork seulement**, pour que le chronomètre Hyper ne compte pas la transition d'entrée ;
+>   - touche F (et une touche manette) pour le diagnostic, Tab étant réservée par Roblox ;
+>   - remplacement du bouton QUITTER du client commun par celui de l'interface (comme `cacherQuitter` de Sapphire Tactics) ;
+>   - « Réessayer » (J2-3) : toute troisième modification du client commun sera présentée avant application.
+> - Détail : [[Azure Network - Étape 7 (interface et commandes)]].
+
+> [!note] Historique : 14/12/2026 (suite), jalon 2 validé (D-54), étape 7 en préparation
+> - Rendu de la version 404 **validé**, direction artistique conservée.
+> - Étape 7 demandée. **Rien n'est programmé** avant la validation de la modification J2-2 du client commun et du plan technique, présentés au propriétaire le 14/12/2026.
+> - Attentes du propriétaire :
+>   - **interface** premium et discrète : matériel, phares alimentés, chronomètre, boutons Annuler, Recommencer, Activer et Quitter, diagnostic, phases et avaries en Hyper ;
+>   - **interactions** : sélection, conduit fantôme avec son coût, simple ou double, connexions possibles, retrait, inversion, retour immédiat ;
+>   - **animations** : énergie, phares, cristaux, réussite et surcharge, transitions Hyper, sans éblouissement ;
+>   - **mobile et accessibilité** : E6-2 impératif, grille entière visible, caméra adaptée, tactile, PC et manette, pas seulement des couleurs ;
+>   - **sécurité et tests** : serveur seule autorité, économie inchangée, bornes, restauration caméra, personnage et HUD, pas de retour des bugs de Sapphire Tactics, E6-3, parties de test en Studio avec profil isolé et sans récompense réelle, jeu désactivé en production.
+> - La maquette `Workspace.MaquetteAzureNetwork_Etape6` sera rangée dans `ServerStorage` au début de l'étape 7.
+
+> [!note] Historique : 14/12/2026, finition visuelle faite, nouvelles captures à valider
+> - **Direction artistique et structure validées** (D-53). Passe de finition réalisée : or champagne, or pâle et bronze ; cristaux à trois couches ; murs Art déco, constellations et cristaux suspendus ; failles cerclées de platine ; caméra plus proche et plus plongeante. Détail : [[Azure Network - Étape 6 (table holographique)]], section « Finition ».
+> - **Place : version 404**, sauvegardée le 14/12/2026 **sans publication** (la 403 n'a pas été faite par Claude). `Monde` archivé avant modification (`Monde_AvantFinitionEtape6`) ; ancienne maquette rangée dans `ServerStorage.AzureNetworkDev.MaquetteAzureNetwork_Etape6_v402`.
+> - **Décidé :** E6-2 traité à l'étape 7 (taille adaptée à l'écran, sans chevauchement) ; E6-4 matériaux inutilisés conservés provisoirement ; E6-5 Pavillon Network inchangé, miniature holographique à étudier plus tard.
+> - **Prochaine étape :** validation des nouvelles captures (AN-E6F-1 à 7), puis l'étape 7 **seulement sur accord**, en commençant par présenter la modification du client commun (J2-2).
+>
+> L'encadré suivant (13/12/2026) est conservé comme historique.
+
+> [!note] Historique : mise à jour du 13/12/2026, étape 6 faite, en attente du jalon 2
 > - **Étape 6 terminée** (D-52) : `AzureNetworkClient` (avec `Monde`, `Flux`, `Modeles`), outils `ModelesAzureNetwork` et `MaquetteAzureNetwork`, 4 textures et 2 matériaux originaux. Compte rendu : [[Azure Network - Étape 6 (table holographique)]].
 > - **Place : version 402**, sauvegardée le 13/12/2026 **sans publication**. Attribut `AzureNetworkTest` absent, `STATUT = "a_programmer"`, 126 scripts existants inchangés.
 > - **Maquette visible** dans `Workspace.MaquetteAzureNetwork_Etape6` (en altitude), à ranger dans `ServerStorage` après validation.

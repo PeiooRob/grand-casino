@@ -1,7 +1,7 @@
 ---
 type: feuille-de-route
 statut: en-attente-validation
-maj: 2026-12-13
+maj: 2026-12-14
 source: réalisation de l'étape 6 par Claude Code le 13/12/2026 (Studio par MCP, mode édition) ; décision D-52 ; captures dans Tests/Azure Network/Etape 6 - table holographique
 tags: [grand-casino, feuille-de-route, azure-network, zone/salon-saphir, jalon-2]
 ---
@@ -100,10 +100,66 @@ Les captures en mode édition **fonctionnent** quand la fenêtre de Studio n'est
 | E6-4 | Variantes générées non utilisées (`AzureOrGuilloche` et ses copies, copies de `AzureMarbreNuit`) | Les laisser en place (aucune suppression) ou autoriser leur retrait |
 | E6-5 | « **Pièce maîtresse du Salon Saphir** » : en jeu, la table est le monde local de la partie ; le décor du Pavillon Network reste l'entrée, inchangé | Une réplique physique dans le salon modifierait son apparence validée (règle 9) : seulement sur décision |
 
-## 7. Notes techniques
+> [!success] Réponses du propriétaire (14/12/2026, D-53)
+> - **E6-1** : direction artistique générale et structure **validées**, avec une passe de finition demandée (section 8).
+> - **E6-2** : validé, traité **à l'étape 7** (chevauchements corrigés, informations adaptées à la taille de l'écran).
+> - **E6-3** : pas de retour à ce jour ; reste à confirmer à l'œil.
+> - **E6-4** : matériaux inutilisés **conservés provisoirement**.
+> - **E6-5** : Pavillon Network **inchangé pour le moment** ; une miniature holographique sera étudiée plus tard (💡 idée, non validée).
+
+## 8. Finition visuelle (14/12/2026, D-53) ✅
+
+Module modifié : `AzureNetworkClient.Monde`, 481 → 535 lignes, FNV `5d6c30ff` → `5b9f9c4f`. La version précédente est archivée dans `ServerStorage.AncienneVersionScripts.Monde_AvantFinitionEtape6`. La table n'a pas été redessinée : les gabarits, la disposition et la logique sont inchangés. Seuls les matériaux, les cristaux, les failles, l'habillage des murs et le cadrage ont été modifiés. L'éclairage global du casino n'a pas été touché.
+
+| Demande | Réalisé |
+|---|---|
+| Or trop jaune et plastique | Palette en trois nuances : **or champagne** (200, 166, 108) satiné, reflet 0,12 ; **or pâle poli** (222, 196, 144), reflet 0,16, pour les filets ; **bronze patiné** (116, 86, 50) pour les bases, les fûts et les pieds de pilastres |
+| Cristaux | Trois couches : enveloppe translucide à reflets ; jumeau sombre tourné de 22,5°, qui double les facettes visibles et donne de la profondeur ; cœur néon. Elles s'appliquent aussi aux cristaux de la table, des obélisques, des murs et du lustre |
+| Murs répétitifs | Panneau **Art déco** gravé en or (arche à gradins, éventail de 13 rayons autour du médaillon, soubassement en chevrons) ; **constellations** inventées, décalées d'un mur à l'autre, et voûte étoilée ; deux **colonnes cannelées** en relief par mur ; **8 cristaux suspendus** hors du champ de la caméra |
+| Failles peu visibles | Abîme noir cerné d'un liseré de **platine froid** et de **fissures lilas pâle** ; éclats d'obsidienne réfléchissants. Aucune vraie lumière ; ni azur (réseau), ni rouge ou ambre (alertes) |
+| Caméra | Plus proche et plus plongeante : environ 58° au lieu de 48°, FOV 50 au lieu de 52 |
+
+**Ressources ajoutées :** 2 textures originales dessinées avec numpy (`python3 textures_azure_network.py finition`), téléversées sans dépense :
+- `AzurConstellations` : `rbxassetid://86433885286173` ;
+- `AzurArtDeco` : `rbxassetid://103253582042821`.
+
+Aucune image de référence n'a été utilisée.
+
+**Performances (maquette, comptées dans Studio) :**
+
+| Mesure | Avant | Après | Budget |
+|---|---|---|---|
+| Pièces | 533 | **651** | environ 700 |
+| Faisceaux | 24 | 24 | environ 50 |
+| Vraies lumières | 1 | 1 | 2 au plus |
+| Particules | 0 | 0 | — |
+| Textures | — | 18 | — |
+
+**Captures** (mode édition, 14/12/2026) :
+
+| Vue | Fichier |
+|---|---|
+| Vue du joueur (nouveau cadrage) | ![[AN-E6F-1 - joueur.jpg]] |
+| Vue générale de l'Observatoire | ![[AN-E6F-2 - generale.jpg]] |
+| Mur : Art déco, constellations, colonnes | ![[AN-E6F-3 - mur.jpg]] |
+| Voûte, lustre et cristaux suspendus | ![[AN-E6F-4 - voute.jpg]] |
+| Générateur : or et bronze | ![[AN-E6F-5 - generateur.jpg]] |
+| Relais : cristal à trois couches | ![[AN-E6F-6 - relais.jpg]] |
+| Faille | ![[AN-E6F-7 - faille.jpg]] |
+
+**Non vérifié :**
+- le mode Play et un vrai téléphone ;
+- les images par seconde ;
+- la simulation mobile, qui n'a pas été refaite : le point E6-2 est traité à l'étape 7.
+
+L'ancienne maquette est conservée pour comparaison dans `ServerStorage.AzureNetworkDev.MaquetteAzureNetwork_Etape6_v402`.
+
+## 9. Notes techniques
 
 - **CSG :** `GeometryService:IntersectAsync(a, {b, c})` coupe `a` par la **réunion** de `b` et `c`. Pour tailler la gemme, les 17 coupes sont faites **une par une**.
 - Le repère d'une `PartOperation` n'est pas toujours au centre de sa boîte : la gemme a son repère au niveau du rondiste.
 - Le matériau **Glass** masque le néon placé derrière : les manchons des générateurs et les lanternes sont en plastique lisse translucide.
+- **Texture fraîchement téléversée** (14/12/2026) : elle peut manquer sur la première capture, le temps du chargement. Il faut refaire la capture.
+- **Mur `Texture`** : les murs sont orientés avec `CFrame.lookAt` vers le centre ; leur face `Front` (-Z) regarde donc la table. Les textures Art déco et constellations y sont posées.
 - Les badges en `AlwaysOnTop` n'apparaissaient pas dans les captures : ils sont placés au-dessus des éléments, sans `AlwaysOnTop`.
 - Skills utilisés : `roblox-world-building`, `roblox-vfx`, `premium-world-builder`. Écart signalé : le Skill VFX préfère un autre serveur MCP (`robloxstudio`) ; seul le serveur intégré `Roblox_Studio` est installé, il a été utilisé.

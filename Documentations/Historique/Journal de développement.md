@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: verifie
-maj: 2026-12-13
+maj: 2026-12-14
 source: NOTES_IdeesFutures, DOC_ dans Studio, noms des archives, dates des fichiers de travail et des captures (22/11 → 01/12/2026), résumé de conversation
 tags: [grand-casino, historique]
 ---
@@ -20,6 +20,29 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 ---
 
 ## Décembre 2026
+
+### 14/12/2026 — Azure Network : étapes 7a et 7b (D-54, D-55)
+- **Jalon 2 validé** (D-54), puis **J2-2 et plan de l'étape 7 validés** (D-55).
+- **7a, modifié dans Studio** (archives faites avant) :
+  - client commun `ClientAilePrestigeJeux`, retouches A et B ;
+  - `AzureNetworkClient` (init) : cycle de vie, caméra adaptée à l'écran, sélection, zoom, recentrage, commandes PC, manette et tactile.
+- **7b :** 8 maquettes HTML dans `Assets/UI/Azure Network/maquettes/`.
+- Tests et non-testé : [[Azure Network - Étape 7 (interface et commandes)]] et [[Registre des tests]].
+- Place : versions 407 et 408, sans publication. Export de `Scripts/` mis à jour (2 fichiers).
+
+### 14/12/2026 — Azure Network : finition visuelle de l'étape 6 (D-53)
+- **Direction artistique et structure validées** par le propriétaire. Une passe de finition a été demandée avant l'étape 7.
+- **Modifié :**
+  - `AzureNetworkClient.Monde`, archivé d'abord sous `Monde_AvantFinitionEtape6` ;
+  - or en trois nuances (champagne, pâle poli, bronze) ;
+  - cristaux à trois couches ;
+  - murs Art déco, constellations, colonnes cannelées et 8 cristaux suspendus ;
+  - failles cerclées de platine, avec des fissures lilas ;
+  - caméra plus proche et plus plongeante.
+- **Ajouté :** 2 textures originales téléversées, `AzurConstellations` et `AzurArtDeco`.
+- **Maquette :** reconstruite (651 pièces, 24 faisceaux, 1 lumière). L'ancienne est rangée dans `ServerStorage.AzureNetworkDev.MaquetteAzureNetwork_Etape6_v402`.
+- **Sans changement :** éclairage global, Pavillon Network, moteur commun, économie et autres jeux.
+- **Sauvegarde :** version 404, sans publication. Export de `Monde.luau` vérifié (FNV `5b9f9c4f`).
 
 ### 13/12/2026 — Azure Network : étape 6, table holographique (D-52)
 - **Décisions J2** tranchées par le propriétaire (D-52) ; étape 6 lancée depuis **Claude Code** (VS Code), Studio piloté par le serveur MCP `Roblox_Studio`.
