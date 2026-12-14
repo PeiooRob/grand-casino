@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-10
+maj: 2026-12-14
 source: ServerStorage.DOC_ArchitectureAilePrestige (01/12/2026), en-têtes des scripts, configs des salons (lus le 09/12/2026)
 tags: [grand-casino, architecture, zone/aile-prestige, statut/verifie]
 ---
@@ -54,7 +54,15 @@ local M = { ID = C.ID, CONFIG = C, SALON = C.SALON, ATTRIBUT = C.ATTRIBUT_BORNE,
 -- Demarrer(s), Entree(s, data, ping), Maj(s, now), Resultat(s), Etoiles(res, diff)
 -- optionnels : Record(r, res), ValeurClassement(res), ApresPartie(ctx), Acces(...)
 -- res.termine = victoire (statistiques), res.valide, res.score, res.note
+-- facultatif dans CONFIG : PROGRESSION = { condition = "victoire", recordVictoire = true } (D-58)
 ```
+
+### Progression des difficultés (D-58, 14/12/2026) ✅
+- Module partagé `ReplicatedStorage.AilePrestige.ProgressionDifficultes` (sans état), lu par le moteur et par le client commun : `Active`, `Liste`, `EstOuverte`, `Remplie`, `Suivante`, `Condition`.
+- Un jeu y participe en déclarant `CONFIG.PROGRESSION`. **Seul Azure Network le fait** ; sans cette entrée, rien ne change.
+- Serveur (autorité) : `commencer` refuse une difficulté fermée (`verrou_difficulte`) ; `terminer` ouvre la difficulté suivante après une victoire **validée** (jamais après un abandon) et renvoie `debloquee` ; `resume` ajoute `ouvertes = { [i] = bool }`.
+- Donnée persistante : `<Jeu>.Ouvertes = { <id de difficulté> = true }` dans le profil de jeu (champ ajouté sans migration ; absent = seule la difficulté 1, plus les acquis déduits des records).
+- Client : cartes assombries avec cadenas et condition, sélection protégée, cérémonie au bilan et ouverture animée au menu ; sans `ouvertes`, le menu est identique à avant.
 
 ## 3. Sauvegarde
 
@@ -65,7 +73,7 @@ AilePrestige = {
   V = 1,
   Acces = { Rubis = date, Saphir = date },
   <Salon> = {
-    <Jeu> = { Etoiles, Paye, Records, Parties, Tuto },
+    <Jeu> = { Etoiles, Paye, Records, Parties, Tuto [, Ouvertes] },   -- Ouvertes : D-58, jeux à progression
     <Epreuve> = { Eveil, EveilVu, Maitre, CeremonieVue, Recompense, Victoires, Records },
   },
 }
@@ -93,7 +101,8 @@ Script `ClientAilePrestigeJeux`.
 - Menu, tutoriel, partie, résultats, panneaux du salon.
 - Restauration à la fermeture : écran, curseur, touches, caméra.
 - Les jeux au statut `actif` du registre sont chargés automatiquement.
-- Types de messages traités : `prism`, `enigme`, `cc`, `manche`, `epreuve`, `tactics`.
+- Types de messages traités : `prism`, `enigme`, `cc`, `manche`, `epreuve`, `tactics`, `azure`.
+- Depuis le 14/12/2026 (D-58) : cadenas des difficultés fermées, refus `verrou_difficulte`, cérémonie « Nouvelle difficulté » au bilan.
 - Depuis le 01/12/2026, `ouvrir(d)` ferme d'abord l'écran précédent. C'est la correction d'une fuite de mondes 3D : voir [[Bugs - Index]].
 
 ## 6. Titres et cosmétiques exclusifs

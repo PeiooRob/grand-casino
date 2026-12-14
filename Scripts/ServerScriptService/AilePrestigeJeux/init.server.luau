@@ -6,6 +6,9 @@
 --    Maj, Resultat, Etoiles [, Record, ValeurClassement, Acces, ApresPartie]) + sa config et son client partages
 --  * bornes : modeles des dossiers Salons.<Salon>.Stations (et Sanctuaire) dont l'attribut Jeu (ou JeuPrevu, pour les
 --    bornes preparees avant leur jeu) correspond a l'ATTRIBUT d'un module charge
+--  * progression des difficultes (D-58, 14/12/2026) : un jeu dont la config declare PROGRESSION ouvre ses difficultes
+--    une a une (module partage AilePrestige.ProgressionDifficultes) ; refus "verrou_difficulte" au depart ; sans
+--    PROGRESSION, rien ne change (seul Azure Network la declare)
 --  * acces : conditions du registre + acces acquis definitivement (DonneesAile.AccesOk) a chaque ouverture et a chaque depart
 --  * une borne = un joueur ; un joueur = une partie. Rien n'est partage entre joueurs (Aile Prestige = solo)
 --  * le serveur genere, juge et compte tout ; le client n'envoie que ses appuis
@@ -23,6 +26,8 @@ local Donnees = require(script:WaitForChild("DonneesAile"))
 local Registre = Donnees.Registre
 
 local AP = RS:WaitForChild("AilePrestige")
+-- (14/12/2026, D-58) progression obligatoire des difficultes : seulement pour les jeux qui declarent CONFIG.PROGRESSION
+local Progression_D = require(AP:WaitForChild("ProgressionDifficultes"))
 local remotes = AP:WaitForChild("Remotes")
 local RF_Commande = remotes:WaitForChild("Commande")
 local RE_Etat = remotes:WaitForChild("Etat")
@@ -89,6 +94,8 @@ local function resume(player, mod)
 	if not j then return nil end
 	local r = Donnees.Resume(j)
 	r.etoilesSalon = Donnees.EtoilesSalon(d, mod.SALON)
+	-- (D-58) difficultes ouvertes { [i] = bool } : absent pour les jeux sans progression (menu inchange)
+	if Progression_D.Active(mod.CONFIG) then r.ouvertes = Progression_D.Liste(mod.CONFIG, j.Ouvertes, j.Records) end
 	return r
 end
 
@@ -315,6 +322,8 @@ local function terminer(s, abandon)
 	if j and not abandon then
 		j.Parties += 1
 		if res.valide then
+			-- (D-58) difficultes ouvertes AVANT cette partie (le record ecrit plus bas ne doit pas masquer le deblocage)
+			local ouvertesAvant = Progression_D.Active(mod.CONFIG) and Progression_D.Liste(mod.CONFIG, j.Ouvertes, j.Records) or nil
 			-- etoiles permanentes
 			local remplies = mod.Etoiles(res, s.diff)
 			for i = 1, mod.NB_ETOILES do
@@ -363,6 +372,16 @@ local function terminer(s, abandon)
 			elseif r and res.precision > (r.precision or 0) then
 				r.precision = res.precision
 			end
+			-- (D-58) deblocage PERMANENT de la difficulte suivante : victoire validee par le serveur uniquement
+			-- (jamais apres une defaite, un abandon ou un chronometre expire ; independant des etoiles et de la maitrise)
+			if ouvertesAvant and Progression_D.Remplie(mod.CONFIG, res, abandon) then
+				local iSuiv, DSuiv = Progression_D.Suivante(mod.CONFIG, s.diff)
+				if iSuiv and DSuiv then
+					if type(j.Ouvertes) ~= "table" then j.Ouvertes = {} end
+					j.Ouvertes[DSuiv.id] = true
+					if not ouvertesAvant[iSuiv] then retour.debloquee = iSuiv end
+				end
+			end
 			-- regles propres au jeu apres une partie valide (ex. epreuve finale : victoires, recompenses uniques)
 			if mod.ApresPartie then
 				local ok, err = pcall(mod.ApresPartie, { player = player, j = j, d = d, res = res, retour = retour,
@@ -401,6 +420,11 @@ local function commencer(player, diff)
 	if not b or (not b.partagee and b.occupant ~= player) then return { ok = false, erreur = "borne" } end
 	if not Donnees.AccesOk(d, b.salon) then return { ok = false, erreur = "acces" } end
 	if mod.Acces and not mod.Acces(d) then return { ok = false, erreur = "etoiles" } end
+	-- (D-58) difficulte verrouillee : refus cote serveur (menu, bouton Rejouer, demande directe : meme controle)
+	if Progression_D.Active(mod.CONFIG) then
+		local j = Donnees.Jeu(d, mod.SALON, mod.ID, mod.NB_ETOILES)
+		if not Progression_D.EstOuverte(mod.CONFIG, j.Ouvertes, j.Records, diff) then return { ok = false, erreur = "verrou_difficulte" } end
+	end
 	if distanceBorne(player, m.borne) > DISTANCE_MAX then return { ok = false, erreur = "loin" } end
 	local s = { player = player, jeu = mod, borne = m.borne, diff = diff, rnd = Random.new(), debut = os.clock(), id = HttpService:GenerateGUID(false) }
 	s.envoyer = function(data) if player.Parent then data.sid = s.id; RE_Etat:FireClient(player, data) end end
@@ -585,6 +609,18 @@ if RunService:IsStudio() then
 				end
 				if type(a.titres) == "table" then for _, t in ipairs(a.titres) do profilsTest[player].Titres[t] = true end end
 				if type(a.acces) == "table" then profilsTest[player].AilePrestige.Acces = table.clone(a.acces) end
+				-- (D-58) a.toutesDifficultes = true : toutes les difficultes ouvertes dans les jeux a progression
+				if a.toutesDifficultes == true then
+					for _, mod in pairs(JEUX) do
+						if Progression_D.Active(mod.CONFIG) then
+							local j = Donnees.Jeu(profilsTest[player], mod.SALON, mod.ID, mod.NB_ETOILES)
+							j.Ouvertes = {}
+							for _, D in ipairs(mod.CONFIG.DIFFICULTES) do j.Ouvertes[D.id] = true end
+						end
+					end
+				end
+				-- (D-58) a.donnees = profil de test complet a reprendre (essai de reconnexion avec des donnees isolees)
+				if type(a.donnees) == "table" then profilsTest[player] = Profils.Copie(a.donnees) end
 			else profilsTest[player] = nil end
 			task.spawn(publierSalon, player)
 			return profilsTest[player] ~= nil

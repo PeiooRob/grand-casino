@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: valide
-maj: 2026-12-10
+maj: 2026-12-14
 source: décisions D-42 à D-47 du propriétaire (09/12/2026, 17 h 56) ; concept validé [[Azure Network - Concept (proposition)]] ; règles détaillées rédigées par Claude le 09/12/2026 (points marqués « à valider » dans le plan)
 tags: [grand-casino, game-design, zone/salon-saphir, zone/aile-prestige, azure-network, statut/valide]
 ---
@@ -168,6 +168,19 @@ Le propriétaire a demandé de vérifier que ces trois règles ne se contredisen
 
 Les valeurs marquées ≈ sont des points de départ. Elles seront réglées pendant l'équilibrage (plan, étape 11).
 
+## 7 bis. Progression des difficultés (D-58, 14/12/2026) ✅
+
+**Règle validée** (permanente) :
+- Normal accessible immédiatement ; Avancé après une victoire en Normal ; Expert après une victoire en Avancé ; Hyper après une victoire en Expert.
+- Une seule victoire suffit, quels que soient le score et le temps. **Victoire** = partie réussie et validée par le serveur (`res.termine` et `res.valide`). Abandon, défaite, expiration du chronomètre : aucun déblocage.
+- Les difficultés débloquées le restent définitivement ; elles se rejouent librement.
+- Interface : les quatre difficultés visibles dès le début, cadenas élégant et condition de déblocage sur les verrouillées, animation au déblocage.
+- Sécurité : contrôle côté serveur au lancement d'une partie ; une requête manipulée ne peut pas lancer une difficulté verrouillée.
+- Économie inchangée : 5 étoiles, 11 100 Crédits et 2 950 XP au total, versés une seule fois ; les étoiles restent indépendantes du déblocage.
+
+~~⚠️ **Mise en œuvre en attente** : elle demande de petites retouches du moteur commun (serveur et client) à présenter et valider d'abord.~~ ✅ **Programmée le 14/12/2026** (accord D-59, version 421) : module partagé `ProgressionDifficultes`, `C.PROGRESSION` dans `AzureNetworkConfig` ; lettre du losange : S = réseau optimal, A = +1, B = +2 ou +3, C = au-delà, « - » si abandon ou défaite. Plan : compte rendu du 14/12/2026 et [[Azure Network - Point de reprise]].
+
+💡 **Généralisation aux autres jeux de l'Aile : à étudier**, non décidée (voir [[Idées - Index]]).
 ## 8. Le mode Hyper : réseau évolutif en 3 phases (AN-2)
 
 ### 8.1 Principe

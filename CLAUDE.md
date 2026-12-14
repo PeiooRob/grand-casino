@@ -1,7 +1,7 @@
 # CLAUDE.md — Instructions permanentes du projet GRAND CASINO
 
 > Ce fichier est lu **avant chaque intervention** sur le projet. Il fixe les règles de travail validées par le propriétaire du projet et indique les documents à consulter.
-> Dernière mise à jour : 13/12/2026.
+> Dernière mise à jour : 14/12/2026.
 
 ## 1. Le projet en une phrase
 
@@ -34,7 +34,7 @@ Le détail et l'historique de ces règles se trouvent dans [[Règles permanentes
     - Les paramètres sont validés et restent tels qu'installés.
     - Ne pas toucher au Rebirth ni aux seuils de Prestige pour l'instant.
 11. **Ne pas commencer** Sapphire Control ni le Cœur de Saphir sans demande explicite.
-    - **Azure Network** : concept validé le 09/12/2026 (D-42, D-43), plan validé (D-46). Étapes 0 à 5 faites (D-47, D-49) ; étape 6 (table holographique) construite le 13/12/2026 (D-52) ; direction artistique validée et finition visuelle faite le 14/12/2026 (D-53, version 404) ; **jalon 2 validé** (D-54). Étape 7 : J2-2 et plan validés (D-55) ; 7a et 7b faites (version 408) ; **7c et 7d seulement après validation des maquettes HTML**. Toute troisième modification du client commun est présentée avant application. Pavillon Network inchangé ; miniature holographique à étudier plus tard. La maquette de l'étape 6 est rangée dans `ServerStorage.AzureNetworkDev`. Chaque étape suivante démarre **seulement sur accord** du propriétaire. Le jeu reste invisible (`STATUT = "a_programmer"`) jusqu'à l'étape 12 ; dans Studio, l'attribut de test `Workspace.AzureNetworkTest` doit être **absent** avant toute sauvegarde.
+    - **Azure Network** : concept validé le 09/12/2026 (D-42, D-43), plan validé (D-46). Étapes 0 à 5 faites (D-47, D-49) ; étape 6 (table holographique) construite le 13/12/2026 (D-52) ; direction artistique validée et finition visuelle faite le 14/12/2026 (D-53, version 404) ; **jalon 2 validé** (D-54). Étape 7 : J2-2 et plan validés (D-55) ; 7a et 7b faites (version 408) ; ~~7c et 7d seulement après validation des maquettes HTML~~ maquettes validées, **7c et 7d faites** (D-56, version 415) et validées (D-57) ; correctifs faits (version 417) ; **étape 8 (tutoriel) seulement sur accord**, après les parties du propriétaire. Progression obligatoire des difficultés validée (D-58) ; ~~sa mise en œuvre touche le moteur commun : **attendre l'accord** sur le plan présenté~~ **programmée pour Azure Network seulement** (D-59, version 421 : module `ReplicatedStorage.AilePrestige.ProgressionDifficultes`, activé par `CONFIG.PROGRESSION`) ; **ne pas la généraliser** aux autres jeux sans décision du propriétaire, jeu par jeu. Mode test Studio : `ServerScriptService.ModeTestStudio` (désactivé par défaut ; ne jamais le laisser actif sans accord ; nouveau joueur par défaut, attribut `ToutesDifficultes = true` pour tout ouvrir, à retirer avant sauvegarde). Toute troisième modification du client commun est présentée avant application. Pavillon Network inchangé ; miniature holographique à étudier plus tard. La maquette de l'étape 6 est rangée dans `ServerStorage.AzureNetworkDev`. Chaque étape suivante démarre **seulement sur accord** du propriétaire. Le jeu reste invisible (`STATUT = "a_programmer"`) jusqu'à l'étape 12 ; dans Studio, l'attribut de test `Workspace.AzureNetworkTest` doit être **absent** avant toute sauvegarde.
     - Pour son aspect visuel, consulter les références de `Assets/References/Azure Network/` : s'en inspirer, sans les reproduire (D-44).
 12. **Toujours répondre en français.** Les comptes rendus sont honnêtes et sobres.
 13. **GitHub :**

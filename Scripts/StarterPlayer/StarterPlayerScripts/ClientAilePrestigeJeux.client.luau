@@ -115,6 +115,20 @@ end
 local etat = "ferme"        -- ferme | menu | tuto | jeu | resultats
 local jeuId, cfg, profil = nil, nil, nil
 local diffChoisie = 1
+-- (14/12/2026, D-58) progression des difficultes : le serveur n'envoie profil.ouvertes ({ [i] = bool }) que pour les jeux
+-- qui la declarent (Azure Network) ; sans ce champ, toutes les difficultes restent libres, comme avant.
+-- Le client ne decide de rien : il grise et explique ; le serveur refuse toute difficulte verrouillee.
+local attenteDeblocage = nil   -- difficulte ouverte par la derniere partie : animee a la prochaine ouverture du menu
+local function ouverte(i) return not (profil and type(profil.ouvertes) == "table") or profil.ouvertes[i] == true end
+local function conditionDeblocage(i)
+	local prec = cfg and cfg.DIFFICULTES[i - 1]
+	return prec and ("Remporte une partie en " .. prec.nom .. " pour débloquer") or ""
+end
+local function plusHauteOuverte()
+	local h = 1
+	for i = 1, #cfg.DIFFICULTES do if ouverte(i) then h = i end end
+	return h
+end
 local moteur = nil
 local appareil = "clavier"
 local ecranMenu, ecranResultats, ecranTuto, ecranAttente
@@ -217,6 +231,74 @@ end
 
 local construireMenu, afficherResultats, lancerTutoriel, commencerPartie, fermerTout
 
+-- ================= PROGRESSION DES DIFFICULTES (D-58) =================
+-- cadenas dore dessine (aucune image) dans un CanvasGroup (fondu d'ensemble) : anse, corps, serrure
+local SOMBRE_SERRURE = Color3.fromRGB(40, 8, 18)
+local function cadenas(parent, pos, z, taille)
+	local c = K.new("CanvasGroup", { Name = "Cadenas", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = pos, Size = v2(64, 84), ZIndex = z }, parent)
+	local anse = K.cadre(c, { Name = "Anse", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = v2(32, 16), Size = v2(30, 38), ZIndex = 1 })
+	K.coins(anse, 15)
+	K.or_(K.trait(anse, K.C.or_, 5, 0), 0)
+	local corps = K.cadre(c, { Name = "Corps", Position = v2(8, 40), Size = v2(48, 38), BackgroundColor3 = K.C.or_, ZIndex = 2 })
+	K.coins(corps, 8); K.or_(corps, 90)
+	K.trait(corps, Color3.fromRGB(255, 240, 200), 1.5, 0.3)
+	K.cercle(corps, 11, v2(24, 15), SOMBRE_SERRURE, { ZIndex = 3 })
+	K.cadre(corps, { AnchorPoint = Vector2.new(0.5, 0), Position = v2(24, 17), Size = v2(4, 12), BackgroundColor3 = SOMBRE_SERRURE, ZIndex = 3 })
+	local ech = K.new("UIScale", { Scale = taille or 1 }, c)
+	return { o = c, anse = anse, corps = corps, echelle = ech, taille = taille or 1 }
+end
+
+-- ouverture du cadenas : pulsation, l'anse se souleve et pivote, puis le cadenas s'efface dans un halo dore
+local function ouvrirCadenas(cd, parent, centre, z)
+	local halo = K.cercle(parent, 40, centre, K.C.orClair, { BackgroundTransparency = 0.35, ZIndex = z - 1 })
+	K.tween(halo, 0.9, { Size = v2(190, 190), BackgroundTransparency = 1 }, Enum.EasingStyle.Quart)
+	game:GetService("Debris"):AddItem(halo, 1.2)
+	K.tween(cd.echelle, 0.22, { Scale = cd.taille * 1.22 }, Enum.EasingStyle.Back)
+	K.son(nil, 0.35, 1.9)
+	task.delay(0.24, function()
+		K.tween(cd.anse, 0.28, { Position = v2(40, 2), Rotation = 28 }, Enum.EasingStyle.Back)
+		K.son("rbxassetid://9114619050", 0.32, 1.15)
+	end)
+	task.delay(0.62, function()
+		K.tween(cd.o, 0.45, { GroupTransparency = 1 })
+		K.tween(cd.echelle, 0.45, { Scale = cd.taille * 1.5 })
+		-- eclats dores
+		for k = 1, 10 do
+			local a = (k / 10) * math.pi * 2
+			local g = K.losange(parent, 9, centre, (k % 3 == 0) and K.C.orClair or K.C.or_, { ZIndex = z + 2 })
+			local d = 70 + (k % 3) * 22
+			K.tween(g, 0.7, { Position = centre + v2(math.cos(a) * d, math.sin(a) * d), BackgroundTransparency = 1, Size = v2(3, 3) }, Enum.EasingStyle.Quart)
+			game:GetService("Debris"):AddItem(g, 0.8)
+		end
+	end)
+end
+
+-- carte verrouillee : voile sombre, cadenas, condition de deblocage (les textes de la carte sont caches, pas detruits)
+local function poserVerrou(carte, i, nom, caches)
+	local v = { caches = caches, nom = nom }
+	for _, t in ipairs(caches) do t.TextTransparency = 1 end
+	nom.TextColor3 = K.C.gris
+	v.voile = K.cadre(carte, { Name = "Voile", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(6, 2, 4), BackgroundTransparency = 0.4, ZIndex = 3 })
+	K.coins(v.voile, 14)
+	v.etiquette = K.texte(carte, "VERROUILLÉ", 20, { Position = v2(400, 16), Size = v2(250, 28), TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = K.C.or_, ZIndex = 4 })
+	v.condition = K.texte(carte, conditionDeblocage(i), 19, { Position = v2(36, 66), Size = v2(470, 48), TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, TextColor3 = K.C.orClair, FontFace = K.POLICE_FINE, ZIndex = 4 })
+	v.cadenas = cadenas(carte, v2(722, 59), 5, 0.82)
+	return v
+end
+
+-- clic ou validation sur une carte verrouillee : le cadenas tremble, la condition s'affiche
+local function refuserVerrou(i)
+	K.son(nil, 0.25, 0.7)
+	avis(conditionDeblocage(i))
+	local c = ecranMenu and ecranMenu.cartes[i]
+	local cd = c and c.verrou and c.verrou.cadenas
+	if cd then
+		task.spawn(function()
+			for _, r in ipairs({ -14, 12, -8, 5, 0 }) do K.tween(cd.o, 0.06, { Rotation = r }); task.wait(0.06) end
+		end)
+	end
+end
+
 local function majSelectionMenu()
 	if not ecranMenu then return end
 	for i, c in ipairs(ecranMenu.cartes) do
@@ -225,6 +307,47 @@ local function majSelectionMenu()
 		K.tween(c.echelle, 0.15, { Scale = sel and 1.03 or 1 })
 		c.lueur.Visible = sel
 	end
+end
+
+-- (D-58) deblocage sur le menu : le cadenas s'ouvre, le voile se leve, un eclat dore balaie la carte, puis elle est choisie
+local function animerDeblocage(i)
+	local c = ecranMenu and ecranMenu.cartes[i]
+	local v = c and c.verrou
+	if not v then return end
+	local carte = c.o
+	local D = cfg.DIFFICULTES[i]
+	v.etiquette.Text = "DÉBLOQUÉ"
+	K.tween(v.etiquette, 0.3, { TextColor3 = K.C.orClair })
+	ouvrirCadenas(v.cadenas, carte, v2(722, 59), 6)
+	task.delay(0.7, function()
+		if not carte.Parent then return end
+		K.tween(v.voile, 0.6, { BackgroundTransparency = 1 })
+		K.tween(v.condition, 0.4, { TextTransparency = 1 })
+		K.tween(v.nom, 0.6, { TextColor3 = D.couleur })
+		for _, t in ipairs(v.caches) do K.tween(t, 0.6, { TextTransparency = 0 }) end
+		-- eclat dore qui balaie la carte
+		local eclat = K.cadre(carte, { Size = UDim2.fromScale(1, 1), BackgroundColor3 = K.C.orClair, BackgroundTransparency = 0, ZIndex = 7 })
+		K.coins(eclat, 14)
+		local g = K.new("UIGradient", { Rotation = 20, Offset = Vector2.new(-1, 0),
+			Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.42, 1), NumberSequenceKeypoint.new(0.5, 0.25),
+				NumberSequenceKeypoint.new(0.58, 1), NumberSequenceKeypoint.new(1, 1) }) }, eclat)
+		K.tween(g, 0.8, { Offset = Vector2.new(1, 0) }, Enum.EasingStyle.Sine)
+		game:GetService("Debris"):AddItem(eclat, 0.9)
+		K.tween(c.trait, 0.25, { Thickness = 5, Transparency = 0 })
+		K.tween(c.echelle, 0.25, { Scale = 1.06 }, Enum.EasingStyle.Back)
+		K.son("rbxassetid://9041792228", 0.3, 1.1)
+	end)
+	task.delay(1.6, function()
+		if not carte.Parent then return end
+		K.tween(v.etiquette, 0.5, { TextTransparency = 1 })
+		carte.Selectable = true
+		diffChoisie = i
+		majSelectionMenu()
+		task.delay(0.6, function()
+			for _, o in ipairs({ v.voile, v.etiquette, v.condition, v.cadenas.o }) do if o.Parent then o:Destroy() end end
+			c.verrou = nil
+		end)
+	end)
 end
 
 construireMenu = function()
@@ -239,9 +362,14 @@ construireMenu = function()
 	ornement(f, 226, 700)
 	-- cartes de difficulte
 	K.texte(f, cfg.LIBELLE_CARTES or "DIFFICULTÉ", 26, { Position = v2(150, 262), Size = v2(400, 32), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = K.C.or_ })
+	-- (D-58) difficulte choisie verrouillee (autre jeu, profil change) : la plus haute difficulte ouverte
+	if not ouverte(diffChoisie) then diffChoisie = plusHauteOuverte() end
+	local aAnimer = nil
 	for i, D in ipairs(cfg.DIFFICULTES) do
 		local y = 302 + (i - 1) * 132
-		local carte = K.new("TextButton", { Text = "", AutoButtonColor = false, Position = v2(150, y), Size = v2(790, 118), BackgroundColor3 = K.C.panneau, BorderSizePixel = 0, Selectable = true }, f)
+		local verrouillee = not ouverte(i)
+		local animer = (attenteDeblocage == i) and not verrouillee
+		local carte = K.new("TextButton", { Text = "", AutoButtonColor = false, Position = v2(150, y), Size = v2(790, 118), BackgroundColor3 = K.C.panneau, BorderSizePixel = 0, Selectable = not verrouillee }, f)
 		K.coins(carte, 14)
 		K.degrade(carte, Color3.fromRGB(64, 10, 28), Color3.fromRGB(22, 4, 11), 0)
 		local tr = K.trait(carte, K.C.or_, 1.5, 0.45)
@@ -252,15 +380,24 @@ construireMenu = function()
 		K.coins(bande, 6)
 		local nom = K.texte(carte, D.nom, 44, { Position = v2(36, 14), Size = v2(400, 50), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = D.couleur })
 		K.contour(nom, Color3.fromRGB(40, 4, 14), 2)
-		K.texte(carte, D.texte, 21, { Position = v2(36, 64), Size = v2(440, 26), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = K.C.blanc, FontFace = K.POLICE_FINE })
-		K.texte(carte, cfg.InfoCarte and cfg.InfoCarte(D) or (D.bpm .. " BPM   ·   " .. D.duree .. " s"), 18, { Position = v2(36, 90), Size = v2(440, 22), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = K.C.gris, FontFace = K.POLICE_FINE })
+		local l2 = K.texte(carte, D.texte, 21, { Position = v2(36, 64), Size = v2(440, 26), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = K.C.blanc, FontFace = K.POLICE_FINE })
+		local l3 = K.texte(carte, cfg.InfoCarte and cfg.InfoCarte(D) or (D.bpm .. " BPM   ·   " .. D.duree .. " s"), 18, { Position = v2(36, 90), Size = v2(440, 22), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = K.C.gris, FontFace = K.POLICE_FINE })
 		local r = profil and profil.records and profil.records[D.id]
-		K.texte(carte, "RECORD", 18, { Position = v2(500, 18), Size = v2(260, 22), TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = K.C.or_ })
-		K.texte(carte, r and (cfg.TexteRecord and cfg.TexteRecord(r) or K.milliers(r.score or 0)) or "—", 38, { Position = v2(500, 40), Size = v2(260, 44), TextXAlignment = Enum.TextXAlignment.Right, FontFace = K.POLICE_CHIFFRES })
-		K.texte(carte, r and (cfg.TexteRecord and select(2, cfg.TexteRecord(r)) or (K.pourcent(r.precision) .. "   ·   " .. (r.note or ""))) or "Aucune partie", 19, { Position = v2(500, 84), Size = v2(260, 24), TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = K.C.rose, FontFace = K.POLICE_FINE })
-		carte.MouseButton1Click:Connect(function() diffChoisie = i; majSelectionMenu(); K.son(nil, 0.25, 1.4) end)
-		carte.SelectionGained:Connect(function() diffChoisie = i; majSelectionMenu() end)
-		e.cartes[i] = { o = carte, trait = tr, echelle = ech, lueur = lueur }
+		local l4 = K.texte(carte, "RECORD", 18, { Position = v2(500, 18), Size = v2(260, 22), TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = K.C.or_ })
+		local l5 = K.texte(carte, r and (cfg.TexteRecord and cfg.TexteRecord(r) or K.milliers(r.score or 0)) or "—", 38, { Position = v2(500, 40), Size = v2(260, 44), TextXAlignment = Enum.TextXAlignment.Right, FontFace = K.POLICE_CHIFFRES })
+		local l6 = K.texte(carte, r and (cfg.TexteRecord and select(2, cfg.TexteRecord(r)) or (K.pourcent(r.precision) .. "   ·   " .. (r.note or ""))) or "Aucune partie", 19, { Position = v2(500, 84), Size = v2(260, 24), TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = K.C.rose, FontFace = K.POLICE_FINE })
+		local v = (verrouillee or animer) and poserVerrou(carte, i, nom, { l2, l3, l4, l5, l6 }) or nil
+		carte.MouseButton1Click:Connect(function()
+			if not ouverte(i) then refuserVerrou(i) return end
+			diffChoisie = i; majSelectionMenu(); K.son(nil, 0.25, 1.4)
+		end)
+		carte.SelectionGained:Connect(function() if ouverte(i) then diffChoisie = i; majSelectionMenu() end end)
+		e.cartes[i] = { o = carte, trait = tr, echelle = ech, lueur = lueur, verrou = v }
+		if animer then aAnimer = i end
+	end
+	if aAnimer then
+		attenteDeblocage = nil
+		task.delay(0.55, animerDeblocage, aAnimer)
 	end
 	-- epreuve finale : bilan personnel du joueur sous la carte (meilleur temps, vies, victoires, maitrise)
 	if cfg.BilanMenu then
@@ -333,8 +470,17 @@ local function bindMenu(mode)
 		if st ~= Enum.UserInputState.Begin then return Enum.ContextActionResult.Sink end
 		local k = input.KeyCode
 		if mode == "menu" then
-			if k == K_.Up or k == K_.W or k == K_.Z or k == K_.DPadUp then diffChoisie = math.max(1, diffChoisie - 1); majSelectionMenu(); K.son(nil, 0.2, 1.3)
-			elseif k == K_.Down or k == K_.S or k == K_.DPadDown then diffChoisie = math.min(#cfg.DIFFICULTES, diffChoisie + 1); majSelectionMenu(); K.son(nil, 0.2, 1.3)
+			-- (D-58) les fleches sautent les difficultes verrouillees (sans progression : comportement identique a avant)
+			if k == K_.Up or k == K_.W or k == K_.Z or k == K_.DPadUp then
+				local i = diffChoisie - 1
+				while i >= 1 and not ouverte(i) do i -= 1 end
+				if i >= 1 then diffChoisie = i end
+				majSelectionMenu(); K.son(nil, 0.2, 1.3)
+			elseif k == K_.Down or k == K_.S or k == K_.DPadDown then
+				local i = diffChoisie + 1
+				while i <= #cfg.DIFFICULTES and not ouverte(i) do i += 1 end
+				if i <= #cfg.DIFFICULTES then diffChoisie = i end
+				majSelectionMenu(); K.son(nil, 0.2, 1.3)
 			elseif k == K_.Return or k == K_.Space or k == K_.ButtonA or k == K_.KeypadEnter then commencerPartie(diffChoisie)
 			elseif k == K_.T or k == K_.ButtonY then lancerTutoriel(false)
 			elseif k == K_.Backspace or k == K_.ButtonB then fermerTout(true) end
@@ -365,12 +511,15 @@ end
 local enDemarrage = false
 commencerPartie = function(diff)
 	if enDemarrage or (etat ~= "menu" and etat ~= "resultats") then return end
+	-- (D-58) difficulte verrouillee : explication locale (le serveur la refuserait de toute facon : "verrou_difficulte")
+	if not ouverte(diff) then refuserVerrou(diff) return end
 	enDemarrage = true
 	bindMenu(nil)
 	local ok, r = pcall(function() return RF:InvokeServer("commencer", diff) end)
 	enDemarrage = false
 	if not ok or not r or not r.ok then
-		local msg = { loin = "Rapproche-toi de la borne.", acces = "Accès réservé.", borne = "La borne n'est plus disponible.", deja = "Une partie est déjà en cours." }
+		local msg = { loin = "Rapproche-toi de la borne.", acces = "Accès réservé.", borne = "La borne n'est plus disponible.", deja = "Une partie est déjà en cours.",
+			verrou_difficulte = "Cette difficulté est encore verrouillée." }
 		avis(msg[r and r.erreur] or "Impossible de lancer la partie.")
 		bindMenu(etat)
 		return
@@ -487,6 +636,54 @@ afficherResultats = function(d)
 	end
 	if #lignesR > 0 then
 		K.texte(f, table.concat(lignesR, "      "), 22, { Position = v2(960, 862), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(1700, 30), TextColor3 = K.C.orClair })
+	end
+	-- (D-58) nouvelle difficulte debloquee par cette victoire : courte ceremonie, puis rappel discret sous le titre ;
+	-- la carte s'ouvrira avec son animation au prochain passage par le menu
+	local iDeb = tonumber(d.debloquee)
+	local DDeb = iDeb and cfg.DIFFICULTES[iDeb]
+	if DDeb then
+		attenteDeblocage = iDeb
+		local nbNouvelles = #(d.nouvelles or {})
+		local depart = 1.5 + 0.35 * nbNouvelles
+		local voile = K.cadre(f, { Size = v2(1920, 1080), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 1, ZIndex = 40 })
+		local rayon = K.losange(f, 520, v2(960, 520), K.C.or_, { BackgroundTransparency = 1, ZIndex = 41 })
+		K.or_(rayon, 45)
+		local pc = K.panneau(f, v2(960, 520), v2(780, 300), { AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 42, Visible = false, BackgroundTransparency = 0 })
+		for _, o in ipairs(pc:GetDescendants()) do if o:IsA("GuiObject") then o.ZIndex = 42 end end
+		local spc = K.new("UIScale", { Scale = 0.6 }, pc)
+		local t1 = K.texte(pc, "NOUVELLE DIFFICULTÉ", 28, { Position = v2(390, 120), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(700, 34), TextColor3 = Color3.new(1, 1, 1), ZIndex = 43 })
+		K.or_(t1)
+		local t2 = K.texte(pc, DDeb.nom, 78, { Position = v2(390, 184), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(700, 86), TextColor3 = DDeb.couleur, ZIndex = 43 })
+		K.contour(t2, Color3.fromRGB(10, 4, 20), 2.5)
+		K.texte(pc, "débloquée pour toujours", 22, { Position = v2(390, 252), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(700, 28), TextColor3 = K.C.rose, FontFace = K.POLICE_FINE, ZIndex = 43 })
+		local cd = cadenas(pc, v2(390, 52), 44, 0.9)
+		task.delay(depart, function()
+			if not f.Parent then return end
+			pc.Visible = true
+			K.tween(voile, 0.35, { BackgroundTransparency = 0.45 })
+			K.tween(spc, 0.45, { Scale = 1 }, Enum.EasingStyle.Back)
+			K.tween(rayon, 0.5, { BackgroundTransparency = 0.82 })
+			K.tween(rayon, 3.2, { Rotation = 135 }, Enum.EasingStyle.Linear)
+			task.delay(0.45, function() if f.Parent then ouvrirCadenas(cd, pc, v2(390, 52), 45) end end)
+		end)
+		task.delay(depart + 3.0, function()
+			if not f.Parent then return end
+			K.tween(voile, 0.4, { BackgroundTransparency = 1 })
+			K.tween(rayon, 0.4, { BackgroundTransparency = 1 })
+			K.tween(spc, 0.35, { Scale = 0 }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+			task.delay(0.36, function()
+				if not f.Parent then return end
+				pc:Destroy(); voile:Destroy(); rayon:Destroy()
+				-- rappel permanent sur le bilan
+				local pil = K.cadre(f, { Position = v2(470, 226), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(540, 40), BackgroundColor3 = Color3.fromRGB(30, 6, 16) })
+				K.coins(pil, 20)
+				K.or_(K.trait(pil, K.C.or_, 2, 0), 0)
+				local tp = K.texte(pil, "◆  DIFFICULTÉ " .. DDeb.nom .. " DÉBLOQUÉE  ◆", 20, { Size = UDim2.fromScale(1, 1), TextColor3 = Color3.new(1, 1, 1) })
+				K.or_(tp)
+				local sp = K.new("UIScale", { Scale = 0.6 }, pil)
+				K.tween(sp, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
+			end)
+		end)
 	end
 	local bRe = K.bouton(f, "REJOUER", v2(770, 918), v2(380, 86), "or")
 	local bMenu = K.bouton(f, "MENU", v2(420, 926), v2(300, 70), "sombre")
@@ -700,6 +897,13 @@ if RunService:IsStudio() then
 		if cmd == "jouer" then task.spawn(commencerPartie, a) return true end
 		if cmd == "menu" then if etat == "resultats" then etat = "menu"; viderEcran(ecranResultats); construireMenu(); bindMenu("menu") end return true end
 		if cmd == "difficulte" then diffChoisie = a; majSelectionMenu() return true end
+		-- (D-58) lecture de la progression affichee ; "jouerBrut" envoie la demande au serveur SANS le controle du client
+		if cmd == "progression" then
+			local cartes = {}
+			for i, c in ipairs(ecranMenu and ecranMenu.cartes or {}) do cartes[i] = { verrou = c.verrou ~= nil, selectionnable = c.o.Selectable } end
+			return { ouvertes = profil and profil.ouvertes, cartes = cartes, attente = attenteDeblocage, choisie = diffChoisie, etat = etat }
+		end
+		if cmd == "jouerBrut" then return RF:InvokeServer("commencer", a) end
 		if cmd == "fermer" then fermerTout(true) return true end
 		if cmd == "tuto" then task.spawn(lancerTutoriel, false) return true end
 		if cmd == "hud" then return moteur and { score = moteur.score, combo = moteur.combo, prec = moteur.prec, c = moteur.c } end

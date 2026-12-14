@@ -20,8 +20,16 @@ local P = require(script:WaitForChild("Partie"))
 
 local REG = C.REGLAGES
 local function maintenant() return workspace:GetServerTimeNow() end
+-- (14/12/2026, etape 7c, D-55/D-56) transition d'entree : duree decidee par le SERVEUR (2,5 s au plus). Le chrono part au
+-- DEPART OFFICIEL (fin de la transition). Le client peut seulement l'ECOURTER (intention "passer", une seule fois par partie,
+-- avant le depart) ; il ne peut ni la prolonger, ni reinitialiser le chrono, ni agir avant le depart.
+local TRANSITION_ENTREE = REG.TRANSITION_ENTREE or 2.5
 
-local MODE_TEST = RunService:IsStudio() and workspace:GetAttribute("AzureNetworkTest") == true
+-- (14/12/2026) mode test Studio : attribut AzureNetworkTest, OU script ServerScriptService.ModeTestStudio actif
+-- (lu au chargement, sans dependre de l'ordre de demarrage des scripts). Hors de Studio : jamais.
+local scriptModeTest = game:GetService("ServerScriptService"):FindFirstChild("ModeTestStudio")
+local MODE_TEST = RunService:IsStudio() and (workspace:GetAttribute("AzureNetworkTest") == true
+	or (scriptModeTest ~= nil and scriptModeTest:IsA("Script") and scriptModeTest.Enabled))
 local EN_SERVICE = (C.STATUT == "actif") or MODE_TEST
 local M = {
 	ID = C.ID, CONFIG = C, SALON = C.SALON, NB_ETOILES = #C.ETOILES,
@@ -127,27 +135,54 @@ function M.Demarrer(s)
 	local def = prendre(s.diff, s.player)
 	if not def then error("generation impossible") end
 	local now = maintenant()
-	s.partie = P.Nouvelle(def, now, maintenant)
-	s.debutSession = now
+	local depart = now + TRANSITION_ENTREE
+	s.partie = P.Nouvelle(def, depart, maintenant)   -- t0 = depart officiel (le chrono ne compte pas la transition)
+	s.depart = depart
+	s.passerUtilise = false
+	s.debutSession = now                              -- la duree maximale de session part toujours de l'ouverture
 	s.actions, s.anomalies, s.dernierAction = 0, 0, -1
 	sessionsParJoueur[s.player] = s
 	return {
-		type = "azure", diff = s.diff, code = def.code, etat = P.EtatPublic(s.partie, now),
+		type = "azure", diff = s.diff, code = def.code, etat = M.EtatPublic(s, now),
 		quota = def.quota, limite = s.partie.limite, intervalleMin = REG.INTERVALLE_MIN,
+		depart = depart, transition = TRANSITION_ENTREE,
 	}
+end
+
+-- etat public + reste du chrono borne a la limite tant que le depart officiel n'est pas atteint
+function M.EtatPublic(s, now)
+	local e = P.EtatPublic(s.partie, now)
+	if e.restant and s.partie.limite then e.restant = math.min(e.restant, s.partie.limite) end
+	return e
 end
 
 -- Intention du client : seuls des champs simples sont lus (action, id, j, de, seq) ; tout le reste est ignore.
 function M.Entree(s, data, ping)
 	local p = s.partie
 	if s.fini or not p or s.celebration or p.fin then return end
-	if type(data) ~= "table" or type(data.action) ~= "string" or not ACTIONS[data.action] then
+	if type(data) ~= "table" or type(data.action) ~= "string" or not (ACTIONS[data.action] or data.action == "passer") then
 		s.anomalies += 1
 		return
 	end
 	local now = maintenant()
 	if now - s.dernierAction < REG.INTERVALLE_MIN then s.anomalies += 1; return end
 	s.dernierAction = now
+	local seq0 = nombre(data.seq)
+	if data.action == "passer" then
+		-- une seule fois par partie, et seulement AVANT le depart : le depart est avance a maintenant (jamais recule)
+		local ok = (not s.passerUtilise) and now < s.depart
+		s.passerUtilise = true
+		if ok then s.depart = now; p.t0 = now end
+		if s.envoyer then s.envoyer({ type = "azure", seq = seq0, ok = ok, code = ok and "depart_avance" or "passer_refuse", action = "passer",
+			depart = s.depart, etat = M.EtatPublic(s, now) }) end
+		return
+	end
+	if now < s.depart then
+		-- aucune action avant le depart officiel : refus sans anomalie (le client annule sa prediction)
+		if s.envoyer then s.envoyer({ type = "azure", seq = seq0, ok = false, code = "depart", action = data.action, depart = s.depart,
+			etat = M.EtatPublic(s, now) }) end
+		return
+	end
 	local it = { action = data.action, id = nombre(data.id), j = nombre(data.j), de = nombre(data.de) }
 	local seq = nombre(data.seq)
 	local co = coroutine.running()
@@ -157,7 +192,7 @@ function M.Entree(s, data, ping)
 	filsAutorises[co] = nil
 	if ok then s.actions += 1 end
 	if #p.journal > nj then stats.secoursUtilises += 1 end
-	local rep = { type = "azure", seq = seq, ok = ok, code = code, action = it.action, etat = P.EtatPublic(p, maintenant()) }
+	local rep = { type = "azure", seq = seq, ok = ok, code = code, action = it.action, etat = M.EtatPublic(s, maintenant()), depart = s.depart }
 	if code == "phase" then
 		rep.transition = { phase = info.phase, avarie = info.avarie, coupes = info.coupes }
 	elseif code == "non_viable" then
@@ -203,6 +238,8 @@ function M.Resultat(s)
 		temps = R.temps, ecartTotal = R.ecartTotal, phases = R.phases, etoilesObtenues = R.etoiles, detail = R.detail,
 		valide = not suspect, motifInvalide = suspect and "Résolution anormalement rapide ou trop d'intentions invalides : partie non validée." or nil,
 		precision = 0, comboMax = 0, actions = s.actions, anomalies = s.anomalies,
+		-- lettre du losange (K-22, bareme valide le 14/12/2026) : seulement pour un reseau reussi ; "-" sinon (client)
+		note = R.reussi and C.Note(R.ecartTotal) or nil,
 	}
 	resVersPartie[res] = p
 	return res
@@ -267,7 +304,8 @@ if RunService:IsStudio() and RunService:IsServer() and RunService:IsRunning() th
 			for k, ph in ipairs(p.def.phases) do mins[k] = ph.minimum end
 			return { phase = p.phase, modifications = P.Modifications(p), refus = p.refus, nonConfirmes = p.nonConfirmes,
 				journal = table.clone(p.journal), fin = p.fin and table.clone(p.fin), code = p.def.code, minimums = mins,
-				actions = s.actions, anomalies = s.anomalies, t0 = p.t0, cout = L.Cout(p.def.phases[p.phase].g, p.reseau) }
+				actions = s.actions, anomalies = s.anomalies, t0 = p.t0, depart = s.depart, passerUtilise = s.passerUtilise,
+				maintenant = maintenant(), limite = p.limite, cout = L.Cout(p.def.phases[p.phase].g, p.reseau) }
 		elseif cmd == "intentionsPlan" then
 			local T = outils()
 			if not (T and p and p.def.phases[p.phase]) then return nil end
@@ -298,7 +336,7 @@ if RunService:IsStudio() and RunService:IsServer() and RunService:IsRunning() th
 			return nil
 		elseif cmd == "vieillir" then
 			-- simule le temps passe (s) : sert aux tests du chrono et du controle de duree humaine
-			if p then p.t0 -= a; s.debutSession -= a end
+			if p then p.t0 -= a; s.debutSession -= a; s.depart -= a end
 			return p ~= nil
 		elseif cmd == "limitesVerification" then
 			-- tests du secours : a = { principal = {limiteNoeuds, capViable}, secours = {...} } ; nil = valeurs de la configuration

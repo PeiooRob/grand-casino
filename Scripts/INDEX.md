@@ -24,6 +24,9 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 13/12/2026 | 5 nouveaux modules (n° 131 à 135) : `AzureNetworkClient` (avec `Monde` et `Flux`), `ModelesAzureNetwork`, `MaquetteAzureNetwork` ; manifeste : les n° 118, 119, 122, 123 portent maintenant `statut: historique`, `present_dans_studio: false` et `deplace_vers` | Étape 6 : table holographique ([[Azure Network - Étape 6 (table holographique)]]) | 402 |
 | 14/12/2026 | `AzureNetworkClient.Monde` réexporté (finition visuelle) ; ancienne version archivée dans Studio : `AncienneVersionScripts.Monde_AvantFinitionEtape6` (481 lignes, `5d6c30ff`) | Finition de l'étape 6 ([[Azure Network - Étape 6 (table holographique)]]) | 404 |
 | 14/12/2026 | `ClientAilePrestigeJeux` (J2-2 A : type `azure` ; J2-2 B : chargement d'Azure Network en Studio avec `AzureNetworkTest` seulement) et `AzureNetworkClient` (étape 7a) réexportés ; archives : `ClientAilePrestigeJeux_AvantEtape7`, `AzureNetworkClient_AvantEtape7` | Étape 7a d'Azure Network | 407 |
+| 14/12/2026 | Étapes 7c et 7d : `AzureNetwork` (serveur), `AzureNetworkConfig`, `AzureNetworkClient`, `AzureNetworkClient.Flux` réexportés ; **nouveau** n° 136 `AzureNetworkClient.Interface` ; archives : `*_AvantEtape7c` (4) et `Interface_Etape7cIntermediaire` ; vérifiés identiques à Studio (taille, lignes, FNV-1a) ; client commun inchangé (`17cd178f`) | Étapes 7c et 7d d'Azure Network (D-56) | 415 |
+| 14/12/2026 | Correctifs avant l'étape 8 : `AzureNetwork` (serveur : reconnaît `ModeTestStudio`), `AzureNetworkConfig` (étoile 4, `TexteRecord`), `AzureNetworkClient`, `Flux` (aperçu d'une case), `Interface` (titre sous la barre Roblox, libellés courts) réexportés ; **nouveau** n° 137 `ModeTestStudio` ; archives `*_AvantEtape7Correctifs` (5) ; vérifiés identiques à Studio ; systèmes communs inchangés | Passe de corrections avant l'étape 8 | 417 |
+| 14/12/2026 | Progression D-58 et correctifs K-22, K-26, K-27 : moteur `AilePrestigeJeux`, client commun `ClientAilePrestigeJeux`, `Compagnons`, `ModeTestStudio`, `AzureNetworkConfig`, `AzureNetwork` (serveur), `AzureNetworkClient.Monde` réexportés ; **nouveau** n° 138 `ProgressionDifficultes` ; archives `*_AvantEtapeProgressionD58` (6) et `Monde_AvantEtapeCorrectifK26` ; vérifiés identiques à Studio (taille, lignes, FNV-1a) | Progression des difficultés d'Azure Network (D-58) | 421 |
 
 ## Résumé
 
@@ -59,11 +62,11 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 16 | `ServerScriptService.PalaceAcces` | [ServerScriptService/PalaceAcces.server.luau](ServerScriptService/PalaceAcces.server.luau) | 57 | 3601 | `253424b4` |
 | 17 | `ServerScriptService.AscenseursTeleport` | [ServerScriptService/AscenseursTeleport.server.luau](ServerScriptService/AscenseursTeleport.server.luau) | 92 | 4592 | `eb58b3b3` |
 | 18 | `ServerScriptService.LoungeVIP` | [ServerScriptService/LoungeVIP.server.luau](ServerScriptService/LoungeVIP.server.luau) | 87 | 4143 | `582d76c0` |
-| 19 | `ServerScriptService.Compagnons` | [ServerScriptService/Compagnons.server.luau](ServerScriptService/Compagnons.server.luau) | 440 | 23924 | `d3a06c01` |
+| 19 | `ServerScriptService.Compagnons` | [ServerScriptService/Compagnons.server.luau](ServerScriptService/Compagnons.server.luau) | 446 | 24366 | `760bbc99` |
 | 20 | `ServerScriptService.MurCompagnons` | [ServerScriptService/MurCompagnons.server.luau](ServerScriptService/MurCompagnons.server.luau) | 57 | 3340 | `c8ea4748` |
 | 21 | `ServerScriptService.Titres` | [ServerScriptService/Titres.server.luau](ServerScriptService/Titres.server.luau) | 131 | 6272 | `25764be8` |
 | 22 | `ServerScriptService.CartesMulti` | [ServerScriptService/CartesMulti/init.server.luau](ServerScriptService/CartesMulti/init.server.luau) | 741 | 34529 | `4a34ab57` |
-| 23 | `ServerScriptService.AilePrestigeJeux` | [ServerScriptService/AilePrestigeJeux/init.server.luau](ServerScriptService/AilePrestigeJeux/init.server.luau) | 623 | 29723 | `b129cf31` |
+| 23 | `ServerScriptService.AilePrestigeJeux` | [ServerScriptService/AilePrestigeJeux/init.server.luau](ServerScriptService/AilePrestigeJeux/init.server.luau) | 660 | 32232 | `61c8e63a` |
 | 24 | `ServerScriptService.AccesAilePrestige` | [ServerScriptService/AccesAilePrestige.server.luau](ServerScriptService/AccesAilePrestige.server.luau) | 150 | 6704 | `51c9f9ec` |
 
 ## Scripts client (`LocalScript`, `.client.luau`) — 37
@@ -101,7 +104,7 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 53 | `StarterPlayer.StarterPlayerScripts.ClientTitres` | [StarterPlayer/StarterPlayerScripts/ClientTitres.client.luau](StarterPlayer/StarterPlayerScripts/ClientTitres.client.luau) | 154 | 10789 | `4ebb372f` |
 | 54 | `StarterPlayer.StarterPlayerScripts.ClientCartesMulti` | [StarterPlayer/StarterPlayerScripts/ClientCartesMulti.client.luau](StarterPlayer/StarterPlayerScripts/ClientCartesMulti.client.luau) | 725 | 42580 | `97b7b6e8` |
 | 55 | `StarterPlayer.StarterPlayerScripts.ClientSalonRubis` | [StarterPlayer/StarterPlayerScripts/ClientSalonRubis.client.luau](StarterPlayer/StarterPlayerScripts/ClientSalonRubis.client.luau) | 131 | 5535 | `29e86535` |
-| 56 | `StarterPlayer.StarterPlayerScripts.ClientAilePrestigeJeux` | [StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau](StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau) | 950 | 52499 | `17cd178f` |
+| 56 | `StarterPlayer.StarterPlayerScripts.ClientAilePrestigeJeux` | [StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau](StarterPlayer/StarterPlayerScripts/ClientAilePrestigeJeux.client.luau) | 1154 | 63910 | `c398141c` |
 | 57 | `StarterPlayer.StarterPlayerScripts.ClientSanctuaireRubis` | [StarterPlayer/StarterPlayerScripts/ClientSanctuaireRubis.client.luau](StarterPlayer/StarterPlayerScripts/ClientSanctuaireRubis.client.luau) | 361 | 17069 | `3599a05e` |
 | 58 | `StarterPlayer.StarterPlayerScripts.ClientAuraRubis` | [StarterPlayer/StarterPlayerScripts/ClientAuraRubis.client.luau](StarterPlayer/StarterPlayerScripts/ClientAuraRubis.client.luau) | 32 | 1476 | `a786f716` |
 | 59 | `StarterPlayer.StarterPlayerScripts.ClientSalonSaphir` | [StarterPlayer/StarterPlayerScripts/ClientSalonSaphir.client.luau](StarterPlayer/StarterPlayerScripts/ClientSalonSaphir.client.luau) | 232 | 9432 | `8ddf0b0c` |
@@ -160,7 +163,7 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 102 | `ReplicatedStorage.AilePrestige.EpreuveRubisConfig` | [ReplicatedStorage/AilePrestige/EpreuveRubisConfig.luau](ReplicatedStorage/AilePrestige/EpreuveRubisConfig.luau) | 111 | 5363 | `c411f022` |
 | 103 | `ReplicatedStorage.AilePrestige.EpreuveRubisClient` | [ReplicatedStorage/AilePrestige/EpreuveRubisClient.luau](ReplicatedStorage/AilePrestige/EpreuveRubisClient.luau) | 607 | 31466 | `14e39ffd` |
 | 104 | `ReplicatedStorage.AilePrestige.SapphireTacticsConfig` | [ReplicatedStorage/AilePrestige/SapphireTacticsConfig.luau](ReplicatedStorage/AilePrestige/SapphireTacticsConfig.luau) | 184 | 13758 | `9216e983` |
-| 105 | `ReplicatedStorage.AilePrestige.AzureNetworkConfig` | [ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau](ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau) | 59 | 3543 | `adc3408e` |
+| 105 | `ReplicatedStorage.AilePrestige.AzureNetworkConfig` | [ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau](ReplicatedStorage/AilePrestige/AzureNetworkConfig.luau) | 122 | 7091 | `cfcc62eb` |
 | 106 | `ReplicatedStorage.AilePrestige.SapphireControlConfig` | [ReplicatedStorage/AilePrestige/SapphireControlConfig.luau](ReplicatedStorage/AilePrestige/SapphireControlConfig.luau) | 31 | 1650 | `cc6cc5ff` |
 | 107 | `ReplicatedStorage.AilePrestige.EpreuveSaphirConfig` | [ReplicatedStorage/AilePrestige/EpreuveSaphirConfig.luau](ReplicatedStorage/AilePrestige/EpreuveSaphirConfig.luau) | 33 | 1577 | `d00692c0` |
 | 108 | `ReplicatedStorage.AilePrestige.SapphireTacticsRegles` | [ReplicatedStorage/AilePrestige/SapphireTacticsRegles.luau](ReplicatedStorage/AilePrestige/SapphireTacticsRegles.luau) | 525 | 21453 | `c78d00fa` |
@@ -190,16 +193,19 @@ Les fichiers n° 118, 119, 122 et 123 sont **historiques** : versions de l'étap
 | 123 | *(historique)* `ServerStorage.AzureNetworkDev.Partie` | [ServerStorage/AzureNetworkDev/Partie.luau](ServerStorage/AzureNetworkDev/Partie.luau) | 192 | 8498 | `eb565295` |
 | 124 | `ServerStorage.AzureNetworkDev.TestsHyper` | [ServerStorage/AzureNetworkDev/TestsHyper.luau](ServerStorage/AzureNetworkDev/TestsHyper.luau) | 259 | 14629 | `d4aafdc8` |
 | 125 | `ServerStorage.AzureNetworkDev.CampagneHyper` | [ServerStorage/AzureNetworkDev/CampagneHyper.luau](ServerStorage/AzureNetworkDev/CampagneHyper.luau) | 134 | 5983 | `f0e77261` |
-| 126 | `ServerScriptService.AilePrestigeJeux.AzureNetwork` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/init.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/init.luau) | 319 | 13913 | `f1d45abd` |
+| 126 | `ServerScriptService.AilePrestigeJeux.AzureNetwork` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/init.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/init.luau) | 358 | 16422 | `3b7126ad` |
 | 127 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Solveur` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Solveur.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Solveur.luau) | 347 | 13401 | `3f080c9d` |
 | 128 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Generateur` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Generateur.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Generateur.luau) | 434 | 19769 | `f8e43c15` |
 | 129 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Avaries` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Avaries.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Avaries.luau) | 337 | 15632 | `f2b71a59` |
 | 130 | `ServerScriptService.AilePrestigeJeux.AzureNetwork.Partie` | [ServerScriptService/AilePrestigeJeux/AzureNetwork/Partie.luau](ServerScriptService/AilePrestigeJeux/AzureNetwork/Partie.luau) | 219 | 9916 | `62b034d9` |
-| 131 | `ReplicatedStorage.AilePrestige.AzureNetworkClient` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau) | 531 | 23137 | `5b8e56b5` |
-| 132 | `ReplicatedStorage.AilePrestige.AzureNetworkClient.Monde` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau) | 535 | 26839 | `5b9f9c4f` |
-| 133 | `ReplicatedStorage.AilePrestige.AzureNetworkClient.Flux` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/Flux.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/Flux.luau) | 86 | 3891 | `e6098d80` |
+| 131 | `ReplicatedStorage.AilePrestige.AzureNetworkClient` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/init.luau) | 1593 | 74723 | `02e7f5ee` |
+| 132 | `ReplicatedStorage.AilePrestige.AzureNetworkClient.Monde` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/Monde.luau) | 535 | 26956 | `fdf0470f` |
+| 133 | `ReplicatedStorage.AilePrestige.AzureNetworkClient.Flux` | [ReplicatedStorage/AilePrestige/AzureNetworkClient/Flux.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/Flux.luau) | 172 | 8611 | `e8d22a28` |
 | 134 | `ServerStorage.AzureNetworkDev.ModelesAzureNetwork` | [ServerStorage/AzureNetworkDev/ModelesAzureNetwork.luau](ServerStorage/AzureNetworkDev/ModelesAzureNetwork.luau) | 116 | 5078 | `aa82dcf7` |
 | 135 | `ServerStorage.AzureNetworkDev.MaquetteAzureNetwork` | [ServerStorage/AzureNetworkDev/MaquetteAzureNetwork.luau](ServerStorage/AzureNetworkDev/MaquetteAzureNetwork.luau) | 85 | 3468 | `5f40e434` |
+| 136 | `ReplicatedStorage.AilePrestige.AzureNetworkClient.Interface` *(nouveau, étape 7c)* | [ReplicatedStorage/AilePrestige/AzureNetworkClient/Interface.luau](ReplicatedStorage/AilePrestige/AzureNetworkClient/Interface.luau) | 714 | 43088 | `737ee6dc` |
+| 137 | `ServerScriptService.ModeTestStudio` *(nouveau, 14/12/2026 : mode test personnel, Studio uniquement, désactivé par défaut)* | [ServerScriptService/ModeTestStudio.server.luau](ServerScriptService/ModeTestStudio.server.luau) | 176 | 10056 | `89b7078b` |
+| 138 | `ReplicatedStorage.AilePrestige.ProgressionDifficultes` *(nouveau, 14/12/2026 : progression des difficultés D-58, module partagé)* | [ReplicatedStorage/AilePrestige/ProgressionDifficultes.luau](ReplicatedStorage/AilePrestige/ProgressionDifficultes.luau) | 73 | 3412 | `e555d6b1` |
 
 Étape 6 (13/12/2026) : les n° 131 à 133 ne sont chargés par **aucun** script tant que le client commun ne connaît pas le type `azure` (J2-2, étape 7). Le dossier `AzureNetworkClient.Modeles` contient 6 gabarits CSG (pas de code). Les n° 134 et 135 sont des outils Studio, jamais exécutés en jeu.
 

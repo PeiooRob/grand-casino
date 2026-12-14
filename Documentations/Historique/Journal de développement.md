@@ -21,6 +21,35 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 14/12/2026 (fin) — Azure Network : progression des difficultés programmée (D-59), K-22, K-26, K-27
+- **Nouveau module partagé** `ReplicatedStorage.AilePrestige.ProgressionDifficultes` (sans état) ; Azure Network y participe par `C.PROGRESSION` ; aucun autre jeu.
+- **Moteur `AilePrestigeJeux`** : refus `verrou_difficulte` au départ ; déblocage permanent dans `terminer` (victoire validée seulement), `retour.debloquee` ; `ouvertes` dans le résumé ; passerelle de test `toutesDifficultes` et `donnees`.
+- **Client commun** : cadenas dessiné, cartes assombries, condition « Remporte une partie en … pour débloquer », sélection protégée (clic, flèches, manette, Jouer, Rejouer), cérémonie « Nouvelle difficulté » au bilan, ouverture animée au menu.
+- **Corrections** : K-22 (lettre S/A/B/C), K-26 (rangées sur iPad), K-27 (vitrine des compagnons), ligne de record raccourcie. Une erreur introduite pendant la correction K-26 (`ZIndexOffset`) a été trouvée et retirée avant la sauvegarde (B-19).
+- **Mode test** : nouveau joueur par défaut ; attribut `ToutesDifficultes` ; essai de reconnexion isolé.
+- Archives `*_AvantEtapeProgressionD58` (6) et `Monde_AvantEtapeCorrectifK26`. Export : 8 fichiers, identiques à Studio. **Place : version 421**, sans publication. Tests : [[Registre des tests]].
+
+### 14/12/2026 — Azure Network : progression obligatoire des difficultés (D-58)
+- Règle validée et inscrite ([[Décisions validées]], [[Azure Network]] section 7 bis). Analyse du moteur commun : la mise en œuvre demande des retouches du serveur et du client communs, présentées au propriétaire. **Aucune modification dans Studio.**
+
+### 14/12/2026 — Azure Network : passe de corrections et mode test Studio (D-57)
+- Étapes 7c et 7d validées ; passe de corrections demandée avant l'étape 8 (D-57).
+- **Corrigé** : texte de l'étoile 4, ligne RECORD du menu (`TexteRecord`), aperçu d'une case, titre sous la barre Roblox, libellés coupés sur téléphone.
+- **Vérifié** : signaux 60/30 s, défaite par le temps, quota Hyper, synchronisation après refus, caméra après Ruby Pulse (non reproduite), simulateur d'appareils (3 appareils).
+- **Nouveau** : `ServerScriptService.ModeTestStudio`, désactivé par défaut (aucun système commun modifié).
+- Détail : [[Azure Network - Étape 7 (interface et commandes)]], sections 11 et 12. Place : version 417, sans publication. Export : 6 fichiers.
+
+### 14/12/2026 — Azure Network : étapes 7c et 7d (D-56)
+- Maquettes validées avec une liste d'améliorations, puis réalisation de 7c et 7d d'une traite (D-56).
+- **Modifié dans Studio** (archives `_AvantEtape7c` faites avant) :
+  - serveur `AzureNetwork` : transition d'entrée de 2,5 s hors chronomètre, « Passer » unique et seulement avant le départ, actions bloquées avant le départ ;
+  - `AzureNetworkConfig` : `InfoCarte`, `Temps`, `LignesResultats` (économie inchangée) ;
+  - `AzureNetworkClient` (init) et `Flux` ; **nouveau module `Interface`** (interface complète, bilan, QUITTER avec confirmation).
+- **Non modifiés :** client commun `ClientAilePrestigeJeux`, `AzureNetworkLogique`, `Monde`.
+- **Défaut antérieur corrigé :** le menu commun plantait à l'ouverture de la borne (`InfoCarte` absente de la Config).
+- Tests réels en Play avec profil isolé, performances, problèmes restants : [[Azure Network - Étape 7 (interface et commandes)]], sections 7 à 9 ; [[Registre des tests]].
+- Place : version 415, sans publication. Export de `Scripts/` mis à jour (5 fichiers, dont 1 nouveau).
+
 ### 14/12/2026 — Azure Network : étapes 7a et 7b (D-54, D-55)
 - **Jalon 2 validé** (D-54), puis **J2-2 et plan de l'étape 7 validés** (D-55).
 - **7a, modifié dans Studio** (archives faites avant) :

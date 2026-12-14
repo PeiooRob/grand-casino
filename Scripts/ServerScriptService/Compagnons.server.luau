@@ -69,6 +69,11 @@ local function valeurVitrine(C)
 	return meilleur, meilleur and C.brillants[meilleur] or false, (meilleur and C.evolues and C.evolues[meilleur]) == true
 end
 local function sauverVitrine(player, C)
+	-- (14/12/2026, K-27) jamais d'ecriture de la vitrine publique pour un profil de test ou non sauvegarde
+	-- (mode test Studio, profil isole, profil temporaire) : la vitrine ne montre que de vrais profils
+	if player:GetAttribute("CasinoSansSauvegarde") or player:GetAttribute("CasinoProfilTest") or player:GetAttribute("ModeTestStudio") then return end
+	local dv = Profils.Donnees(player)
+	if dv and dv.ModeTestStudio == true then return end
 	local id, br, ev = valeurVitrine(C)
 	if not id then return end
 	local cle = id .. (ev and "~" or "") .. (br and "*" or "")

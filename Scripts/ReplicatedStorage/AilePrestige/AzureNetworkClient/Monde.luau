@@ -351,7 +351,7 @@ local function table_(monde, d, n)
 	for k = 1, n do
 		local t = (k - (n + 1) / 2) * S
 		etiquette(monde, O + V(t, 0.4, ext / 2 + S * 0.62), string.char(64 + k))
-		etiquette(monde, O + V(-ext / 2 - S * 0.62, 0.4, t), tostring(k))
+		etiquette(monde, O + V(-ext / 2 - S * 0.95, 0.4, t), tostring(k))   -- (14/12/2026, K-26) plus loin du bord ouest : sur iPad, les pastilles voisines ("max 2"...) cachaient "1" et "3"
 	end
 	-- 8 sommets : griffe d'or et saphir
 	local rv = (champ + 10) / 2 / math.cos(RAD(22.5)) - 1.6

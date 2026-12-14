@@ -1,36 +1,51 @@
 -- AzureNetworkClient : client d'Azure Network (Salon Saphir, Aile Prestige).
--- Etape 7a (14/12/2026) : base du module (contrat du client commun, comme SapphireTacticsClient), monde 3D local,
--- camera adaptee a l'ecran (zoom limite, recentrage), commandes PC / tactile / manette, fermeture propre.
--- L'interface (HUD, fiche, diagnostic), le conduit fantome, la prediction et les animations viennent a l'etape 7c.
--- Le serveur reste SEUL juge : le client n'envoie que des intentions { action, id, j, de, seq }.
+-- Etape 7a (14/12/2026) : base du module (contrat du client commun), monde 3D local, camera adaptee a l'ecran,
+-- commandes PC / tactile / manette, fermeture propre.
+-- Etapes 7c et 7d (14/12/2026, D-56) : interface (module Interface), selection et conduit fantome avec son cout,
+-- prediction locale corrigee par le serveur, explication immediate des actions impossibles, diagnostic, transition
+-- d'entree (duree decidee par le serveur, "passer" une seule fois), phases Hyper, etats des elements (azur / ambre / rouge,
+-- toujours avec un symbole), phares qui s'ouvrent, vague lumineuse et activation des cristaux a la victoire.
+-- Le serveur reste SEUL juge : le client n'envoie que des intentions { action, id, j, de, seq } ; tout ce qui est affiche
+-- vient de l'etat public du serveur (plus les intentions en attente, retirees des que le serveur a repondu).
 local RunService = game:GetService("RunService")
 local UIS = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
 local GuiService = game:GetService("GuiService")
+local TweenService = game:GetService("TweenService")
 local AP = script.Parent
 local K = require(AP:WaitForChild("InterfaceLuxe"))
 local L = require(AP:WaitForChild("AzureNetworkLogique"))
+local CFG = require(AP:WaitForChild("AzureNetworkConfig"))
 local Wm = require(script:WaitForChild("Monde"))
 local Fx = require(script:WaitForChild("Flux"))
+local UI = require(script:WaitForChild("Interface"))
 
 local AN = {}
 AN.__index = AN
-AN.ETAPE = "7a"
+AN.ETAPE = "7d"
 AN.MODE3D = true
 AN.TUTORIEL_PROPRE = true -- le tutoriel interactif viendra a l'etape 8 (en attendant : passe sans rien afficher)
 AN.SONS = {
 	souffle = "rbxassetid://9120718279", selection = "rbxasset://sounds/clickfast.wav", erreur = "rbxassetid://9119592127",
+	pose = "rbxasset://sounds/electronicpingshort.wav", victoire = "rbxassetid://9114619050",
 }
--- camera
 AN.ZOOM_MIN = 0.72        -- zoom limite : on ne s'approche jamais a moins de 72 % de la distance de lecture
-AN.MARGE_HAUT = 0.11      -- part de l'ecran reservee au bandeau du haut (HUD discret)
-AN.MARGE_BAS = 0.13       -- part reservee aux boutons du bas
+AN.MARGE_HAUT = 0.11      -- valeurs par defaut ; l'interface donne les marges reelles (Interface:Disposer)
+AN.MARGE_BAS = 0.13
+AN.toujoursPasser = false -- "ne plus afficher l'introduction" (memorise pour la session de jeu, sans sauvegarde)
 local V = Vector3.new
-local function v2(x, y) return UDim2.fromOffset(x, y) end
+local T = UI.T
+local NOMS_TYPES = { G = "GÉNÉRATEUR", P = "PHARE", R = "RELAIS", U = "NŒUD INSTABLE", X = "ÉCHANGEUR", F = "FAILLE" }
+
+local function heure() return workspace:GetServerTimeNow() end
+local function mmss(t)
+	t = math.max(0, math.floor(t + 0.5))
+	return string.format("%02d:%02d", t // 60, t % 60)
+end
+local function pluriel(n, mot) return n .. " " .. mot .. ((n > 1) and "s" or "") end
 
 -- ================= carte publique (serveur) -> carte de AzureNetworkLogique =================
--- format public : cases = { { i, t, valeur, k }, ... } (Generateur.Publique)
 function AN.CarteDepuisPublique(pub)
 	local carte = { n = pub.n, cases = {}, pertes = pub.pertes, budget = pub.budget, code = pub.code }
 	for _, c in ipairs(pub.cases or {}) do
@@ -52,15 +67,27 @@ function AN.new(racine, appareil)
 	self.appareil = appareil or "clavier"
 	self.connexions = {}
 	self.conduits = {}
+	self.attente = {}
 	self.zoom, self.zoomVoulu = 1, 1
 	self.focus = V(0, 0, 0)
 	self.seq = 0
 	self.dernierEnvoi = 0
-	self.curseur = nil
+	self.poses = 0
+	self.kBadge = 1
 	self:preparerEcran()
-	self.scene = K.new("Frame", { Name = "SceneAzure", BackgroundTransparency = 1, Size = v2(1920, 1080) }, racine)
-	-- repere provisoire (etape 7a) : l'interface definitive est construite a l'etape 7c
-	self.etiquette = K.texte(self.scene, "AZURE NETWORK", 22, { Position = v2(40, 28), Size = v2(900, 40), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(232, 212, 166) })
+	self.scene = K.new("Frame", { Name = "SceneAzure", BackgroundTransparency = 1, Size = UDim2.fromOffset(1920, 1080) }, racine)
+	self.ui = UI.new(self.scene, self.appareil, function(nom) if not self.detruit then self:surBouton(nom) end end)
+	self.marges = self.ui:Disposer(true)
+	if self.gui then
+		table.insert(self.connexions, self.gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+			task.defer(function()
+				if self.detruit then return end
+				self.marges = self.ui:Disposer()
+				self.cadre = nil
+				self:majInterface()
+			end)
+		end))
+	end
 	self.connexion = RunService.RenderStepped:Connect(function(dt) self:boucle(dt) end)
 	self:brancherEntrees()
 	return self
@@ -79,7 +106,7 @@ function AN:preparerEcran()
 	for _, e in ipairs(Lighting:GetChildren()) do
 		if e:IsA("DepthOfFieldEffect") and e.Enabled then e.Enabled = false; table.insert(self.effetsCoupes, e) end
 	end
-	self.modal = K.new("TextButton", { Name = "SourisLibre", Text = "", BackgroundTransparency = 1, Size = v2(0, 0), Modal = true }, self.racine)
+	self.modal = K.new("TextButton", { Name = "SourisLibre", Text = "", BackgroundTransparency = 1, Size = UDim2.fromOffset(0, 0), Modal = true }, self.racine)
 	local cam = workspace.CurrentCamera
 	self.camAvant = { type = cam.CameraType, fov = cam.FieldOfView }
 	AN._actif = self
@@ -101,100 +128,881 @@ function AN:masquerAutresInterfaces()
 	end
 end
 
+-- un seul bouton QUITTER : celui de l'interface Azure (avec confirmation). Celui du client commun est masque ici,
+-- comme Sapphire Tactics (cacherQuitter), sans modifier le client commun.
+function AN:cacherQuitter()
+	for _, o in ipairs(self.scene:GetChildren()) do
+		if o:IsA("TextButton") and o:FindFirstChild("Libelle") and o.Libelle.Text == "QUITTER" then o.Visible = false end
+	end
+end
+
+function AN:majAppareil(a)
+	if a == self.appareil then return end
+	self.appareil = a
+	self.ui:MajAppareil(a)
+	self:majInterface()
+end
+
 -- ================= partie (serveur) =================
 function AN:Demarrer(info, envoyer)
 	self.envoyer = envoyer
 	self.diff = info.diff
+	self.hyper = info.diff == 4
 	self.limite = info.limite
-	self.intervalleMin = info.intervalleMin or 0.1
+	self.intervalleMin = info.intervalleMin or 0.06
 	self.code = info.code
-	self:appliquerEtat(info.etat)
+	self.quota = info.quota
+	self.depart = info.depart or heure()
+	local D = CFG.DIFFICULTES[info.diff]
+	self.ui:Difficulte((D and D.nom or "") .. (self.hyper and "  ·  3 PHASES" or ""))
+	self:recevoirEtat(info.etat)
+	self:reconstruire()
+	self:cacherQuitter()
+	task.delay(0.2, function() if not self.detruit then self:cacherQuitter() end end)
+	-- transition d'entree : sa duree vient du serveur (depart officiel) ; le joueur peut la passer une fois
+	local reste = self.depart - heure()
+	if reste > 0.05 then
+		if AN.toujoursPasser then
+			self.transition = { t0 = os.clock(), duree = 0.01, rapide = true }
+			self:passer()
+		else
+			local sous = ({ "Normal  ·  rétablissez le réseau", "Avancé  ·  relais et échangeurs", "Expert  ·  le temps compte",
+				"Hyper  ·  3 phases  ·  " .. mmss(self.limite or 720) })[info.diff] or ""
+			self.transition = { t0 = os.clock(), duree = reste }
+			self.ui:Transition(true, "A Z U R E   N E T W O R K", sous, AN.toujoursPasser)
+			K.son(AN.SONS.souffle, 0.25, 0.9)
+		end
+	end
+	self:majInterface()
+end
+
+-- passer la transition : une seule intention, le serveur avance le depart (jamais ne le recule)
+function AN:passer()
+	if self.passerEnvoye or not self.transition then return end
+	self.passerEnvoye = true
+	self.passerEnAttente = true
+	self.seq += 1
+	self.dernierEnvoi = os.clock()
+	if self.envoyer then self.envoyer({ action = "passer", seq = self.seq }) end
+	self.transition.rapide = true
+	self.transition.t0 = os.clock()
+	self.transition.duree = 0.35
+end
+
+function AN:finTransition()
+	if not self.transition then return end
+	self.transition = nil
+	self.ui:Transition(false)
+	self:majInterface()
+end
+
+-- la partie a-t-elle officiellement commence (et le client peut-il agir) ?
+function AN:pret()
+	return not self.fini and not self.passerEnAttente and heure() >= (self.depart or 0) and not self.transition
+end
+
+function AN:recevoirEtat(etat)
+	self.etatServeur = etat
+	self.recuServeur = heure()
+	if etat.restant then self.restantRecu = etat.restant end
 end
 
 function AN:SurMessage(d)
 	if self.detruit or type(d) ~= "table" or d.type ~= "azure" then return end
-	if d.ok == false then
-		self.dernierRefus = { code = d.code, action = d.action, problemes = d.problemes, phaseEchec = d.phaseEchec, t = os.clock() }
-		K.son(AN.SONS.erreur, 0.25, 1.2)
+	if d.depart then self.depart = d.depart end
+	if d.action == "passer" then
+		self.passerEnAttente = false
+		if self.transition then self.transition.duree = math.min(self.transition.duree, 0.35) end
 	end
-	if d.etat then self:appliquerEtat(d.etat) end
+	-- les intentions auxquelles le serveur a repondu ne sont plus predites
+	if d.seq then
+		for k = #self.attente, 1, -1 do if self.attente[k].seq <= d.seq then table.remove(self.attente, k) end end
+	end
+	if d.action == "activer" then self.verifEnCours = false end
+	if d.etat then self:recevoirEtat(d.etat) end
+	if d.transition then self:surPhase(d.transition) end
+	self:reconstruire()
+	if d.ok == false then self:expliquerRefus(d) end
+	if d.ok and d.action and d.action ~= "passer" and d.action ~= "activer" then self.dernierOk = os.clock() end
+	if d.code == "victoire" then self:victoire() end
 end
 
--- etat public du serveur -> monde 3D (reconstruit au changement de phase) et conduits (redessines)
-function AN:appliquerEtat(etat)
-	self.etat = etat
-	if etat.restant then self.restantRecu, self.tRestant = etat.restant, os.clock() end
+-- ================= etat affiche : serveur + intentions en attente =================
+local function appliquer(g, r, it)
+	if it.action == "poser" then return L.Poser(g, r, it.id, it.j or 1, it.de)
+	elseif it.action == "jauge" then return L.Jauge(g, r, it.id, it.j)
+	elseif it.action == "inverser" then return L.Inverser(g, r, it.id)
+	elseif it.action == "retirer" then return L.Retirer(g, r, it.id) end
+	return false
+end
+
+function AN:reconstruire()
+	local etat = self.etatServeur
+	if not etat or self.detruit then return end
 	if not self.monde or self.phase ~= etat.phase then
 		self.phase = etat.phase
 		self.carte = AN.CarteDepuisPublique(etat.carte)
 		self.g = L.Preparer(self.carte)
-		if self.monde then Wm.Detruire(self.monde) end
-		self.conduits = {}
-		self.monde = Wm.Construire(workspace, Wm.ORIGINE, self.carte, { nom = "AzureNetworkMonde" })
-		self.curseur = self.curseur or self:premierNoeud()
+		self:construireMonde()
 	end
-	self.reseau = L.Decoder(self.g, etat.reseau)
-	self.eval = L.Evaluer(self.g, self.reseau)
-	for _, c in pairs(self.conduits) do Fx.Effacer(c) end
-	self.conduits = {}
-	for id, s in pairs(self.reseau) do
-		local lien = self.g.liens[id]
-		self.conduits[id] = Fx.Conduit(self.monde, Wm, lien.a, lien.b, s.j, s.de)
-	end
-	if self.selLien and not self.reseau[self.selLien] then self.selLien = nil end
-	self:majRepere()
+	local r = L.Decoder(self.g, etat.reseau)
+	-- une intention sans reponse depuis plus de 2 s est abandonnee (le serveur ne l'a pas retenue)
+	for k = #self.attente, 1, -1 do if os.clock() - self.attente[k].t > 2 then table.remove(self.attente, k) end end
+	for _, it in ipairs(self.attente) do appliquer(self.g, r, it) end
+	self.reseau = r
+	self.eval = L.Evaluer(self.g, r)
+	self:dessinerConduits()
+	self:majElements()
+	if self.selLien and not r[self.selLien] then self.selLien = nil end
+	self:majInterface()
 end
 
-function AN:majRepere()
-	if not self.etiquette then return end
-	local ph = self.eval and self.eval.phares or { allumes = 0, total = 0 }
-	self.etiquette.Text = ("AZURE NETWORK   ·   phares %d / %d   ·   interface : étape 7c"):format(ph.allumes, ph.total)
+function AN:construireMonde()
+	if self.monde then Wm.Detruire(self.monde) end
+	self.conduits = {}
+	self.allumes = {}
+	self.extrasPhare = {}
+	self:effacerApercu()
+	self.sel, self.selLien = nil, nil
+	self.monde = Wm.Construire(workspace, Wm.ORIGINE, self.carte, { nom = "AzureNetworkMonde" })
+	self.curseur = self:premierNoeud()
+	self:creerReperes()
+	self:majBadges(true)
 end
 
 function AN:premierNoeud()
-	for i = 1, self.carte.n * self.carte.n do if self.carte.cases[i] then return i end end
+	for i = 1, self.carte.n * self.carte.n do local e = self.carte.cases[i]; if e and L.NOEUD[e.t] then return i end end
 	return 1
 end
 
+-- conduits : seuls ceux qui ont change sont recrees ; la couleur suit l'evaluation (azur, ambre, rouge)
+function AN:dessinerConduits()
+	for id, c in pairs(self.conduits) do
+		local s = self.reseau[id]
+		if not s or s.j ~= c.j or s.de ~= c.de then Fx.Effacer(c.conduit); self.conduits[id] = nil end
+	end
+	for id, s in pairs(self.reseau) do
+		if not self.conduits[id] then
+			local lien = self.g.liens[id]
+			local cd = Fx.Conduit(self.monde, Wm, lien.a, lien.b, s.j, s.de)
+			self.conduits[id] = { conduit = cd, j = s.j, de = s.de }
+			self:echelleBillboard(cd.chiffre)
+		end
+		local x = self.eval.liens[id]
+		local etat = x and (x.boucle and "boucle" or x.etat) or "vide"
+		Fx.Teinter(self.conduits[id].conduit, etat, x and x.recu)
+	end
+end
+
+-- ================= reperes 3D : selection, curseur, cibles, etats des elements =================
+local function disque(parent, nom, d, couleur, transp)
+	local p = Instance.new("Part")
+	p.Name = nom; p.Shape = Enum.PartType.Cylinder; p.Anchored = true; p.CanCollide = false; p.CanTouch = false; p.CanQuery = false
+	p.CastShadow = false; p.Material = Enum.Material.Neon; p.Color = couleur; p.Transparency = 1
+	p.Size = V(0.05, d, d)
+	p:SetAttribute("Transp", transp)
+	p.Parent = parent
+	return p
+end
+
+function AN:creerReperes()
+	local m = self.monde
+	local dos = Instance.new("Folder"); dos.Name = "Reperes"; dos.Parent = m.modele
+	self.reperes = { dossier = dos, sel = disque(dos, "Selection", 5.5, T.orp, 0.55), curseur = disque(dos, "Curseur", 5.9, Color3.fromRGB(200, 220, 255), 0.72),
+		avarie = disque(dos, "Avarie", 6.1, T.ambre, 0.45), cibles = {}, etats = {}, diag = {} }
+	for k = 1, 4 do self.reperes.cibles[k] = disque(dos, "Cible" .. k, 5.5, T.azur, 0.55) end
+	-- symbole d'etat a cote de la pastille de chaque element (couleur + forme)
+	local hauteurs = { G = 6.56, P = 4.96, R = 4.56, U = 4.46 }
+	for i, e in pairs(self.carte.cases) do
+		if L.NOEUD[e.t] then
+			local b = Instance.new("BillboardGui")
+			b.Name = "Etat"; b.LightInfluence = 0; b.AlwaysOnTop = false; b.MaxDistance = 250; b.Enabled = false
+			b.Size = UDim2.fromOffset(96, 28)
+			b:SetAttribute("TailleBase", Vector2.new(96, 28))
+			b.Adornee = Wm.Attache(m, Wm.Point(m, i) + V(0, hauteurs[e.t], 0))
+			local img = UI.Icone(b, "ok", 24, T.azur, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromScale(0.27, 0.92) })
+			img.Name = "Symbole"
+			local fond = Instance.new("Frame")
+			fond.Name = "Fond"; fond.BackgroundColor3 = T.nuit; fond.BackgroundTransparency = 0.15; fond.AnchorPoint = Vector2.new(1, 0.5)
+			fond.Position = UDim2.new(1, 1, 0.5, 0); fond.Size = UDim2.fromScale(0.3, 1.05); fond.ZIndex = 0
+			Instance.new("UICorner", fond).CornerRadius = UDim.new(1, 0)
+			fond.Parent = b
+			img.ZIndex = 2
+			b.Parent = m.habillage
+			self.reperes.etats[i] = b
+		end
+	end
+end
+
+local function placerDisque(p, pos, visible)
+	if not visible then p.Transparency = 1; return end
+	p.CFrame = CFrame.new(pos + V(0, 0.07, 0)) * CFrame.Angles(0, 0, math.pi / 2)
+	p.Transparency = p:GetAttribute("Transp")
+end
+
+-- symbole et teinte de chaque element d'apres l'evaluation ; phares ouverts quand ils sont alimentes
+function AN:majElements()
+	local R, E = self.reperes, self.eval
+	if not R or not E then return end
+	for i, b in pairs(R.etats) do
+		local N = E.noeuds[i]
+		local e = self.carte.cases[i]
+		local nom, coul = nil, nil
+		if N then
+			if N.etat == "trop" then nom, coul = "attention", T.alerte
+			elseif N.etat == "manque" and (e.t == "P" or N.entree > 0 or N.demande > 0) then nom, coul = "manque", T.ambre
+			elseif e.t == "P" and N.etat == "ok" then nom, coul = "ok", T.azur end
+		end
+		b.Enabled = nom ~= nil
+		if nom then
+			local s = b:FindFirstChild("Symbole")
+			local k = UI.ICONES[nom]
+			s.ImageRectOffset = Vector2.new((k % 8) * 96, (k // 8) * 96)
+			s.ImageColor3 = coul
+			local f = b:FindFirstChild("Fond")
+			if f then f.BackgroundColor3 = T.nuit end
+		end
+		if e.t == "P" then
+			local allume = N and N.etat == "ok" or false
+			if (self.allumes[i] or false) ~= allume then self:reconstruirePhare(i, allume) end
+		end
+	end
+	self:majReperes()
+end
+
+-- un phare alimente ouvre ses petales (meme modele que l'etape 6) : seul cet element est reconstruit
+function AN:reconstruirePhare(i, allume)
+	local m = self.monde
+	local ancien = m.elements[i]
+	if not ancien then return end
+	for _, x in ipairs(self.extrasPhare[i] or {}) do if x.Adornee then x.Adornee:Destroy() end; x:Destroy() end
+	if self.allumes[i] == nil then
+		-- premier passage : les pastilles et halos d'origine de ce phare sont reperes par leur position
+		local c = Wm.Point(m, i)
+		for _, x in ipairs(m.habillage:GetChildren()) do
+			if x:IsA("BillboardGui") and (x.Name == "Badge" or x.Name == "Halo") and x.Adornee and x.Adornee:IsA("Attachment") then
+				local p = x.Adornee.WorldPosition
+				if math.abs(p.X - c.X) < 0.1 and math.abs(p.Z - c.Z) < 0.1 then x.Adornee:Destroy(); x:Destroy() end
+			end
+		end
+	end
+	local avant = {}
+	for _, x in ipairs(m.habillage:GetChildren()) do avant[x] = true end
+	local nouveau = Instance.new("Model")
+	nouveau.Name = ancien.Name
+	Wm.ELEMENTS.P(m, nouveau, Wm.Point(m, i), self.carte.cases[i], allume)
+	nouveau.Parent = ancien.Parent
+	ancien:Destroy()
+	m.elements[i] = nouveau
+	local extras = {}
+	for _, x in ipairs(m.habillage:GetChildren()) do if not avant[x] then table.insert(extras, x); self:echelleBillboard(x) end end
+	self.extrasPhare[i] = extras
+	self.allumes[i] = allume
+	if allume and not self.fini then
+		for _, p in ipairs(nouveau:GetDescendants()) do
+			if p:IsA("BasePart") and p.Material == Enum.Material.Neon then
+				local c0 = p.Color
+				p.Color = Color3.new(1, 1, 1)
+				TweenService:Create(p, TweenInfo.new(0.6), { Color = c0 }):Play()
+			end
+		end
+	end
+end
+
+function AN:majReperes()
+	local R = self.reperes
+	if not R then return end
+	local m = self.monde
+	placerDisque(R.sel, self.sel and Wm.Point(m, self.sel), self.sel ~= nil)
+	local voirCurseur = (self.appareil == "manette" or self.curseurClavier) and self.curseur and not self.fini
+	placerDisque(R.curseur, self.curseur and Wm.Point(m, self.curseur), voirCurseur and self.curseur ~= self.sel)
+	-- cibles possibles depuis l'element choisi (liens existants dans la carte, pas encore poses)
+	local k = 0
+	if self.sel then
+		for d = 1, 4 do
+			local id = self.g.parNoeud[self.sel] and self.g.parNoeud[self.sel][d]
+			if id and not self.reseau[id] then
+				k += 1
+				if R.cibles[k] then placerDisque(R.cibles[k], Wm.Point(m, L.Vers(self.g.liens[id], self.sel)), true) end
+			end
+		end
+	end
+	for j = k + 1, #R.cibles do placerDisque(R.cibles[j], nil, false) end
+	local av = self.surbrillanceAvarie
+	placerDisque(R.avarie, av and Wm.Point(m, av.case), av ~= nil and os.clock() < av.fin)
+end
+
+-- E6-2 : pastilles adaptees a l'ecran (leur taille suit l'ecart des noeuds a l'ecran ; jamais de chevauchement)
+function AN:echelleBillboard(b)
+	if not b or not b:IsA("BillboardGui") then return end
+	if b.Size.X.Scale ~= 0 then return end -- halos (en studs) : inchanges
+	local base = b:GetAttribute("TailleBase")
+	if not base then base = Vector2.new(b.Size.X.Offset, b.Size.Y.Offset); b:SetAttribute("TailleBase", base) end
+	b.Size = UDim2.fromOffset(math.floor(base.X * self.kBadge + 0.5), math.floor(base.Y * self.kBadge + 0.5))
+	for _, t in ipairs(b:GetDescendants()) do
+		if t:IsA("TextLabel") then
+			local ts = t:GetAttribute("TailleBase") or t.TextSize
+			t:SetAttribute("TailleBase", ts)
+			t.TextSize = math.max(9, math.floor(ts * self.kBadge + 0.5))
+		end
+	end
+end
+
+function AN:majBadges(tous)
+	if not self.monde then return end
+	local cam = workspace.CurrentCamera
+	local vp = cam.ViewportSize
+	local k = 1
+	if self.cadre and vp.Y > 10 then
+		local prof = (self.cadre.cible - self.cadre.pos).Magnitude
+		local pix = Wm.S / prof * (vp.Y / 2) / math.tan(math.rad(self.cadre.fov / 2))
+		k = math.clamp(pix / 74, 0.62, 1.15)
+	end
+	if not tous and math.abs(k - self.kBadge) < 0.02 then return end
+	self.kBadge = k
+	for _, b in ipairs(self.monde.habillage:GetChildren()) do self:echelleBillboard(b) end
+end
+
 -- ================= intentions =================
-function AN:envoyerIntention(action, champs)
+function AN:envoyerIntention(action, champs, predire)
 	if not self.envoyer or self.detruit then return false end
+	if not self:pret() then
+		if self.passerEnAttente or self.transition then self.ui:Toast("La partie démarre…", "info", 1.2) end
+		return false
+	end
 	local maintenant = os.clock()
-	if maintenant - self.dernierEnvoi < self.intervalleMin then return false end
+	if maintenant - self.dernierEnvoi < self.intervalleMin * 1.5 then return false end
 	self.dernierEnvoi = maintenant
 	self.seq += 1
 	local data = { action = action, seq = self.seq }
 	for k, v in pairs(champs or {}) do data[k] = v end
 	self.envoyer(data)
+	if predire then
+		local it = table.clone(data)
+		it.t = maintenant
+		table.insert(self.attente, it)
+		self:reconstruire()
+	end
 	return true
 end
 
+-- ================= explications =================
+local function nom(self, i) return L.Nom(self.carte.n, i) end
+function AN:verbe() return (self.appareil == "tactile") and "Touchez" or ((self.appareil == "manette") and "Choisissez (A)" or "Cliquez sur") end
+
+function AN:texteRefus(code, x, lienId)
+	local g = self.g
+	if code == "croisement" then
+		local autre = x and g.liens[x]
+		return "Passage impossible : ce conduit croiserait " .. (autre and ("le conduit " .. nom(self, autre.a) .. "–" .. nom(self, autre.b)) or "un autre conduit")
+			.. ". Les conduits ne se croisent que sur un échangeur."
+	elseif code == "ports" then
+		local e = x and self.carte.cases[x]
+		return (x and nom(self, x) or "Cet élément") .. " n'a plus de port libre (" .. L.Ports(e) .. " conduits au plus)."
+	elseif code == "budget" then
+		return "Matériel insuffisant : il en faudrait " .. tostring(x) .. " pour " .. tostring(self.carte.budget) .. " disponibles."
+	elseif code == "sens" or code == "fixe" then
+		return "Sens imposé : un conduit part toujours d'un générateur et arrive toujours à un phare."
+	elseif code == "quota" then
+		return "Limite atteinte : " .. tostring(self.etatServeur.quota or self.quota) .. " modifications au plus dans cette phase. Annulez-en une pour en faire une autre."
+	elseif code == "existe" then return "Ce conduit existe déjà."
+	elseif code == "rien_a_annuler" then return "Rien à annuler."
+	elseif code == "verification_en_cours" then return "Vérification en cours, un instant…"
+	elseif code == "depart" then return "La partie n'a pas encore commencé."
+	elseif code == "non_confirme" then return "Vérification non concluante. Réessayez dans un instant."
+	elseif code == "jauge" then return "Jauge impossible : un conduit est simple ou double."
+	elseif code == "lien_inconnu" then return "Ces deux éléments ne peuvent pas être reliés."
+	elseif code == "terminee" then return nil
+	elseif code == "identique" or code == "absent" then return nil
+	end
+	return "Action impossible (" .. tostring(code) .. ")."
+end
+
+function AN:expliquerRefus(d)
+	if d.action == "passer" then return end
+	K.son(AN.SONS.erreur, 0.22, 1.2)
+	if d.code == "invalide" then
+		self:ouvrirDiagnostic(d.problemes)
+		self.ui:Toast("Activation refusée : " .. pluriel(#(d.problemes or {}), "problème") .. ". Le diagnostic les indique.", "ambre")
+	elseif d.code == "non_viable" then
+		self.ui:Toast("Ce réseau fonctionne, mais la phase " .. tostring(d.phaseEchec or "suivante")
+			.. " ne pourrait plus être rétablie avec les modifications autorisées. Organisez-le autrement.", "ambre", 5)
+	else
+		local t = self:texteRefus(d.code)
+		if t then self.ui:Toast(t, "erreur") end
+	end
+end
+
+-- pourquoi deux elements ne peuvent pas etre relies (sans jamais rien dire de la solution)
+function AN:pourquoiPasDeLien(a, b)
+	local n = self.carte.n
+	local ax, ay = L.XY(n, a)
+	local bx, by = L.XY(n, b)
+	local ea, eb = self.carte.cases[a], self.carte.cases[b]
+	if ax ~= bx and ay ~= by then return nom(self, a) .. " et " .. nom(self, b) .. " ne sont pas alignés : un conduit suit une rangée ou une colonne." end
+	if ea.t == "G" and eb.t == "G" then return "Deux générateurs ne se relient pas entre eux." end
+	if ea.t == "P" and eb.t == "P" then return "Deux phares ne se relient pas entre eux." end
+	return "Un élément se trouve entre " .. nom(self, a) .. " et " .. nom(self, b) .. " : un conduit s'arrête au premier élément rencontré."
+end
+
+-- ================= selection, apercu, pose =================
 function AN:selectionner(i)
-	if not self.carte or not i then return end
+	if not self.carte or not i or self.fini then return end
+	if not self:pret() then return end
+	local e = self.carte.cases[i]
+	if not e then self:deselectionner(); return end
+	if not L.NOEUD[e.t] then
+		self.ui:Toast(e.t == "X" and "Un échangeur ne se sélectionne pas : les conduits le traversent (l'un passe dessus, l'autre dessous)."
+			or "Une faille est infranchissable : aucun conduit ne la traverse.", "info")
+		return
+	end
+	self.curseur = i
 	if self.sel and self.sel ~= i then
-		-- deuxieme noeud : conduit entre les deux (le fantome et son cout arrivent a l'etape 7c)
 		local id = L.Lien(self.g, self.sel, i)
-		if id then
-			if self.reseau[id] then self.selLien = id
-			else self:envoyerIntention("poser", { id = id, j = 1, de = self.sel }) end
-			self.sel = nil
+		if not id then
+			self.ui:Toast(self:pourquoiPasDeLien(self.sel, i), "erreur")
+			K.son(AN.SONS.erreur, 0.2, 1.25)
 			return
 		end
+		if self.reseau[id] then self.sel = nil; self:choisirLien(id); return end
+		-- au toucher : un premier appui montre l'apercu (cout, effet), un second pose
+		if self.appareil == "tactile" and not (self.apercu and self.apercu.id == id) then self:montrerApercu(id, self.sel); return end
+		self:poser(id, self.sel)
+		return
 	end
-	self.sel = (self.sel == i) and nil or i
+	if self.sel == i then self:deselectionner(); return end
+	self.sel = i
 	self.selLien = nil
-	if self.sel then K.son(AN.SONS.selection, 0.25, 1.3) end
+	self:effacerApercu()
+	K.son(AN.SONS.selection, 0.25, 1.3)
+	self:majInterface()
+end
+
+function AN:choisirLien(id)
+	self:effacerApercu()
+	self.selLien = (self.selLien == id) and nil or id
+	if self.selLien then K.son(AN.SONS.selection, 0.22, 1.15) end
+	self:majInterface()
 end
 
 function AN:deselectionner()
 	self.sel, self.selLien = nil, nil
+	self:effacerApercu()
+	self.jaugeApercu = 1
+	self:majInterface()
 end
 
-function AN:actionLien(action)
+function AN:effacerApercu()
+	if self.apercu then
+		if self.apercu.fantome then Fx.Effacer(self.apercu.fantome) end
+		self.apercu = nil
+	end
+end
+
+-- conduit fantome : montre le trace, son cout et son effet AVANT la pose (calcul local avec les regles partagees)
+function AN:montrerApercu(id, depuis)
+	local j = self.jaugeApercu or 1
+	if self.apercu and self.apercu.id == id and self.apercu.j == j then return end
+	self:effacerApercu()
+	local lien = self.g.liens[id]
+	local de = lien.fixe or depuis
+	local copie = L.Copier(self.reseau)
+	local ok, code, x = L.Poser(self.g, copie, id, j, de)
+	self.apercu = { id = id, j = j, de = de, ok = ok, code = code, x = x, depuis = depuis,
+		fantome = Fx.Fantome(self.monde, Wm, lien.a, lien.b, j, de, ok and Color3.fromRGB(196, 230, 255) or T.alerte),
+		apres = ok and L.Evaluer(self.g, copie) or nil }
+	self:majInterface()
+end
+
+function AN:poser(id, depuis)
+	local lien = self.g.liens[id]
+	local j = self.jaugeApercu or 1
+	local de = lien.fixe or depuis
+	local copie = L.Copier(self.reseau)
+	local ok, code, x = L.Poser(self.g, copie, id, j, de)
+	if not ok then
+		local t = self:texteRefus(code, x, id)
+		if t then self.ui:Toast(t, "erreur") end
+		K.son(AN.SONS.erreur, 0.2, 1.25)
+		return
+	end
+	if self:envoyerIntention("poser", { id = id, j = j, de = de }, true) then
+		self.poses += 1
+		K.son(AN.SONS.pose, 0.18, 1.1)
+		self.sel = nil
+		self:effacerApercu()
+		self.jaugeApercu = 1
+		self:majInterface()
+	end
+end
+
+function AN:actionLien(action, jauge)
 	local id = self.selLien
 	if not id or not self.reseau[id] then return end
-	if action == "jauge" then self:envoyerIntention("jauge", { id = id, j = (self.reseau[id].j == 2) and 1 or 2 })
-	else self:envoyerIntention(action, { id = id }) end
+	if action == "jauge" then
+		local j = jauge or ((self.reseau[id].j == 2) and 1 or 2)
+		if j == self.reseau[id].j then return end
+		local copie = L.Copier(self.reseau)
+		local ok, code, x = L.Jauge(self.g, copie, id, j)
+		if not ok then local t = self:texteRefus(code, x, id); if t then self.ui:Toast(t, "erreur") end; return end
+		self:envoyerIntention("jauge", { id = id, j = j }, true)
+	elseif action == "inverser" then
+		if self.g.liens[id].fixe then self.ui:Toast(self:texteRefus("fixe"), "erreur"); return end
+		self:envoyerIntention("inverser", { id = id }, true)
+	elseif action == "retirer" then
+		if self:envoyerIntention("retirer", { id = id }, true) then self.selLien = nil end
+	end
+	self:majInterface()
+end
+
+function AN:activer()
+	if not self:pret() or self.verifEnCours then return end
+	local E = self.eval
+	if E and not E.valide then
+		-- explication immediate, sans envoyer : le diagnostic dit ce qui ne va pas, jamais comment le resoudre
+		self:ouvrirDiagnostic()
+		self.ui:Toast("Pas encore : " .. pluriel(#E.problemes, "problème") .. " à corriger. Le diagnostic les indique.", "ambre")
+		K.son(AN.SONS.erreur, 0.2, 1.1)
+		return
+	end
+	if self:envoyerIntention("activer") then
+		self.verifEnCours = true
+		self:majInterface()
+	end
+end
+
+-- ================= diagnostic =================
+function AN:texteProbleme(p)
+	local n = p.i and nom(self, p.i)
+	if p.code == "phare_manque" then return "Phare " .. n .. " sans assez d'énergie", "Reçoit " .. p.v .. ", demande " .. p.d .. ".", T.ambre, p.i, "manque"
+	elseif p.code == "phare_trop" then return "Phare " .. n .. " surchargé", "Reçoit " .. p.v .. ", demande exactement " .. p.d .. ".", T.alerte, p.i, "attention"
+	elseif p.code == "surregime" then return "Générateur " .. n .. " en surrégime", "Ses conduits demandent " .. p.v .. " pour " .. p.d .. " produits.", T.alerte, p.i, "attention"
+	elseif p.code == "deficit" then return "Relais " .. n .. " à court d'énergie", "Reçoit " .. p.v .. " mais doit en redistribuer " .. p.d .. ".", T.ambre, p.i, "manque"
+	elseif p.code == "fuite" then return "Énergie perdue en " .. n, "Reçoit " .. p.v .. " mais n'en redistribue que " .. p.d .. ".", T.alerte, p.i, "attention"
+	elseif p.code == "surchauffe" then return "Nœud instable " .. n .. " en surchauffe", "Reçoit " .. p.v .. " pour un débit maximum de " .. p.d .. ".", T.alerte, p.i, "attention"
+	elseif p.code == "ports" then return "Trop de conduits sur " .. n, p.v .. " conduits pour " .. p.d .. " ports.", T.alerte, p.i, "attention"
+	elseif p.code == "croisement" then
+		local a = self.g.liens[p.lien]
+		return "Deux conduits se croisent", "Hors d'un échangeur, deux conduits ne peuvent pas se croiser.", T.alerte, a and a.a, "attention"
+	elseif p.code == "boucle" then return "Le réseau forme une boucle", "L'énergie ne doit pas tourner en rond : coupez la boucle.", T.alerte, nil, "attention"
+	elseif p.code == "budget" then return "Matériel dépassé", p.v .. " utilisés pour " .. p.d .. " disponibles.", T.alerte, nil, "attention"
+	end
+	return "Problème", tostring(p.code), T.alerte, p.i, "attention"
+end
+
+function AN:ouvrirDiagnostic(problemesServeur)
+	local E = self.eval
+	local P = problemesServeur or (E and E.problemes) or {}
+	local liste = {}
+	self.diagCibles = {}
+	for k, p in ipairs(P) do
+		if k > 8 then break end
+		local titre, detail, coul, i = self:texteProbleme(p)
+		table.insert(liste, { numero = k, titre = titre, detail = detail, couleur = coul, cle = i and ("voir" .. k) or nil })
+		self.diagCibles[k] = i
+	end
+	local resume
+	if #P == 0 then
+		resume = "Aucun problème détecté : le réseau semble prêt."
+			.. (self.hyper and (self.phase or 1) < 3 and " Le serveur vérifiera aussi que les phases suivantes restent réparables." or "")
+		table.insert(liste, { titre = "Prêt à activer", detail = "Chaque phare reçoit exactement sa demande.", couleur = T.ok, icone = "ok" })
+	else
+		resume = pluriel(#P, "problème") .. (#P > 1 and " empêchent" or " empêche") .. " l'activation."
+	end
+	if self.carte.budget and E then
+		local ok = E.cout <= self.carte.budget
+		table.insert(liste, { titre = ok and "Matériel dans le budget" or "Matériel dépassé", detail = E.cout .. " utilisés sur " .. self.carte.budget .. ".",
+			couleur = ok and T.ok or T.alerte, icone = ok and "ok" or "attention" })
+	end
+	table.insert(liste, { titre = "Règle", detail = "Chaque phare doit recevoir exactement sa demande : ni moins, ni plus.", couleur = T.azurp, icone = "info" })
+	self.ui:Diagnostic({ resume = resume, liste = liste })
+	self:marquesDiagnostic()
+end
+
+function AN:fermerDiagnostic()
+	self.ui:Diagnostic(nil)
+	self.diagCibles = nil
+	self:marquesDiagnostic()
+end
+
+-- numeros des problemes poses sur le plateau
+function AN:marquesDiagnostic()
+	local R = self.reperes
+	if not R then return end
+	for _, b in ipairs(R.diag) do if b.Adornee then b.Adornee:Destroy() end; b:Destroy() end
+	R.diag = {}
+	for k, i in pairs(self.diagCibles or {}) do
+		if i then
+			local b = Instance.new("BillboardGui")
+			b.Name = "Marque"; b.LightInfluence = 0; b.AlwaysOnTop = false; b.MaxDistance = 250
+			b.Size = UDim2.fromOffset(30, 30)
+			local hauteurs = { G = 6.56, P = 4.96, R = 4.56, U = 4.46 }
+			local e = self.carte.cases[i]
+			b.Adornee = Wm.Attache(self.monde, Wm.Point(self.monde, i) + V(-1.9, (e and hauteurs[e.t]) or 4.5, 0))
+			local f = Instance.new("TextLabel")
+			f.Size = UDim2.fromScale(1, 1); f.BackgroundColor3 = T.nuit; f.BackgroundTransparency = 0.1
+			f.Font = Enum.Font.GothamBold; f.TextSize = 15; f.Text = tostring(k)
+			local p = self.eval and self.eval.noeuds[i]
+			local coul = (p and p.etat == "manque") and T.ambre or T.alerte
+			f.TextColor3 = coul
+			Instance.new("UICorner", f).CornerRadius = UDim.new(1, 0)
+			local st = Instance.new("UIStroke", f); st.Color = coul; st.Thickness = 2
+			f.Parent = b
+			b.Parent = self.monde.habillage
+			self:echelleBillboard(b)
+			table.insert(R.diag, b)
+		end
+	end
+end
+
+-- ================= interface (tout vient de l'etat affiche) =================
+local TEXTES_AVARIE = {
+	faille = function(a) return "Faille en " .. a.coord .. " : la case deviendra infranchissable." end,
+	demande = function(a) return "Demande accrue en " .. a.coord .. " : " .. tostring(a.avant) .. " → " .. tostring(a.valeur) .. "." end,
+	affaibli = function(a) return "Générateur affaibli en " .. a.coord .. " : production " .. tostring(a.avant) .. " → " .. tostring(a.valeur) .. "." end,
+	nouveau = function(a) return "Nouveau phare en " .. a.coord .. " : demande " .. tostring(a.valeur) .. "." end,
+}
+AN.TEXTES_AVARIE = TEXTES_AVARIE
+
+function AN:majInterface()
+	local ui, E, etat = self.ui, self.eval, self.etatServeur
+	if not ui or not E or not etat or self.detruit then return end
+	ui:MajStats({
+		phares = { E.phares.allumes, E.phares.total },
+		materiel = { E.cout, self.carte.budget },
+		phase = (etat.phases or 1) > 1 and { etat.phase, etat.phases } or nil,
+		modifs = etat.quota and { etat.modifications or 0, etat.quota } or nil,
+		chrono = (self.diff or 1) >= 3,
+	})
+	ui:EtatActiver(self.verifEnCours and "attente" or ((E.valide and self:pret()) and "pret" or "normal"))
+	-- prochaine avarie (Hyper) : annoncee des le debut par le serveur (bulletin public)
+	local prochaine
+	for _, a in ipairs(etat.bulletin or {}) do if a.phase == (etat.phase or 1) + 1 then prochaine = a end end
+	if prochaine then
+		local f = TEXTES_AVARIE[prochaine.type]
+		ui:ProchaineAvarie("PROCHAINE AVARIE  ·  PHASE " .. prochaine.phase, f and f(prochaine) or (prochaine.nom or ""))
+	else
+		ui:ProchaineAvarie(nil)
+	end
+	-- astuce contextuelle (nouveaux joueurs) ; disparait quand le joueur a compris
+	local astuce
+	if self.fini then astuce = nil
+	elseif self.sel then astuce = self:verbe() .. " un élément cerclé pour le relier à " .. nom(self, self.sel) .. "."
+	elseif self.poses == 0 and not self.selLien then astuce = self:verbe() .. " un générateur, puis un élément aligné, pour poser un conduit."
+	elseif E.valide then astuce = "Le réseau semble prêt : activez-le."
+	elseif etat.quota and (etat.modifications or 0) == 0 and self.poses < 6 then
+		astuce = "Phase " .. etat.phase .. " : au plus " .. etat.quota .. " modifications par rapport au début de la phase."
+	end
+	ui:Astuce(astuce)
+	ui:Fiche(self:definitionFiche())
+	if ui:DiagnosticOuvert() and not self.diagServeur then self:ouvrirDiagnostic() end
+	self:majReperes()
+end
+
+function AN:definitionFiche()
+	local E = self.eval
+	if self.apercu then
+		local a = self.apercu
+		local lien = self.g.liens[a.id]
+		local cout = lien.L * a.j
+		local lignes = {}
+		local budget = self.carte.budget
+		table.insert(lignes, { "Coût : +" .. cout .. " matériel  ·  " .. E.cout .. " → " .. (E.cout + cout) .. (budget and (" / " .. budget) or ""), T.texte, "materiel" })
+		if not a.ok then
+			table.insert(lignes, { self:texteRefus(a.code, a.x, a.id) or "Impossible.", T.alerte, "non" })
+		else
+			local b = L.Vers(lien, a.de)
+			local Nb = a.apres.noeuds[b]
+			local eb = self.carte.cases[b]
+			if eb.t == "P" and Nb then
+				if Nb.etat == "ok" then table.insert(lignes, { "Le phare " .. nom(self, b) .. " serait alimenté.", T.ok, "ok" })
+				elseif Nb.etat == "trop" then table.insert(lignes, { nom(self, b) .. " recevrait " .. Nb.entree .. " pour une demande de " .. eb.d .. ".", T.alerte, "attention" })
+				else table.insert(lignes, { nom(self, b) .. " recevrait " .. Nb.entree .. " sur " .. eb.d .. ".", T.ambre, "manque" }) end
+			end
+			local Na = a.apres.noeuds[a.de]
+			if Na and Na.etat == "trop" and self.carte.cases[a.de].t == "G" then
+				table.insert(lignes, { "Le générateur " .. nom(self, a.de) .. " serait en surrégime.", T.alerte, "attention" })
+			end
+			if lien.perte > 0 then table.insert(lignes, { "Conduit long : perd 1 unité en route.", T.ambre, "info", petit = true }) end
+		end
+		local segments = { { "apercuJ1", "Simple · " .. lien.L, "simple", a.j == 1, nil, "jauge" }, { "apercuJ2", "Double · " .. (lien.L * 2), "double", a.j == 2 } }
+		local boutons = { { "deselectionner", "Annuler", nil, nil, nil } }
+		if a.ok then table.insert(boutons, 1, { "poser", "Poser", "ok", "or", nil, "poser" }) end
+		return { titre = "NOUVEAU CONDUIT", coin = nom(self, a.de) .. " → " .. nom(self, L.Vers(lien, a.de)), lignes = lignes, segments = segments, boutons = boutons }
+	end
+	if self.selLien and self.reseau[self.selLien] then
+		local id, s = self.selLien, self.reseau[self.selLien]
+		local lien = self.g.liens[id]
+		local x = E.liens[id]
+		local lignes = {}
+		if x then
+			local coul = (x.etat == "plein") and T.ok or T.ambre
+			table.insert(lignes, { "Transporte " .. x.arrivee .. " sur " .. s.j .. (x.perdu > 0 and ("  (" .. x.perdu .. " perdue en route)") or ""), coul,
+				(x.etat == "plein") and "ok" or "manque" })
+		end
+		table.insert(lignes, { "Longueur " .. lien.L .. "  ·  coût " .. (lien.L * s.j), T.doux, "materiel", petit = true })
+		-- seules les actions autorisees sont proposees
+		local segments = {}
+		for jj = 1, 2 do
+			local copie = L.Copier(self.reseau)
+			local ok = (jj == s.j) or L.Jauge(self.g, copie, id, jj)
+			if ok then table.insert(segments, { "jauge" .. jj, (jj == 1 and "Simple" or "Double") .. " · " .. (lien.L * jj), jj == 1 and "simple" or "double", s.j == jj, nil, "jauge" }) end
+		end
+		if #segments < 2 then
+			local copie = L.Copier(self.reseau)
+			local _, code, xx = L.Jauge(self.g, copie, id, (s.j == 1) and 2 or 1)
+			local t = self:texteRefus(code, xx, id)
+			if t then table.insert(lignes, { "Double impossible : " .. t, T.doux, "info", petit = true }) end
+		end
+		local boutons = {}
+		if not lien.fixe then table.insert(boutons, { "inverser", "Inverser", "inverser", nil, nil, "inverser" })
+		else table.insert(lignes, { "Sens imposé (générateur ou phare).", T.doux, "info", petit = true }) end
+		table.insert(boutons, { "retirer", "Retirer", "retirer", nil, "rouge", "retirer" })
+		return { titre = "CONDUIT", coin = nom(self, s.de) .. " → " .. nom(self, L.Vers(lien, s.de)), lignes = lignes, segments = segments, boutons = boutons }
+	end
+	if self.sel then
+		local i = self.sel
+		local e, N = self.carte.cases[i], E.noeuds[i]
+		local lignes = {}
+		if e.t == "P" then
+			table.insert(lignes, { "Demande " .. e.d .. "  ·  reçoit " .. N.entree, T.texte, "phare" })
+			if N.etat == "ok" then table.insert(lignes, { "Alimenté exactement.", T.ok, "ok" })
+			elseif N.etat == "manque" then table.insert(lignes, { "Manque " .. (e.d - N.entree) .. ".", T.ambre, "manque" })
+			else table.insert(lignes, { "Surchargé : " .. (N.entree - e.d) .. " de trop.", T.alerte, "attention" }) end
+		elseif e.t == "G" then
+			table.insert(lignes, { "Production " .. e.p .. "  ·  distribuée " .. N.sortie, T.texte, "activer" })
+			if N.etat == "trop" then table.insert(lignes, { "Ses conduits demandent " .. N.demande .. " : trop pour " .. e.p .. ".", T.alerte, "attention" })
+			else table.insert(lignes, { "Réserve : " .. (e.p - N.sortie) .. ".", T.doux, "info", petit = true }) end
+		else
+			table.insert(lignes, { "Reçoit " .. N.entree .. "  ·  redistribue " .. N.sortie .. "  ·  ports " .. N.ports .. "/" .. L.Ports(e), T.texte, "inverser" })
+			if e.t == "U" then table.insert(lignes, { "Débit maximum : " .. e.max .. ".", N.surchauffe and T.alerte or T.doux, N.surchauffe and "attention" or "info", petit = not N.surchauffe }) end
+			if N.etat == "manque" then table.insert(lignes, { "Doit redistribuer " .. N.demande .. " : il manque " .. (N.demande - N.entree) .. ".", T.ambre, "manque" })
+			elseif N.etat == "trop" and not N.surchauffe then table.insert(lignes, { "Énergie perdue : " .. (N.entree - N.sortie) .. ".", T.alerte, "attention" }) end
+		end
+		table.insert(lignes, { self:verbe() .. " un élément cerclé pour le relier.", T.doux, "info", petit = true })
+		return { titre = (NOMS_TYPES[e.t] or "") .. "  " .. nom(self, i), lignes = lignes }
+	end
+	return nil
+end
+
+-- ================= boutons de l'interface =================
+function AN:surBouton(n)
+	if n == "confirmerOui" or n == "confirmerNon" then
+		local c = self.confirmation
+		self.confirmation = nil
+		self.ui:FermerConfirmation()
+		if n == "confirmerOui" and c then
+			if c == "quitter" then if self.surQuitter then self.surQuitter() end
+			elseif c == "recommencer" then self:envoyerIntention("recommencer") end
+		end
+		return
+	end
+	if self.confirmation then return end
+	if n == "passer" then self:passer(); return end
+	if n == "toujoursPasser" then AN.toujoursPasser = true; self:passer(); return end
+	if n == "quitter" then self:demanderConfirmation("quitter"); return end
+	if self.fini then return end
+	if n == "annuler" then self:envoyerIntention("annuler")
+	elseif n == "recommencer" then self:demanderConfirmation("recommencer")
+	elseif n == "activer" then self:activer()
+	elseif n == "recentrer" then self:recentrer()
+	elseif n == "diagnostic" then if self.ui:DiagnosticOuvert() then self:fermerDiagnostic() else self:ouvrirDiagnostic() end
+	elseif n == "fermerDiagnostic" then self:fermerDiagnostic()
+	elseif n == "poser" then if self.apercu then self:poser(self.apercu.id, self.apercu.depuis) end
+	elseif n == "deselectionner" then self:deselectionner()
+	elseif n == "apercuJ1" or n == "apercuJ2" then
+		self.jaugeApercu = (n == "apercuJ2") and 2 or 1
+		if self.apercu then self:montrerApercu(self.apercu.id, self.apercu.depuis) end
+	elseif n == "jauge1" or n == "jauge2" then self:actionLien("jauge", (n == "jauge2") and 2 or 1)
+	elseif n == "inverser" then self:actionLien("inverser")
+	elseif n == "retirer" then self:actionLien("retirer")
+	elseif string.sub(n, 1, 4) == "voir" then
+		local i = self.diagCibles and self.diagCibles[tonumber(string.sub(n, 5))]
+		if i then self.curseur = i; self.zoomVoulu = 0.8; self.sel = nil; self:selectionner(i) end
+	end
+end
+
+function AN:demanderConfirmation(quoi)
+	if quoi == "quitter" then
+		self.ui:Confirmer("Abandonner la partie ?", "Aucune étoile ni record ne sera accordé pour une partie abandonnée.", "Abandonner", "Continuer")
+	else
+		self.ui:Confirmer("Recommencer " .. (self.hyper and "la phase" or "le réseau") .. " ?",
+			"Le réseau revient à son état de départ. « Annuler » permet encore de revenir en arrière.", "Recommencer", "Continuer")
+	end
+	self.confirmation = quoi
+end
+
+-- ================= phases Hyper et victoire =================
+function AN:surPhase(tr)
+	local etat = self.etatServeur
+	local a
+	for _, b in ipairs(etat.bulletin or {}) do if b.phase == tr.phase then a = b end end
+	local f = a and TEXTES_AVARIE[a.type]
+	local lignes = {}
+	if tr.coupes and #tr.coupes > 0 then table.insert(lignes, { pluriel(#tr.coupes, "conduit") .. " coupé" .. (#tr.coupes > 1 and "s" or "") .. " par l'avarie.", T.ambre }) end
+	table.insert(lignes, { "Adaptez le réseau : " .. tostring(etat.quota or self.quota or 3) .. " modifications autorisées." })
+	self.ui:Banniere("PHASE " .. tr.phase .. " / " .. (etat.phases or 3), f and f(a) or "Avarie", lignes, 2.8)
+	K.son(AN.SONS.souffle, 0.3, 1.1)
+	if a then self.surbrillanceAvarie = { case = a.case, fin = os.clock() + 7 } end
+	-- coherence : la carte de la nouvelle phase doit porter exactement la valeur annoncee
+	self.coherence = self.coherence or {}
+	if a then
+		local carte = AN.CarteDepuisPublique(etat.carte)
+		local e = carte.cases[a.case]
+		local ok = (a.type == "faille" and e and e.t == "F") or (a.type == "affaibli" and e and e.t == "G" and e.p == a.valeur)
+			or ((a.type == "demande" or a.type == "nouveau") and e and e.t == "P" and e.d == a.valeur)
+		table.insert(self.coherence, { phase = tr.phase, type = a.type, case = a.coord, ok = ok and true or false })
+		if not ok then warn("[AzureNetwork] avarie annoncee differente de la carte (phase " .. tr.phase .. ")") end
+	end
+	self.zoomVoulu = 1
+	self.focus = V(0, 0, 0)
+end
+
+-- vague lumineuse qui parcourt le reseau depuis les generateurs, puis les cristaux s'activent
+function AN:victoire()
+	if self.fini then return end
+	self.fini = true
+	self:fermerDiagnostic()
+	self.sel, self.selLien = nil, nil
+	self:effacerApercu()
+	local E = self.eval
+	local prof = {}
+	for i, e in pairs(self.carte.cases) do if e.t == "G" then prof[i] = 0 end end
+	for _ = 1, 20 do
+		local change = false
+		for _, x in pairs(E.liens) do
+			if prof[x.de] and (prof[x.vers] == nil or prof[x.vers] > prof[x.de] + 1) then prof[x.vers] = prof[x.de] + 1; change = true end
+		end
+		if not change then break end
+	end
+	local pas = 0.2
+	for id, c in pairs(self.conduits) do
+		local x = E.liens[id]
+		Fx.Eclat(c.conduit, ((x and prof[x.de]) or 0) * pas)
+	end
+	for i, m in pairs(self.monde.elements) do
+		local d = (prof[i] or 0) * pas + 0.15
+		task.delay(d, function()
+			if not m.Parent then return end
+			for _, p in ipairs(m:GetDescendants()) do
+				if p:IsA("BasePart") and p.Material == Enum.Material.Neon then
+					local c0 = p.Color
+					p.Color = Color3.fromRGB(235, 248, 255)
+					TweenService:Create(p, TweenInfo.new(1.2, Enum.EasingStyle.Quad), { Color = c0:Lerp(Color3.fromRGB(200, 236, 255), 0.4) }):Play()
+				end
+			end
+		end)
+	end
+	K.son(AN.SONS.victoire, 0.4, 1)
+	self:recentrer() -- vue complete (la derniere rangee reste visible au-dessus de la barre)
+	local chrono = self.ui.cache.chrono
+	task.delay(0.45, function()
+		if self.detruit then return end
+		local l = E.phares.allumes .. " / " .. E.phares.total .. " phares alimentés   ·   matériel " .. E.cout
+			.. ((self.diff or 1) >= 3 and chrono and ("   ·   " .. chrono.texte) or "")
+		self.ui:Banniere("RÉSEAU RÉTABLI", self.hyper and "Les trois phases sont rétablies." or "Toute la demande est servie.", { { l } })
+	end)
+	self:majInterface()
 end
 
 -- ================= pointage (souris, toucher) : plan du plateau, sans lancer de rayon =================
@@ -220,7 +1028,6 @@ function AN:caseSous(pos)
 	return i, p
 end
 
--- conduit pose le plus proche du point (pour le choisir d'un toucher)
 function AN:conduitSous(p)
 	if not p then return nil end
 	local meilleur, dMin = nil, 1.1
@@ -237,15 +1044,27 @@ function AN:conduitSous(p)
 end
 
 function AN:appuiEcran(pos)
-	if not self.monde then return end
+	if not self.monde or self.confirmation then return end
+	if not self:pret() then if self.transition then self:passer() end; return end
 	local i, p = self:caseSous(pos)
 	if i and self.carte.cases[i] then self:selectionner(i); self.curseur = i; return end
 	local id = self:conduitSous(p)
-	if id then self.sel = nil; self.selLien = (self.selLien == id) and nil or id; return end
+	if id then self.sel = nil; self:choisirLien(id); return end
 	self:deselectionner() -- appui dans le vide : deselection simple
 end
 
--- ================= camera : cadrage adapte a l'ecran, zoom limite, recentrage =================
+-- apercu au survol (souris) ou sous le curseur (manette, fleches)
+function AN:majSurvol()
+	if not self.sel or self.fini or not self:pret() then return end
+	local i
+	if self.appareil == "clavier" and not self.curseurClavier and self.souris then i = self:caseSous(self.souris)
+	elseif self.appareil ~= "tactile" then i = self.curseur end
+	local id = i and i ~= self.sel and L.Lien(self.g, self.sel, i)
+	if id and not self.reseau[id] then self:montrerApercu(id, self.sel)
+	elseif self.apercu and self.appareil ~= "tactile" then self:effacerApercu(); self:majInterface() end
+end
+
+-- ================= camera : cadrage adapte a l'ecran, zoom limite, recentrage, transition =================
 function AN:recentrer()
 	self.zoomVoulu = 1
 	self.focus = V(0, 0, 0)
@@ -255,27 +1074,32 @@ function AN:zoomer(delta)
 	self.zoomVoulu = math.clamp(self.zoomVoulu - delta, AN.ZOOM_MIN, 1)
 end
 
--- Cadrage pour un ecran donne (mis en cache) : la camera garde la vue de lecture validee (position et direction de
--- Monde.Cadrage, sous le plafond de l'Observatoire) ; on cherche le plus petit champ de vision (50 a 64 degres) qui fait
--- tenir toute la grille et les badges des elements entre le bandeau et les boutons, puis on recentre verticalement.
-function AN.CalculerCadrage(monde, vp)
+-- Cadrage pour un ecran donne : la camera garde la vue de lecture validee (Monde.Cadrage, sous le plafond de
+-- l'Observatoire) ; plus petit champ de vision (50 a 64 degres) qui fait tenir la grille et les pastilles dans la zone
+-- laissee libre par l'interface (marges), puis recentrage vertical et horizontal.
+function AN.CalculerCadrage(monde, vp, marges)
+	marges = marges or { haut = AN.MARGE_HAUT, bas = AN.MARGE_BAS, gauche = 0.03, droite = 0.03 }
 	local base, fov = Wm.Cadrage(monde)
 	local O, n = monde.origine, monde.n
 	local cible = O + V(0, -1, 1.2)
 	local pos0 = base.Position
 	local plafond = O.Y - 13.8 + 64 - 4
 	local pts = {}
-	for _, c in ipairs({ { 1, 1, 6.2 }, { n, 1, 6.2 }, { 1, 1, 0 }, { n, 1, 0 }, { 1, n, 0 }, { n, n, 0 }, { 1, n, 4 }, { n, n, 4 } }) do
+	-- grille, pastilles hautes, bord avant des socles, lettres A..G (0,62 case sous la rangee n) et chiffres (0,62 case a gauche)
+	for _, c in ipairs({ { 1, 1, 6.2 }, { n, 1, 6.2 }, { 1, 1, 0 }, { n, 1, 0 }, { 1, n, 0 }, { n, n, 0 }, { 1, n, 4 }, { n, n, 4 },
+		{ 1, n + 0.82, 0 }, { n, n + 0.82, 0 }, { 0.3, 1, 0 }, { 0.3, n, 0 } }) do
 		table.insert(pts, O + V((c[1] - (n + 1) / 2) * Wm.S, c[3], (c[2] - (n + 1) / 2) * Wm.S))
 	end
 	local aspect = vp.X / vp.Y
-	local haut, bas = AN.MARGE_HAUT + 0.015, 1 - AN.MARGE_BAS - 0.015
-	local centreVoulu = (haut + bas) / 2
-	local decalage = 0
+	local fovMax = (vp.Y < 400) and 76 or 64 -- tres petits ecrans : un peu plus large plutot qu'un repere sous un panneau
+	local haut, bas = marges.haut + 0.015, 1 - marges.bas - 0.015
+	local gauche, droite = marges.gauche + 0.01, 1 - marges.droite - 0.01
+	local centreV, centreH = (haut + bas) / 2, (gauche + droite) / 2
+	local decV, decH = 0, 0
 	local function boite(f)
 		local tanV = math.tan(math.rad(f / 2))
 		local cf = CFrame.lookAt(pos0, cible)
-		cf = cf + cf.UpVector * decalage
+		cf = cf + cf.UpVector * decV + cf.RightVector * decH
 		local y0, y1, x0, x1, prof = 1, 0, 1, 0, 0
 		for _, p in ipairs(pts) do
 			local lp = cf:PointToObjectSpace(p)
@@ -286,18 +1110,19 @@ function AN.CalculerCadrage(monde, vp)
 		end
 		return y0, y1, x0, x1, prof, tanV
 	end
-	for _ = 1, 30 do
+	for _ = 1, 40 do
 		local y0, y1, x0, x1, prof, tanV = boite(fov)
-		-- recentrage vertical (deplacement de la camera le long de son axe haut, sans rotation)
-		decalage -= ((y0 + y1) / 2 - centreVoulu) * 2 * tanV * prof
-		decalage = math.min(decalage, plafond - pos0.Y)
+		decV -= ((y0 + y1) / 2 - centreV) * 2 * tanV * prof
+		decV = math.min(decV, plafond - pos0.Y)
+		decH += ((x0 + x1) / 2 - centreH) * 2 * tanV * aspect * prof
 		y0, y1, x0, x1 = boite(fov)
-		if (y1 - y0) <= (bas - haut) and x0 >= 0.04 and x1 <= 0.96 then break end
-		if fov >= 64 then break end
-		fov = math.min(64, fov + 1)
+		if (y1 - y0) <= (bas - haut) and (x1 - x0) <= (droite - gauche) then break end
+		-- au champ maximal : on continue seulement a recentrer (sans s'arreter avant d'etre centre)
+		if fov < fovMax then fov = math.min(fovMax, fov + 1) end
 	end
 	local cf = CFrame.lookAt(pos0, cible)
-	return { pos = pos0 + cf.UpVector * decalage, cible = cible + cf.UpVector * decalage, fov = fov }
+	local d = cf.UpVector * decV + cf.RightVector * decH
+	return { pos = pos0 + d, cible = cible + d, fov = fov }
 end
 
 function AN:majCamera(dt)
@@ -306,15 +1131,16 @@ function AN:majCamera(dt)
 	cam.CameraType = Enum.CameraType.Scriptable
 	local vp = cam.ViewportSize
 	if vp.X < 10 then return end
-	local cle = math.floor(vp.X) .. "x" .. math.floor(vp.Y) .. "@" .. self.monde.n
+	local m = self.marges or {}
+	local cle = math.floor(vp.X) .. "x" .. math.floor(vp.Y) .. "@" .. self.monde.n .. ":" .. tostring(m.haut) .. tostring(m.gauche)
 	if not self.cadre or self.cadre.cle ~= cle then
-		self.cadre = AN.CalculerCadrage(self.monde, vp)
+		self.cadre = AN.CalculerCadrage(self.monde, vp, self.marges)
 		self.cadre.cle = cle
+		self:majBadges()
 	end
 	local fov = self.cadre.fov
 	local O = self.monde.origine
 	self.zoom += (self.zoomVoulu - self.zoom) * (1 - math.exp(-8 * (dt or 0.016)))
-	-- en zoom, la vue glisse vers l'element choisi (sans jamais sortir du plateau)
 	local focusVoulu = V(0, 0, 0)
 	local i = self.sel or self.curseur
 	if self.zoomVoulu < 0.999 and i then
@@ -325,22 +1151,68 @@ function AN:majCamera(dt)
 	local cible = self.cadre.cible + self.focus
 	local pos = cible + (self.cadre.pos - self.cadre.cible) * self.zoom
 	local voulu = CFrame.lookAt(pos, cible)
+	local tr = self.transition
+	if tr then
+		-- transition d'entree : arc descendant autour de la table, de l'Observatoire vers la vue de jeu
+		local a = math.clamp((os.clock() - tr.t0) / math.max(tr.duree, 0.01), 0, 1)
+		local e = 1 - (1 - a) ^ 3
+		local depuis = cible + CFrame.Angles(0, math.rad(-38), 0):VectorToWorldSpace((pos - cible) * 1.55) + V(0, 9, 0)
+		voulu = CFrame.lookAt(depuis:Lerp(pos, e), cible)
+		self.camCF = voulu
+		if a >= 1 and heure() >= (self.depart or 0) and not self.passerEnAttente then self:finTransition() end
+	end
 	self.camCF = self.camCF and self.camCF:Lerp(voulu, math.clamp((dt or 0.016) * 7, 0, 1)) or voulu
 	cam.CFrame = self.camCF
 	cam.FieldOfView = fov
 end
 
+function AN:majChrono()
+	if not self.etatServeur or (self.diff or 1) < 3 then return end
+	local now = heure()
+	if self.hyper then
+		local restant
+		if now < (self.depart or 0) or self.transition then restant = self.limite or 720
+		else
+			local base = self.restantRecu or self.limite or 720
+			restant = base - math.max(0, now - math.max(self.depart or 0, self.recuServeur or now))
+		end
+		if self.fini then restant = self.restantFige or restant else self.restantFige = restant end
+		restant = math.max(0, restant)
+		local alerte = restant < 120
+		self.ui:MajChrono(mmss(restant), alerte, alerte and "temps restant · faible" or "temps restant")
+		-- avertissement discret : un son doux a 60 s et a 30 s, une pulsation chaque seconde sous 30 s
+		local s = math.floor(restant)
+		if not self.fini and s ~= self.derniereSeconde then
+			self.derniereSeconde = s
+			if s == 60 or s == 30 then K.son(AN.SONS.pose, 0.12, 0.7); self.signaux = (self.signaux or "") .. s .. " " end
+			if s < 30 then self.ui:PulsChrono(); self.pulsations = (self.pulsations or 0) + 1 end
+		end
+	else
+		local ecoule = math.max(0, now - (self.depart or now))
+		if self.fini then ecoule = self.ecouleFige or ecoule else self.ecouleFige = ecoule end
+		self.ui:MajChrono(mmss(ecoule), false, "temps écoulé")
+	end
+end
+
 function AN:boucle(dt)
 	if self.detruit then return end
 	self:majCamera(dt)
-	-- les autres interfaces du casino restent masquees (certaines se reactivent seules) : verification toutes les 0,25 s
+	self.tLent = (self.tLent or 0) + (dt or 0)
+	if self.tLent > 0.1 then
+		self.tLent = 0
+		self:majChrono()
+		self:majSurvol()
+		if self.attente[1] and os.clock() - self.attente[1].t > 2 then self:reconstruire() end
+		if self.surbrillanceAvarie and os.clock() > self.surbrillanceAvarie.fin then self.surbrillanceAvarie = nil; self:majReperes() end
+	end
 	self.tGuis = (self.tGuis or 0) + (dt or 0)
 	if self.tGuis > 0.25 then self.tGuis = 0; self:masquerAutresInterfaces() end
 end
 
 -- ================= commandes =================
 -- Touches et manette : Input Action System (contexte cree a l'ouverture, detruit a la fermeture).
--- Pointage (souris, toucher), molette et pincement : UserInputService (entrees brutes), en respectant gameProcessed.
+-- Pointage (souris, toucher), molette et pincement : UserInputService, en respectant gameProcessed.
+-- Echap et Tab sont reserves par Roblox : diagnostic sur F (D-56), confirmation annulee par Retour arriere / B.
 local KC = Enum.KeyCode
 local TOUCHES = {
 	Annuler = { { KC.Z, KC.LeftControl }, { KC.ButtonL1 } },
@@ -350,8 +1222,9 @@ local TOUCHES = {
 	Inverser = { { KC.I }, { KC.ButtonY } },
 	Retirer = { { KC.Delete }, { KC.ButtonR3 } },
 	Recentrer = { { KC.C }, { KC.ButtonL3 } },
+	Diagnostic = { { KC.F }, { KC.ButtonSelect } },
 	Deselectionner = { { KC.Backspace }, { KC.ButtonB } },
-	Choisir = { { KC.ButtonA } },
+	Choisir = { { KC.ButtonA }, { KC.Space } },
 	Quitter = { { KC.Q } },
 	ZoomPlus = { { KC.ButtonR2 }, { KC.Equals }, { KC.KeypadPlus } },
 	ZoomMoins = { { KC.ButtonL2 }, { KC.Minus }, { KC.KeypadMinus } },
@@ -364,15 +1237,60 @@ AN.TOUCHES = TOUCHES
 
 function AN:deplacerCurseur(dx, dy)
 	if not self.carte then return end
+	self.curseurClavier = true
 	local n = self.carte.n
 	local x, y = L.XY(n, self.curseur or self:premierNoeud())
-	-- saute au prochain element dans la direction (les points vides sont ignores)
 	for _ = 1, n do
 		x, y = x + dx, y + dy
 		if x < 1 or x > n or y < 1 or y > n then return end
 		local i = L.Index(n, x, y)
-		if self.carte.cases[i] then self.curseur = i; return end
+		local e = self.carte.cases[i]
+		if e and L.NOEUD[e.t] then self.curseur = i; self:majReperes(); return end
 	end
+end
+
+-- reponse commune a chaque commande (confirmation et transition d'abord)
+function AN:commande(nomCmd)
+	if self.detruit then return end
+	if self.confirmation then
+		if nomCmd == "Activer" or nomCmd == "Choisir" then self:surBouton("confirmerOui")
+		elseif nomCmd == "Deselectionner" then self:surBouton("confirmerNon") end
+		return
+	end
+	if self.transition then
+		if nomCmd == "Activer" or nomCmd == "Choisir" then self:passer() end
+		if nomCmd == "Quitter" then self:surBouton("quitter") end
+		return
+	end
+	if nomCmd == "Quitter" then self:surBouton("quitter"); return end
+	if self.fini then return end
+	if nomCmd == "Annuler" then self:envoyerIntention("annuler")
+	elseif nomCmd == "Activer" then self:activer()
+	elseif nomCmd == "Recommencer" then self:surBouton("recommencer")
+	elseif nomCmd == "Jauge" then
+		if self.apercu then self.jaugeApercu = (self.jaugeApercu == 2) and 1 or 2; self:montrerApercu(self.apercu.id, self.apercu.depuis)
+		else self:actionLien("jauge") end
+	elseif nomCmd == "Inverser" then
+		if self.selLien then self:actionLien("inverser")
+		elseif self.appareil == "manette" then self:surBouton("recommencer") end
+	elseif nomCmd == "Retirer" then self:actionLien("retirer")
+	elseif nomCmd == "Recentrer" then self:recentrer()
+	elseif nomCmd == "Diagnostic" then self:surBouton("diagnostic")
+	elseif nomCmd == "Deselectionner" then
+		if self.ui:DiagnosticOuvert() then self:fermerDiagnostic()
+		elseif self.sel or self.selLien or self.apercu then self:deselectionner()
+		elseif self.appareil == "manette" then self:surBouton("quitter") end
+	elseif nomCmd == "Choisir" then
+		if self.curseur then
+			if self.apercu and self.appareil ~= "tactile" and L.Vers(self.g.liens[self.apercu.id], self.apercu.de) == self.curseur then self:poser(self.apercu.id, self.apercu.depuis)
+			else self:selectionner(self.curseur) end
+		end
+	elseif nomCmd == "ZoomPlus" then self:zoomer(0.14)
+	elseif nomCmd == "ZoomMoins" then self:zoomer(-0.14)
+	elseif nomCmd == "CurseurHaut" then self:deplacerCurseur(0, -1)
+	elseif nomCmd == "CurseurBas" then self:deplacerCurseur(0, 1)
+	elseif nomCmd == "CurseurGauche" then self:deplacerCurseur(-1, 0)
+	elseif nomCmd == "CurseurDroite" then self:deplacerCurseur(1, 0) end
 end
 
 function AN:brancherEntrees()
@@ -381,9 +1299,9 @@ function AN:brancherEntrees()
 	ctx.Priority = 2500
 	ctx.Sink = false
 	self.actions = {}
-	for nom, liste in pairs(TOUCHES) do
+	for nomA, liste in pairs(TOUCHES) do
 		local a = Instance.new("InputAction")
-		a.Name = nom
+		a.Name = nomA
 		a.Type = Enum.InputActionType.Bool
 		for k, t in ipairs(liste) do
 			local b = Instance.new("InputBinding")
@@ -393,53 +1311,42 @@ function AN:brancherEntrees()
 			b.Parent = a
 		end
 		a.Parent = ctx
-		self.actions[nom] = a
+		self.actions[nomA] = a
+		table.insert(self.connexions, a.Pressed:Connect(function()
+			-- une saisie de texte (chat) ne declenche rien
+			if UIS:GetFocusedTextBox() then return end
+			self:commande(nomA)
+		end))
 	end
-	local function sur(nom, f) table.insert(self.connexions, self.actions[nom].Pressed:Connect(function() if not self.detruit then f() end end)) end
-	sur("Annuler", function() self:envoyerIntention("annuler") end)
-	sur("Activer", function() self:envoyerIntention("activer") end)
-	sur("Recommencer", function()
-		-- confirmation provisoire (7a) : deux appuis en moins de 2 s ; l'appui maintenu arrive avec l'interface (7c)
-		if self.tRecommencer and os.clock() - self.tRecommencer < 2 then self.tRecommencer = nil; self:envoyerIntention("recommencer")
-		else self.tRecommencer = os.clock() end
-	end)
-	sur("Jauge", function() self:actionLien("jauge") end)
-	sur("Inverser", function() self:actionLien("inverser") end)
-	sur("Retirer", function() self:actionLien("retirer") end)
-	sur("Recentrer", function() self:recentrer() end)
-	sur("Deselectionner", function() self:deselectionner() end)
-	sur("Choisir", function() if self.curseur then self:selectionner(self.curseur) end end)
-	sur("Quitter", function() if self.surQuitter then self.surQuitter() end end)
-	sur("ZoomPlus", function() self:zoomer(0.14) end)
-	sur("ZoomMoins", function() self:zoomer(-0.14) end)
-	sur("CurseurHaut", function() self:deplacerCurseur(0, -1) end)
-	sur("CurseurBas", function() self:deplacerCurseur(0, 1) end)
-	sur("CurseurGauche", function() self:deplacerCurseur(-1, 0) end)
-	sur("CurseurDroite", function() self:deplacerCurseur(1, 0) end)
 	ctx.Parent = Players.LocalPlayer:WaitForChild("PlayerScripts")
 	self.contexte = ctx
-	-- pointage
 	table.insert(self.connexions, UIS.InputBegan:Connect(function(io, gp)
 		if gp or self.detruit then return end
 		if io.UserInputType == Enum.UserInputType.MouseButton1 or io.UserInputType == Enum.UserInputType.Touch then
 			self.appui = { pos = Vector2.new(io.Position.X, io.Position.Y), t = os.clock() }
 		elseif io.UserInputType == Enum.UserInputType.MouseButton2 then
-			self:deselectionner()
+			if not self.confirmation then self:deselectionner() end
 		end
 	end))
-	table.insert(self.connexions, UIS.InputEnded:Connect(function(io, gp)
+	table.insert(self.connexions, UIS.InputEnded:Connect(function(io)
 		if self.detruit or not self.appui then return end
 		if io.UserInputType == Enum.UserInputType.MouseButton1 or io.UserInputType == Enum.UserInputType.Touch then
 			local a = self.appui
 			self.appui = nil
-			-- un appui court et immobile vaut un choix (un glissement ou un pincement n'en est pas un)
 			if not self.pincement and (Vector2.new(io.Position.X, io.Position.Y) - a.pos).Magnitude < 14 and os.clock() - a.t < 0.6 then
+				self.curseurClavier = false
 				self:appuiEcran(a.pos)
 			end
 		end
 	end))
 	table.insert(self.connexions, UIS.InputChanged:Connect(function(io, gp)
-		if gp or self.detruit then return end
+		if self.detruit then return end
+		if io.UserInputType == Enum.UserInputType.MouseMovement then
+			self.souris = Vector2.new(io.Position.X, io.Position.Y)
+			self.curseurClavier = false
+			return
+		end
+		if gp then return end
 		if io.UserInputType == Enum.UserInputType.MouseWheel then self:zoomer(io.Position.Z * 0.07) end
 	end))
 	table.insert(self.connexions, UIS.TouchPinch:Connect(function(_, echelle, _, etat, gp)
@@ -453,7 +1360,6 @@ end
 
 -- ================= tutoriel (etape 8) =================
 function AN:LancerTutoriel(e, rappel)
-	-- etape 8 : tutoriel interactif obligatoire ; d'ici la, il est passe sans rien afficher
 	task.defer(function() if rappel then rappel(true) end end)
 end
 
@@ -466,8 +1372,10 @@ function AN:Detruire()
 	if self.connexion then self.connexion:Disconnect() end
 	for _, c in ipairs(self.connexions) do c:Disconnect() end
 	if self.contexte then self.contexte:Destroy() end
-	for _, c in pairs(self.conduits or {}) do pcall(Fx.Effacer, c) end
+	self:effacerApercu()
+	for _, c in pairs(self.conduits or {}) do pcall(Fx.Effacer, c.conduit) end
 	if self.monde then Wm.Detruire(self.monde) end
+	if self.ui then self.ui:Detruire() end
 	if self.scene then self.scene:Destroy() end
 	if self.modal then self.modal:Destroy() end
 	for _, o in ipairs(self.masques or {}) do if o.Parent then o.Visible = true end end
@@ -478,7 +1386,6 @@ function AN:Detruire()
 	cam.CameraType = Enum.CameraType.Custom
 	GuiService.SelectedObject = nil
 	if AN._actif == self then AN._actif = nil end
-	-- filet de securite (comme Sapphire Tactics) : un rappel tardif ne doit pas laisser la camera scriptee
 	for _, delai in ipairs({ 0.3, 1.5 }) do
 		task.delay(delai, function()
 			if AN._actif == nil and cam.CameraType == Enum.CameraType.Scriptable then cam.CameraType = Enum.CameraType.Custom end
@@ -488,6 +1395,10 @@ end
 
 -- ================= passerelle de test (Studio uniquement) =================
 if RunService:IsStudio() then
+	local function rect(o)
+		if not o or not o:IsA("GuiObject") or not o.Visible then return nil end
+		return { o.AbsolutePosition.X, o.AbsolutePosition.Y, o.AbsolutePosition.X + o.AbsoluteSize.X, o.AbsolutePosition.Y + o.AbsoluteSize.Y }
+	end
 	AN._test = function(cmd, a, b)
 		local s = AN._actif
 		if cmd == "actif" then return s ~= nil end
@@ -495,28 +1406,179 @@ if RunService:IsStudio() then
 		if not s then return nil end
 		if cmd == "etat" then
 			local n = 0 for _ in pairs(s.reseau or {}) do n += 1 end
+			local ui = s.ui
+			local st = {}
+			for k, v in pairs(ui.z.stats or {}) do if (v.fond or v.cadre).Visible then st[k] = v.valeur.Text .. " | " .. v.libelle.Text end end
 			return { phase = s.phase, sel = s.sel, selLien = s.selLien, curseur = s.curseur, zoom = s.zoomVoulu, conduits = n, seq = s.seq,
-				phares = s.eval and s.eval.phares, refus = s.dernierRefus and s.dernierRefus.code, contexte = s.contexte and s.contexte.Parent ~= nil,
-				monde = s.monde and s.monde.modele.Parent ~= nil, n = s.carte and s.carte.n }
+				phares = s.eval and s.eval.phares, valide = s.eval and s.eval.valide, cout = s.eval and s.eval.cout, attente = #s.attente,
+				contexte = s.contexte and s.contexte.Parent ~= nil, monde = s.monde and s.monde.modele.Parent ~= nil, n = s.carte and s.carte.n,
+				pret = s:pret(), transition = s.transition ~= nil, passerEnvoye = s.passerEnvoye, depart = s.depart, heure = heure(),
+				mode = ui.mode, f = ui.f, marges = s.marges, stats = st, activer = ui.cache.activer, fiche = ui.cache.fiche and ui.cache.fiche.titre,
+				astuce = ui.cache.astuce, diag = ui:DiagnosticOuvert(), apercu = s.apercu and { s.apercu.id, s.apercu.ok, s.apercu.code } or nil,
+				fini = s.fini, coherence = s.coherence, kBadge = s.kBadge, fov = s.cadre and s.cadre.fov, confirmation = s.confirmation,
+				toast = ui.z.toast and ui.z.toast.Visible and ui.z.toastTexte.Text or nil, chrono = ui.cache.chrono and ui.cache.chrono.texte,
+				signaux = s.signaux, pulsations = s.pulsations, diff = s.diff,
+				reseau = (function() local l = {} for k, v in pairs(s.reseau or {}) do l[#l + 1] = tostring(k) .. "=" .. tostring(type(v) == "table" and ((v.j or "?") .. "/" .. (v.de or "?")) or v) end table.sort(l) return table.concat(l, ",") end)(),
+				avarie = ui.cache.avarie and ui.cache.avarie.texte, allumes = (function() local c = 0 for _, v in pairs(s.allumes or {}) do if v then c += 1 end end return c end)() }
+		end
+		if cmd == "chevauchements" then
+			-- chaque element (socle et pastille) est-il a l'ecran et hors des panneaux de l'interface ?
+			local cam = workspace.CurrentCamera
+			local panneaux = {}
+			for _, nomP in ipairs({ "Compteurs", "Actions", "Marque", "ProchaineAvarie", "Astuce" }) do
+				local r = rect(s.ui.ecran and s.ui.ecran:FindFirstChild(nomP))
+				if r then panneaux[nomP] = r end
+			end
+			if s.ui.z.quitter then panneaux.Quitter = rect(s.ui.z.quitter) end
+			local inset = game:GetService("GuiService"):GetGuiInset()
+			local res = { horsEcran = {}, sousPanneau = {}, vp = { cam.ViewportSize.X, cam.ViewportSize.Y }, panneaux = panneaux }
+			local hauteurs = { G = 6.56, P = 4.96, R = 4.56, U = 4.46 }
+			for i, e in pairs(s.carte.cases) do
+				if L.NOEUD[e.t] then
+					for _, h in ipairs({ 0.5, hauteurs[e.t] }) do
+						local p, vis = cam:WorldToViewportPoint(Wm.Point(s.monde, i) + V(0, h, 0))
+						local x, y = p.X, p.Y - (s.gui and s.gui.IgnoreGuiInset and 0 or inset.Y)
+						if not vis or p.X < 0 or p.X > cam.ViewportSize.X or p.Y < 0 or p.Y > cam.ViewportSize.Y then table.insert(res.horsEcran, nom(s, i) .. "@" .. h) end
+						for np, r in pairs(panneaux) do
+							if x >= r[1] and x <= r[3] and y >= r[2] and y <= r[4] then table.insert(res.sousPanneau, nom(s, i) .. "@" .. h .. ">" .. np) end
+						end
+					end
+				end
+			end
+			return res
+		end
+		if cmd == "simulerEcran" then
+			-- a = Vector2 (taille d'ecran en points, ex. 844 x 390), b = appareil : l'interface REELLE est construite pour cet ecran
+			-- dans un calque invisible, le cadrage REEL de la camera est calcule, puis on mesure chevauchements et zones tactiles.
+			local cg = Instance.new("CanvasGroup")
+			cg.Name = "SimulationEcran"; cg.GroupTransparency = 1; cg.BackgroundTransparency = 1; cg.Size = UDim2.fromOffset(1920, 1080)
+			cg.Parent = s.racine
+			local ui2 = UI.new(cg, b or "tactile", function() end)
+			ui2.gui = { AbsoluteSize = a }
+			local marges = ui2:Disposer(true)
+			ui2:MajStats({ phares = { 0, 7 }, materiel = { 0, 40 }, phase = { 1, 3 }, modifs = { 0, 3 }, chrono = true })
+			ui2:MajChrono("12:00", false, "temps restant")
+			ui2:ProchaineAvarie("PROCHAINE AVARIE  ·  PHASE 2", "Générateur affaibli en G5 : production 4 → 3.")
+			ui2:Astuce("Touchez un générateur, puis un élément aligné, pour poser un conduit.")
+			task.wait(0.1)
+			-- panneaux temporaires (fiche, diagnostic, confirmation) : seulement pour mesurer leurs boutons
+			local function mesurerTemporaires()
+				ui2:Fiche({ titre = "CONDUIT", coin = "A1 → A3", lignes = { { "Transporte 2 sur 2", T.ok, "ok" } },
+					segments = { { "jauge1", "Simple · 2", "simple", true, nil, "jauge" }, { "jauge2", "Double · 4", "double", false } },
+					boutons = { { "inverser", "Inverser", "inverser", nil, nil, "inverser" }, { "retirer", "Retirer", "retirer", nil, "rouge", "retirer" } } })
+				ui2:Diagnostic({ resume = "1 problème empêche l'activation.", liste = { { numero = 1, titre = "Phare B1 sans assez d'énergie", detail = "Reçoit 0, demande 2.", couleur = T.ambre, cle = "voir1" } } })
+				ui2:Confirmer("Abandonner la partie ?", "Aucune étoile ni record.", "Abandonner", "Continuer")
+				task.wait(0.15)
+				local mini = 1e9
+				for _, o in ipairs(ui2.ecran:GetDescendants()) do
+					if o:IsA("TextButton") and o.Visible and o.AbsoluteSize.X > 1 then
+						local t = o.AbsoluteSize / (ui2.ecran.AbsoluteSize.Y / ui2.H) * math.min(a.X / 1920, a.Y / 1080)
+						mini = math.min(mini, t.X, t.Y)
+					end
+				end
+				ui2:Fiche(nil); ui2:Diagnostic(nil); ui2:FermerConfirmation()
+				return math.floor(mini)
+			end
+			local minTemporaires = mesurerTemporaires()
+			task.wait(0.05)
+			local e = ui2.ecran
+			local kReel = e.AbsoluteSize.Y / ui2.H         -- pixels reels par unite
+			local sTel = math.min(a.X / 1920, a.Y / 1080)  -- points du telephone par unite
+			local function rectTel(o)
+				if not o:IsA("GuiObject") or not o.Visible or o.AbsoluteSize.X < 1 then return nil end
+				local p = (o.AbsolutePosition - e.AbsolutePosition) / kReel * sTel
+				local t = o.AbsoluteSize / kReel * sTel
+				return { p.X, p.Y, p.X + t.X, p.Y + t.Y }
+			end
+			local panneaux = {}
+			for _, n in ipairs({ "Compteurs", "Actions", "Marque", "ProchaineAvarie", "Astuce" }) do
+				local o = e:FindFirstChild(n)
+				local r = o and rectTel(o)
+				if r then panneaux[n] = r end
+			end
+			if ui2.z.quitter then panneaux.Quitter = rectTel(ui2.z.quitter) end
+			local minBouton, nb = 1e9, 0
+			for _, o in ipairs(e:GetDescendants()) do
+				if o:IsA("TextButton") and o.Visible then
+					local r = rectTel(o)
+					if r then nb += 1; minBouton = math.min(minBouton, r[3] - r[1], r[4] - r[2]) end
+				end
+			end
+			-- projection des elements avec le cadrage reel calcule pour cet ecran
+			local cad = AN.CalculerCadrage(s.monde, a, marges)
+			local cf = CFrame.lookAt(cad.pos, cad.cible)
+			local tanV = math.tan(math.rad(cad.fov / 2))
+			local aspect = a.X / a.Y
+			local function proj(p)
+				local lp = cf:PointToObjectSpace(p)
+				return (0.5 + (lp.X / -lp.Z) / (tanV * aspect) * 0.5) * a.X, (0.5 - (lp.Y / -lp.Z) / tanV * 0.5) * a.Y
+			end
+			local res = { mode = ui2.mode, f = ui2.f, fov = cad.fov, marges = marges, panneaux = panneaux, boutons = nb, minBouton = math.floor(minBouton), minBoutonPanneaux = minTemporaires,
+				horsEcran = {}, sousPanneau = {} }
+			local hauteurs = { G = 6.56, P = 4.96, R = 4.56, U = 4.46 }
+			local n = s.carte.n
+			local pts = {}
+			for i, e2 in pairs(s.carte.cases) do
+				if L.NOEUD[e2.t] then
+					for _, h in ipairs({ 0.5, hauteurs[e2.t] }) do table.insert(pts, { nom(s, i) .. "@" .. h, Wm.Point(s.monde, i) + V(0, h, 0) }) end
+				end
+			end
+			for k = 1, n do -- lettres et chiffres des coordonnees
+				local t = (k - (n + 1) / 2) * Wm.S
+				table.insert(pts, { "lettre" .. k, s.monde.origine + V(t, 0.4, (n - 1) * Wm.S / 2 + Wm.S * 0.62) })
+				table.insert(pts, { "chiffre" .. k, s.monde.origine + V(-(n - 1) * Wm.S / 2 - Wm.S * 0.62, 0.4, t) })
+			end
+			for _, q in ipairs(pts) do
+				local x, y = proj(q[2])
+				if x < 0 or x > a.X or y < 0 or y > a.Y then table.insert(res.horsEcran, q[1]) end
+				for np, r in pairs(panneaux) do
+					if x >= r[1] - 4 and x <= r[3] + 4 and y >= r[2] - 4 and y <= r[4] + 4 then table.insert(res.sousPanneau, q[1] .. ">" .. np) end
+				end
+			end
+			-- ecart a l'ecran entre deux noeuds voisins (lisibilite et cible tactile) au centre de la grille
+			local c = L.Index(n, (n + 1) // 2, (n + 1) // 2)
+			local x1, y1 = proj(Wm.Point(s.monde, c))
+			local x2 = proj(Wm.Point(s.monde, c + 1))
+			res.ecartNoeuds = math.floor(math.abs(x2 - x1))
+			ui2:Detruire()
+			cg:Destroy()
+			return res
 		end
 		if cmd == "toucher" then s:appuiEcran(Vector2.new(a, b)) return true end
-		if cmd == "ecran" then -- position a l'ecran du noeud i (pour simuler un toucher)
+		if cmd == "ecran" then
 			local p = workspace.CurrentCamera:WorldToViewportPoint(Wm.Point(s.monde, a) + V(0, 0.5, 0))
 			return { p.X, p.Y, p.Z > 0 }
 		end
 		if cmd == "selection" then s:selectionner(a) return true end
 		if cmd == "deselection" then s:deselectionner() return true end
-		if cmd == "lien" then s.selLien = a return true end
-		if cmd == "action" then s:actionLien(a) return true end
+		if cmd == "lien" then s:choisirLien(a) return true end
+		if cmd == "action" then s:actionLien(a, b) return true end
 		if cmd == "intention" then return s:envoyerIntention(a, b) end
+		if cmd == "brut" then -- intention envoyee telle quelle, sans controle ni prediction (tests du serveur)
+			s.seq += 1
+			local d = table.clone(a or {})
+			d.seq = s.seq
+			s.envoyer(d)
+			return s.seq
+		end
+		if cmd == "predire" then return s:envoyerIntention(a, b, true) end
+		if cmd == "bouton" then s:surBouton(a) return true end
+		if cmd == "commande" then s:commande(a) return true end
 		if cmd == "zoom" then s:zoomer(a) return s.zoomVoulu end
 		if cmd == "recentrer" then s:recentrer() return true end
 		if cmd == "curseur" then s:deplacerCurseur(a, b) return s.curseur end
-		if cmd == "liens" then -- liens possibles depuis le noeud a (id, autre extremite)
+		if cmd == "appareil" then s:majAppareil(a) return s.ui.mode end
+		if cmd == "liens" then
 			local t = {}
-			for d = 1, 4 do local id = s.g.parNoeud[a] and s.g.parNoeud[a][d]; if id then table.insert(t, { id, L.Vers(s.g.liens[id], a) }) end end
+			for d = 1, 4 do local id = s.g.parNoeud[a] and s.g.parNoeud[a][d]; if id then table.insert(t, { id, L.Vers(s.g.liens[id], a), s.g.liens[id].fixe ~= nil, s.reseau[id] ~= nil }) end end
 			return t
 		end
+		if cmd == "carte" then
+			local t = {}
+			for i, e in pairs(s.carte.cases) do t[nom(s, i)] = e.t .. (e.p or e.d or e.max or e.k or "") end
+			return { n = s.carte.n, cases = t, budget = s.carte.budget, liens = #s.g.liens }
+		end
+		if cmd == "stats3d" then return Wm.Stats(s.monde) end
 	end
 	local rs = game:GetService("ReplicatedStorage")
 	local ancien = rs:FindFirstChild("ANTest")

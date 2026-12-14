@@ -1,7 +1,7 @@
 ---
 type: idee
 statut: propose
-maj: 2026-12-09
+maj: 2026-12-14
 source: NOTES_IdeesFutures, EconomieConfig (propositions), comptes rendus
 tags: [grand-casino, idee, statut/propose]
 ---
@@ -25,4 +25,5 @@ Retour : [[Accueil]].
 ## Les idées les plus avancées (préparation déjà faite)
 
 - **Azure Network, Sapphire Control, Cœur de Saphir** : configurations prêtes, mais **ne pas commencer** sans demande (D-21). Voir [[Salon Saphir]].
+- **Progression obligatoire des difficultés dans tous les jeux de l'Aile** (14/12/2026) : règle validée pour Azure Network seulement (D-58), programmée le 14/12/2026 (D-59) avec un module réutilisable (`ProgressionDifficultes` : il suffira d'ajouter `CONFIG.PROGRESSION` à un jeu) ; sa généralisation (Ruby Pulse, Ruby Prism, Crimson Code, Sapphire Tactics, puis Sapphire Control) est **à étudier**. Points ouverts : définition d'une « victoire » propre à chaque jeu, préservation des acquis par lecture des records existants, protection du Salon Rubis. Voir [[Azure Network]], section 7 bis.
 - **Prestige V2, raretés, immobilier** : tables documentées dans `EconomieConfig`, non activées. Voir [[Propositions économiques non activées]].

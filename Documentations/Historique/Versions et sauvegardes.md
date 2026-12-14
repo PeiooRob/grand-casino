@@ -48,6 +48,12 @@ Retour : [[Journal de développement]].
 | 405, 406 | 14/12/2026 | Versions non faites par Claude (sauvegardes du propriétaire ou automatiques de Studio) ; contenu non vérifié | ⚠️ inconnu |
 | **407** | 14/12/2026 | Azure Network, étape 7a (D-55) : client commun `ClientAilePrestigeJeux` modifié (archive `ClientAilePrestigeJeux_AvantEtape7`) ; `AzureNetworkClient` (archive `AzureNetworkClient_AvantEtape7`) ; maquette `MaquetteAzureNetwork_Etape6` rangée dans `ServerStorage.AzureNetworkDev`. Attribut de test absent, `STATUT = a_programmer`. Sans publication | Claude |
 | **408** | 14/12/2026 | Azure Network, étape 7a : `AzureNetworkClient` avec le cadrage `CalculerCadrage` (FNV `5b8e56b5`). Attribut de test absent. Sans publication | Claude |
+| 409 à 414 | 14/12/2026 | ⚠️ Non faites par Claude (sauvegardes automatiques ou de Team Create) ; contenu non vérifié | ⚠️ inconnu |
+| **415** | 14/12/2026 | Azure Network, étapes 7c et 7d (D-56) : serveur `AzureNetwork` (FNV `375069ef`), `AzureNetworkConfig` (`851c9f85`), `Flux` (`af735073`), `AzureNetworkClient` (`59a248cd`), nouveau module `Interface` (`4e32f55b`). Archives `_AvantEtape7c`. Client commun inchangé (`17cd178f`). Attribut de test absent, `STATUT = a_programmer`. Sans publication | Claude |
+| 416 | 14/12/2026 | ⚠️ Non faite par Claude ; contenu non vérifié | ⚠️ inconnu |
+| **417** | 14/12/2026 | Correctifs avant l'étape 8 : `AzureNetwork` (`d314041e`), `AzureNetworkConfig` (`6ed49a27`), `AzureNetworkClient` (`02e7f5ee`), `Flux` (`e8d22a28`), `Interface` (`737ee6dc`) ; nouveau `ModeTestStudio` (`12f05450`, **désactivé**). Archives `_AvantEtape7Correctifs` (5). Systèmes communs inchangés. Attribut de test absent, `STATUT = a_programmer`, simulateur d'appareils arrêté. Sans publication | Claude |
+| 418 à 420 | 14/12/2026 | ⚠️ Non faites par Claude ; contenu non vérifié | ⚠️ inconnu |
+| **421** | 14/12/2026 | Progression des difficultés D-58 (accord D-59) et K-22, K-26, K-27 : nouveau `ProgressionDifficultes` (`e555d6b1`) ; `AilePrestigeJeux` (`61c8e63a`), `ClientAilePrestigeJeux` (`c398141c`), `Compagnons` (`760bbc99`), `ModeTestStudio` (`89b7078b`, **désactivé**), `AzureNetworkConfig` (`cfcc62eb`), `AzureNetwork` (`3b7126ad`), `Monde` (`fdf0470f`). Archives `_AvantEtapeProgressionD58` (6) et `Monde_AvantEtapeCorrectifK26`. Attribut de test absent, `STATUT = a_programmer`, attribut `ToutesDifficultes` absent. Sans publication | Claude |
 | — | — | *(prochaine sauvegarde)* | — |
 
 ## Identifiants de session Studio (MCP)

@@ -6,9 +6,40 @@ source: fin des étapes 4 et 5 le 10/12/2026 (message du propriétaire : « arr�
 tags: [grand-casino, feuille-de-route, azure-network, zone/salon-saphir, reprise]
 ---
 
-# Azure Network — Point de reprise (étapes 7a et 7b faites, 14/12/2026)
+# Azure Network — Point de reprise (progression des difficultés D-58 faite, 14/12/2026)
 
-> [!important] 14/12/2026 (fin) : étapes 7a et 7b faites, en attente de validation des maquettes (D-55)
+> [!important] 14/12/2026 (nuit, fin) : progression des difficultés faite (D-58, D-59), version 421
+> - **Fait, pour Azure Network seulement** (accord D-59) : NORMAL ouvert ; une victoire **validée par le serveur** ouvre la difficulté suivante, pour toujours (champ `Ouvertes` du profil de jeu). Rien après une défaite, un abandon ou un chronomètre expiré. Étoiles, récompenses et économie **inchangées**.
+> - **Architecture réutilisable** : module partagé `ReplicatedStorage.AilePrestige.ProgressionDifficultes` ; un jeu y participe en déclarant `CONFIG.PROGRESSION`. Seul `AzureNetworkConfig` le déclare : les cinq autres jeux sont inchangés (re-testés).
+> - **Moteur** `AilePrestigeJeux` : refus `verrou_difficulte` au départ (menu, Rejouer, demande directe), déblocage dans `terminer`, `ouvertes` dans le résumé du profil, options de test `toutesDifficultes` et `donnees`. **Client commun** : cartes assombries avec cadenas et condition, sélection protégée, cérémonie au bilan, ouverture animée du cadenas au menu.
+> - **Corrections** : K-22 (lettre S/A/B/C du losange), K-26 (chiffres de rangées sur iPad), K-27 (vitrine des compagnons jamais écrite pour un profil de test), ligne de record raccourcie sur téléphone.
+> - **Mode test** `ModeTestStudio` (désactivé) : nouveau joueur par défaut (zéro étoile, NORMAL seul) ; attribut `ToutesDifficultes = true` pour tout ouvrir.
+> - **Place : version 421**, sans publication (418 à 420 non faites par Claude). Attribut `AzureNetworkTest` absent, `STATUT = "a_programmer"`, `ModeTestStudio` désactivé. Captures : `Tests/Azure Network/Progression D-58 (captures)/`.
+> - **Prochaine étape :** parties personnelles du propriétaire ; l'étape 8 (tutoriel) **seulement sur accord** ; généralisation aux autres jeux à décider jeu par jeu ([[Idées - Index]]).
+
+> [!note] Historique : 14/12/2026 (nuit, suite) : nouvelle règle de progression des difficultés (D-58), mise en œuvre ensuite (D-59)
+> - Règle validée : Normal ouvert, puis chaque difficulté se débloque par une victoire dans la précédente, définitivement. Économie inchangée.
+> - ~~**Rien n'est encore programmé**~~ (fait le 14/12/2026, version 421) : la mise en œuvre demande de petites retouches du moteur commun (serveur `AilePrestigeJeux` et client `ClientAilePrestigeJeux`), présentées au propriétaire le 14/12/2026 avec impacts, migrations et risques. **En attente de son accord.**
+> - Généralisation aux autres jeux : à étudier ([[Idées - Index]]). Tutoriel (étape 8) : toujours pas commencé.
+
+> [!note] 14/12/2026 (nuit) : passe de corrections faite (D-57), le propriétaire joue avant l'étape 8
+> - 7c et 7d **validées** (D-57). Corrections : étoile 4, ligne RECORD du menu, aperçu d'une case, titre sous la barre Roblox, libellés sur téléphone. Vérifications : signaux 60/30 s, défaite par le temps, quota Hyper, synchronisation, caméra après Ruby Pulse (non reproduite), simulateur d'appareils.
+> - **Nouveau mode test Studio** `ServerScriptService.ModeTestStudio`, **désactivé** : présenté au propriétaire, à valider (D-57 demandait de le présenter avant toute modification des systèmes communs ; aucun n'a été modifié).
+> - **En attente du propriétaire** : choix de la note du losange (K-22) ; validation du mode test ; parties personnelles. **L'étape 8 (tutoriel) ne démarre que sur accord.**
+> - **Place : version 417**, sans publication. Détail : [[Azure Network - Étape 7 (interface et commandes)]], sections 11 et 12.
+
+> [!note] Historique : 14/12/2026 (soir), étapes 7c et 7d faites, en attente de validation avant l'étape 8 (D-56)
+> - **7c et 7d faits d'une traite** (accord du propriétaire, D-56) :
+>   - serveur `AzureNetwork` : transition d'entrée de 2,5 s non comptée par le chronomètre, réglable par le serveur ; « Passer » accepté **une seule fois, seulement avant le départ**, sans jamais réinitialiser le chronomètre ; toute action avant le départ est refusée ;
+>   - `AzureNetworkConfig` : `InfoCarte` (défaut antérieur du menu commun corrigé), `Temps`, `LignesResultats` ; récompenses, étoiles, records et économie inchangés ;
+>   - `AzureNetworkClient` : nouveau module `Interface` (barres, fiche, diagnostic, chronomètre, phases Hyper, bilan avec code de carte et distinction « réseau optimal », QUITTER unique avec confirmation d'abandon), prédiction immédiate, aperçu du conduit, cadrage adapté à l'écran ; `Flux` complété ;
+>   - client commun `ClientAilePrestigeJeux` **non modifié**. Règles d'inversion inchangées.
+> - **Archives** : `AzureNetwork_AvantEtape7c`, `AzureNetworkConfig_AvantEtape7c`, `Flux_AvantEtape7c`, `AzureNetworkClient_AvantEtape7c` (+ `Interface_Etape7cIntermediaire`).
+> - **Place : version 415**, sauvegardée **sans publication** (409 à 414 non faites par Claude). Attribut `AzureNetworkTest` absent, `STATUT = "a_programmer"`.
+> - **Prochaine étape :** validation des étapes 7c et 7d par le propriétaire, puis l'étape 8 (tutoriel) **seulement sur accord**.
+> - Détail, tests, performances et procédure pour jouer : [[Azure Network - Étape 7 (interface et commandes)]], sections 6 à 10.
+
+> [!note] Historique : 14/12/2026 (fin), étapes 7a et 7b faites, en attente de validation des maquettes (D-55)
 > - **7a fait :**
 >   - client commun `ClientAilePrestigeJeux` modifié (J2-2 A : `azure` ajouté au masquage du HUD ; J2-2 B : exception de test limitée à Azure Network, `RunService:IsStudio()` et `AzureNetworkTest == true`) ; archive `ClientAilePrestigeJeux_AvantEtape7` ;
 >   - `AzureNetworkClient` (init) : cycle de vie, caméra scriptée adaptée à l'écran (`CalculerCadrage`), sélection et pointage, zoom limité, recentrage, désélection, commandes PC, manette et tactile (Input Action System) ; archive `AzureNetworkClient_AvantEtape7`.

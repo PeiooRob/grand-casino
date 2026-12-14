@@ -91,6 +91,67 @@ Tests faits dans **Roblox Studio en mode édition** (aucun joueur, aucun profil,
 - **Vrai téléphone** et images par seconde : seule une simulation calculée a été faite.
 - Validation visuelle du propriétaire (jalon 2). → ✅ Direction artistique et structure validées le 14/12/2026 (D-53), finition demandée.
 
+### Progression des difficultés D-58 et correctifs K-22, K-26, K-27 (14/12/2026, D-59, version 421)
+
+Tous les essais en **Play Studio, mode test `ModeTestStudio` activé pendant l'essai** (profil chargé depuis le magasin en mémoire, profil de test de l'Aile, aucun vrai magasin touché). Captures : `Tests/Azure Network/Progression D-58 (captures)/`.
+
+**Réalisés ✅**
+- Nouveau joueur : zéro étoile, seul NORMAL ouvert ; trois cartes assombries avec cadenas et condition, non sélectionnables (captures 01, 07).
+- Contournements refusés : carte verrouillée choisie puis « Jouer » (refus local et explication) ; bouton REJOUER du bilan sur HYPER verrouillé (refus) ; demandes directes `commencer` au serveur pour 2, 3, 4 et « 4 » (`verrou_difficulte`), pour 0, 1,5 et 5 (`difficulte`) ; passerelle serveur `commencer` HYPER (`verrou_difficulte`).
+- Aucun déblocage : après un abandon (QUITTER) ; après une partie validée non gagnée (close par le serveur) ; après un chronomètre expiré en HYPER (`Temps écoulé`, 0 étoile, 0 record, `Ouvertes` inchangé, losange « - », capture 11).
+- Victoire NORMAL (réseau optimal) : `Ouvertes = { avance = true }`, `debloquee = 2`, lettre **S** (capture 14), cérémonie au bilan (captures 08, 09), cadenas qui s'ouvre au menu puis AVANCÉ choisi (captures 02, 03). Victoire AVANCÉ : EXPERT débloqué (capture 05, avant retouche).
+- Économie inchangée : versements du registre de test 500 crédits / 200 XP (étoile 1) puis 1 000 / 300 (étoile 2), une seule fois.
+- Reconnexion avec des données isolées : profil de test de l'Aile écrit au format JSON dans le magasin **en mémoire**, oublié, relu par `Profils._chargerBrut` / `_donneesDepuis` puis repris : `Ouvertes`, étoiles et record conservés ; menu rouvert avec NORMAL et AVANCÉ ouverts ; EXPERT toujours refusé par le serveur.
+- Nouvelle session Play : on repart de zéro (NORMAL seul), comme un nouveau joueur.
+- Option `ToutesDifficultes = true` : quatre difficultés ouvertes, zéro étoile, bandeau « toutes difficultés » (capture 13) ; attribut retiré ensuite.
+- Cinq autres jeux re-testés (Ruby Pulse, Ruby Prism, Crimson Code, Épreuve du Rubis, Sapphire Tactics) : côté serveur, toutes leurs difficultés démarrent et s'abandonnent, sans `ouvertes` ni `debloquee` ; une partie close par le serveur passe par `terminer` sans erreur ; côté client, menu sans cadenas, lancement réel puis sortie vers le bilan.
+- Lisibilité : PC 1215×764 ; Galaxy A06 705×338 (condition et « VERROUILLÉ » sans chevauchement après retouche, capture 12) ; iPad Pro 13" 1375×1032 (captures 04, 13) ; K-26 : rangées 1 à 6 lisibles sur iPad (capture 10).
+- Logique pure (Edit) : `Liste` sans données = 1000 ; `{avance}` = 1100 ; record NORMAL = 1100 ; record EXPERT = 1111 (conservation des acquis) ; jeu sans progression = tout ouvert ; barème `S A B B C` pour des écarts 0 à 4.
+
+**Non testés ⚠️**
+- Vraie reconnexion (quitter puis revenir) : impossible avec un seul client Studio et un magasin en mémoire qui disparaît à l'arrêt ; seul le chemin de sauvegarde et de relecture a été rejoué.
+- Manette : navigation entre cartes (les flèches et la croix sautent les cartes verrouillées par lecture du code, non essayées avec une manette).
+- Garde de la vitrine des compagnons (K-27) : vérifiée par lecture du code seulement.
+- Son de l'animation : non écouté.
+- Profils réels antérieurs à D-58 avec records Azure : aucun n'existe (jeu invisible) ; la conservation des acquis n'a été vérifiée que par la logique pure.
+### Correctifs avant l'étape 8 (14/12/2026, version 417)
+**Réalisés ✅** (Play dans Studio, mode test Studio : profil en mémoire + profil de test de l'Aile + économie simulée « registre »)
+- Mode test : profil chargé uniquement depuis le magasin en mémoire (1 appel `J_<id>`, marque présente), Aile en profil de test, Azure Network en service, joueur placé à 3,9 studs du poste. Empreintes de `Profils`, `AilePrestigeJeux`, `ClientAilePrestigeJeux` inchangées.
+- Signaux 60 s et 30 s déclenchés une fois chacun ; pulsation chaque seconde sous 30 s.
+- Défaite par le temps (Hyper) : « Temps écoulé », 1/3 phase, aucune étoile ni record, registre vide.
+- Quota Hyper : 4ᵉ modification bloquée côté client ; envoyée brute, refusée par le serveur (`quota`) ; client et serveur identiques.
+- Synchronisation après refus : 0 prédiction en attente ; deux intentions rapprochées : une seule appliquée.
+- Partie Normal gagnée en 4 conduits + activation ; étoile 1 notée `test=true` (profil temporaire).
+- Menu rouvert après victoire : ligne RECORD correcte ; étoile 4 tient dans sa ligne.
+- Caméra après Ruby Pulse : non reproduite (avec et sans 15 étoiles Rubis).
+- Simulateur d'appareils : Galaxy A06, iPhone 17 Pro, iPad Pro 13 pouces (Hyper 7×7) ; libellés corrigés puis revérifiés sur Galaxy A06.
+- Échantillon de cartes (mode édition, 120 graines par difficulté) : Normal 2 à 5 conduits (aucune à 1).
+- Captures : `Tests/Azure Network/Correctifs avant etape 8 (captures)/` (6 images).
+
+**Non testés ⚠️**
+- Vrai téléphone, vraie manette, sons (signaux comptés, non écoutés).
+- Mode test lancé à la main par le propriétaire (case `Enabled` cochée dans Studio).
+- Portrait (jeu en paysage).
+
+### Étapes 7c et 7d (14/12/2026, D-56)
+**Réalisés ✅** (Play dans Studio, profil isolé `profilTest`, économie simulée « registre », photo du vrai profil restaurée, 0 différence)
+- **Normal 5×5 jusqu'à la victoire** : prédiction immédiate puis confirmée ; serveur 1 action, 0 anomalie ; diagnostic sur réseau invalide ; bilan 2 500 points, code `AN2-N-525BE796`, distinction, record, étoile 1 inscrite une fois.
+- **Hyper 7×7, 3 phases jusqu'à la victoire** : avaries cohérentes avec la carte (phases 2 et 3) ; chronomètre 10:24 restant, temps 01:36, score 5 371 ; 5 étoiles inscrites une fois chacune, montants inchangés.
+- **Passer** : accepté une seule fois avant le départ (départ avancé de 2,4 s, `t0` = départ) ; refusé après le départ et aux essais suivants, départ et `t0` inchangés ; action avant le départ bloquée.
+- **Refus avec message** : `existe`, `fixe`, `jauge`, `passer_refuse`, éléments non alignés.
+- **QUITTER** : bouton commun masqué ; confirmation (Retour, Q, Entrée) ; abandon sans record ni étoile, registre inchangé.
+- **Tactile** par appuis simulés à l'écran : sélection, aperçu, pose, fiche.
+- **Fermeture** : caméra Custom, champ de vision 70, HUD, personnage restaurés ; monde et contexte de commandes supprimés.
+- **Non-régression** : Ruby Pulse, Crimson Code, Ruby Prism, Épreuve du Rubis, Sapphire Tactics ouverts, joués, fermés sans erreur.
+- **Formats d'écran (calcul `simulerEcran`, interface réelle)** : 7 formats de 667×375 à 1920×1080, cartes 6×6 et 7×7 : 0 élément hors écran ou sous un panneau, zones tactiles ≥ 44 points.
+- **Performances** : rendu CPU 7,4 ms contre 7,2 ms sans le jeu ; Lua +1 Mo ; 1 017 instances ; aucune nouvelle lumière.
+- Captures : `Tests/Azure Network/Etape 7c-7d (captures)/` (14 images).
+
+**Non testés ⚠️**
+- Vrai téléphone, simulateur d'appareils, vraies touches, manette, sons.
+- Refus de quota ; fin de partie par le temps et signaux de 60 et 30 s.
+- Images par seconde réelles (Studio plafonne à 15 i/s sans le focus).
+
 ### Étape 7a (14/12/2026, D-55)
 **Réalisés ✅** (Play dans Studio, profil isolé, économie simulée « registre »)
 - Partie normale 5×5 et Hyper 7×7 ouvertes par la borne. Pose, jauge, annulation et retrait acceptés. Refus attendus `fixe` et `lien_inconnu` reçus.

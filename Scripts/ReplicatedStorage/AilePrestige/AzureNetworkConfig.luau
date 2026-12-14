@@ -24,7 +24,8 @@ C.ETOILES = {
 	{ texte = "Rétablir un réseau Normal ou plus", credits = 500, xp = 200 },
 	{ texte = "Rétablir un réseau Avancé ou plus", credits = 1000, xp = 300 },
 	{ texte = "Rétablir un réseau Expert ou Hyper", credits = 1800, xp = 500 },
-	{ texte = "Matériel minimal : exact en Expert, écart d'au plus 1 en Hyper", credits = 3000, xp = 750 },
+	-- (14/12/2026, K-21) texte raccourci, regle inchangee : exact en Expert, ecart d'au plus 1 en Hyper
+	{ texte = "Matériel minimal en Expert (Hyper : à 1 près)", credits = 3000, xp = 750 },
 	{ texte = "Hyper : rétablir les trois phases dans le temps imparti", credits = 4800, xp = 1200 },
 }
 
@@ -55,5 +56,66 @@ C.VERIFICATION = {
 	principal = { limiteNoeuds = 400000, capViable = 5000 },
 	secours = { limiteNoeuds = 4000000, capViable = 50000 },
 }
+
+-- (14/12/2026, etape 7c, D-56) lignes du BILAN COMMUN de l'Aile (affichage seulement) : le score, les etoiles, les records,
+-- les Credits et l'XP restent ceux du moteur commun, inchanges. res = resultat du serveur (AzureNetwork.Resultat).
+-- Au plus 5 lignes (place prevue par le bilan commun) ; le code de carte n'apparait qu'ici, apres la cloture.
+local RAISONS = { temps = "Temps écoulé", abandon = "Partie abandonnée", duree_max = "Durée maximale atteinte", en_cours = "Partie interrompue" }
+function C.Temps(t)
+	t = math.max(0, math.floor((t or 0) + 0.5))
+	return string.format("%02d:%02d", t // 60, t % 60)
+end
+-- (14/12/2026, etape 7c) ligne d'information des cartes de difficulte du menu commun (sans elle, le menu ne s'ouvrait pas)
+function C.InfoCarte(D)
+	if D.id == "hyper" then
+		return "3 phases   ·   " .. C.Temps(C.REGLAGES.LIMITE_HYPER) .. "   ·   " .. C.REGLAGES.QUOTA .. " modifications par phase"
+	elseif D.id == "expert" then
+		return "Le temps compte dans le score"
+	end
+	return "Sans chronomètre"
+end
+-- (14/12/2026) ligne RECORD des cartes du menu commun. Sans elle, le menu calculait un pourcentage de precision
+-- (absente d'Azure Network) et echouait des qu'un record existait.
+function C.TexteRecord(r)
+	if not r then return nil end
+	local s = tostring(math.floor(r.score or 0)):reverse():gsub("(%d%d%d)", "%1 "):reverse():gsub("^ ", "")
+	-- (14/12/2026, D-58) ligne courte : sur telephone, l'ancienne ligne "meilleur temps ... · reseau optimal" debordait
+	-- sur le texte de la carte des qu'un record existait
+	local ecart = r.ecart and ((r.ecart == 0) and "optimal" or ("écart +" .. r.ecart)) or "—"
+	return s, C.Temps(r.temps) .. "  ·  " .. ecart
+end
+-- (14/12/2026, K-22) lettre du losange du bilan, selon l'ecart au materiel minimal d'un reseau REUSSI :
+-- S = reseau optimal (ecart 0), A = +1, B = +2 ou +3, C = au-dela. Abandon ou defaite : pas de lettre ("-").
+function C.Note(ecart)
+	ecart = tonumber(ecart)
+	if not ecart then return nil end
+	if ecart <= 0 then return "S" elseif ecart <= 1 then return "A" elseif ecart <= 3 then return "B" end
+	return "C"
+end
+
+-- (14/12/2026, D-58) progression obligatoire des difficultes : NORMAL -> AVANCE -> EXPERT -> HYPER.
+-- Lue par le module partage AilePrestige.ProgressionDifficultes (moteur commun et client commun).
+--   condition = "victoire" : une victoire VALIDEE par le serveur a une difficulte ouvre la suivante, pour toujours ;
+--   recordVictoire = true : les records d'Azure Network n'existent que pour des victoires (conservation des acquis).
+C.PROGRESSION = { condition = "victoire", recordVictoire = true }
+
+function C.LignesResultats(res)
+	local l = {}
+	local cout, mini = 0, 0
+	for _, ph in ipairs(res.phases or {}) do cout += ph.cout or 0; mini += ph.minimum or 0 end
+	local nPh = (res.diff == 4) and 3 or 1
+	if res.reussi then
+		local ecart = res.ecartTotal or 0
+		l[#l + 1] = { "MATÉRIEL UTILISÉ", tostring(cout) .. "   (minimum " .. tostring(mini) .. ")" }
+		l[#l + 1] = { "RÉSEAU OPTIMAL", (ecart == 0) and "Distinction obtenue" or ("+" .. ecart .. " au-dessus du minimum") }
+		l[#l + 1] = { "TEMPS", C.Temps(res.temps) }
+		if nPh > 1 then l[#l + 1] = { "PHASES RÉTABLIES", #(res.phases or {}) .. " / " .. nPh } end
+	else
+		l[#l + 1] = { "ISSUE", RAISONS[res.raison] or "Réseau non rétabli" }
+		l[#l + 1] = { "PHASES RÉTABLIES", #(res.phases or {}) .. " / " .. nPh }
+	end
+	l[#l + 1] = { "CARTE", tostring(res.code or "—") }
+	return l
+end
 
 return C

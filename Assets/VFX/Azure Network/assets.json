@@ -11,6 +11,9 @@
     "AzurConstellations.png": { "asset": "rbxassetid://86433885286173", "usage": "Finition 14/12/2026 : constellations inventees sur les murs et le plafond de l'Observatoire (python3 textures_azure_network.py finition)" },
     "AzurArtDeco.png": { "asset": "rbxassetid://103253582042821", "usage": "Finition 14/12/2026 : panneau Art deco (arche a gradins, eventail) sur les murs de l'Observatoire" }
   },
+  "interface": {
+    "planche_icones": { "asset": "rbxassetid://118715633970357", "source": "Assets/UI/Azure Network/icones/planche.py", "usage": "Etape 7c (14/12/2026) : planche d'icones originales de l'interface (module AzureNetworkClient.Interface)" }
+  },
   "materiaux_generes": {
     "AzureMarbreNuit": "MaterialVariant Marble (generate_material) : plateau, pied, socles",
     "AzureOrGuilloche": "MaterialVariant Metal (generate_material) : non utilisee (aspect de bois a l'essai)"
