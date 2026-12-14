@@ -11,10 +11,14 @@
             "id": "1c610ca0845994f9",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Documentations/Idées/Idées - Aile Prestige.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "Nouvel onglet"
+              "title": "Idées - Aile Prestige"
             }
           }
         ]
@@ -186,6 +190,7 @@
   },
   "active": "1c610ca0845994f9",
   "lastOpenFiles": [
+    "Documentations/Historique/Inventaire des Skills (13-12-2026).md",
     "Documentations/Feuille de route/Azure Network - Point de reprise.md",
     "Tests/Azure Network/Campagne étape 2 - données.json",
     "Tests/Azure Network/Planche 4 - Hyper.png",
@@ -227,7 +232,6 @@
     "Documentations/Game Design/Rebirth et Prestige.md",
     "Documentations/Game Design/Progression - Niveaux, rangs et zones.md",
     "Documentations/Game Design/Neon District - Jeux de défis.md",
-    "Documentations/Game Design/Missions, calendrier et événements.md",
-    "Documentations/Game Design/Jeux de cartes.md"
+    "Documentations/Game Design/Missions, calendrier et événements.md"
   ]
 }

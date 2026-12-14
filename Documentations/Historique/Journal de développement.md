@@ -21,6 +21,14 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 14/12/2026 — Étape 8 (tutoriel) proposée, rien de programmé
+- **Validation personnelle de l'étape 7 bis** par le propriétaire après ses parties (D-63) ; aucune modification supplémentaire demandée.
+- **Étape 8 demandée au stade de la proposition** : déroulement, pédagogie, technique, mémorisation et maquettes avant toute programmation.
+- Cinq cartes de tutoriel vérifiées dans Studio, en lecture seule, avec les vraies règles partagées (nombre de solutions et coûts).
+- 9 maquettes HTML générées (`Assets/UI/Azure Network/maquettes-8/build.py`, qui réutilise les outils de `maquettes-7bis`) et rendues en PNG.
+- Studio non modifié (toujours version 431), aucune sauvegarde de place, aucun export de scripts.
+- Remarque : le premier lancement du générateur a créé `maquettes-7bis/__pycache__` (cache Python non exclu par le `.gitignore`) ; à ne pas versionner.
+
 ### 14/12/2026 — Étape 7 bis réalisée (D-62), version 431
 - **Validation** du propriétaire (D-62) : 7 maquettes et réalisation complète, avec ajustements (glissement, éclair des générateurs, trois réglages d'aides, diagnostic interactif, bilan honnête, 44 points au toucher, panneaux qui ne masquent pas les tours).
 - **Sélection (K-30, B-29)** : `ScreenPointToRay` (repère des entrées) et sélection par silhouette dans le nouveau module `Aides` (`NoeudSous`). Le repère réel de l'outil de test a été mesuré : un premier essai à +58 px était faux et a été refait (30/30).

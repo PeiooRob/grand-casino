@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Mémoriser le tutoriel</title><style>
+:root{--nuit:rgba(7,13,32,.74);--nuit2:rgba(9,17,42,.9);--filet:rgba(200,166,108,.45);--or:#c8a66c;--orp:#e6cc94;
+--saphir:#2f6ff0;--azur:#56b6ff;--azurp:#b5e2ff;--texte:#eef2fa;--doux:#9fb0cf;--alerte:#ff6f5e;--ambre:#f2b64b;--vert:#8fe3c9;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#03060d;font-family:"Montserrat","Segoe UI",sans-serif;color:var(--texte)}
+.page{display:flex;width:1640px;height:764px}
+.scene{position:relative;width:1215px;height:764px;overflow:hidden;background:url(../maquettes-7bis/fond_plateau_normal.jpg) no-repeat;flex:none}
+.notes{width:425px;height:764px;padding:26px 26px;background:linear-gradient(180deg,#0a1230,#060a1a);border-left:1px solid var(--filet);overflow:hidden}
+.notes h1{font-size:13px;letter-spacing:.3em;color:var(--orp);font-weight:600}
+.notes h2{font-size:21px;font-weight:600;margin:8px 0 14px;line-height:1.25}
+.notes ol{list-style:none;counter-reset:n}
+.notes li{counter-increment:n;position:relative;padding-left:34px;margin-bottom:12px;font-size:13.2px;line-height:1.45;color:#d6deee}
+.notes li::before{content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:1px solid var(--or);
+ color:var(--orp);font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.notes li b{color:#fff;font-weight:600}
+.notes .pied{position:absolute;bottom:20px;font-size:11.5px;color:var(--doux);width:373px;line-height:1.4}
+.abs{position:absolute}
+.ico{display:block;flex:none}
+.verre{background:var(--nuit);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--filet);
+ box-shadow:0 10px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.voile{position:absolute;inset:0;background:rgba(2,5,14,.42)}
+.num{position:absolute;width:24px;height:24px;border-radius:50%;background:#e6cc94;color:#1a1408;font-size:13px;font-weight:700;
+ display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(0,0,0,.55);transform:translate(-50%,-50%);z-index:50}
+/* nouveaux badges : la forme dit le role, la couleur dit l'etat */
+.bd{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;height:34px;padding:0 11px 0 8px;
+ font-weight:700;font-size:16px;white-space:nowrap;background:#0a1430;box-shadow:0 0 0 3px #0a1430,0 4px 14px rgba(0,0,0,.6)}
+.bd small{font-size:11.5px;font-weight:600;opacity:.85}
+.bd.g{color:#1a1408;background:linear-gradient(180deg,#f0dcaa,#c8a66c);box-shadow:0 0 0 3px #0a1430,0 0 18px rgba(230,204,148,.45);
+ clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%);padding:0 16px 0 13px}
+.bd.p{border-radius:17px;border:2px solid var(--azur);color:var(--azurp)}
+.bd.p.ok{border-color:var(--vert);color:var(--vert)}
+.bd.p.am{border-color:var(--ambre);color:var(--ambre)}
+.bd.p.ro{border-color:var(--alerte);color:var(--alerte);box-shadow:0 0 0 3px #0a1430,0 0 16px rgba(255,111,94,.55)}
+.bd.r{border-radius:6px;border:2px solid #6f8fe0;color:#c9d6ff;background:#0b1640}
+.bd.r.am{border-color:var(--ambre);color:var(--ambre)}
+.bd.r.ro{border-color:var(--alerte);color:var(--alerte)}
+.ports{display:flex;gap:3px}.ports i{width:7px;height:7px;transform:rotate(45deg);border:1.5px solid currentColor}.ports i.f{background:currentColor}
+.jauge{width:26px;height:26px;border-radius:50%;flex:none}
+.fiche{width:300px;border-radius:16px;padding:14px 16px 13px;font-size:13.5px;line-height:1.45}
+.fiche h3{font-size:12.5px;letter-spacing:.2em;color:var(--orp);font-weight:600;display:flex;align-items:center;gap:8px}
+.fiche h3 em{margin-left:auto;font-style:normal;color:var(--doux);letter-spacing:.06em;font-weight:500}
+.fiche p{margin-top:7px}
+.fiche .d{color:var(--doux);font-size:12.5px}
+.fiche .l{display:flex;justify-content:space-between;margin-top:5px;font-size:13px}
+.fiche .l span:first-child{color:var(--doux)}
+.fiche hr{border:0;border-top:1px solid rgba(200,166,108,.25);margin:9px 0}
+.choix{display:flex;gap:8px;margin-top:9px}
+.choix div{flex:1;border:1px solid var(--filet);border-radius:11px;padding:7px 9px;font-size:12.5px}
+.choix div.on{background:rgba(86,182,255,.16);border-color:var(--azur)}
+.choix b.t{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:3px}.choix div{white-space:nowrap}
+.ok{color:var(--vert)}.am{color:var(--ambre)}.ro{color:var(--alerte)}.az{color:var(--azurp)}.or{color:var(--orp)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 8px;border-radius:9px;border:1px solid currentColor}
+.legende{left:22px;top:128px;width:178px;border-radius:14px;padding:11px 12px;font-size:12px}
+.legende .t{font-size:10.5px;letter-spacing:.22em;color:var(--orp);margin-bottom:8px}
+.legende .r{display:flex;align-items:center;gap:8px;margin:6px 0;color:#dfe6f4}
+.legende .r small{display:block;color:var(--doux);font-size:10.5px}
+.astuce{left:50%;top:632px;transform:translateX(-50%);min-width:470px;justify-content:center;font-size:13.5px;color:#dfe6f4;padding:8px 18px;border-radius:18px;display:flex;gap:9px;align-items:center;white-space:nowrap;background:#0a1430 !important}
+.cache{position:absolute;background:#081127;border-radius:14px;filter:blur(2px)}
+
+.tuto{position:absolute;left:22px;top:126px;width:350px;border-radius:18px;padding:13px 16px 14px}
+.tuto .bt{display:flex;gap:7px;margin-top:12px}.tuto .bt .btn{height:34px;padding:0 11px;font-size:12px}
+.capot{position:absolute;background:#070c1c;border-radius:16px}
+.tuto .h{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.16em;color:var(--orp);white-space:nowrap}
+.tuto .h em{margin-left:auto;font-style:normal;letter-spacing:.04em;color:var(--doux)}
+.tuto .t{font-size:18px;font-weight:600;margin:6px 0 3px}
+.tuto .c{font-size:13.5px;line-height:1.45;color:#dfe6f4}
+.tuto .c b{color:#fff}
+.barre{display:flex;gap:6px;margin-top:11px}
+.barre i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
+.barre i.f{background:linear-gradient(90deg,#c8a66c,#f0dcaa)}
+.barre i.e{background:linear-gradient(90deg,#2f6ff0,#56b6ff);box-shadow:0 0 8px rgba(86,182,255,.7)}
+.btns{position:absolute;right:22px;bottom:22px;display:flex;gap:8px}
+.btn{height:40px;padding:0 16px;border-radius:20px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.06em;
+ border:1px solid var(--filet);background:rgba(7,13,32,.82);color:#dfe6f4;white-space:nowrap}
+.btn.or{background:linear-gradient(180deg,#ecd6a4,#c8a66c);color:#1a1408;border:0}
+.btn kbd{font-family:inherit;font-size:11px;padding:1px 6px;border-radius:6px;border:1px solid currentColor;opacity:.75}
+.masque{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#0a1228 68%,rgba(10,18,40,.0));}
+.main{position:absolute;width:46px;height:46px;transform:translate(-30%,-10%);filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
+.bulle{position:absolute;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.4;max-width:260px}
+.bulle b{color:#fff}
+.fait{position:absolute;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:18px;font-size:14px;font-weight:600;
+ background:rgba(10,40,34,.88);border:1px solid #8fe3c9;color:#8fe3c9;transform:translateX(-50%)}
+</style></head><body><div class="page"><div class="scene"><div class="voile" style="background:rgba(2,5,14,.82)"></div><div class="abs verre" style="left:50px;top:50px;width:1115px;border-radius:20px;padding:24px 30px;font-size:14px;line-height:1.5">
+<div style="font-size:12px;letter-spacing:.26em;color:var(--orp)">MÉMORISER L'ACCOMPLISSEMENT : DEUX POSSIBILITÉS</div>
+<div style="display:flex;gap:22px;margin-top:16px">
+<div style="flex:1;border:1px solid var(--azur);border-radius:14px;padding:16px;background:rgba(86,182,255,.08)">
+<b class="az" style="font-size:16px">A · Recommandée : le champ « Tuto » existant</b>
+<p style="margin-top:8px">Le profil possède déjà <b>AilePrestige.Saphir.AzureNetwork.Tuto</b> (vrai / faux), écrit par la commande serveur existante « tuto » : une seule écriture, sans aucune récompense, limitée en fréquence.</p>
+<p style="margin-top:8px" class="ok">Aucune modification du profil, du serveur ni du client commun · aucune migration.</p>
+<p style="margin-top:8px;color:var(--doux)">Limite : « terminé » et « refusé » ne se distinguent pas. Fermer le jeu en cours de route ne marque rien : il sera reproposé.</p></div>
+<div style="flex:1;border:1px solid var(--filet);border-radius:14px;padding:16px">
+<b class="or" style="font-size:16px">B · Un nouveau champ « TutoFini »</b>
+<p style="margin-top:8px">Distingue « terminé » de « refusé » (pour reproposer le tutoriel à qui l'a refusé, ou pour des statistiques).</p>
+<p style="margin-top:8px" class="am">Modifie le schéma des profils (DonneesAile), le serveur commun (nouvelle commande) et le client commun.</p>
+<p style="margin-top:8px;color:var(--doux)">À envisager seulement si le besoin apparaît, sur décision séparée.</p></div></div>
+<p style="margin-top:16px;color:var(--doux);font-size:13px">Dans les deux cas : aucun Crédit, aucune XP, aucun effet sur les étoiles, les records, les classements ou les difficultés. En mode test Studio, le profil reste en mémoire : la proposition réapparaît à chaque essai (normal).</p></div></div><div class="notes" style="position:relative"><h1>8 · PROFIL (À VALIDER)</h1><h2>Mémoriser le tutoriel</h2><ol><li><b>Ce qui existe déjà</b> : chaque jeu de l'Aile a un champ « Tuto » dans le profil. Le client commun lance le tutoriel à la première ouverture, puis envoie « tuto » à la fin ou si le joueur passe.</li><li><b>Option A</b> (recommandée) : on garde exactement ce mécanisme. « Plus tard », « Quitter » et « Terminé » marquent tous le champ ; le tutoriel n'est plus proposé d'office, mais reste accessible.</li><li><b>Option B</b> : plus précise, mais elle touche les profils et deux fichiers communs. Je ne la propose pas pour l'étape 8.</li><li>Aucune modification des profils ne sera faite sans votre accord explicite sur l'une des deux options.</li></ol><div class="pied">Maquette de l&#39;étape 8, sur la vraie capture du plateau Normal. Rien n&#39;est programmé ; règles, graphismes et équilibrage inchangés. Aucune récompense.</div></div></div></body></html>

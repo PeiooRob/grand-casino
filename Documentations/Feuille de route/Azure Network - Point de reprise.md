@@ -6,9 +6,18 @@ source: fin des étapes 4 et 5 le 10/12/2026 (message du propriétaire : « arr�
 tags: [grand-casino, feuille-de-route, azure-network, zone/salon-saphir, reprise]
 ---
 
-# Azure Network — Point de reprise (étape 7 bis faite, 14/12/2026)
+# Azure Network — Point de reprise (étape 8 proposée, 14/12/2026)
 
-> [!important] 14/12/2026 : étape 7 bis validée (D-62) et réalisée, version 431
+> [!important] 14/12/2026 : étape 7 bis validée par le propriétaire après ses parties (D-63) ; étape 8 (tutoriel) **proposée, en attente d'accord**
+> - **Rien n'est programmé** pour l'étape 8 ; Studio inchangé depuis la version 431 ; aucune sauvegarde de place.
+> - Maquettes (9 pages) : `Assets/UI/Azure Network/maquettes-8/` (`build.py`, rendus PNG dans `rendus/`).
+> - **Déroulement proposé** : carte d'accueil à la première découverte (Commencer / Plus tard) ; 1 Découverte (cliquer générateur, relais, phare) ; 2 Première connexion (G6 en C2, phare 1 en B2) ; 3 Simple ou double (phare B2 passe à 2, passer le conduit en double) ; 4 Relais (carte de la capture, deux solutions dont une sans E2 : relais facultatif) ; 5 Ressources (erreur volontaire C4→E4 en double, diagnostic, matériel 12, « énergie non envoyée » inutile à distribuer) ; 6 Mise en pratique (G5, phares 1/2/2, matériel 16, solution unique, activer le réseau) ; fin (vague de victoire, aucune récompense).
+> - **Cartes vérifiées dans Studio** (lecture seule, vraies règles `AzureNetworkLogique`, recherche exhaustive) : étape 2 et 3 une solution (coût 1, puis 2) ; étapes 4 et 5 deux solutions (coût 9) ; étape 6 une solution (coût 15/16).
+> - **Technique proposée** : nouveau module client `AzureNetworkClient.Tutoriel` remplaçant le bouchon `AN:LancerTutoriel` ; serveur simulé côté client (aucune session serveur, donc aucune récompense possible) qui applique les intentions avec les règles partagées ; aucun changement du serveur ni du client commun.
+> - **Mémorisation (à choisir)** : A recommandée, champ `Tuto` existant (aucune modification des profils) ; B nouveau champ `TutoFini` (touche profils, serveur et client commun).
+> - **Prochaine étape :** accord du propriétaire sur le déroulement, les maquettes et l'option de mémorisation. Ne pas commencer l'étape 9.
+
+> [!note] Historique : 14/12/2026 : étape 7 bis validée (D-62) et réalisée, version 431
 > - **Sélection (K-30 corrigé)** : rayon dans le repère des entrées, sans décalage fixe ; toute la tour est sélectionnable, du socle au badge, avec tolérance (14 px, 22 au toucher). 30/30 vrais clics corrects.
 > - **Lisibilité** : badges de rôle (générateur hexagonal avec éclair, relais losange saphir avec ports, nœud instable losange doré, phare rond avec anneau reçu / demande), fiches avec rôle, coordonnées, énergie engagée / disponible, ports utilisés et « k à envoyer ». Modèles 3D conservés. Nouvelle planche de pictogrammes `rbxassetid://109309205433856` (source : `Assets/UI/Azure Network/icones/planche_7bis.py`).
 > - **Connexions** : destinations compatibles cerclées, aperçu avec conséquences, simple ou double ; **glissement** souris et doigt en plus du clic ; au toucher, carte de pose avec confirmation ; un glissement relâché ailleurs ne pose rien.
