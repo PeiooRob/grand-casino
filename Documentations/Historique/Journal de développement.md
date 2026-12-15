@@ -21,6 +21,14 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 15/12/2026 — Section 03 bis du hall : préparation de la validation définitive (D-72), version 474
+- Le propriétaire valide **O1** pour les balustres (rien ne change) et demande K-48, le contrôle de B-68 et les captures finales avant de valider la section 03 bis.
+- **K-48 corrigé** : arrivées d'escalier (lisses raccourcies, 16 joues `JoueArrivee`) ; titre du DJ dégagé (la boule disco le masquait, remontée de 2,8 studs).
+- **Trouvés et corrigés** : B-72 (8 lisses basses de 0,45 stud sur les volées en x), B-73 (coin de vitre devant les pilastres de départ). Totem ramené à 23.
+- **B-68 vérifié à l'image** en Play (profil isolé vérifié avant le lancement).
+- Captures finales : `Tests/Hall/Section 03 bis/final_v474/` (10 vues, B-68, gros plans) et page de comparaison `comparatif-v474.html` (section 03 / version 466 / version 474).
+- Aucun script modifié. Aucune proposition (statues, mobilier, ascenseurs) commencée.
+
 ### 15/12/2026 — Section 03 bis du hall : compléments depuis le Mac (D-71), version 471
 - Reprise depuis le Mac : `git pull` (commit `2520ec9`), état de Studio vérifié en lecture seule (version 466 conforme à la note).
 - **Cage d'ascenseur habillée sur ses 4 faces** (« que l'ascenseur fasse le tour ») : 3 unions par cage (laiton, marbre, socle), fonctionnement inchangé.

@@ -174,6 +174,24 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
 
+### Section 03 bis du hall : validation, K-48 et B-68 (15/12/2026, D-72, version 474)
+
+Une session Play avec `ModeTestStudio` **réactivé le temps de l'essai**, désactivé avant la sauvegarde 474. Détail : [[Hall - Section 03 bis (finitions et identité)]] § 4 ter et § 10 ter. Captures : `Tests/Hall/Section 03 bis/final_v474/` et page `comparatif-v474.html`.
+
+**Réalisés ✅**
+- **Isolation avant le Play** : `ModeTestStudioEtat:Invoke("etat")` → clé unique `J_12009691821`, profil marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur.
+- **10 vues finales** aux cadrages des vues « avant », champ de vision 70, interface et avatar masqués.
+- **B-68** : contrôle visuel en Play, ascenseur ouest, rez-de-chaussée et niveau 2 : éventails tournés vers le palier.
+- **K-48 (a)** : arrivées d'escalier en gros plan avant/après (Edit) ; **K-48 (b)** : titre « DJ GRAND CASINO » lisible depuis la fontaine (vue 08 et gros plan).
+- **B-72, B-73, totem à 23** : géométrie et `TextBounds` relus, gros plans en Edit.
+- **Contrôles avant sauvegarde** : `ModeTestStudio` désactivé ; `AzureNetworkTest` absent ; bascules `section03bis` et `section03` ; 286 pièces et 8 lumières dans `HallS03bis` ; 1 085 objets marqués `S03b_Orig` ; 26 copies dans `HallS03bis_Originaux`.
+
+**Non testés ⚠️**
+- `retirer()` / `appliquer()` non rejoués après les modifications de la version 474.
+- Marche à pied après le raccourcissement des vitres (B-73) ; les barrières solides sont inchangées.
+- Rendu par la carte graphique, vrai téléphone, plusieurs joueurs, refus VIP.
+- Les vues finales en Play précèdent B-73 et le totem à 23 (gros plans en Edit pour ces deux points).
+
 ### Section 03 bis du hall : compléments sur Mac (15/12/2026, D-71, version 471)
 
 Deux sessions Play avec `ModeTestStudio` **réactivé le temps de l'essai**, désactivé avant la sauvegarde 471. Détail : [[Hall - Section 03 bis (finitions et identité)]] § 10 bis. Captures : `Tests/Hall/Section 03 bis/`.
@@ -191,7 +209,7 @@ Deux sessions Play avec `ModeTestStudio` **réactivé le temps de l'essai**, dé
 - Rendu par la carte graphique (fenêtre en arrière-plan).
 - Vrai téléphone, plusieurs joueurs, refus VIP (aucune règle d'accès modifiée).
 - Statues en situation (propositions).
-- Contrôle visuel de B-68 (portes de l'ascenseur ouest).
+- ~~Contrôle visuel de B-68 (portes de l'ascenseur ouest).~~ ✅ fait en version 474.
 
 ### Section 03 bis du hall (15/12/2026, D-70, versions 464 et 466)
 

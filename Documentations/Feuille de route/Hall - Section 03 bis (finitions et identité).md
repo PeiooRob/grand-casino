@@ -2,7 +2,7 @@
 type: feuille-de-route
 statut: en-cours
 maj: 2026-12-15
-source: Studio (versions 464, 466 et 471, mesures, captures et essais en Play du 15/12/2026 sur Mac), message du propriétaire (section 03 bis, D-70, D-71)
+source: Studio (versions 464, 466, 471 et 474, mesures, captures et essais en Play du 15/12/2026 sur Mac), message du propriétaire (section 03 bis, D-70, D-71, D-72)
 tags: [grand-casino, zone/casino, zone/hall, decor, identite-visuelle, statut/en-cours]
 ---
 
@@ -11,9 +11,10 @@ tags: [grand-casino, zone/casino, zone/hall, decor, identite-visuelle, statut/en
 Retour : [[Feuille de route]] · Décision : [[Décisions validées]] (D-70) · Section précédente : [[Hall - Section 03 (hall et accès)]] · Étude séparée : [[Ascenseurs - Étude cabines fonctionnelles]] · Tests : [[Registre des tests]] · Archives : [[ServerStorage, archives et retour arrière]].
 
 > [!important] Point de reprise au 15/12/2026
-> - **Finitions réalisées** et sauvegardées : version **471** (dernière, compléments du Mac), version **466**, version **464** (intermédiaire). Base : version **460** (section 03 validée).
+> - **Version 474 (D-72, dernière)** : K-48 corrigé (§ 4 ter), B-72 et B-73, totem à 23, **B-68 vérifié à l'image**, captures finales (`Tests/Hall/Section 03 bis/final_v474/`, page `comparatif-v474.html`). Balustres : **O1 validée** (rien ne change). **Validation définitive de la section 03 bis attendue.**
+> - **Finitions réalisées** et sauvegardées : version **471** (compléments du Mac), version **466**, version **464** (intermédiaire). Base : version **460** (section 03 validée).
 > - Version 471 (D-71) : **cage d'ascenseur habillée sur ses 4 faces** (§ 5 bis), **pilastres de départ et d'arrivée** des escaliers et **filets des paliers** (§ 4), calibrage des plafonniers (§ 3), correctifs B-70 (socle de cage) et B-71 (texte du totem).
-> - **Propositions en attente** de l'accord du propriétaire, rien d'installé : statues (§ 7), plan du mobilier (§ 8), cabines d'ascenseur fonctionnelles (note séparée), optimisation des balustres (§ 9).
+> - **Propositions en attente** de l'accord du propriétaire, rien d'installé : statues (§ 7), plan du mobilier (§ 8), cabines d'ascenseur fonctionnelles (note séparée). ~~optimisation des balustres (§ 9)~~ O1 validée (D-72).
 > - ~~⚠️ **Aucune capture n'a pu être faite** : la vue 3D de Studio ne s'affiche plus (image blanche en Edit comme en Play, `RenderGPUFrameTime = 0`). Elle reprendra quand la fenêtre de Studio sera au premier plan. Les captures avant/après, les gros plans, les essais sur simulateur d'appareils et la calibration visuelle des teintes restent donc **à faire** (§ 11).~~ ✅ Le rendu fonctionne sur le Mac : **captures avant/après faites** (10 vues), gros plans et simulateur d'appareils (Galaxy A06, iPad) dans `Tests/Hall/Section 03 bis/` (§ 10 bis). Restent : statues en situation, mesures par la carte graphique (§ 11).
 > - Retour en arrière : `ServerStorage.HallS03bis_Bascule` (§ 2), **avant** `HallS03_Bascule` puis `HallEssai_S01_Bascule`.
 > - Non modifiés : économie, profils, jeux, règles d'accès, Aile Prestige intérieure, Arena Royale, `Lighting`, fonctionnement des ascenseurs. Aucun script du jeu modifié (seul ajout : le module de bascule ; aucun script touché en version 471).
@@ -90,7 +91,21 @@ S'y ajoute une analyse d'optimisation (balustres). Formulation exacte : [[Décis
   - Volées 1_N et 1_S : le pilastre extérieur englobe aussi le `Balcons.PoteauOr` voisin (−37 ; 22 ; ±45,5) (attribut `EnglobePoteauBalcon`), au lieu de le laisser collé à 0,04 stud.
   - L'ancienne position de chaque pilastre déplacé est notée dans l'attribut `S03b_PivotAvant`.
 - **Jonctions avec les balcons** : 7 unions `FiletPalier` (`HallS03bis.Escaliers.FiletsPaliers`), filets de laiton en haut et en bas des 7 paliers `RezDeChausseeNeon.PaliersEscaliers.Palier`, sans collision.
-- 💡 Petit défaut restant à l'arrivée (gros plan `arrivee-escalier.jpg`) : un éclat de marche blanche et une pièce sombre (sans doute `LisseBassePente`) dépassent près du pilastre d'arrivée. Mineur, non corrigé.
+- ~~💡 Petit défaut restant à l'arrivée (gros plan `arrivee-escalier.jpg`) : un éclat de marche blanche et une pièce sombre (sans doute `LisseBassePente`) dépassent près du pilastre d'arrivée. Mineur, non corrigé.~~ ✅ Corrigé en version 474 (§ 4 ter).
+
+## 4 ter. Corrections avant la validation définitive ✅ (version 474, D-72)
+
+Toutes faites par `HallS03bis_Bascule.modifier` (valeurs d'origine dans `S03b_Orig`) ou dans des dossiers de `HallS03bis` : la bascule les retire aussi.
+
+- **K-48 (a), arrivées d'escalier** :
+  - les 4 `HallS03.Escaliers.Escalier_{0_E,0_W,2_E,2_W}.LisseBassePente` intérieures dépassaient de 1,46 stud derrière le pilastre d'arrivée : raccourcies de 1,67, extrémité au centre du pilastre ;
+  - 16 joues `HallS03bis.Escaliers.JouesArrivee.JoueArrivee_<id>_Int/_Ext` (marbre sombre `CasinoMarbreSombre` comme le limon, 0,28 d'épaisseur, de l'angle haut du limon jusqu'à 0,45 derrière le pilastre, 2 studs de haut) : elles couvrent l'éclat de marche blanche et le coin sombre de la sous-face. Sans collision, sans requête, sans contact ni ombre.
+  - Côté extérieur : caché sous la dalle du niveau 1, rien de visible.
+- **K-48 (b), titre du DJ** : il n'était pas masqué par `PlafonnierGC_8` mais par la **boule disco** `DJ.Scene.BouleDisco` (4 × 4 × 4 en (0 ; 13 ; 69)). Boule remontée en (0 ; 15,8 ; 69), chaîne `ChaineBoule` raccourcie (0,2 × 0,6 × 0,2 en (0 ; 18,1 ; 69)). Seul `ClientDJ` (ligne 57) change sa couleur : fonctionnement inchangé.
+- **B-72** : sur les volées 1_N, 1_S, 3_N et 3_S, les 8 `LisseBassePente` étaient des cubes de 0,45 stud (défaut de pose de la section 03). Rétablies le long de la volée : 39,52 à l'intérieur, 22 à l'extérieur.
+- **B-73** : le pied des 8 `GardeCorpsPente.VerrePente` dépassait de 0,13 à 0,14 devant les pilastres `Depart_Int` (petit bloc sombre) : vitres raccourcies de 0,19. `PoteauOr` et barrières invisibles inchangés.
+- **Totem « Orientation »** : titres ramenés de 25 à **23** (en Play, « AILE PRESTIGE » touchait encore le cadre).
+- Bilan : `HallS03bis` 286 pièces (+16) et 8 lumières (inchangé) ; 1 085 objets portent `S03b_Orig` (+22).
 
 ## 5. Portes d'ascenseur ✅ (réalisé, fonctionnement inchangé)
 
@@ -190,7 +205,7 @@ Plan : `Tests/Hall/Section 03 bis/propositions/plan-mobilier-rdc.png`. Il est ti
 
 **Capacité :** surface libre au sol mesurée avant les propositions : ≈ 35 700 studs², soit ≈ 450 studs² par joueur à 80 joueurs. Les propositions occupent environ 300 studs² (moins de 1 %). 💡 Estimation de surface, pas un essai à 80 joueurs.
 
-## 9. Balustres : analyse d'optimisation 💡 (rien n'est modifié)
+## 9. Balustres : analyse d'optimisation ✅ O1 validée (D-72, rien n'est modifié)
 
 Mesures du 15/12/2026 :
 - `HallS03.Balcons.Balustres` : **665 Parts identiques** (bloc 0,16 × 3,17 × 0,16, SmoothPlastic sombre), réparties ainsi : niveau 1 : 141, niveau 2 : 174, niveau 3 : 168, niveau 4 : 182.
@@ -206,6 +221,8 @@ Mesures du 15/12/2026 :
 | O4. Remplacer par une texture sur panneau | Fort | **Dégrade le rendu** en vue rasante. Écarté |
 
 **Recommandation :** O1 tant qu'aucune mesure ne montre de surcoût. O3 seulement si une mesure sur téléphone le justifie.
+
+✅ **Décision (D-72)** : « Je valide O1 pour les balustres. » Les 665 balustres restent telles quelles.
 
 ## 10. Essais réels en Play (15/12/2026, version 464 + corrections) ✅
 
@@ -272,6 +289,15 @@ Depuis, +15 cylindres de collision invisibles ont été ajoutés : bilan net ≈
   - jardinières (B-69) : voir § 6.
 - **Fausse alerte** : des palmiers « de l'ancien style » semblaient visibles derrière la réception. Ce sont les nouveaux palmiers (103,5 ; −80) et (112 ; −80) vus de loin. Aucun ancien palmier ne reste dans le hall (recherche dans le Workspace).
 
+## 10 ter. Captures finales et contrôles (version 474, D-72) ✅
+
+- **Isolation vérifiée avant le Play** (même profil marqué `J_12009691821`) ; `ModeTestStudio` désactivé avant la sauvegarde 474.
+- **10 vues finales** en Play aux cadrages du § 10 bis (champ de vision 70) : `Tests/Hall/Section 03 bis/final_v474/vues/`. ⚠️ Prises après K-48 et B-72, **avant** B-73 et le totem à 23 : ces deux points sont montrés par des gros plans en Edit.
+- **B-68** vérifié à l'image : `final_v474/B-68/` (rez-de-chaussée et niveau 2, ascenseur ouest).
+- **Gros plans définitifs** (`final_v474/gros_plans/`, champ de vision 60) : plafonnier, pilastre de départ (avant B-73 en Play, après en Edit), porte de l'ascenseur Est, couronnement et faces arrière de la cage, arrivée d'escalier (avant/après K-48), totem à 23, palmier, scène DJ vue de la fontaine.
+- **Page de comparaison** `Tests/Hall/Section 03 bis/comparatif-v474.html` : section 03 / version 466 / version 474 côte à côte, puis paires avant/après des corrections (aucun outil d'assemblage d'images sur le Mac : page HTML plutôt que montage).
+- ⚠️ Non refaits : `retirer()` / `appliquer()` après la version 474, marche à pied après B-73.
+
 ## 11. Non vérifié, à faire dès que le rendu revient ⚠️
 
 1. ~~Captures **avant/après** aux cadrages de `Tests/Hall/Section 03/apres` (01 à 10), avec la bascule sur le serveur en Play, et gros plans : plafonnier, flanc d'escalier, porte d'ascenseur, palmier et jardinière, totems, monogramme.~~ ✅ Fait (§ 10 bis).
@@ -280,12 +306,13 @@ Depuis, +15 cylindres de collision invisibles ont été ajoutés : bilan net ≈
 4. ~~Simulateur d'appareils (téléphone et tablette) : lisibilité des totems et des enseignes.~~ ✅ Fait (§ 10 bis). Reste : un vrai téléphone.
 5. ~~Marche au contact des jardinières **après** B-69.~~ ✅ Fait (§ 6).
 6. Mesures de rendu par la carte graphique (`RenderGPUFrameTime`), fenêtre au premier plan. ⚠️ Toujours à faire.
-7. Essai à plusieurs joueurs et refus d'accès VIP aux paliers : non refaits pour la version 471 (aucune règle d'accès modifiée).
+7. Essai à plusieurs joueurs et refus d'accès VIP aux paliers : non refaits pour les versions 471 et 474 (aucune règle d'accès modifiée).
+8. Rejouer `HallS03bis_Bascule.retirer()` puis `appliquer()` après la version 474, et une marche au pied des escaliers après B-73.
 
 ## 12. Décisions attendues du propriétaire
 
 - Statues : A, B, C, un mélange (un personnage par emplacement) ou autre ?
 - Mobilier : propositions M1 à M6 retenues ? Teinte du velours (bordeaux, bleu nuit, vert bouteille) ?
 - Ascenseurs : solution A, B, C ou C2 ([[Ascenseurs - Étude cabines fonctionnelles]]) ?
-- Balustres : garder tel quel (recommandé) ?
-- Validation visuelle des finitions, après les captures (dossier `Tests/Hall/Section 03 bis/`), dont la cage habillée sur 4 faces (§ 5 bis).
+- ~~Balustres : garder tel quel (recommandé) ?~~ ✅ O1 validée (D-72).
+- **Validation définitive** de la section 03 bis, au vu de `comparatif-v474.html` et de `final_v474/` (D-72).
