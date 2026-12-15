@@ -174,6 +174,31 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
 
+### Hall : bascule après v474, statues A et C, mobilier (15/12/2026, D-74, versions 480 et 481)
+
+Plusieurs sessions Play avec `ModeTestStudio` **réactivé le temps des essais**, désactivé avant les sauvegardes 480 et 481. Isolation vérifiée avant **chaque** Play : `ModeTestStudioEtat:Invoke("etat")` → clé unique `J_12009691821`, profil marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur. Détail : [[Hall - Section 03 bis (finitions et identité)]] § 8 bis.
+
+**Réalisés ✅**
+- **Bascule 03 bis après v474** (serveur, Play) : `retirer()` puis `appliquer()` sans erreur, en 0,06 s environ. Valeurs relues dans les deux sens : boule disco 15,80 → 13,00 → 15,80 ; lisse 1_N 39,52 → 0,45 → 39,52 ; lisse 0_E 39,52 → 41,18 → 39,52 ; 8 vitres `VerrePente` 40,99/41,00 → 41,18 → 40,99/41,00 ; titres du totem à 23.
+- **Marche sur les 8 volées** après B-73 : 3 trajectoires (centre, ±5,2), montée et descente, 48 passages : tous arrivés à 1,5 stud au plus, aucune chute. Les arrêts à environ 1 stud sont des butées normales (balustrade, totem). Hauteur anormale relevée en descente de 1_N et 1_S : **fausse alerte**, mesure prise en pleine marche (au repos 0,5 s plus tard, HRP 24,25 au sol) ; même comportement en section 03.
+- **Statues A et C** (essai temporaire en Play, rien d'enregistré) : `Statues` mises de côté, 2 `Statue_A_Gardien` en (±22 ; 0 ; −22) face à l'entrée, 2 `Statue_C_Stratege` en (±22 ; 0 ; 22) face à la scène ; aucun contact gênant ; socles hors de la fontaine. Après l'arrêt du Play, l'Edit est propre.
+- **Mobilier, assises accidentelles** : aucune en longeant les meubles, en butant contre eux, en marchant sur une assise, en traversant un salon ni en sautant devant un canapé.
+- **Mobilier, assise volontaire** par l'invite « S'asseoir » : `Canape_E0_S` (places 1 et 2), `Banquette_O_N` (place 1), y compris après un aller-retour de la bascule ; on se relève en sautant.
+- **Tailles d'avatar ×0,8, ×1 et ×1,3** sur canapé et banquette : hanches entre 2,15 et 2,38 pour une assise à 1,8 ; tête de 4,7 à 6,5 ; pieds au plus 0,64 devant le bord.
+- **B-74** trouvé (invite visible derrière un dossier), corrigé par `SiegesHallClient`, retesté.
+- **12 trajets de passage** (C1, vers les vases M6, couloir est devant la console, porte de Neon District, réception vers M4, allées C4 est et ouest, entre les salons, couloir ouest devant les banquettes) : tous arrivés à 0,7–0,9 stud. Seule gêne : bords de C1 en x ±13 contre le totem existant (K-49).
+- **Points d'apparition** : tous dehors (z ≤ −125), loin du mobilier.
+- **Bascule du mobilier** (`HallMobilier_Bascule`) : `retirer()` remet les 78 anciennes pièces et range le mobilier ; `appliquer()` remet 55 sièges actifs et range les 78 pièces.
+- **Mesures client comparatives** (sans / avec mobilier) : primitives 75 977 → 76 038 ; instances 156 353 → 156 618 ; mémoire 5 414 → 5 423 Mo (bruit). Console : aucune erreur.
+- **Contrôles avant sauvegarde** : `ModeTestStudio` désactivé ; `AzureNetworkTest` absent ; bascules `section03bis`, `section03`, `mobilier` ; 1 085 objets `S03b_Orig` ; `HallS03bis` 286 pièces et 8 lumières ; mobilier 84 pièces, 55 sièges, 0 lumière ; `Statues` d'origine présentes, aucune trace d'essai.
+- **Exports** : `SiegesHall`, `SiegesHallClient`, `HallMobilier_Bascule` identiques à Studio (taille, sauts de ligne, empreinte FNV-1a exacte).
+
+**Non testés ⚠️**
+- **Aucune capture** : vue 3D blanche (K-47). Statues en situation (entrée, fontaine, escaliers, étages) et avant/après du mobilier **à faire**.
+- Rendu par la carte graphique : le temps de rendu processeur mesuré (1,57 → 1,99 ms) n'a pas de valeur, le rendu étant figé.
+- Plusieurs joueurs (deux avatars sur un même canapé, invite masquée pour l'autre), vrai téléphone et manette (invite tactile), refus VIP (aucune règle d'accès modifiée).
+- Ascenseurs : plan seulement, aucun essai (aucun script modifié).
+
 ### Section 03 bis du hall : validation, K-48 et B-68 (15/12/2026, D-72, version 474)
 
 Une session Play avec `ModeTestStudio` **réactivé le temps de l'essai**, désactivé avant la sauvegarde 474. Détail : [[Hall - Section 03 bis (finitions et identité)]] § 4 ter et § 10 ter. Captures : `Tests/Hall/Section 03 bis/final_v474/` et page `comparatif-v474.html`.

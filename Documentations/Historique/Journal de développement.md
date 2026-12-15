@@ -21,6 +21,17 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 15/12/2026 — Hall : version 474 validée (D-73) ; mobilier installé, statues essayées, plan des ascenseurs (D-74), versions 480 et 481
+- Le propriétaire **valide définitivement la version 474** et en fait un point de retour (D-73). Il choisit 2 Gardiens A et 2 Stratèges C, valide le mobilier M1, M2, M3, M4 et M6 (M5 reporté à la boutique) et le principe de l'option C des ascenseurs (D-74).
+- **Étape 1** : bascule 03 bis rejouée en Play dans les deux sens, 48 passages sur les 8 volées : aucun défaut.
+- **Étape 2** : statues A et C posées **temporairement** en Play ; aucun contact gênant. **Aucune capture** : la vue 3D de Studio est de nouveau blanche (K-47). Rien n'est installé.
+- **Étape 3** : mobilier Art déco (velours bordeaux, laiton brossé, marbre noir) : 6 salons rénovés (12 canapés, 6 tables), 4 banquettes, 2 consoles au monogramme, banquette et guéridon de la réception, 2 vases monumentaux. 84 pièces, 55 places assises. Les 78 pièces des anciens salons sont rangées dans `ServerStorage.HallMobilier_Retires` (pots, tapis, lampadaires, vases et livres gardés).
+- **Sièges sans assise accidentelle** : `Seat` sans contact (`CanTouch = false`), invite « S'asseoir » au bord avant de l'assise. Nouveaux scripts `SiegesHall` (serveur) et `SiegesHallClient` (client) ; aucun script existant modifié. **B-74** trouvé et corrigé (invite visible derrière le dossier).
+- Nouveau retour en arrière : `ServerStorage.HallMobilier_Bascule`, à retirer **avant** les bascules du hall.
+- **Étape 4** : [[Ascenseurs - Plan technique option C]] rédigé (cabines jumelles et cabine de transit, cas particuliers, sécurité, échanges, essais). **Accord du propriétaire attendu** ; aucun script d'ascenseur modifié.
+- Signalé : K-49 (totem « Orientation » au bord de l'axe d'entrée, existant).
+- Sauvegardes 480 et 481. Exports des 3 nouveaux scripts vérifiés. Rien publié, aucun commit.
+
 ### 15/12/2026 — Section 03 bis du hall : préparation de la validation définitive (D-72), version 474
 - Le propriétaire valide **O1** pour les balustres (rien ne change) et demande K-48, le contrôle de B-68 et les captures finales avant de valider la section 03 bis.
 - **K-48 corrigé** : arrivées d'escalier (lisses raccourcies, 16 joues `JoueArrivee`) ; titre du DJ dégagé (la boule disco le masquait, remontée de 2,8 studs).

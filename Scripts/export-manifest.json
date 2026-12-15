@@ -518,7 +518,9 @@
    "octets": 58962,
    "fnv": "851d0226",
    "maj": "2026-12-15 v447 (D-67 : K-37, Passer le tutoriel sans attente)",
-   "maj_precedentes": ["export initial : 1219 lignes, 57986 octets, b22bfbfe"]
+   "maj_precedentes": [
+    "export initial : 1219 lignes, 57986 octets, b22bfbfe"
+   ]
   },
   {
    "path": "ReplicatedStorage.AilePrestige.EpreuveRubisConfig",
@@ -536,7 +538,9 @@
    "octets": 37421,
    "fnv": "6b5244f4",
    "maj": "2026-12-15 v447 (D-67 : K-38, abandon avec confirmation pendant les cinematiques)",
-   "maj_precedentes": ["export initial : 607 lignes, 31466 octets, 14e39ffd"]
+   "maj_precedentes": [
+    "export initial : 607 lignes, 31466 octets, 14e39ffd"
+   ]
   },
   {
    "path": "ReplicatedStorage.AilePrestige.SapphireTacticsConfig",
@@ -1217,7 +1221,34 @@
    "octets": 7592,
    "fnv": "274e0033",
    "maj": "2026-12-15 v464 (nouveau : retour arriere de la section 03 bis du hall, D-70)"
+  },
+  {
+   "path": "ServerScriptService.SiegesHall",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/SiegesHall.server.luau",
+   "lignes": 75,
+   "octets": 2610,
+   "fnv": "eab2191f",
+   "maj": "2026-12-15 v480+ (nouveau : places assises du mobilier du hall, invite S'asseoir, D-74)"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.SiegesHallClient",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/SiegesHallClient.client.luau",
+   "lignes": 33,
+   "octets": 1346,
+   "fnv": "01cf3467",
+   "maj": "2026-12-15 v480+ (nouveau : invite active seulement face a l'assise, D-74)"
+  },
+  {
+   "path": "ServerStorage.HallMobilier_Bascule",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/HallMobilier_Bascule.luau",
+   "lignes": 93,
+   "octets": 2767,
+   "fnv": "96e66968",
+   "maj": "2026-12-15 v480 (nouveau : retour arriere du mobilier du hall, D-74)"
   }
  ],
- "derniere_mise_a_jour": "2026-12-15 v466 (D-70 : module HallS03bis_Bascule ; aucun autre script modifie)"
+ "derniere_mise_a_jour": "2026-12-15 v481 (D-74 : SiegesHall, SiegesHallClient, HallMobilier_Bascule ; aucun script existant modifie)"
 }

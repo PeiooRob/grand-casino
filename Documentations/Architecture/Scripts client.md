@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-09
+maj: 2026-12-15
 source: Inventaire de StarterPlayerScripts lu dans Studio le 09/12/2026
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -67,6 +67,7 @@ Retour : [[Architecture - Vue d'ensemble]].
 | `ClientVegas` | 46 | Chenillards des arches, projecteurs, fontaines. |
 | `ClientFeux` | 40 | Feux tricolores (cycle de 54 s). |
 | `ClientEntree` | 37 | Ampoules des arches et podiums de voitures de l'entrée. |
+| `SiegesHallClient` | 33 | Mobilier du hall (D-74, 15/12/2026) : toutes les 0,2 s, active l'invite d'un siège proche (12 studs) seulement si la place est libre, le joueur debout et **devant** l'assise (B-74). |
 | `ClientDJ` | 65 | Écran LED, piste de danse, projecteurs, au rythme de la musique. |
 
 > [!warning] Point d'attention

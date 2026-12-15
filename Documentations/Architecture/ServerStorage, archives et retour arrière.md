@@ -183,6 +183,7 @@ B.appliquer() -- remet la section 03
 > [!warning] Ordre des retours
 > La section 03 a repris des objets déjà retouchés par l'essai S01 (balcon nord, eau de la fontaine). Ses valeurs « d'origine » sont donc celles de l'essai S01. Pour revenir au hall intact : **d'abord** `HallS03_Bascule.retirer()`, **ensuite** `HallEssai_S01_Bascule.retirer()`. Ou rouvrir la version **451** (essai S01 seul) ou **448** (hall intact).
 > **Depuis le 15/12/2026 (D-70)**, retirer d'abord la section 03 bis : `HallS03bis_Bascule` → `HallS03_Bascule` → `HallEssai_S01_Bascule`.
+> **Depuis le 15/12/2026 (D-74)**, retirer d'abord le mobilier : `HallMobilier_Bascule` → `HallS03bis_Bascule` → `HallS03_Bascule` → `HallEssai_S01_Bascule`.
 
 ## Section 03 bis du hall (15/12/2026, D-70) ✅
 
@@ -197,6 +198,17 @@ Retour arrière du **décor** uniquement. Aucun script du jeu n'est concerné.
 | `ServerStorage.HallS03bis_Retires` | Ancien dossier `RezDeChaussee.Lustres` (112 pièces, 8 lumières) et les 107 objets des anciens palmiers ; attributs `S03b_ParentOrigine` et `S03b_Motif` |
 | `ServerStorage.HallS03bis_AjoutsInternes` | Repères des ajouts placés dans des objets existants |
 | `ServerStorage.HallS03bis_Modeles` | Gabarits réutilisables : `PlafonnierGC`, `FlancEscalier_Modeles`, `Ascenseur_Modeles`, `PalmierGC_A`, `PalmierGC_B`, kit `IdentiteGC` (monogramme, pictogrammes, flèches) |
-| `ServerStorage.HallS03bis_Propositions` | Maquettes de statues A, B et C, **non installées** (en attente du choix du propriétaire) |
+| `ServerStorage.HallS03bis_Propositions` | Maquettes de statues A, B et C, **non installées** (D-74 : 2 A et 2 C choisies, installation après validation visuelle) |
 
 **Bascule :** module `ServerStorage.HallS03bis_Bascule` (export `Scripts/ServerStorage/HallS03bis_Bascule.luau`, empreinte `274e0033`). Il a été testé en Play (serveur) dans les deux sens. Toujours le charger par une copie : `require(game.ServerStorage.HallS03bis_Bascule:Clone())`. Fonctions : `etat()` (`section03bis` ou `origine`), `retirer()`, `appliquer()`.
+
+## Mobilier du hall (15/12/2026, D-74) ✅
+
+| Élément | Contenu |
+|---|---|
+| `Workspace.GrandCasino.HallMobilier` | M1 à M4 et M6 : 84 pièces, 55 sièges `Seat` (étiquette `SiegeHall`), aucune lumière |
+| `ServerStorage.HallMobilier_Modeles` | 7 gabarits (canapé, 2 banquettes, table, guéridon, console, vase) |
+| `ServerStorage.HallMobilier_Retires` | 78 pièces des anciens salons de `RezDeChaussee.Salons` (attributs `ParentOrigine`, `NomOrigine`) |
+| `ServerStorage.HallMobilier_Stock` | Créé par `retirer()` pour y ranger `HallMobilier` |
+
+**Bascule :** module `ServerStorage.HallMobilier_Bascule` (export `Scripts/ServerStorage/HallMobilier_Bascule.luau`, empreinte `96e66968`). Testé en Play dans les deux sens. Le charger par une copie : `require(game.ServerStorage.HallMobilier_Bascule:Clone())`. Fonctions : `etat()` (`mobilier`, `origine` ou `inconnu`), `retirer()`, `appliquer()`. À retirer **avant** `HallS03bis_Bascule`. Scripts associés (laissés en place par la bascule, sans effet sans sièges) : `SiegesHall`, `SiegesHallClient`.
