@@ -1,7 +1,7 @@
 # CLAUDE.md — Instructions permanentes du projet GRAND CASINO
 
 > Ce fichier est lu **avant chaque intervention** sur le projet. Il fixe les règles de travail validées par le propriétaire du projet et indique les documents à consulter.
-> Dernière mise à jour : 15/12/2026 (D-74).
+> Dernière mise à jour : 15/12/2026 (D-74, version 483).
 
 ## 1. Le projet en une phrase
 
@@ -43,10 +43,10 @@ Le détail et l'historique de ces règles se trouvent dans [[Règles permanentes
       - **mobilier** M1, M2, M3, M4 et M6 **installé** (versions 480 et 481 : `Workspace.GrandCasino.HallMobilier`, scripts `SiegesHall` et `SiegesHallClient`) ; M5 attendra la rénovation de la boutique ;
       - **statues** : 2 Gardiens A côté entrée, 2 Stratèges C côté scène ; essai en Play fait, **captures en situation puis validation visuelle du propriétaire avant toute installation** (maquettes dans `ServerStorage.HallS03bis_Propositions`) ;
       - **ascenseurs** : principe de l'option C validé ; plan [[Ascenseurs - Plan technique option C]] **en attente de son accord** : **ne pas modifier les scripts des ascenseurs** avant ;
-      - captures des statues, avant/après du mobilier et mesures de rendu bloquées par K-47 (vue 3D blanche) : à faire dès que le rendu revient ;
+      - ~~captures des statues, avant/après du mobilier et mesures de rendu bloquées par K-47 (vue 3D blanche) : à faire dès que le rendu revient~~ captures et mesures **faites** (version 483, `Tests/Hall/D-74 statues et mobilier/`) ; K-49 corrigé (B-75, panneaux d'orientation écartés) ; essai à deux occupants simulé, **vrai essai à deux clients à faire** ; plan des ascenseurs **transmis en entier** au propriétaire, **en attente de son examen** ;
     - ~~premier essai visuel du hall fait (version 451), en attente de son avis~~ essai S01 **validé** (D-69) : [[Hall - Essai visuel S01 et audit]] ; ~~point de reprise : [[Hall - Section 03 (hall et accès)]], en attente de validation~~ **point de reprise : [[Hall - Section 03 bis (finitions et identité)]]** ; ~~captures à faire quand la vue 3D de Studio reviendra (K-47)~~ captures avant/après faites sur le Mac (`Tests/Hall/Section 03 bis/`), **validation visuelle du propriétaire attendue** ;
     - **ne pas généraliser** les retouches du hall aux autres zones avant sa validation ;
-    - toujours prévoir un retour en arrière : modules `ServerStorage.HallMobilier_Bascule` (mobilier, D-74), puis `ServerStorage.HallS03bis_Bascule` (section 03 bis), puis `ServerStorage.HallS03_Bascule` (section 03, copies dans `HallS03_Originaux`, retraits dans `HallS03_Retires`), puis `ServerStorage.HallEssai_S01_Bascule` (essai S01) — **dans cet ordre** ; points de retour : versions 481, **474 (validée, D-73)**, 471, 466, 460, 451 et 448 ;
+    - toujours prévoir un retour en arrière : modules `ServerStorage.HallMobilier_Bascule` (mobilier, D-74), puis `ServerStorage.HallS03bis_Bascule` (section 03 bis), puis `ServerStorage.HallS03_Bascule` (section 03, copies dans `HallS03_Originaux`, retraits dans `HallS03_Retires`), puis `ServerStorage.HallEssai_S01_Bascule` (essai S01) — **dans cet ordre** ; points de retour : versions 483, 481, **474 (validée, D-73)**, 471, 466, 460, 451 et 448 ;
     - conserver les 50 scripts `GeneratedLayout` et les archives existantes tant que le propriétaire n'a pas décidé ;
     - ne modifier ni l'Aile Prestige, ni l'Arena Royale, ni l'économie, ni les profils, ni les mécaniques de jeu, ni les règles d'accès.
 12. **Toujours répondre en français.** Les comptes rendus sont honnêtes et sobres.

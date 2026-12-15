@@ -2,7 +2,7 @@
 type: feuille-de-route
 statut: en-cours
 maj: 2026-12-15
-source: Studio (versions 464, 466, 471, 474, 480 et 481, mesures, captures et essais en Play du 15/12/2026 sur Mac), message du propriétaire (section 03 bis, D-70 à D-74)
+source: Studio (versions 464, 466, 471, 474, 480, 481 et 483, mesures, captures et essais en Play du 15/12/2026 sur Mac), message du propriétaire (section 03 bis, D-70 à D-74)
 tags: [grand-casino, zone/casino, zone/hall, decor, identite-visuelle, statut/en-cours]
 ---
 
@@ -11,8 +11,9 @@ tags: [grand-casino, zone/casino, zone/hall, decor, identite-visuelle, statut/en
 Retour : [[Feuille de route]] · Décision : [[Décisions validées]] (D-70) · Section précédente : [[Hall - Section 03 (hall et accès)]] · Étude séparée : [[Ascenseurs - Étude cabines fonctionnelles]] · Tests : [[Registre des tests]] · Archives : [[ServerStorage, archives et retour arrière]].
 
 > [!important] Point de reprise au 15/12/2026
-> - **Version 474 validée définitivement (D-73)** : point de retour avant mobilier. **Versions 480 et 481 (D-74)** : mobilier M1, M2, M3, M4 et M6 installé et testé (§ 8 bis), aucune assise accidentelle ; statues A et C **essayées en Play sans captures** (§ 7, K-47), rien d'installé ; plan des ascenseurs : [[Ascenseurs - Plan technique option C]], **accord attendu** avant de toucher aux scripts.
-> - **À faire dès que la vue 3D revient** : captures des statues en situation (entrée, fontaine, escaliers, étages), avant/après du mobilier, mesures de rendu (§ 11). Puis **validation visuelle des statues** par le propriétaire.
+> - **Version 474 validée définitivement (D-73)** : point de retour avant mobilier. **Versions 480 et 481 (D-74)** : mobilier M1, M2, M3, M4 et M6 installé et testé (§ 8 bis), aucune assise accidentelle ; statues A et C ~~essayées en Play sans captures~~ essayées en Play, **captures faites** (§ 7, § 10 quater), rien d'installé ; plan des ascenseurs : [[Ascenseurs - Plan technique option C]], transmis en entier au propriétaire, **accord attendu** avant de toucher aux scripts.
+> - **Version 483** : K-49 corrigé (B-75) ; captures des statues et du mobilier, mesures, essai à deux occupants simulé (§ 10 quater). Dernier point de retour ; la 474 reste le point de retour validé.
+> - ~~**À faire dès que la vue 3D revient** : captures des statues en situation (entrée, fontaine, escaliers, étages), avant/après du mobilier, mesures de rendu (§ 11).~~ Fait (version 483). Reste la **validation visuelle des statues** par le propriétaire, et un vrai essai à deux clients sur le mobilier.
 > - Retour en arrière, **dans cet ordre** : `HallMobilier_Bascule` (§ 8 bis) → `HallS03bis_Bascule` → `HallS03_Bascule` → `HallEssai_S01_Bascule`.
 > - ~~**Version 474 (D-72, dernière)**~~ Version 474 (D-72) : K-48 corrigé (§ 4 ter), B-72 et B-73, totem à 23, **B-68 vérifié à l'image**, captures finales (`Tests/Hall/Section 03 bis/final_v474/`, page `comparatif-v474.html`). Balustres : **O1 validée** (rien ne change). ~~Validation définitive de la section 03 bis attendue.~~ ✅ Validée (D-73).
 > - **Finitions réalisées** et sauvegardées : version **471** (compléments du Mac), version **466**, version **464** (intermédiaire). Base : version **460** (section 03 validée).
@@ -162,7 +163,7 @@ Demande : « j'aimerais que l'ascenseur fasse le tour pas seulement une façade 
 > [!note] Choix du propriétaire (D-74)
 > **Deux Gardiens A côté entrée, deux Stratèges C côté scène.** Installation définitive **seulement après sa validation visuelle** des maquettes en situation.
 > - ✅ Essai temporaire en Play (15/12/2026) : `Statues` mises de côté ; `Statue_A_Gardien` en (±22 ; 0 ; −22), face −Z (vers l'entrée) ; `Statue_C_Stratege` en (±22 ; 0 ; 22), tournées de 180° (face à la scène). Aucun contact gênant, socles (5,6) hors de la fontaine. Rien n'est enregistré : l'Edit est revenu à l'état d'origine.
-> - ⚠️ **Aucune capture** : vue 3D blanche (K-47). À refaire au retour du rendu, avec les vues : entrée (0 ; 6 ; −96) → (0 ; 9 ; 0), fontaine (20 ; 8 ; −26) → (0 ; 6 ; 2), escaliers, balcons des étages.
+> - ~~⚠️ **Aucune capture** : vue 3D blanche (K-47). À refaire au retour du rendu, avec les vues : entrée (0 ; 6 ; −96) → (0 ; 9 ; 0), fontaine (20 ; 8 ; −26) → (0 ; 6 ; 2), escaliers, balcons des étages.~~ ✅ Captures faites (§ 10 quater) : `Tests/Hall/D-74 statues et mobilier/statues/`. **Orientation des Stratèges à choisir** : face à l'entrée (`apres/`) ou face à la scène (`variante_C_face_scene/`).
 > - Maquettes : pivot en (0 ; 0 ; 0), base à y = 0, face avant −Z (plaque GC).
 
 Les 4 statues actuelles sont en (±22 ; ±22). Ce sont des formes simples en marbre gris, coiffées d'un **cube en néon bordeaux** (la « couronne »).
@@ -348,17 +349,43 @@ Depuis, +15 cylindres de collision invisibles ont été ajoutés : bilan net ≈
 - **Page de comparaison** `Tests/Hall/Section 03 bis/comparatif-v474.html` : section 03 / version 466 / version 474 côte à côte, puis paires avant/après des corrections (aucun outil d'assemblage d'images sur le Mac : page HTML plutôt que montage).
 - ⚠️ Non refaits : `retirer()` / `appliquer()` après la version 474, marche à pied après B-73.
 
+## 10 quater. Captures, mesures et essais complémentaires (D-74, version 483) ✅
+
+- **Isolation vérifiée avant le Play** (clé unique `J_12009691821`, profil marqué) ; `ModeTestStudio` désactivé avant la sauvegarde 483.
+- **Statues** (`Tests/Hall/D-74 statues et mobilier/statues/`, `avant/` = statues actuelles, `apres/` = 2 Gardiens A et 2 Stratèges C face à l'entrée, `variante_C_face_scene/` = Stratèges tournés vers la scène) :
+
+  | Vue | Caméra → cible | Champ |
+  |---|---|---|
+  | S01 entrée | (0 ; 6 ; −96) → (0 ; 9 ; 0) | 70 |
+  | S02 allée | (0 ; 7 ; −55) → (0 ; 9 ; 10) | 70 |
+  | S03 fontaine vers la scène | (0 ; 9 ; −16) → (0 ; 8 ; 40) | 70 |
+  | S04 escalier 0_E | (39 ; 18 ; 10) → (0 ; 6 ; −4) | 70 |
+  | S05 balcon niveau 1 | (10 ; 26 ; −47) → (0 ; 4 ; 4) | 70 |
+  | S06 balcon niveau 2 | (47 ; 47 ; −18) → (0 ; 4 ; 0) | 70 |
+  | S07 scène vers l'entrée | (0 ; 8 ; 62) → (0 ; 7 ; −40) | 70 |
+  | S08 gros plan Gardien | (9 ; 7 ; −42) → (22 ; 8 ; −22) | 60 |
+  | S09 gros plan Stratège | (19 ; 7 ; 1) → (22 ; 7,5 ; 22) | 60 |
+
+- **Mobilier** (`mobilier/avant/` et `apres/`, bascule `HallMobilier_Bascule`) : M01 salons est, M02 gros plan d'un salon, M03 salons ouest, M04 banquette est, M05 console est, M06 réception, M07 vases de l'entrée, M08 côté ouest.
+- **Observations** :
+  - le velours paraît **rouge vif** sous l'éclairage chaud du hall, plus que « bordeaux profond » : teinte à juger par le propriétaire (assombrissement possible sur son accord) ;
+  - depuis l'entrée, les panneaux K-49 écartés passent **devant le bas des socles** des Gardiens A (vue S01 après) ;
+  - en vue M07, les vases M6 cachent les poubelles existantes `HallFinition.Poubelles` (±26 ; −94), conservées.
+- **Mesures** : voir [[Registre des tests]] (+61 primitives, +265 instances, +0,2 à 0,4 ms de processeur ; carte graphique non mesurée).
+- **K-49 (B-75)** : panneaux `Orientation` et `TablesOuvertes` écartés de 4 studs (x ±17) ; captures `K-49/` ; marche vérifiée.
+- **Deux occupants** (personnage non joueur + joueur) sur `Canape_E0_S` : assises simultanées, invites cohérentes, places libérées après départ, mort, destruction du personnage et réapparition.
+
 ## 11. Non vérifié, à faire dès que le rendu revient ⚠️
 
 1. ~~Captures **avant/après** aux cadrages de `Tests/Hall/Section 03/apres` (01 à 10), avec la bascule sur le serveur en Play, et gros plans : plafonnier, flanc d'escalier, porte d'ascenseur, palmier et jardinière, totems, monogramme.~~ ✅ Fait (§ 10 bis).
-2. **Statues** (D-74 : A côté entrée, C côté scène) : reposer en Play (serveur, temporairement), puis capturer depuis l'entrée, la fontaine, les escaliers et les étages. ⚠️ Essai de pose fait, captures en attente (K-47).
+2. ~~**Statues** (D-74 : A côté entrée, C côté scène) : reposer en Play (serveur, temporairement), puis capturer depuis l'entrée, la fontaine, les escaliers et les étages. ⚠️ Essai de pose fait, captures en attente (K-47).~~ ✅ Fait (§ 10 quater). Validation visuelle du propriétaire attendue.
 3. Calibration des teintes **en Play** : ~~plafonniers~~ ✅ fait (§ 3) ; caissons atténués et bornes de chemin **non réglés finement** : ils sont visibles sur les vues 01, 02 et 08, à juger par le propriétaire.
 4. ~~Simulateur d'appareils (téléphone et tablette) : lisibilité des totems et des enseignes.~~ ✅ Fait (§ 10 bis). Reste : un vrai téléphone.
 5. ~~Marche au contact des jardinières **après** B-69.~~ ✅ Fait (§ 6).
 6. Mesures de rendu par la carte graphique (`RenderGPUFrameTime`), fenêtre au premier plan. ⚠️ Toujours à faire.
 7. Essai à plusieurs joueurs et refus d'accès VIP aux paliers : non refaits pour les versions 471 et 474 (aucune règle d'accès modifiée).
 8. ~~Rejouer `HallS03bis_Bascule.retirer()` puis `appliquer()` après la version 474, et une marche au pied des escaliers après B-73.~~ ✅ Fait (D-74, [[Registre des tests]]).
-9. **Mobilier** : captures avant/après avec `HallMobilier_Bascule` ; gros plans d'un salon, d'une banquette, d'une console et d'un vase ; essai à deux joueurs sur un même canapé.
+9. **Mobilier** : ~~captures avant/après avec `HallMobilier_Bascule` ; gros plans d'un salon, d'une banquette, d'une console et d'un vase~~ ✅ fait (§ 10 quater) ; essai à deux joueurs sur un même canapé : ✅ simulé avec un personnage non joueur, ⚠️ **vrai essai à deux clients à faire**.
 
 ## 12. Décisions attendues du propriétaire
 

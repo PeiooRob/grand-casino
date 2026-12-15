@@ -13,6 +13,7 @@ Retour : [[Ascenseurs - Étude cabines fonctionnelles]] · [[Hall - Section 03 b
 > [!warning] Plan à valider, rien n'est programmé
 > Le propriétaire a validé le **principe** de l'option C (D-74) et demande ce plan **avant toute modification des scripts** : « Prépare d'abord le plan technique détaillé des ascenseurs et attends mon accord avant de modifier leurs scripts. »
 > Les ascenseurs fonctionnent toujours comme avant (téléportation individuelle).
+> **15/12/2026 (D-75)** : plan transmis en entier au propriétaire dans la conversation, à sa demande ; **examen et validation définitive attendus**. Rien n'est commencé.
 
 ## 1. Demande du propriétaire (D-74)
 

@@ -21,6 +21,14 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 15/12/2026 — Hall : captures des statues et du mobilier, K-49 corrigé, essai à deux occupants (D-74), version 483
+- Le propriétaire conserve le mobilier et la version 474 comme point de retour, et demande les captures manquantes, la correction de K-49, la vérification des exports et un essai à deux joueurs. Il demande à **examiner le plan complet des ascenseurs** avant validation.
+- Rendu de Studio revenu (K-47) : **statues A et C en situation** (9 vues avant/après, variante des Stratèges face à la scène) et **mobilier avant/après** (8 vues) dans `Tests/Hall/D-74 statues et mobilier/`. Mesures comparatives : +61 primitives, +0,2 à 0,4 ms de processeur (15 images/s plafonnées).
+- **K-49 corrigé (B-75)** : panneaux `Orientation` et `TablesOuvertes` écartés de 4 studs vers l'extérieur ; marche vérifiée.
+- **Essai à deux occupants** avec un personnage non joueur : assises simultanées, invite masquée pour la place prise, libération après départ, mort, destruction du personnage et réapparition.
+- Exports des 3 scripts du mobilier revérifiés. Statues **non installées**, ascenseurs **non commencés**.
+- Sauvegarde 483. Rien publié, aucun commit.
+
 ### 15/12/2026 — Hall : version 474 validée (D-73) ; mobilier installé, statues essayées, plan des ascenseurs (D-74), versions 480 et 481
 - Le propriétaire **valide définitivement la version 474** et en fait un point de retour (D-73). Il choisit 2 Gardiens A et 2 Stratèges C, valide le mobilier M1, M2, M3, M4 et M6 (M5 reporté à la boutique) et le principe de l'option C des ascenseurs (D-74).
 - **Étape 1** : bascule 03 bis rejouée en Play dans les deux sens, 48 passages sur les 8 volées : aucun défaut.

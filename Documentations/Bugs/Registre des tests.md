@@ -194,11 +194,32 @@ Plusieurs sessions Play avec `ModeTestStudio` **réactivé le temps des essais**
 - **Exports** : `SiegesHall`, `SiegesHallClient`, `HallMobilier_Bascule` identiques à Studio (taille, sauts de ligne, empreinte FNV-1a exacte).
 
 **Non testés ⚠️**
-- **Aucune capture** : vue 3D blanche (K-47). Statues en situation (entrée, fontaine, escaliers, étages) et avant/après du mobilier **à faire**.
+- ~~**Aucune capture** : vue 3D blanche (K-47). Statues en situation (entrée, fontaine, escaliers, étages) et avant/après du mobilier **à faire**.~~ ✅ Faites le 15/12/2026 (version 483, section suivante).
 - Rendu par la carte graphique : le temps de rendu processeur mesuré (1,57 → 1,99 ms) n'a pas de valeur, le rendu étant figé.
-- Plusieurs joueurs (deux avatars sur un même canapé, invite masquée pour l'autre), vrai téléphone et manette (invite tactile), refus VIP (aucune règle d'accès modifiée).
+- Plusieurs joueurs (deux avatars sur un même canapé, invite masquée pour l'autre), vrai téléphone et manette (invite tactile), refus VIP (aucune règle d'accès modifiée). *(15/12/2026 : deux occupants simulés avec un personnage non joueur, section suivante ; vrai essai à deux clients toujours à faire.)*
 - Ascenseurs : plan seulement, aucun essai (aucun script modifié).
 
+
+### Hall : captures des statues et du mobilier, mesures, K-49, deux occupants (15/12/2026, D-74, version 483)
+
+Un Play avec `ModeTestStudio` **réactivé le temps de l'essai**, désactivé avant la sauvegarde 483. Isolation vérifiée avant le Play : `ModeTestStudioEtat:Invoke("etat")` → clé unique `J_12009691821`, profil marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur.
+
+**Réalisés ✅**
+- **Statues en situation** (essai temporaire sur le serveur, 2 `Statue_A_Gardien` en (±22 ; 0 ; −22), 2 `Statue_C_Stratege` en (±22 ; 0 ; 22)) : 9 vues avant (statues actuelles) et après, interface et avatar masqués : entrée, allée, fontaine vers la scène, escalier 0_E, balcons des niveaux 1 et 2, scène vers l'entrée, gros plans d'un Gardien et d'un Stratège. Variante « Stratèges face à la scène » (2 vues). `Tests/Hall/D-74 statues et mobilier/statues/`. Statues d'origine remises, aucune trace d'essai (vérifié sur le serveur puis en Edit).
+- **Mobilier avant/après** (`HallMobilier_Bascule.retirer()` en 0,02 s, puis `appliquer()` : état `mobilier`, 55 sièges actifs) : 8 vues (salons est et ouest, gros plan d'un salon, banquette, console, réception, vases de l'entrée, côté ouest). `Tests/Hall/D-74 statues et mobilier/mobilier/`.
+- **Mesures client comparatives** (moyenne sur 3 s ; Studio en arrière-plan : 15 images/s plafonnées, `RenderGPUFrameTime = 0`) : processeur avec / sans mobilier : entrée 12,38 / 11,97 ms ; salons est 10,37 / 9,94 ms ; salons ouest 10,74 / 10,51 ms ; primitives 75 376 / 75 315 (+61) ; instances ≈ 155 827 / 155 562 (+265) ; mémoire 5 767–5 809 / 5 770–5 775 Mo (bruit).
+- **K-49 (B-75)** : marche serveur (`Humanoid:MoveTo`, z −80 → −14 et retour) : x ±13 arrivée à 0,8–1,2 stud, écart latéral 0,00 à 0,03, ≈ 3,3 s ; x ±14 frôle le panneau (écart 0,53 et 0,68) sans arrêt ; x ±21 (z −70 → −28) écart 0, ≈ 2,2 s. Captures avant/après en Edit depuis l'entrée.
+- **Deux occupants sur un canapé** (`Canape_E0_S`) : un personnage non joueur R15 (`TestSiege_PNJ`) assis sur la place 1 → invite de la place 1 désactivée côté serveur **et** côté client ; le joueur s'assoit sur la place 2 par l'invite (`InputHoldBegin`) pendant que le personnage reste sur la place 1 ; une fois assis, aucune invite.
+- **Libération des places** : personnage détruit → place 1 libre, invite rétablie ; joueur mort assis (Health = 0) → place 2 libérée ; joueur assis puis `Character:Destroy()` (équivalent d'une déconnexion) → place 3 libérée ; assis puis `LoadCharacter()` → libérée. **0 place occupée** à la fin.
+- **Console** : aucune erreur du jeu.
+- **Contrôles avant sauvegarde** (Edit) : `ModeTestStudio` désactivé ; `AzureNetworkTest` absent ; bascules `section03bis`, `section03`, `mobilier` ; 1 085 objets `S03b_Orig` ; `HallS03bis` 286 pièces et 8 lumières ; mobilier 139 pièces dont 55 sièges, 0 lumière ; 78 retraits ; `Statues` présentes ; ni `EssaiStatues`, ni `TestSiege_PNJ`, ni `_EssaiStatuesOrigine`.
+- **Exports** : `SiegesHall` (2 610 octets, `eab2191f`), `SiegesHallClient` (1 346, `01cf3467`), `HallMobilier_Bascule` (2 767, `96e66968`) revérifiés identiques à Studio.
+
+**Non testés ⚠️**
+- **Vrai essai à deux clients** (onglet Test de Studio, 2 joueurs) : le second occupant était un personnage non joueur. Le refus d'une place déjà occupée (`siege.Occupant ~= nil`) n'est vérifié **qu'à la lecture du code**.
+- Vraie déconnexion d'un client (simulée par `Character:Destroy()`).
+- Rendu par la carte graphique (Studio en arrière-plan) ; vrai téléphone ; manette.
+- Pilotage : l'Assistant de Studio rétablit le type de caméra après chaque appel ; les invites n'apparaissent qu'en vue à la première personne, caméra tournée vers l'assise. Artefact de l'outil, pas un défaut du jeu.
 ### Section 03 bis du hall : validation, K-48 et B-68 (15/12/2026, D-72, version 474)
 
 Une session Play avec `ModeTestStudio` **réactivé le temps de l'essai**, désactivé avant la sauvegarde 474. Détail : [[Hall - Section 03 bis (finitions et identité)]] § 4 ter et § 10 ter. Captures : `Tests/Hall/Section 03 bis/final_v474/` et page `comparatif-v474.html`.
