@@ -80,6 +80,8 @@ Retour : [[Journal de développement]].
 | **464** | 15/12/2026 | **Section 03 bis, sauvegarde intermédiaire** (D-70) : plafonniers `PlafonnierGC` (anciens lustres dans `HallS03bis_Retires`), reflets orange et caissons atténués, flancs d'escalier, finitions des portes d'ascenseur (B-68), 15 palmiers, kit `IdentiteGC`, totems, textes harmonisés ; module `ServerStorage.HallS03bis_Bascule` (`274e0033`). Contrôles : `ModeTestStudio` désactivé, `AzureNetworkTest` absent, `Lighting` d'origine, `etat()` = `section03bis`. Sans publication | Claude |
 | 465 | 15/12/2026 | ⚠️ Non faite explicitement par Claude ; état intermédiaire possible. **Ne pas s'en servir comme point de retour** | ⚠️ inconnu |
 | **466** | 15/12/2026 | **Section 03 bis, après les essais en Play** : collisions invisibles des 15 palmiers et des 2 gabarits (B-69) ; maquettes de statues A, B, C rangées dans `ServerStorage.HallS03bis_Propositions` (non installées). Aucun script du jeu modifié. Contrôles : `ModeTestStudio` désactivé, `AzureNetworkTest` absent, `Lighting` d'origine (exposition 0,15, heure 14), `etat()` = `section03bis` et `section03`. **Captures non faites** (K-47). Points de retour : 460, 451, 448. Sans publication. Voir [[Hall - Section 03 bis (finitions et identité)]] | Claude |
+| 467 à 470 | 15/12/2026 | ⚠️ Non faites explicitement par Claude (sans doute des sauvegardes automatiques de la session Team Create pendant les compléments du Mac) ; état intermédiaire possible. **Ne pas s'en servir comme point de retour** | ⚠️ inconnu |
+| **471** | 15/12/2026 | **Section 03 bis, compléments du Mac (D-71)** : cage d'ascenseur habillée sur 4 faces (Est et Ouest, 3 unions chacune) ; 24 pilastres de départ et d'arrivée des escaliers, recalés sur les limons ; 7 filets de paliers ; calibrage des 8 plafonniers ; B-70 (socle de cage : parois invisibles) ; B-71 (texte du totem). Aucun script modifié. Contrôles : `ModeTestStudio` désactivé, `AzureNetworkTest` absent, `ToutesDifficultes` absent, `etat()` = `section03bis` et `section03`, 270 pièces et 8 lumières étiquetées dans `HallS03bis`. Captures faites (`Tests/Hall/Section 03 bis/`). Points de retour : 466, 460, 451, 448. Sans publication | Claude |
 | — | — | *(prochaine sauvegarde)* | — |
 
 ## Identifiants de session Studio (MCP)
@@ -92,6 +94,7 @@ Ils changent à chaque ouverture de Studio. Toujours appeler `list_roblox_studio
 | 09/12/2026 | `556c41a7-a328-46cc-b5c2-dc571efd29ad` |
 | 10/12/2026 | `563811fc-3c95-433a-9cd1-5f4ccc9b8e1c` |
 | 15/12/2026 | `757421aa-5cc4-4715-81ec-a5badb0d23e0` |
+| 15/12/2026 (Mac) | `d4a6c8ea-764e-4635-9f3b-0a11ad4c9a3e` |
 
 ## Correspondance entre archives et étapes
 

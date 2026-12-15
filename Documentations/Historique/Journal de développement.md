@@ -21,6 +21,15 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 15/12/2026 — Section 03 bis du hall : compléments depuis le Mac (D-71), version 471
+- Reprise depuis le Mac : `git pull` (commit `2520ec9`), état de Studio vérifié en lecture seule (version 466 conforme à la note).
+- **Cage d'ascenseur habillée sur ses 4 faces** (« que l'ascenseur fasse le tour ») : 3 unions par cage (laiton, marbre, socle), fonctionnement inchangé.
+- **Escaliers** : 24 pilastres `PilastreGC` aux départs et aux arrivées, recalés pour englober l'extrémité des limons ; 7 filets de laiton aux paliers.
+- **Plafonniers** calibrés (verre, cœur et bandeau plus sombres) après un essai en Play.
+- **Captures** enfin faites (le rendu fonctionne sur le Mac) : 10 vues avant/après, gros plans, Galaxy A06 et iPad au simulateur.
+- **Essais en Play** (profil isolé vérifié avant chaque lancement) : marche contre les jardinières (B-69 vérifié), escaliers, socle de cage. Défaut trouvé et corrigé : B-70 (socle). Corrigé aussi : B-71 (titre du totem). Nouvelles petites réserves : K-48.
+- Aucun script modifié (pas d'export nécessaire). Détail : [[Hall - Section 03 bis (finitions et identité)]].
+
 ### 15/12/2026 — Section 03 bis du hall : finitions et identité visuelle (D-70), versions 464 et 466
 - **Version 460 validée** par le propriétaire ; section 03 bis lancée.
 - **Réalisé**, avec retour en arrière par `ServerStorage.HallS03bis_Bascule` (à retirer avant la section 03) :

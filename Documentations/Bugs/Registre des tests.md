@@ -174,6 +174,25 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
 
+### Section 03 bis du hall : compléments sur Mac (15/12/2026, D-71, version 471)
+
+Deux sessions Play avec `ModeTestStudio` **réactivé le temps de l'essai**, désactivé avant la sauvegarde 471. Détail : [[Hall - Section 03 bis (finitions et identité)]] § 10 bis. Captures : `Tests/Hall/Section 03 bis/`.
+
+**Réalisés ✅**
+- **Isolation avant chaque Play** : `ModeTestStudioEtat:Invoke("etat")` → clé unique `J_12009691821`, profil `marque = true` (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur.
+- **Captures avant/après** (10 vues, bascule `retirer()` puis `appliquer()` sur le serveur en Play), gros plans, simulateur d'appareils (Galaxy A06, iPad 10e génération), puis retour à l'affichage par défaut.
+- **Jardinières après B-69** : arrêt net, aucune montée.
+- **Escaliers** : 0_E (centre, bords intérieur et extérieur, montée et descente), 0_W (bord intérieur), 2_W, 1_S (centre et bord extérieur) : montées complètes en 1,97 à 2,35 s, départs dégagés après le recalage des pilastres.
+- **Socle de cage** : défaut B-70 trouvé (montée de 0,3 à 0,45), corrigé, puis revérifié à pied sur les deux cages.
+- **Contrôle géométrique** des 16 pilastres de départ : aucun coin de limon, de filet ni de poteau ne dépasse du fût. Parois invisibles : aucun contact solide (`GetPartsInPart`).
+- **Mesures comparées** (fenêtre en arrière-plan) : rendu processeur 12,15 → 11,96 ms (entrée), 9,73 → 10,28 ms (étage), 9,14 → 9,32 ms (cage) ; +358 instances.
+
+**Non testés ⚠️**
+- Rendu par la carte graphique (fenêtre en arrière-plan).
+- Vrai téléphone, plusieurs joueurs, refus VIP (aucune règle d'accès modifiée).
+- Statues en situation (propositions).
+- Contrôle visuel de B-68 (portes de l'ascenseur ouest).
+
 ### Section 03 bis du hall (15/12/2026, D-70, versions 464 et 466)
 
 Play dans Studio avec `ModeTestStudio` **réactivé le temps de l'essai** (une session), désactivé avant la sauvegarde 466. Détail : [[Hall - Section 03 bis (finitions et identité)]].

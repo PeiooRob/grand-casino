@@ -2,7 +2,7 @@
 type: feuille-de-route
 statut: en-cours
 maj: 2026-12-15
-source: Studio (versions 464 et 466, mesures et essais en Play du 15/12/2026), message du propriétaire (section 03 bis, D-70)
+source: Studio (versions 464, 466 et 471, mesures, captures et essais en Play du 15/12/2026 sur Mac), message du propriétaire (section 03 bis, D-70, D-71)
 tags: [grand-casino, zone/casino, zone/hall, decor, identite-visuelle, statut/en-cours]
 ---
 
@@ -11,11 +11,12 @@ tags: [grand-casino, zone/casino, zone/hall, decor, identite-visuelle, statut/en
 Retour : [[Feuille de route]] · Décision : [[Décisions validées]] (D-70) · Section précédente : [[Hall - Section 03 (hall et accès)]] · Étude séparée : [[Ascenseurs - Étude cabines fonctionnelles]] · Tests : [[Registre des tests]] · Archives : [[ServerStorage, archives et retour arrière]].
 
 > [!important] Point de reprise au 15/12/2026
-> - **Finitions réalisées** et sauvegardées : version **466** (dernière), version **464** (intermédiaire). Base : version **460** (section 03 validée).
+> - **Finitions réalisées** et sauvegardées : version **471** (dernière, compléments du Mac), version **466**, version **464** (intermédiaire). Base : version **460** (section 03 validée).
+> - Version 471 (D-71) : **cage d'ascenseur habillée sur ses 4 faces** (§ 5 bis), **pilastres de départ et d'arrivée** des escaliers et **filets des paliers** (§ 4), calibrage des plafonniers (§ 3), correctifs B-70 (socle de cage) et B-71 (texte du totem).
 > - **Propositions en attente** de l'accord du propriétaire, rien d'installé : statues (§ 7), plan du mobilier (§ 8), cabines d'ascenseur fonctionnelles (note séparée), optimisation des balustres (§ 9).
-> - ⚠️ **Aucune capture n'a pu être faite** : la vue 3D de Studio ne s'affiche plus (image blanche en Edit comme en Play, `RenderGPUFrameTime = 0`). Elle reprendra quand la fenêtre de Studio sera au premier plan. Les captures avant/après, les gros plans, les essais sur simulateur d'appareils et la calibration visuelle des teintes restent donc **à faire** (§ 11).
+> - ~~⚠️ **Aucune capture n'a pu être faite** : la vue 3D de Studio ne s'affiche plus (image blanche en Edit comme en Play, `RenderGPUFrameTime = 0`). Elle reprendra quand la fenêtre de Studio sera au premier plan. Les captures avant/après, les gros plans, les essais sur simulateur d'appareils et la calibration visuelle des teintes restent donc **à faire** (§ 11).~~ ✅ Le rendu fonctionne sur le Mac : **captures avant/après faites** (10 vues), gros plans et simulateur d'appareils (Galaxy A06, iPad) dans `Tests/Hall/Section 03 bis/` (§ 10 bis). Restent : statues en situation, mesures par la carte graphique (§ 11).
 > - Retour en arrière : `ServerStorage.HallS03bis_Bascule` (§ 2), **avant** `HallS03_Bascule` puis `HallEssai_S01_Bascule`.
-> - Non modifiés : économie, profils, jeux, règles d'accès, Aile Prestige intérieure, Arena Royale, `Lighting`, fonctionnement des ascenseurs. Aucun script du jeu modifié (seul ajout : le module de bascule).
+> - Non modifiés : économie, profils, jeux, règles d'accès, Aile Prestige intérieure, Arena Royale, `Lighting`, fonctionnement des ascenseurs. Aucun script du jeu modifié (seul ajout : le module de bascule ; aucun script touché en version 471).
 > - **Ne pas commencer** les sections 04 à 13 ni la table de bluff.
 
 ## 1. Demande (D-70)
@@ -63,6 +64,16 @@ S'y ajoute une analyse d'optimisation (balustres). Formulation exacte : [[Décis
 
   ⚠️ Les 760 caissons des étages dépassent un peu le rez-de-chaussée. Ils sont **vus depuis le hall** à travers l'atrium. Leur couleur d'origine était un blanc chaud dans tous les cas, sans couleur de zone : seule l'intensité baisse. Retour possible par la bascule.
 - Laissés volontairement : le bronze des podiums et les flammes de la cheminée.
+- **Calibrage des plafonniers (version 471)** : en Play, les 8 `PlafonnierGC` paraissaient surexposés (verre presque blanc). Valeurs essayées côté client, comparées à l'image, puis appliquées en Edit aux 8 plafonniers et au gabarit (attribut `Calibrage`) :
+
+  | Pièce | Avant | Après |
+  |---|---|---|
+  | `Verre` | (236, 226, 206), transparence 0,35 | (200, 182, 150), transparence 0,45 |
+  | `Coeur` (Neon) | (196, 168, 128) | (150, 124, 90) |
+  | `Bandeau` (Neon) | (184, 152, 112) | (150, 122, 86) |
+
+  La PointLight est inchangée (0,7 ; 18). Gros plans : `gros_plans/plafonnier-avant-calibrage.jpg`, `plafonnier-calibre.jpg` (Play) et `plafonnier-calibre-edit.jpg`.
+- 💡 Le plafonnier `PlafonnierGC_8`, en (0 ; 16,6 ; 60), cache en partie le titre « DJ GRAND CASINO » vu depuis la fontaine. L'ancien lustre faisait de même. Rien n'est changé.
 
 ## 4. Escaliers ✅ (réalisé)
 
@@ -70,7 +81,16 @@ S'y ajoute une analyse d'optimisation (balustres). Formulation exacte : [[Décis
 - Cela fait 32 pièces, issues de 2 gabarits (`FlancEscalier_Modeles`).
 - Les panneaux sont posés à partir de la sous-face de chaque volée (même géométrie pour les 8) et **raccourcis à l'arrivée** pour rejoindre les balcons. Les dimensions des escaliers sont inchangées.
 - Toutes les pièces ajoutées sont **sans collision** : rien ne change pour les déplacements. Contacts mesurés : simple affleurement (≈ 0,05) avec les poteaux et lisses des balcons.
-- ⚠️ Départs, arrivées et jonctions avec les balcons : non retravaillés au-delà de cet habillage, faute de contrôle visuel. À reprendre après les captures.
+- ~~⚠️ Départs, arrivées et jonctions avec les balcons : non retravaillés au-delà de cet habillage, faute de contrôle visuel. À reprendre après les captures.~~
+- **Départs et arrivées (version 471)** : 24 pilastres `PilastreGC` dans `HallS03bis.Escaliers.Pilastres` (gabarit dans `HallS03bis_Modeles.FlancEscalier_Modeles`).
+  - Composition : fût en marbre sombre (0,9 × 3,87 × 0,9) et une union de laiton (base, chapiteau à redans, pointe en losange, 4 rainures). Hauteur 4,4.
+  - Par volée : `Depart_Int`, `Depart_Ext` et `Arrivee_Int`.
+  - `Depart_Int` englobe le `PoteauOr` existant (attribut `EnglobePoteau`) ; il est sans collision, le poteau restant l'obstacle réel. `Depart_Ext` est solide. `Arrivee_Int` est sans collision.
+  - Recalage après les captures : l'extrémité basse des limons dépassait de 0,06 à 0,5 stud devant les pilastres. Les 16 pilastres de départ sont posés à 0,35 stud derrière l'extrémité du limon. Contrôle géométrique : **aucun coin** de limon, de filet ni de poteau ne dépasse du fût (dépassement maximal 0,000).
+  - Volées 1_N et 1_S : le pilastre extérieur englobe aussi le `Balcons.PoteauOr` voisin (−37 ; 22 ; ±45,5) (attribut `EnglobePoteauBalcon`), au lieu de le laisser collé à 0,04 stud.
+  - L'ancienne position de chaque pilastre déplacé est notée dans l'attribut `S03b_PivotAvant`.
+- **Jonctions avec les balcons** : 7 unions `FiletPalier` (`HallS03bis.Escaliers.FiletsPaliers`), filets de laiton en haut et en bas des 7 paliers `RezDeChausseeNeon.PaliersEscaliers.Palier`, sans collision.
+- 💡 Petit défaut restant à l'arrivée (gros plan `arrivee-escalier.jpg`) : un éclat de marche blanche et une pièce sombre (sans doute `LisseBassePente`) dépassent près du pilastre d'arrivée. Mineur, non corrigé.
 
 ## 5. Portes d'ascenseur ✅ (réalisé, fonctionnement inchangé)
 
@@ -80,6 +100,22 @@ S'y ajoute une analyse d'optimisation (balustres). Formulation exacte : [[Décis
 - Total : 50 pièces, gabarit `Ascenseur_Modeles`. Les vantaux, leurs mouvements et le script `AscenseursTeleport` ne sont **pas modifiés**.
 - **Défaut corrigé (B-68)** : les 10 motifs d'éventail posés en section 03 sur les vantaux de l'ascenseur ouest étaient tournés vers l'intérieur de la cabine. Ils regardent désormais le palier.
 
+## 5 bis. Cage d'ascenseur habillée sur ses quatre faces ✅ (version 471, D-71, décor seulement)
+
+Demande : « j'aimerais que l'ascenseur fasse le tour pas seulement une façade ». Choix du propriétaire : les 4 faces de la cage, sans toucher au fonctionnement.
+
+- `HallS03bis.Ascenseurs.Cage_Est` (centre (41 ; 0 ; −25)) et `Cage_Ouest` (copie tournée de 180° autour de (−41 ; 0 ; −25)). Chacune compte 3 unions :
+
+  | Union | Formes réunies | Contenu | Collision |
+  |---|---|---|---|
+  | `CageLaiton` | 86 | socle de laiton, filets, losanges, meneaux, traverses, éventails | non |
+  | `CageMarbre` | 23 | bagues d'étage (y = 20 × niveau) et couronnement à redans (y 94,6 à 99,8 ; face avant limitée à 98,35 à cause de `Dalle5E`) | non |
+  | `CageSocle` | 3 | socle de marbre (8,45 × 1,4 × 9,7) | ~~oui~~ non depuis B-70 |
+
+- **B-70 (corrigé)** : le socle solide faisait monter l'avatar de 0,3 à 0,45 stud quand il marchait contre. Le socle est désormais sans collision et 3 **parois invisibles** (`ParoisSocle` : arrière, nord, sud ; 0,2 × 4 de haut) suivent ses faces extérieures. La face avant, côté portes, reste libre. Essai à pied : plus aucune montée (écart de Y ≤ 0,02).
+- Les vitres, les portes, les cabines et le script `AscenseursTeleport` ne sont pas modifiés.
+- Coût : 6 unions et 6 parois invisibles pour les deux cages.
+
 ## 6. Végétation et signalétique ✅ (réalisé)
 
 ### Végétation
@@ -87,7 +123,7 @@ S'y ajoute une analyse d'optimisation (balustres). Formulation exacte : [[Décis
 - **15 palmiers** posés : orientation et taille (0,94 à 1,06) variées. Ils remplacent **107 objets** des anciens palmiers géométriques, rangés dans `HallS03bis_Retires`.
 - **Arche de l'Aile Prestige dégagée** : le palmier qui la masquait, en (−112 ; 80), est déplacé en (88 ; 93), un emplacement libre qui rééquilibre l'est et l'ouest.
 - Le palmier prévu en (99 ; −80) chevauchait une colonne : il est posé en (103,5 ; −80).
-- **Défaut trouvé en Play et corrigé (B-69)** : les jardinières ne dépassent que de 1,2 stud. L'avatar montait dessus et traversait les palmiers. Un **cylindre de collision invisible** (`CollisionPalmier`, 3,2 × 6 studs) est ajouté à chaque palmier et aux 2 gabarits, sans aucun contact gênant (vérifié). ⚠️ L'essai à pied **après** cette correction reste à refaire.
+- **Défaut trouvé en Play et corrigé (B-69)** : les jardinières ne dépassent que de 1,2 stud. L'avatar montait dessus et traversait les palmiers. Un **cylindre de collision invisible** (`CollisionPalmier`, 3,2 × 6 studs) est ajouté à chaque palmier et aux 2 gabarits, sans aucun contact gênant (vérifié). ~~⚠️ L'essai à pied **après** cette correction reste à refaire.~~ ✅ Essai à pied fait (version 471) : l'avatar est arrêté par la jardinière (51,8 ; −79,6) à z −77,4, sans monter (Y de 4,03 à 4,05). Autour du palmier (−112 ; 50), il glisse sans monter.
 
 ### Signalétique et identité
 - **Kit `IdentiteGC`** (`HallS03bis_Modeles`) :
@@ -100,7 +136,8 @@ S'y ajoute une analyse d'optimisation (balustres). Formulation exacte : [[Décis
   - 68 enseignes du niveau 1 corrigées, par exemple « ALLEE DU TRESOR - PUISSANCE 4 » → « ALLÉE DU TRÉSOR · PUISSANCE 4 ».
   - « RÉCEPTION » ; « HIGH ROLLER » → « HIGH ROLLER LOUNGE » ;
   - « POKER - VIP » → « CARTES · VIP LOUNGE ». Aucun poker n'existe, et le mot évoque le pari.
-- ⚠️ **Lisibilité à hauteur d'avatar, à distance et sur téléphone : non vérifiée** (pas de rendu).
+- ~~⚠️ **Lisibilité à hauteur d'avatar, à distance et sur téléphone : non vérifiée** (pas de rendu).~~ Lisibilité vérifiée en Play (version 471, § 10 bis) : à hauteur d'avatar, depuis l'entrée, sur Galaxy A06 et sur iPad.
+- **B-71 (corrigé)** : sur le totem « Orientation », le titre « AILE PRESTIGE » touchait le cadre à droite (texte de 200 pixels pour une étiquette de 200). Les trois titres (ARCADES, AILE PRESTIGE, ESCALIERS) passent de 27 à 25 pixels (attribut `S03b_TextSizeAvant`) : 194 pixels pour 200. Gros plan : `gros_plans/totem-orientation-corrige-edit.jpg`.
 
 ## 7. Statues : trois propositions 💡 (rien n'est installé)
 
@@ -190,14 +227,60 @@ Mesures du 15/12/2026 :
 
 Depuis, +15 cylindres de collision invisibles ont été ajoutés : bilan net ≈ −60 pièces.
 
+## 10 bis. Captures et essais du 15/12/2026 sur Mac (version 466, puis 471) ✅
+
+- **Rendu disponible** sur le Mac (pas d'image blanche, K-47 non rencontré). Studio restait en arrière-plan : 15 images/s et `RenderGPUFrameTime = 0`. Les mesures restent donc **comparatives**.
+- **Isolation vérifiée avant chaque Play** : `ModeTestStudioEtat:Invoke("etat")` ne contient que la clé `J_12009691821` (profil marqué, 50 000 Crédits de test, prestige 2, niveau 60). `ModeTestStudio` est activé pendant l'essai seulement, puis désactivé avant la sauvegarde.
+- **Avant/après** : en Play, sur le serveur, `HallS03bis_Bascule.retirer()` (1 063 objets, 108 retraits remis), captures, puis `appliquer()`. Caméra fixe côté client, interface et avatar masqués. Champ de vision 70. Fichiers : `Tests/Hall/Section 03 bis/avant/` et `apres/`. ⚠️ Les vues « après » précèdent les corrections du § 3 (calibrage), du § 4 (recalage) et de B-71 ; trois gros plans pris en Edit montrent l'état final.
+
+  | Vue | Caméra → cible |
+  |---|---|
+  | 01 entrée | (0, 6, −96) → (0, 9, 0) |
+  | 02 fontaine | (20, 8, −26) → (0, 6, 2) |
+  | 03 atrium vertical | (−6, 3, −28) → (0, 60, 12) |
+  | 04 lustre | (−28, 42, −34) → (0, 78, 0) |
+  | 05 balcons | (−34, 28, −40) → (30, 40, 30) |
+  | 06 escalier | (27, 6, −18) → (40, 5, −4) |
+  | 07 cage d'ascenseur | (−5, 50, 10) → (41, 40, −25) |
+  | 08 galerie des arcades | (0, 7, 22) → (0, 9, 70) |
+  | 09 accès à l'Aile | (−104, 7, 66) → (−111, 9, 96) |
+  | 10 vue d'étage | (−30, 47, 40) → (30, 40, −30) |
+
+  Les cadrages 02 et 06 diffèrent de ceux de la section 03 : les anciens étaient bouchés par le totem et par un socle.
+- **Gros plans** (`gros_plans/`, champ de vision 60) : plafonnier avant et après calibrage, pilastre de départ avant et après recalage, porte d'ascenseur, couronnement de la cage, palmier et jardinière, totem et monogramme (avant et après B-71), arrivée d'escalier.
+- **Simulateur d'appareils** (`ecrans/`, Play côté client), paysage :
+
+  | Appareil | Fenêtre | Constat |
+  |---|---|---|
+  | Samsung Galaxy A06 (800 × 360) | 705 × 338 | Totem à 11 studs : titres lisibles, sous-titres petits mais lisibles. Entrée : enseignes « BIENVENUE AU GRAND CASINO » et « ARCADE · CARTES · VIP LOUNGE » lisibles, classements latéraux coupés par le cadrage large |
+  | iPad 10e génération (1180 × 820) | 1179 × 819 | Entrée : enseignes et classements lisibles, totems lisibles seulement de près |
+
+  Le simulateur est revenu à l'affichage par défaut (`StopSimulationAsync`). ⚠️ Simulation dans Studio, **pas un vrai téléphone**.
+- **Mesures** (comparatives, Play) :
+
+  | Vue | Rendu processeur avant → après | Primitives | Instances | Mémoire |
+  |---|---|---|---|---|
+  | Entrée | 12,15 → 11,96 ms | 75 954 → 75 955 | 155 882 → 156 240 | 5 478 → 5 447 Mo |
+  | Étage | 9,73 → 10,28 ms | — | — | — |
+  | Cage | 9,14 → 9,32 ms | — | — | — |
+
+  Écarts dans le bruit de mesure ; +358 instances (avant les 6 parois invisibles).
+- **Déplacements** (vraie marche, `Humanoid:MoveTo`) :
+  - escalier 0_E : montée au centre 2,02 s, descente 2,08 s ; bord intérieur (x = 33,6) 2,08 à 2,12 s ; bord extérieur (x = 44,4) 2,10 s ; escalier 2_W : montée 1,97 s ;
+  - après le recalage des pilastres : 0_E et 0_W, centre, bords intérieur et extérieur, départs dégagés ; 1_S, centre et bord extérieur (z −44,4), montée complète en 2,1 s. Une cible placée **au-delà** du palier d'arrivée de 0_E côté intérieur (33,7 ; 26) n'est pas atteinte : l'avatar s'arrête à z 25 contre la balustrade, ce qui est normal ;
+  - socle de cage (après B-70) : arrêt net contre les faces nord, arrière et sud, aux cages Est et Ouest, sans montée ;
+  - jardinières (B-69) : voir § 6.
+- **Fausse alerte** : des palmiers « de l'ancien style » semblaient visibles derrière la réception. Ce sont les nouveaux palmiers (103,5 ; −80) et (112 ; −80) vus de loin. Aucun ancien palmier ne reste dans le hall (recherche dans le Workspace).
+
 ## 11. Non vérifié, à faire dès que le rendu revient ⚠️
 
-1. Captures **avant/après** aux cadrages de `Tests/Hall/Section 03/apres` (01 à 10), avec la bascule sur le serveur en Play, et gros plans : plafonnier, flanc d'escalier, porte d'ascenseur, palmier et jardinière, totems, monogramme.
+1. ~~Captures **avant/après** aux cadrages de `Tests/Hall/Section 03/apres` (01 à 10), avec la bascule sur le serveur en Play, et gros plans : plafonnier, flanc d'escalier, porte d'ascenseur, palmier et jardinière, totems, monogramme.~~ ✅ Fait (§ 10 bis).
 2. **Statues** : poser en Play (serveur, temporairement) chaque maquette aux 4 emplacements, puis capturer avec les cadrages « Entrée » et « Fontaine et balcon ».
-3. Calibration des teintes **en Play** (plafonniers, caissons atténués, bornes de chemin).
-4. Simulateur d'appareils (téléphone et tablette) : lisibilité des totems et des enseignes.
-5. Marche au contact des jardinières **après** B-69.
-6. Mesures de rendu par la carte graphique (`RenderGPUFrameTime`), fenêtre au premier plan.
+3. Calibration des teintes **en Play** : ~~plafonniers~~ ✅ fait (§ 3) ; caissons atténués et bornes de chemin **non réglés finement** : ils sont visibles sur les vues 01, 02 et 08, à juger par le propriétaire.
+4. ~~Simulateur d'appareils (téléphone et tablette) : lisibilité des totems et des enseignes.~~ ✅ Fait (§ 10 bis). Reste : un vrai téléphone.
+5. ~~Marche au contact des jardinières **après** B-69.~~ ✅ Fait (§ 6).
+6. Mesures de rendu par la carte graphique (`RenderGPUFrameTime`), fenêtre au premier plan. ⚠️ Toujours à faire.
+7. Essai à plusieurs joueurs et refus d'accès VIP aux paliers : non refaits pour la version 471 (aucune règle d'accès modifiée).
 
 ## 12. Décisions attendues du propriétaire
 
@@ -205,4 +288,4 @@ Depuis, +15 cylindres de collision invisibles ont été ajoutés : bilan net ≈
 - Mobilier : propositions M1 à M6 retenues ? Teinte du velours (bordeaux, bleu nuit, vert bouteille) ?
 - Ascenseurs : solution A, B, C ou C2 ([[Ascenseurs - Étude cabines fonctionnelles]]) ?
 - Balustres : garder tel quel (recommandé) ?
-- Validation visuelle des finitions, après les captures.
+- Validation visuelle des finitions, après les captures (dossier `Tests/Hall/Section 03 bis/`), dont la cage habillée sur 4 faces (§ 5 bis).

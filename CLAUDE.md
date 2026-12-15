@@ -1,7 +1,7 @@
 # CLAUDE.md — Instructions permanentes du projet GRAND CASINO
 
 > Ce fichier est lu **avant chaque intervention** sur le projet. Il fixe les règles de travail validées par le propriétaire du projet et indique les documents à consulter.
-> Dernière mise à jour : 15/12/2026 (D-70).
+> Dernière mise à jour : 15/12/2026 (D-71).
 
 ## 1. Le projet en une phrase
 
@@ -38,11 +38,11 @@ Le détail et l'historique de ces règles se trouvent dans [[Règles permanentes
     - Pour son aspect visuel, consulter les références de `Assets/References/Azure Network/` : s'en inspirer, sans les reproduire (D-44).
     - **15/12/2026 (D-68) : Aile Prestige EN PAUSE.** Reprise du **casino principal**. Point de reprise d'Azure Network : [[Azure Network - Point de reprise]].
 12 bis. **Casino principal (D-68, D-69, D-70)** :
-    - suivre le dossier d'instructions du propriétaire : sections 01-02 faites ; ~~sections 03 à 13 seulement après son retour~~ **section 03 faite** (D-69, version 460) **et validée** (D-70) ; **section 03 bis** (finitions et identité, D-70) : finitions faites (version 466) ; ~~table de bluff et sections 04 à 13 seulement après sa validation visuelle de la section 03~~ **ne pas commencer la table de bluff ni les sections 04 à 13** sans son accord ;
+    - suivre le dossier d'instructions du propriétaire : sections 01-02 faites ; ~~sections 03 à 13 seulement après son retour~~ **section 03 faite** (D-69, version 460) **et validée** (D-70) ; **section 03 bis** (finitions et identité, D-70) : finitions faites (version 466), complétées en version 471 (D-71 : cage d'ascenseur habillée sur 4 faces, décor seulement ; pilastres d'escalier ; captures faites) ; ~~table de bluff et sections 04 à 13 seulement après sa validation visuelle de la section 03~~ **ne pas commencer la table de bluff ni les sections 04 à 13** sans son accord ;
     - **statues, mobilier et cabines d'ascenseur fonctionnelles : propositions seulement**, rien à installer avant son choix (maquettes dans `ServerStorage.HallS03bis_Propositions`, plan `Tests/Hall/Section 03 bis/propositions/`, [[Ascenseurs - Étude cabines fonctionnelles]]) ; ne pas modifier le fonctionnement des ascenseurs ;
-    - ~~premier essai visuel du hall fait (version 451), en attente de son avis~~ essai S01 **validé** (D-69) : [[Hall - Essai visuel S01 et audit]] ; ~~point de reprise : [[Hall - Section 03 (hall et accès)]], en attente de validation~~ **point de reprise : [[Hall - Section 03 bis (finitions et identité)]]** ; captures à faire quand la vue 3D de Studio reviendra (K-47) ;
+    - ~~premier essai visuel du hall fait (version 451), en attente de son avis~~ essai S01 **validé** (D-69) : [[Hall - Essai visuel S01 et audit]] ; ~~point de reprise : [[Hall - Section 03 (hall et accès)]], en attente de validation~~ **point de reprise : [[Hall - Section 03 bis (finitions et identité)]]** ; ~~captures à faire quand la vue 3D de Studio reviendra (K-47)~~ captures avant/après faites sur le Mac (`Tests/Hall/Section 03 bis/`), **validation visuelle du propriétaire attendue** ;
     - **ne pas généraliser** les retouches du hall aux autres zones avant sa validation ;
-    - toujours prévoir un retour en arrière : modules `ServerStorage.HallS03bis_Bascule` (section 03 bis), puis `ServerStorage.HallS03_Bascule` (section 03, copies dans `HallS03_Originaux`, retraits dans `HallS03_Retires`), puis `ServerStorage.HallEssai_S01_Bascule` (essai S01) — **dans cet ordre** ; points de retour : versions 460, 451 et 448 ;
+    - toujours prévoir un retour en arrière : modules `ServerStorage.HallS03bis_Bascule` (section 03 bis), puis `ServerStorage.HallS03_Bascule` (section 03, copies dans `HallS03_Originaux`, retraits dans `HallS03_Retires`), puis `ServerStorage.HallEssai_S01_Bascule` (essai S01) — **dans cet ordre** ; points de retour : versions 466, 460, 451 et 448 ;
     - conserver les 50 scripts `GeneratedLayout` et les archives existantes tant que le propriétaire n'a pas décidé ;
     - ne modifier ni l'Aile Prestige, ni l'Arena Royale, ni l'économie, ni les profils, ni les mécaniques de jeu, ni les règles d'accès.
 12. **Toujours répondre en français.** Les comptes rendus sont honnêtes et sobres.
