@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: NOTES_IdeesFutures, DOC_ dans Studio, noms des archives, dates des fichiers de travail et des captures (22/11 → 01/12/2026), résumé de conversation
 tags: [grand-casino, historique]
 ---
@@ -20,6 +20,15 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 ---
 
 ## Décembre 2026
+
+### 16/12/2026 — Hall définitif, monogramme des cabines et ascenseurs collectifs J2 (D-77), version 493
+- Le propriétaire valide le hall (mobilier, 55 places, statues, panneaux en option B, cages, seuils, panneaux fumés), garde la **485** comme point de retour, demande un marbre moins lumineux et un monogramme GC dans les cabines, valide **J1** et autorise **J2**, ainsi que la modification de `ClientLumiereCasino` pour les trajets.
+- **Statues installées** (`GrandCasino.HallStatues`, originales dans `HallStatues_Originales`) ; marbre clair × 0,84 (vert × 0,985, bleu × 0,92 : reste ivoire), éclairage global inchangé ; panneaux en (±23 ; −40) ; module `HallFinitions_Bascule`. 14 trajets de circulation : aucun blocage.
+- **Monogramme** GC et filets Art déco sur le panneau bronze du fond des 20 cabines ; murs latéraux inchangés.
+- **J2** : serveur `AscenseursCabines` + `Ordonnanceur`, `AscenseursConfig`, `ClientAscenseursCabines`, essais `AscenseursCabines_Essais` ; `AscenseursTeleport` désactivé ; rideaux de portes, vantaux sans collision ; K-44 ouvert après vérification (B-82) ; transits éclairés (B-81).
+- **Essais** : 19 essais de l'Ordonnanceur en temps simulé ; 5 scénarios d'affluence × 200 tirages (simulation) ; trajets, refus, annulation, inactivité, portes, filets, mort en transit, bascule et compatibilité observés en Play (profil isolé vérifié avant chaque Play). Défauts trouvés et corrigés : B-76 à B-80.
+- Mesures : 0,06 à 0,14 ms par pas à 10 Hz (solo) ; 1 632 pièces au plafond de 48 transits.
+- Sauvegarde **493**. Rien publié, aucun commit, Graphify non relancé. **J3 attend l'accord du propriétaire.**
 
 ### 15/12/2026 — Velours bordeaux, étude des panneaux, ascenseurs option C : plan complété et J1 (D-76), version 485
 - Le propriétaire fait de la **483** le point de retour technique (la 474 reste la référence visuelle), choisit Gardiens face à l'entrée et Stratèges face à la scène, demande un velours plus sombre, une étude des panneaux devant les Gardiens et un ZIP de captures ; il valide le principe des ascenseurs option C avec leurs paramètres, demande de compléter le plan sur 9 points et autorise **J1**.

@@ -1,7 +1,7 @@
 ---
 type: feuille-de-route
-statut: valide-J1-fait
-maj: 2026-12-15
+statut: valide-J2-fait
+maj: 2026-12-16
 source: Studio (version 481, lecture seule ; J1 en version 485), scripts AscenseursTeleport (eb58b3b3) et ClientAscenseurs (e0a01934), module Zones ; message du propriétaire (D-74)
 tags: [grand-casino, zone/casino, zone/hall, ascenseurs, multijoueur, statut/valide]
 ---
@@ -10,7 +10,7 @@ tags: [grand-casino, zone/casino, zone/hall, ascenseurs, multijoueur, statut/val
 
 Retour : [[Ascenseurs - Étude cabines fonctionnelles]] · [[Hall - Section 03 bis (finitions et identité)]] · Décision : [[Décisions validées]] (D-74) · Problèmes : [[Problèmes connus]] (K-44) · Bugs : [[Bugs - Index]] (B-41).
 
-> [!warning] ~~Plan à valider, rien n'est programmé~~ Principe et paramètres validés (D-76) ; **J1 fait (version 485)** ; J2 seulement après examen des captures de J1 et de ce plan complété (§ 13 à 15)
+> [!warning] ~~Plan à valider, rien n'est programmé~~ Principe et paramètres validés (D-76) ; **J1 fait (version 485)** ; ~~J2 seulement après examen des captures de J1 et de ce plan complété (§ 13 à 15)~~ J1 validé, **J2 fait (D-77, version 493, § 16)** ; **J3 seulement sur accord du propriétaire**
 > Le propriétaire a validé le **principe** de l'option C (D-74) et demande ce plan **avant toute modification des scripts** : « Prépare d'abord le plan technique détaillé des ascenseurs et attends mon accord avant de modifier leurs scripts. »
 > Les ascenseurs fonctionnent toujours comme avant (téléportation individuelle).
 > **15/12/2026 (D-75)** : plan transmis en entier au propriétaire dans la conversation, à sa demande ; **examen et validation définitive attendus**. Rien n'est commencé.
@@ -268,4 +268,44 @@ En J2 :
   - transit : D01, D02 ;
   - essais de miroir écartés.
 - **Non fait en J1** : portes de cabine, tableau, indicateurs, sons (J3) ; mesures de performances avec les cabines ; essai sur téléphone.
+
+## 16. J2 réalisé (16/12/2026, version 493, D-77) ✅
+
+### 16.1 Ce qui a été installé
+- **Archives** dans `ServerStorage.AncienneVersionScripts` : `AscenseursTeleport_AvantJ2`, `ClientLumiereCasino_AvantJ2` (désactivées), `AscenseursCabines_Bascule_AvantJ2`.
+- **Serveur** `ServerScriptService.AscenseursCabines` (adaptateur, 756 lignes) et son module **`Ordonnanceur`** (logique pure, 617 lignes, sans accès au monde : testable seul).
+- **Paramètres** `ReplicatedStorage.AscenseursConfig` : annonce 2,5 s ; trajet 1,5 + 0,6 s par étage ; capacité 9 ; avertissement 45 s, sortie 60 s ; portes 0,8 s ; cabine vide ouverte 8 s ; arrivée gardée ouverte 4 s ; 2 réouvertures au plus, puis replacement et 10 s d'anti-blocage ; arrivée complète : 4 s puis palier ; 4 transits initiaux, 24 au plus, retrait 60 s après le pic ; 10 changements de destination au plus ; boucle à 10 Hz, filet à 2 Hz.
+- **Client** `ClientAscenseursCabines` : bandeau des messages (contour rouge pour les alertes) et fermeture du menu d'origine au départ. Le menu d'origine (`ClientAscenseurs`, inchangé) sert au choix de l'étage jusqu'au tableau de J3.
+- **`AscenseursTeleport` désactivé** (source inchangée, `eb58b3b3`).
+- **`ClientLumiereCasino`** : la zone des transits (|x| 20–140, z −60 à 85, y −300 à −180) compte comme « intérieur ». Local à chaque joueur (position de sa caméra) ; aucune autre zone touchée ; restauration automatique (mort, réapparition, trajet interrompu, erreur) puisque l'éclairage suit la caméra toutes les 0,3 s.
+- **Portes** : 10 `Rideaux` invisibles (dossier `AscenseursCabines.Rideaux`), solides portes fermées seulement ; les 20 vantaux n'ont plus de collision (attribut `J2_CanCollideAvant`) : rien ne pousse ni n'écrase un avatar.
+- **Invites** : `BoutonAppel` renommé « Appeler l'ascenseur » (en jeu seulement) ; nouvelle invite `ChoisirEtage` sur le tableau de chaque cabine.
+- **Garde-corps K-44** ouvert devant les portes (z −28,3 à −21,7) aux niveaux 1 à 4 des deux côtés, **après** vérification des protections (B-82).
+- **Lumière des transits** 2,4 / portée 14 (B-81).
+- **Outils Studio** : passerelle `ServerStorage.TestAscenseurs` (créée en Play, Studio seulement) ; module d'essais `ServerStorage.AscenseursCabines_Essais`.
+
+### 16.2 Fonctionnement
+- **Un seul système** : le serveur ne démarre pas si `AscenseursTeleport` est actif ; s'il échoue au démarrage, il réactive l'ancien ; il s'arrête si l'ancien est réactivé. La bascule coupe toujours un système avant d'activer l'autre. Attribut `ServerScriptService.AscenseursSysteme`.
+- **Accès** vérifiés par `Zones.PeutAllerEtage` (inchangé) **au choix, au départ et à l'arrivée** ; refusé au départ : reste dans la cabine, portes rouvertes, message ; refusé à l'arrivée : retour au départ.
+- **Modifier ou annuler** : possible jusqu'à la fermeture effective ; pendant la fermeture, les portes se rouvrent.
+- **Réservations** : rendues à chaque interruption (mort, réapparition, déconnexion, refus, chien de garde, erreur d'action).
+- **Arrivées** : dans la cabine si elle a la place, même pendant une annonce de départ ; sinon 4 s d'attente au plus, puis le palier (2 couronnes devant les portes), puis le reste de l'étage, puis le hall, puis la réapparition. Jamais de chevauchement (volume libre vérifié), jamais d'attente infinie.
+- **Filet** à 2 Hz : transit sans trajet depuis 1 s → hall ; puits hors cabine → palier autorisé le plus proche.
+
+### 16.3 Plafond de 24 transits par ascenseur (justification)
+- **Besoin au pire** : 5 cabines × 4 destinations possibles = **20** groupes en route en même temps, plus **4** de marge pour les trajets qui finissent (attente de 4 s à l'arrivée, placement) : **24**.
+- **Occupation d'un transit** : 8,2 s au plus (trajet de 3,9 s au maximum, 4 s d'attente si la cabine d'arrivée est complète, placement).
+- **Simulation** : 7 transits simultanés au plus pour 40 joueurs qui quittent le RDC, 9 avec des descentes en même temps : le plafond n'est jamais atteint.
+- **Coût** : chaque transit compte environ 34 pièces et une lumière étiquetée `LumiereCasino`, hors de vue à y −250. Au plafond, 48 cabines font **1 632 pièces** (mesuré).
+- **Retrait** : un transit supplémentaire (5 à 24) libre depuis **60 s** est détruit ; les 4 initiaux restent.
+- **Saturation** (24 occupés) : départ différé portes ouvertes, message « Départ imminent… », sans perte de destination (T9).
+
+### 16.4 Essais et mesures
+Voir [[Registre des tests]] (« Hall définitif et ascenseurs J2 ») : séparés entre **observé en Play**, **temps simulé** (19 essais de l'Ordonnanceur) et **simulation d'affluence** (modèle).
+
+### 16.5 Restant pour J3 et décisions à prendre
+- Tableau mural interactif (choix entre les deux invites, K-53), indicateurs lumineux, portes animées côté client, son d'arrivée, vibration désactivable (préférence de réduction des mouvements), annonce visible du départ.
+- Allumer la lumière du transit dès l'annonce (K-54) ; fondu sans nom de destination en cas de refus à l'arrivée (K-52).
+- **Essai à deux vrais clients** (K-56) : intervention du propriétaire.
+- Avatar non joueur dans le passage (K-55) : à garder tel quel tant qu'aucun personnage non joueur ne circule près des ascenseurs.
 

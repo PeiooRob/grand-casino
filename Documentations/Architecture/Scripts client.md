@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: Inventaire de StarterPlayerScripts lu dans Studio le 09/12/2026
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -49,7 +49,7 @@ Retour : [[Architecture - Vue d'ensemble]].
 | Script | Lignes | Rôle |
 |---|---|---|
 | `ClientVault` | 21 | Fondu du passage secret. |
-| `ClientAscenseurs` | 60 | Panneau d'étage et fondu. |
+| `ClientAscenseurs` | 60 | Panneau d'étage et fondu. Inchangé ; depuis J2, son menu sert au choix de l'étage dans la cabine (`Aller`). |
 | `ClientBoutiquePNJ` | 13 | Bulle de Vincent. |
 | `ClientAccesAile` | 110 | Portes des salons : ouvertes, ou fermées par un voile solide. |
 | `ClientSalonRubis` | 132 | Animations et ambiance sonore du Salon Rubis (local). |
@@ -62,7 +62,8 @@ Retour : [[Architecture - Vue d'ensemble]].
 | Script | Lignes | Rôle |
 |---|---|---|
 | `GestionLumieres` | 49 | Allume seulement les lumières les plus proches (limite d'environ 64). |
-| `ClientLumiereCasino` | 36 | Éclairage d'ambiance intérieur. |
+| `ClientLumiereCasino` | 42 | Éclairage d'ambiance intérieur. Depuis D-77 (16/12/2026) : la zone des cabines de transit des ascenseurs compte comme intérieur (local, suit la caméra). |
+| `ClientAscenseursCabines` | 68 | Ascenseurs J2 (D-77) : bandeau des messages et fermeture du menu d'étages au départ. |
 | `ClientNeons` | 18 | Néons allumés la nuit seulement (attribut `MatJour`). |
 | `ClientVegas` | 46 | Chenillards des arches, projecteurs, fontaines. |
 | `ClientFeux` | 40 | Feux tricolores (cycle de 54 s). |

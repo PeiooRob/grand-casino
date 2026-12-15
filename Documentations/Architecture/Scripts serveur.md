@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: Inventaire de ServerScriptService lu dans Studio le 09/12/2026 (noms, nombre de lignes, en-têtes)
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -66,7 +66,8 @@ Retour : [[Architecture - Vue d'ensemble]].
 | `VaultAcces` | Script | 66 | Passage secret (livre de la bibliothèque du hall) vers The Vault, niveau 25. Coffre quotidien. |
 | `LoungeVIP` | Script | 88 | Coffre doré quotidien et Alfred le majordome : boost XP +25 % pendant 30 min, titre. |
 | `PalaceAcces` | Script | 58 | Ascenseur privé vers le Grand Palace (Prestige), mur des légendes. |
-| `AscenseursTeleport` | Script | 93 | Ascenseurs par panneau d'étage et fondu, avec vérification de zone. |
+| ~~`AscenseursTeleport`~~ | Script | 93 | Ascenseurs par panneau d'étage et fondu, avec vérification de zone. **Désactivé depuis le 16/12/2026 (D-77)**, source inchangée ; réactivé par `AscenseursCabines_Bascule.retirer()`. |
+| `AscenseursCabines` (+ module `Ordonnanceur`) | Script | 756 (+ 617) | Ascenseurs collectifs, option C, J2 (D-77, 16/12/2026). L'`Ordonnanceur` (logique pure) décide des portes, choix, départs, trajets et transits ; l'adaptateur observe les cabines à 10 Hz (positions des racines), anime les portes, place les joueurs (cabine, palier, hall, réapparition), tient un filet à 2 Hz (puits, transits). Accès par `Zones.PeutAllerEtage` au choix, au départ et à l'arrivée. Remotes `AscenseurRemotes` : `Ouvrir`, `Fondu`, `Aller` (ancien menu), `Choisir`, `Retour`, `Trajet`. Ne démarre pas si `AscenseursTeleport` est actif. Paramètres : `ReplicatedStorage.AscenseursConfig`. Voir [[Ascenseurs - Plan technique option C]] § 16. |
 | `SiegesHall` | Script | 75 | Sièges du mobilier du hall (D-74, 15/12/2026) : invite « S'asseoir » sur chaque `Seat` étiqueté `SiegeHall` (Attachment `PointInvite`) ; contrôle serveur (place libre, avatar vivant et debout, distance ≤ 9, limite 0,6 s), puis `Seat:Sit()`. Les `Seat` sont sans contact : aucune assise accidentelle. |
 | `BoutiquePNJ` | Script | 38 | Vincent, le vendeur de la boutique du hall. |
 | `AccesAilePrestige` | Script | 151 | Accès aux salons de l'Aile Prestige (portes, renvoi, accès définitifs). Voir [[Aile Prestige - Architecture technique]]. |

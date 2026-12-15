@@ -273,7 +273,8 @@
    "fichier": "Scripts/ServerScriptService/AscenseursTeleport.server.luau",
    "lignes": 92,
    "octets": 4592,
-   "fnv": "eb58b3b3"
+   "fnv": "eb58b3b3",
+   "maj": "2026-12-16 v493 (source inchangee ; Enabled = false depuis J2, D-77 ; reactive par AscenseursCabines_Bascule.retirer())"
   },
   {
    "path": "ServerScriptService.LoungeVIP",
@@ -750,9 +751,10 @@
    "path": "StarterPlayer.StarterPlayerScripts.ClientLumiereCasino",
    "cls": "LocalScript",
    "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientLumiereCasino.client.luau",
-   "lignes": 35,
-   "octets": 1918,
-   "fnv": "5d8fea85"
+   "lignes": 42,
+   "octets": 2445,
+   "fnv": "9c5149a0",
+   "maj": "2026-12-16 v493 (J2 D-77 : zone des cabines de transit traitee comme interieur ; archive ClientLumiereCasino_AvantJ2 5d8fea85)"
   },
   {
    "path": "StarterPlayer.StarterPlayerScripts.ClientAnalyse",
@@ -856,7 +858,8 @@
    "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientAscenseurs.client.luau",
    "lignes": 59,
    "octets": 4936,
-   "fnv": "e0a01934"
+   "fnv": "e0a01934",
+   "maj": "2026-12-16 v493 (inchange ; son menu sert encore au choix de l'etage en J2)"
   },
   {
    "path": "StarterPlayer.StarterPlayerScripts.ClientCompagnons",
@@ -1262,11 +1265,65 @@
    "path": "ServerStorage.AscenseursCabines_Bascule",
    "cls": "ModuleScript",
    "fichier": "Scripts/ServerStorage/AscenseursCabines_Bascule.luau",
-   "lignes": 55,
-   "octets": 2285,
-   "fnv": "a60031f6",
-   "maj": "2026-12-15 v485 (nouveau : retour arriere des cabines d'ascenseur, D-76)"
+   "lignes": 133,
+   "octets": 4412,
+   "fnv": "66d68bbc",
+   "maj": "2026-12-16 v493 (J2 D-77 : un seul systeme a la fois, collision des vantaux, garde-corps K-44 ; archive AscenseursCabines_Bascule_AvantJ2)"
+  },
+  {
+   "path": "ServerScriptService.AscenseursCabines",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/AscenseursCabines/init.server.luau",
+   "lignes": 756,
+   "octets": 28671,
+   "fnv": "3ae1fc56",
+   "maj": "2026-12-16 v493 (nouveau : ascenseurs collectifs J2, adaptateur serveur (portes, placements, filet, passerelle Studio TestAscenseurs), D-77)"
+  },
+  {
+   "path": "ServerScriptService.AscenseursCabines.Ordonnanceur",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AscenseursCabines/Ordonnanceur.luau",
+   "lignes": 617,
+   "octets": 19107,
+   "fnv": "e1e898c3",
+   "maj": "2026-12-16 v493 (nouveau : logique pure des cabines, trajets et reserve de transits, D-77)"
+  },
+  {
+   "path": "ReplicatedStorage.AscenseursConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AscenseursConfig.luau",
+   "lignes": 36,
+   "octets": 1838,
+   "fnv": "408062a8",
+   "maj": "2026-12-16 v493 (nouveau : parametres valides des ascenseurs (D-76), D-77)"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientAscenseursCabines",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientAscenseursCabines.client.luau",
+   "lignes": 68,
+   "octets": 2488,
+   "fnv": "ec3cc944",
+   "maj": "2026-12-16 v493 (nouveau : messages des ascenseurs, fermeture du menu au depart, D-77)"
+  },
+  {
+   "path": "ServerStorage.HallFinitions_Bascule",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/HallFinitions_Bascule.luau",
+   "lignes": 53,
+   "octets": 1910,
+   "fnv": "3af44b09",
+   "maj": "2026-12-16 v493 (nouveau : retour arriere des statues et panneaux du hall, D-77)"
+  },
+  {
+   "path": "ServerStorage.AscenseursCabines_Essais",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AscenseursCabines_Essais.luau",
+   "lignes": 482,
+   "octets": 20216,
+   "fnv": "cdde4ba0",
+   "maj": "2026-12-16 v493 (nouveau : essais de l'Ordonnanceur et simulation d'affluence (Studio seulement), D-77)"
   }
  ],
- "derniere_mise_a_jour": "2026-12-15 v485 (D-76 : AscenseursCabinesVisibilite, AscenseursCabines_Bascule ; aucun script existant modifie)"
+ "derniere_mise_a_jour": "2026-12-16 v493 (D-77 : 6 nouveaux scripts des ascenseurs J2 et du hall ; ClientLumiereCasino et AscenseursCabines_Bascule modifies ; AscenseursTeleport desactive, source inchangee)"
 }

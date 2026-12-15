@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: NOTES_IdeesFutures, DOC V2, note de reprise Sapphire Tactics, résumé de conversation (01/12/2026), noms des archives
 tags: [grand-casino, bug]
 ---
@@ -90,6 +90,18 @@ Retour : [[Accueil]] · Problèmes ouverts : [[Problèmes connus]] · Tests : [[
 | B-73 | Au pied des escaliers, un **petit bloc sombre** dépassait devant les 8 pilastres `Depart_Int` | Coin bas de `GardeCorpsPente.VerrePente` (vitre, transparence 0,8) 0,13 à 0,14 stud devant le fût | Les 8 vitres raccourcies de 0,19 à leur pied par `HallS03bis_Bascule.modifier`. `PoteauOr` et barrières invisibles (`BarrierePente`, `BarriereInvisibleVolee`) inchangés. Version 474 | ✅ gros plans en Edit (`final_v474/gros_plans/02-…`, `02b-…`). ⚠️ Nouvelle marche à pied non refaite (barrières solides inchangées) |
 | B-74 | Mobilier du hall (D-74) : l'invite « S'asseoir » apparaissait **depuis l'arrière du dossier** d'un canapé | `RequiresLineOfSight` part de la caméra, pas de l'avatar : vue dégagée au-dessus du dossier | Script client `SiegesHallClient` : l'invite n'est active que si l'avatar est **devant** l'assise (produit scalaire avec `LookVector` > 0), place libre et joueur non assis. Trouvé et corrigé avant la sauvegarde 480 | ✅ Play, profil isolé : aucune invite derrière les canapés ; une fois assis, aucune invite voisine active |
 | B-75 | Hall (K-49) : sur l'axe d'entrée C1, un avatar qui longeait les bords en x ±13 **butait** contre le cadre du panneau d'orientation | Panneaux `HallS03.Signaletique.Orientation` (x 13) et `TablesOuvertes` (x −13), posés en section 03, empiétaient sur les bords de l'axe C1 | Les deux modèles écartés de **4 studs vers l'extérieur** (x ±17, z −36), rotation de 9° et textes inchangés ; attributs `K49_PivotOrigine` (position d'origine) et `K49_Motif`. Emprise x 14,65 à 19,35 (miroir à l'ouest), zone libre vérifiée avant le décalage. Retour : `m:PivotTo(m:GetAttribute("K49_PivotOrigine"))`. Version 483 | ✅ Play, profil isolé, `Humanoid:MoveTo` de z −80 à −14 dans les deux sens : x ±13 arrivée à 0,8–1,2 stud, écart latéral ≤ 0,03 ; x ±14 frôle sans arrêt ; x ±21 libre. Captures avant/après depuis l'entrée (`Tests/Hall/D-74 statues et mobilier/K-49/`) |
+
+## Casino principal : ascenseurs collectifs J2 (16/12/2026, D-77)
+
+| N° | Symptôme | Cause | Correction | Test |
+|---|---|---|---|---|
+| B-76 | Simulation d'affluence (40 montées + 16 descentes) : 7,2 descendants par tirage placés sur le palier du RDC | `Ordonnanceur:_disponible` refusait toute cabine dont le départ était annoncé (`departA`), même portes ouvertes et avec des places | Une cabine ouverte accepte les arrivants pendant l'annonce ; son départ attend `ouvertMin` (0,8 + 4 s) pour les laisser sortir | 🧪 T7b : arrivée en cabine pendant l'annonce, départ retardé de 5,6 s ; affluence refaite (§ Registre) |
+| B-77 | Après le chien de garde (secours), les places « attendues » d'une cabine d'arrivée n'étaient jamais rendues | Le compteur `arrivants` n'était décrémenté que par `confirmer` | `tj.attendus[cle]` suivi par trajet ; `_finTrajet` rend les places non confirmées ; `confirmer` ignore un trajet déjà clos | 🧪 T12 : transit et places rendus |
+| B-78 | Occupant fantôme possible quand la fiche du joueur disparaît pendant l'observation | `observer` passait par `_quitterCabine` qui suppose la fiche présente | Retrait direct de `c.occupants[id]` avant `_quitterCabine` | 🧪 T11, T16 |
+| B-79 | Mort pendant le transit : le trajet restait ouvert jusqu'à la réapparition (environ 5 s) et le fondu d'arrivée était encore envoyé | Seul `CharacterRemoving` libérait le joueur | `Humanoid.Died` suivi pour chaque personnage (`oublier`) | ✅ Play : trajet clos et transit rendu 0,3 s après la mort |
+| B-80 | Après une mort ou une déconnexion en transit, l'attribut `Libre` du modèle de transit restait à faux | L'attribut n'était remis qu'à l'arrivée ou au palier | Synchronisation sur l'Ordonnanceur à chaque passage du filet (2 Hz) | ✅ Play : tous les transits `Libre` 0,8 s après la mort |
+| B-81 | K-50 : cabine de transit très sombre | `ClientLumiereCasino` appliquait l'éclairage extérieur de nuit sous le casino ; lumière de la cabine trop faible | Zone des transits ajoutée aux volumes « intérieur » (archive `ClientLumiereCasino_AvantJ2`) ; lumière du transit 1,1 → 2,4, portée 11 → 14 (attribut `J2_LumiereAvant`) | ✅ Play : Ambient 178 constant pendant le trajet ; captures `J2-ascenseurs/J2` et `J3` |
+| B-82 | K-44 : garde-corps devant les portes des niveaux 1 à 4 | Aucune cabine aux étages avant l'option C | Ouverture de z −28,3 à −21,7 : 24 pièces d'origine rangées (`AscenseursCabines_K44Originaux`), 32 segments et 16 poteaux d'extrémité ; rideaux solides portes fermées ; filet du puits | ✅ Play : aucun vide dans le plan des portes (8 paliers), sauts, filet en 0,5 s ; bascule dans les deux sens |
 
 ## Économie V2 (01/12/2026)
 

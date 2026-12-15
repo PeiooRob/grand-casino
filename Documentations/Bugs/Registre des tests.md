@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: DOC V2 sections E et F, NOTES_IdeesFutures (audit Rubis), référence de test du 01/12/2026, note de reprise Sapphire Tactics
 tags: [grand-casino, bug, systeme/tests]
 ---
@@ -173,6 +173,51 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 - Ascenseurs en Play : seul le contrôle géométrique des 10 arrivées est fait (audit).
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
+
+### Hall définitif et ascenseurs J2 (16/12/2026, D-77, version 493)
+
+Quatre sessions Play réelles, avec `ModeTestStudio` **réactivé le temps des essais**, puis désactivé avant la sauvegarde 493. Isolation vérifiée avant **chaque** Play : clé unique `J_12009691821`, profil `Hydraa111111` marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur. Captures : `Tests/Hall/D-77 finitions/`. Détail : [[Ascenseurs - Plan technique option C]] § 16.
+
+**Observés en Play ✅** (un seul vrai joueur)
+- **Marbre des statues** : 4 variantes capturées (× 1, 0,90, 0,82, 0,84) ; 0,84 retenu (`statues-marbre/`). Statues installées, captures définitives `final_v493/F1`, `F2`.
+- **Circulations du hall après installation** : 14 trajets à pied (x ±27, ±18,5, ±14, ±13 de z −62 à −8 ; x ±27, ±13 de z 8 à 48 ; traversées z = ±31) : arrêt final à 1,0–1,3 stud du but, identique à une ligne de référence dégagée ; aucun blocage.
+- **Monogramme** dans la cabine du RDC : `cabines/H1`, `final_v493/F3`.
+- **Trajet individuel complet**, Est 0 → 3 : appel, portes ouvertes en 0,8 s, entrée à pied (`MoveTo` côté client), choix par `Choisir`, départ à 3,5 s, arrivée à 6,9 s dans la cabine `Est_3` ; sortie à pied sur le palier du 3e, garde-corps ouvert ; portes refermées derrière l'avatar.
+- **Trajets supplémentaires** : Est 1 → 4 (menu d'origine ouvert par la **vraie touche E**, choix par `Aller`), Ouest 0 → 1, Ouest 0 → 4 (refus à l'arrivée), Ouest 4 → 0, Est 0 → 2 (départ 3,5 s, arrivée 6,4 s).
+- **Éclairage pendant le transit** : Ambient 178 et exposition 0,85 constants du départ à l'arrivée (relevé toutes les 0,5 s). Après une mort en transit, réapparition en ville : éclairage extérieur rétabli (Ambient 105, exposition 0,30).
+- **Modifier, annuler** : choix 3 → 4 → annulation : aucun départ.
+- **Refus d'accès** (refus d'essai de la passerelle Studio : le propriétaire a accès à tout, un vrai refus `Zones` ne se produit pas en solo) : au choix (« Accès réservé »), au départ (le joueur reste, aucun départ), à l'arrivée (retour dans la cabine de départ, message).
+- **Inactivité** (passerelle `decaler`) : avertissement à 45 s, sortie sur le palier à 60 s (1re couronne, (7,5 ; −3,75)), puis fermeture.
+- **Portes bloquées par un avatar non joueur** (mannequin dans le passage) : 4 réouvertures en 5,4 s, **aucune fermeture sur l'avatar** ; départ 1,5 s après son retrait.
+- **Protections de remplacement du K-44, avant de garder son retrait** : sur les 8 paliers des niveaux 1 à 4, rayons horizontaux tous les 0,5 stud de 0,5 à 19,5 au-dessus du sol, en 5 positions de l'ouverture : **aucun vide**, portes fermées (rideau solide jusqu'à 7,7, linteau au-dessus). Sauts répétés contre les portes fermées du 3e et aux deux bords de l'ouverture : l'avatar ne passe jamais sous x 45,9 (les portes s'ouvrent quand il atteint le seuil, il entre alors dans la cabine).
+- **Filet du puits** : avatar placé entre deux cabines de l'ouest : replacé sur le palier du 2e en moins de 0,53 s.
+- **Filet des transits** : avatar placé dans un transit sans trajet : ramené au hall en 1,3 s.
+- **Mort pendant le trajet** : trajet clos et transit rendu **0,3 s** après la mort (après le correctif B-79) ; modèles de transit tous `Libre` après 0,8 s (après B-80).
+- **Réserve extensible** : 40 transits clonés (5 à 24 des deux côtés) en 48 ms ; 48 cabines, 1 632 pièces, étendue |x| ≤ 86,9 et z ≤ 48,6 (dans la zone du filet), lumières étiquetées `LumiereCasino` ; tous retirés ensuite.
+- **Un seul système** : avec les cabines, `AscenseursTeleport` désactivé, attribut `AscenseursSysteme = cabines`. Après `AscenseursCabines_Bascule.retirer()` : ancien système seul (invite « Prendre l'ascenseur », 3 remotes d'origine, téléportation Est 0 → 2 réussie). Après `appliquer()` : retour aux cabines.
+- **Compatibilité des bascules** (Edit) : `AscenseursCabines.retirer` → `HallFinitions.retirer` (statues d'origine) → `HallFinitions.appliquer` → `AscenseursCabines.appliquer` ; mobilier inchangé.
+- **Mesures** : coût moyen d'un pas de l'adaptateur (10 Hz) **0,06 à 0,14 ms**, en solo ; 612 pièces dans `AscenseursCabines` ; console sans erreur ; attribut `Erreurs` absent.
+- **Captures** : `final_v493/` (hall, Gardien et panneau, cabine) ; `J2-ascenseurs/` (palier du 3e ouvert, transit avant et après la lumière renforcée).
+
+**Essais de l'Ordonnanceur (temps simulé, vrai module, joueurs simulés) 🧪** : 19 / 19 réussis (T1 à T16, T6b, T7b), `AscenseursCabines_Essais.unitaires()`.
+
+**Simulation d'affluence (modèle, pas un essai réel) 💡** : `AscenseursCabines_Essais.affluence`, 200 tirages par ligne, 10 % de refus d'accès tirés au hasard, entrées toutes les 0,5 s, choix 1 à 3 s après l'entrée.
+
+| Scénario | Dernier arrivé (médiane / 95e centile / pire) | Arrivée moyenne | Transits simultanés max | Replis sur le palier | Saturations, secours, non-arrivés | Fin propre |
+|---|---|---|---|---|---|---|
+| 20 montées | 13,8 / 16,5 / 17,6 s | 10,0 s | 6 | 0 | 0 | 200 / 200 |
+| 30 montées | 17,4 / 19,0 / 20,4 s | 11,6 s | 6 | 0 | 0 | 200 / 200 |
+| 40 montées | 21,0 / 22,8 / 23,9 s | 13,3 s | 7 | 0 | 0 | 200 / 200 |
+| 20 montées + 16 descentes | 19,6 / 20,5 / 21,6 s | 11,1 s | 9 | 0 | 0 | 200 / 200 |
+| 40 montées + 16 descentes | 23,0 / 24,4 / 25,9 s | 14,3 s | 8 | 5,5 en moyenne, 8 au plus (tous au RDC) | 0 | 200 / 200 |
+
+Dans le dernier scénario, la file de 20 joueurs par ascenseur remplit sans cesse la cabine du RDC : les descendants qui arrivent trouvent la cabine complète et sont placés **devant les portes du RDC** après 4 s (repli prévu, aucun chevauchement). Dernier descendant arrivé au plus à 15,0 s. Un premier passage (10 tirages, avant correctif) donnait 7,2 replis, dont une part venait d'un défaut : une cabine en annonce de départ refusait les arrivants (B-76, corrigé, essai T7b ajouté).
+
+**Non testés ⚠️**
+- **Deux vrais clients** : blocage des portes par un **joueur** (réouvertures puis replacement doux) seulement en temps simulé (T6) ; cabines complètes, arrivées simultanées, paliers encombrés et masquage croisé seulement en simulation.
+- Un vrai refus par `Zones` (compte sans accès).
+- Téléphone, tablette, manette ; latence réseau réelle.
+- Charge à 60–80 joueurs (le coût mesuré est en solo).
 
 ### Hall et ascenseurs J1 : velours, panneaux, cabines, masquage, transit, affluence (15/12/2026, D-76, version 485)
 

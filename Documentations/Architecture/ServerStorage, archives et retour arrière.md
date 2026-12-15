@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: Inventaire de ServerStorage et de AncienneVersionScripts lu dans Studio le 09/12/2026
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -185,6 +185,7 @@ B.appliquer() -- remet la section 03
 > **Depuis le 15/12/2026 (D-70)**, retirer d'abord la section 03 bis : `HallS03bis_Bascule` → `HallS03_Bascule` → `HallEssai_S01_Bascule`.
 > **Depuis le 15/12/2026 (D-74)**, retirer d'abord le mobilier : `HallMobilier_Bascule` → `HallS03bis_Bascule` → `HallS03_Bascule` → `HallEssai_S01_Bascule`.
 > **Depuis le 15/12/2026 (D-76, version 485)**, retirer d'abord les cabines d'ascenseur : `AscenseursCabines_Bascule` → `HallMobilier_Bascule` → `HallS03bis_Bascule` → `HallS03_Bascule` → `HallEssai_S01_Bascule`. Le velours (D-76) se rétablit par les attributs `VeloursAvant` et `VeloursUsePartColorAvant`.
+> **Depuis le 16/12/2026 (D-77, version 493)**, ordre complet : `AscenseursCabines_Bascule` → `HallFinitions_Bascule` → `HallMobilier_Bascule` → `HallS03bis_Bascule` → `HallS03_Bascule` → `HallEssai_S01_Bascule` (essayé pour les deux premiers, dans les deux sens). Le marbre des statues se rétablit par l'attribut `MarbreAvant`, la lumière des transits par `J2_LumiereAvant`.
 
 ## Section 03 bis du hall (15/12/2026, D-70) ✅
 
@@ -226,5 +227,25 @@ Retour arrière du **décor** uniquement. Aucun script du jeu n'est concerné.
 
 **Bascule :** module `ServerStorage.AscenseursCabines_Bascule` (export `Scripts/ServerStorage/AscenseursCabines_Bascule.luau`, empreinte `a60031f6`). Elle a été essayée en Edit dans les deux sens.
 - Fonctions : `etat()` (`cabines` ou `origine`), `retirer()` (range le dossier, remet le décor retiré, rétablit le plancher et désactive `AscenseursCabinesVisibilite`) et `appliquer()`.
-- À retirer **avant** `HallMobilier_Bascule`.
+- À retirer **avant** `HallMobilier_Bascule`. Depuis D-77 : **avant** `HallFinitions_Bascule`.
+
+## Ascenseurs J2 et finitions du hall (16/12/2026, D-77) ✅
+
+| Élément | Contenu |
+|---|---|
+| `ServerStorage.AncienneVersionScripts` | `AscenseursTeleport_AvantJ2`, `ClientLumiereCasino_AvantJ2` (désactivées), `AscenseursCabines_Bascule_AvantJ2` |
+| `Workspace.GrandCasino.AscenseursCabines.Rideaux` | 10 `Rideau_<Asc>_<n>` invisibles, solides seulement portes fermées (gérés par le serveur) |
+| Vantaux `Portes0` à `Portes4` | sans collision ; attribut `J2_CanCollideAvant = true` |
+| `Workspace.GrandCasino.Balcons` | 32 segments et 16 poteaux d'extrémité, attribut `K44_Segment` |
+| `ServerStorage.AscenseursCabines_K44Originaux` | 24 pièces d'origine du garde-corps K-44 (`K44_Original`, `ParentOrigine`, `NomOrigine`) |
+| `ServerStorage.AscenseursCabines_K44Segments` | Créé par `retirer()` pour y ranger les segments |
+| `Workspace.GrandCasino.HallStatues` | 2 Gardiens, 2 Stratèges (164 pièces), marbre atténué (attribut `MarbreAvant`) |
+| `ServerStorage.HallStatues_Originales` | Dossier `Statues` d'origine (32 pièces) |
+| `ServerStorage.HallFinitions_Stock` | Créé par `retirer()` pour y ranger `HallStatues` |
+| Panneaux `HallS03.Signaletique.Orientation`, `TablesOuvertes` | en (±23 ; −40) ; attributs `D77_PivotAvant` et `D77_PivotApres` |
+
+**Bascules :**
+- `AscenseursCabines_Bascule` (`66d68bbc`) : `retirer()` désactive `AscenseursCabines`, `ClientAscenseursCabines` et `AscenseursCabinesVisibilite`, **puis** réactive `AscenseursTeleport` ; remet la collision des vantaux et le garde-corps d'origine. `appliquer()` fait l'inverse, en coupant d'abord l'ancien système. Essayée en Edit dans les deux sens, puis en Play (ancien système seul, trajet réussi ; puis cabines seules).
+- `HallFinitions_Bascule` (`3af44b09`) : `etat()` (`finitions`, `origine`, `inconnu`), `retirer()`, `appliquer()`.
+- À utiliser **en mode Edit** : couper le serveur des cabines en pleine partie laisserait les joueurs en transit sans filet.
 

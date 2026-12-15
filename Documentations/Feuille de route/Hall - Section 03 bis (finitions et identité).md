@@ -1,7 +1,7 @@
 ---
 type: feuille-de-route
 statut: en-cours
-maj: 2026-12-15
+maj: 2026-12-16
 source: Studio (versions 464, 466, 471, 474, 480, 481 et 483, mesures, captures et essais en Play du 15/12/2026 sur Mac), message du propriétaire (section 03 bis, D-70 à D-74)
 tags: [grand-casino, zone/casino, zone/hall, decor, identite-visuelle, statut/en-cours]
 ---
@@ -394,6 +394,17 @@ Depuis, +15 cylindres de collision invisibles ont été ajoutés : bilan net ≈
 - **Statues** : choix D-76, Gardiens **face à l'entrée**, Stratèges **face à la scène** (`statues/S07`). **Installation définitive seulement après validation visuelle.**
 - **ZIP** pour le propriétaire : `~/Desktop/Hall-v483.zip` (77 fichiers ; 1 statues v483, 2 mobilier v483, 3 K-49, 4 statues choix final, 5 panneaux, 6 velours, 7 ascenseurs J1 ; page `index.html`).
 
+## 10 sexies. Validation définitive et finitions (D-77, version 493) ✅
+
+- **Validé définitivement par le propriétaire** (D-77) : mobilier bordeaux profond et 55 places, 2 Gardiens face à l'entrée, 2 Stratèges face à la scène, panneaux en option B, cages d'ascenseur, seuils, panneaux fumés bronze. Version **485** gardée comme point de retour avant D-77.
+- **Statues installées** : dossier `GrandCasino.HallStatues` (164 pièces) ; statues d'origine dans `ServerStorage.HallStatues_Originales`.
+- **Marbre atténué progressivement** : variantes × 0,90, 0,82 et 0,84 capturées (`Tests/Hall/D-77 finitions/statues-marbre/`) ; **0,84** retenu, vert × 0,985 et bleu × 0,92 pour garder l'ivoire ; 88 pièces claires, attribut `MarbreAvant` ; laiton et éclairage global inchangés.
+- **Panneaux** `Orientation` et `TablesOuvertes` en (±23 ; −40).
+- **Monogramme GC** doré au centre du panneau bronze du fond, avec 3 filets Art déco de chaque côté, dans les 20 cabines (jumelles, transits, gabarits) ; murs latéraux inchangés.
+- **Circulations** : 14 trajets à pied après installation, aucun blocage.
+- **Retour** : `HallFinitions_Bascule`, à retirer après `AscenseursCabines_Bascule` et avant `HallMobilier_Bascule`.
+- **Captures définitives** : `Tests/Hall/D-77 finitions/final_v493/`.
+
 ## 11. Non vérifié, à faire dès que le rendu revient ⚠️
 
 1. ~~Captures **avant/après** aux cadrages de `Tests/Hall/Section 03/apres` (01 à 10), avec la bascule sur le serveur en Play, et gros plans : plafonnier, flanc d'escalier, porte d'ascenseur, palmier et jardinière, totems, monogramme.~~ ✅ Fait (§ 10 bis).
@@ -408,9 +419,9 @@ Depuis, +15 cylindres de collision invisibles ont été ajoutés : bilan net ≈
 
 ## 12. Décisions attendues du propriétaire
 
-- ~~Statues : A, B, C, un mélange (un personnage par emplacement) ou autre ?~~ ✅ 2 A et 2 C (D-74) ; **validation visuelle en situation attendue**.
+- ~~Statues : A, B, C, un mélange (un personnage par emplacement) ou autre ?~~ ✅ 2 A et 2 C (D-74) ; ~~**validation visuelle en situation attendue**~~ validées et installées (D-77).
 - ~~Mobilier : propositions M1 à M6 retenues ? Teinte du velours (bordeaux, bleu nuit, vert bouteille) ?~~ ✅ M1, M2, M3, M4, M6, velours bordeaux (D-74), installés.
 - ~~Ascenseurs : solution A, B, C ou C2 ([[Ascenseurs - Étude cabines fonctionnelles]]) ?~~ ✅ Principe C (D-74) ; ~~**accord sur le plan technique attendu**~~ paramètres validés, J1 fait (D-76) ; **examen avant J2** : [[Ascenseurs - Plan technique option C]] § 13 à 15.
-- Panneaux devant les Gardiens : option A, **B (recommandée)** ou inchangés ? (§ 10 quinquies)
+- ~~Panneaux devant les Gardiens : option A, **B (recommandée)** ou inchangés ? (§ 10 quinquies)~~ ✅ B validée et appliquée (D-77).
 - ~~Balustres : garder tel quel (recommandé) ?~~ ✅ O1 validée (D-72).
 - ~~**Validation définitive** de la section 03 bis, au vu de `comparatif-v474.html` et de `final_v474/` (D-72).~~ ✅ D-73.
