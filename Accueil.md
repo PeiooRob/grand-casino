@@ -12,7 +12,7 @@ Les règles de travail se trouvent dans [[CLAUDE]].
 
 > [!info] État au 15/12/2026
 > - Dernière sauvegarde de la place : **version 460**, le 15/12/2026. Rien n’est publié.
-> - Chantier en cours : **casino principal, hall** (D-68, D-69). Section 03 (hall et accès) réalisée, **validation visuelle du propriétaire attendue**. Voir [[Hall - Section 03 (hall et accès)]].
+> - Chantier en cours : **casino principal, hall** (D-68, D-69, D-70). ~~Section 03 (hall et accès) réalisée, **validation visuelle du propriétaire attendue**.~~ Section 03 validée ; **section 03 bis** (finitions et identité) : finitions faites (version 466), propositions en attente de choix, captures à faire. Voir [[Hall - Section 03 bis (finitions et identité)]].
 > - **Aile Prestige en pause** : Azure Network reprendra à l'étape 9, sur accord. Voir [[Azure Network - Point de reprise]].
 > - ~~Chantier en cours : **Azure Network**. Les étapes 0 à 5 sont faites : le jeu est branché sur le moteur de l'Aile, mais reste invisible. **Reprise :** décisions J2-1 à J2-5, puis l'étape 6.~~ (état du 09/12/2026, dépassé)
 > - Chantier précédent : **Sapphire Tactics**, finitions faites le 09/12/2026. Voir [[Sapphire Tactics - Point de reprise]].
@@ -60,7 +60,7 @@ Les règles de travail se trouvent dans [[CLAUDE]].
 ### 🗺️ Feuille de route
 - [[Feuille de route]] : terminé, en cours, à venir, par priorité.
 - [[Tableau Kanban]]
-- [[Hall - Section 03 (hall et accès)]] (chantier en cours) · [[Hall - Essai visuel S01 et audit]]
+- [[Hall - Section 03 bis (finitions et identité)]] (chantier en cours) · [[Ascenseurs - Étude cabines fonctionnelles]] · [[Hall - Section 03 (hall et accès)]] · [[Hall - Essai visuel S01 et audit]]
 - [[Azure Network - Point de reprise]] (en pause)
 - [[Sapphire Tactics - Point de reprise]]
 - [[Checklist avant publication]]

@@ -32,13 +32,20 @@ Retour : [[Accueil]].
   - (e) ranger les 50 scripts `GeneratedLayout` dans `ServerStorage` (K-43) : **conservés** pendant la section 03 ;
   - ~~(f) variante commune « marbre sombre casino », appliquée zone par zone.~~ `CasinoMarbreSombre` créée et appliquée au hall seulement (D-69) ; autres zones : **non validé**.
 - **Casino principal : pistes issues de la section 03** (15/12/2026, **non validées**) :
-  - (g) cabine d'ascenseur visible à chaque étage, ou garde-corps ouvert devant les portes avec un sas (K-44) : changement structurel, à décider ;
-  - (h) déplacer légèrement le palmier qui masque l'inscription « AILE PRESTIGE » depuis l'allée (K-46) ;
-  - (i) adoucir encore les disques des lustres du rez-de-chaussée et les projecteurs de la fontaine (K-46) ;
+  - (g) cabine d'ascenseur visible à chaque étage, ou garde-corps ouvert devant les portes avec un sas (K-44) : changement structurel, à décider ; **étude des solutions A, B, C et C2 présentée le 15/12/2026** : [[Ascenseurs - Étude cabines fonctionnelles]] (non validée) ;
+  - ~~(h) déplacer légèrement le palmier qui masque l'inscription « AILE PRESTIGE » depuis l'allée (K-46) ;~~ fait (D-70, section 03 bis) ;
+  - (i) ~~adoucir encore les disques des lustres du rez-de-chaussée~~ (lustres remplacés, D-70) et les projecteurs de la fontaine (K-46) ;
   - (j) relier le totem « Tables ouvertes » aux vraies tables (section 13 du dossier) ;
   - (k) repères au sol vers la volée suivante à chaque étage (reste de (d)).
 
   Voir [[Hall - Essai visuel S01 et audit]].
+- **Casino principal : propositions de la section 03 bis** (15/12/2026, **non validées**, présentées au propriétaire) :
+  - (l) statues : maquettes A (le Gardien), B (le Porteur de flambeau), C (le Stratège), ou un personnage par emplacement ;
+  - (m) mobilier M1 à M6 (salons rénovés, banquettes en velours, consoles, attentes de la réception et de la boutique, vases d'entrée) et réserve libre R1 ;
+  - (n) balustres : option O3 (module de 10 réuni en une union et cloné) seulement si une mesure sur téléphone le justifie ;
+  - (o) départs et arrivées d'escalier (pilastres d'about, jonctions avec les balcons), après contrôle visuel.
+
+  Voir [[Hall - Section 03 bis (finitions et identité)]].
 
 - **Azure Network, Sapphire Control, Cœur de Saphir** : configurations prêtes, mais **ne pas commencer** sans demande (D-21). Voir [[Salon Saphir]].
 - **Progression obligatoire des difficultés dans tous les jeux de l'Aile** (14/12/2026) : règle validée pour Azure Network seulement (D-58), programmée le 14/12/2026 (D-59) avec un module réutilisable (`ProgressionDifficultes` : il suffira d'ajouter `CONFIG.PROGRESSION` à un jeu) ; sa généralisation (Ruby Pulse, Ruby Prism, Crimson Code, Sapphire Tactics, puis Sapphire Control) est **à étudier**. Points ouverts : définition d'une « victoire » propre à chaque jeu, préservation des acquis par lecture des records existants, protection du Salon Rubis. Voir [[Azure Network]], section 7 bis.

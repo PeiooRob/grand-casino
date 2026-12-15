@@ -1,6 +1,6 @@
 ---
 type: feuille-de-route
-statut: en-attente-validation
+statut: valide
 maj: 2026-12-15
 source: Studio (versions 458 et 460, mesures et essais en Play du 15/12/2026), dossier « Grand-Casino-Claude.pdf » (section 03), message du propriétaire (D-69)
 tags: [grand-casino, zone/casino, zone/hall, decor, circulation, statut/a-valider]
@@ -11,7 +11,7 @@ tags: [grand-casino, zone/casino, zone/hall, decor, circulation, statut/a-valide
 Retour : [[Feuille de route]] · Décision : [[Décisions validées]] (D-69) · Essai précédent : [[Hall - Essai visuel S01 et audit]] · Tests : [[Registre des tests]] · Archives : [[ServerStorage, archives et retour arrière]].
 
 > [!important] Point de reprise au 15/12/2026
-> - **Section 03 réalisée et sauvegardée** : version **460** (finale), version **458** (intermédiaire). **En attente de la validation visuelle du propriétaire.**
+> - **Section 03 réalisée et sauvegardée** : version **460** (finale), version **458** (intermédiaire). ~~**En attente de la validation visuelle du propriétaire.**~~ **Validée (D-70)** ; suite : [[Hall - Section 03 bis (finitions et identité)]].
 > - Points de retour conservés : **448** (hall intact) et **451** (essai S01 seul).
 > - Retour en arrière sans rouvrir de version : module `ServerStorage.HallS03_Bascule` (§ 3).
 > - **Ne pas commencer** la table de bluff ni les sections 04 à 13 avant l'accord du propriétaire.

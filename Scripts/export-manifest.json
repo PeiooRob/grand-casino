@@ -1208,7 +1208,16 @@
    "octets": 7438,
    "fnv": "d0405253",
    "maj": "2026-12-15 v460 (nouveau : retour arriere de la section 03 du hall, D-69)"
+  },
+  {
+   "path": "ServerStorage.HallS03bis_Bascule",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/HallS03bis_Bascule.luau",
+   "lignes": 211,
+   "octets": 7592,
+   "fnv": "274e0033",
+   "maj": "2026-12-15 v464 (nouveau : retour arriere de la section 03 bis du hall, D-70)"
   }
  ],
- "derniere_mise_a_jour": "2026-12-15 v460 (D-69 : module HallS03_Bascule ; aucun autre script modifie)"
+ "derniere_mise_a_jour": "2026-12-15 v466 (D-70 : module HallS03bis_Bascule ; aucun autre script modifie)"
 }

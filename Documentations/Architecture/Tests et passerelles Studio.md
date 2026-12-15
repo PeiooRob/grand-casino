@@ -25,6 +25,10 @@ Retour : [[Architecture - Vue d'ensemble]] · Résultats des tests : [[Registre 
   - en Play, l'éclairage est géré côté client (exposition ≈ 0,85 près de l'entrée) : les teintes se calibrent **en Play**, pas dans l'aperçu Edit ;
   - simulateur d'appareils : `StudioDeviceSimulatorService` dans le modèle Client ; les noms d'appareils sont traduits, chercher avec `Name:find("A06")` ; revenir avec `StopSimulationAsync()` ;
   - mesures de rendu : `Stats.RenderCPUFrameTime` et `RenderGPUFrameTime` (secondes), `Stats.PrimitivesCount`.
+- **Constaté pendant la section 03 bis (15/12/2026, D-70)** :
+  - si `screen_capture` renvoie une **image blanche** alors que l'interface s'affiche et que `Stats.RenderGPUFrameTime = 0` (cadence bloquée à 15 images/s), Studio ne dessine plus la 3D, probablement parce que sa fenêtre est réduite ou masquée (K-47). Aucune correction possible par le MCP : demander au propriétaire de remettre Studio au premier plan. Les mesures prises dans cet état ne valent qu'en **comparaison** ;
+  - pied des escaliers du hall : la recherche de chemin le donne « sans chemin » (barrières d'accès), mais la vraie marche passe. Départs exacts des volées 0_E et 0_W : (±39 ; 0,5 ; −11,1), arrivée vers z = 23 ;
+  - la marche au contact (`Humanoid:MoveTo` à travers l'objet) révèle les obstacles trop bas : en dessous d'environ 2 studs, l'avatar monte dessus.
 - Ne jamais présenter un test simulé ou fictif comme un test réel.
 - Les classements mondiaux ne sont **jamais écrits** depuis Studio ni pour un profil de test.
 

@@ -174,6 +174,25 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
 
+### Section 03 bis du hall (15/12/2026, D-70, versions 464 et 466)
+
+Play dans Studio avec `ModeTestStudio` **réactivé le temps de l'essai** (une session), désactivé avant la sauvegarde 466. Détail : [[Hall - Section 03 bis (finitions et identité)]].
+
+**Réalisés ✅**
+- **Isolation avant le Play** : `ModeTestStudioEtat:Invoke("etat")` → clé unique `J_12009691821`, profil en mémoire `marque = true` (50 000 Crédits de test, niveau 60, prestige 2) ; bandeau « MODE TEST · profil isolé » affiché.
+- **Escaliers 0_E et 0_W** : montée et descente (`Humanoid:MoveTo`), 2,2 à 2,3 s ; sauts latéraux à mi-volée des deux côtés : l'avatar reste sur la volée, aucune chute (flancs 03 bis sans collision).
+- **Ascenseurs** : 10 trajets par `AscenseurRemotes.Aller` (Est et Ouest : 0→2→4→1→3→0), tous arrivés au bon palier.
+- **Recherche de chemin** (serveur) : 11 trajets sur 13 réussis (arche de l'Aile, palmier déplacé, réception, Neon, ascenseurs, boutique, coins sud, scène) ; les 2 échecs sont le pied des escaliers (barrières d'accès, limite connue), la vraie marche y passe.
+- **Marche au contact** : totem d'escalier bloquant ✅ ; jardinières **traversées** → défaut B-69, corrigé en Edit (non re-testé à pied).
+- **Bascule** `HallS03bis_Bascule` en Play (serveur) : `retirer()` → `origine`, `appliquer()` → `section03bis`.
+- **Mesures comparées** (même session, fenêtre en arrière-plan) : −75 pièces côté client (75 526 → 75 451), rendu processeur 2,2 à 2,4 ms dans les deux états, 39 lumières actives dans les deux états.
+
+**Non testés ⚠️**
+- **Aucune capture** : la vue 3D de Studio ne se dessine plus (K-47). Avant/après, gros plans, statues en situation, simulateur d'appareils : en attente.
+- Rendu de la carte graphique et cadence réelle (fenêtre en arrière-plan, limitée à 15 images/s).
+- Marche au contact des jardinières après B-69 ; escaliers des étages (non modifiés hormis l'habillage sans collision).
+- Plusieurs vrais joueurs ; refus VIP (essai à deux comptes).
+
 ### Section 03 du hall (15/12/2026, D-69, versions 458 et 460)
 
 Play dans Studio avec `ModeTestStudio` **réactivé le temps des essais** (deux sessions), désactivé avant chaque sauvegarde. Détail : [[Hall - Section 03 (hall et accès)]]. Captures : `Tests/Hall/Section 03/`.

@@ -78,6 +78,13 @@ Retour : [[Accueil]] · Problèmes ouverts : [[Problèmes connus]] · Tests : [[
 | B-66 | Interstices dans les garde-corps aux départs des volées 1_N, 2_E et 3_N | Raccords d'origine entre garde-corps d'escalier et de balcon | 3 compléments invisibles avec collision (`HallS03.Circulation.ComplementGC_*`). Version 458 | ✅ sauts latéraux à mi-volée sur les 8 volées : retenus à 4,4–5,0 studs, aucune chute |
 | B-67 | Balustres ajoutés par la section 03 placés devant les portes d'ascenseur des étages | Pose automatique sur toute la longueur des balcons | 47 balustres et lisses basses ajoutés par Claude retirés (pièces propres à la section 03). Version 460 | ✅ capture après retrait ; trajets d'ascenseur réussis. ⚠️ La capture `13_palier_niveau2` est antérieure au retrait |
 
+## Casino principal : hall (section 03 bis, 15/12/2026, D-70)
+
+| N° | Symptôme | Cause | Correction | Test |
+|---|---|---|---|---|
+| B-68 | Les 10 motifs d'éventail des vantaux de l'**ascenseur ouest** (ajoutés en section 03) regardaient l'intérieur de la cabine | `SurfaceGui.Face = Left` recopiée de l'ascenseur est, alors que le palier ouest est du côté opposé | `Face = Right` (vers le palier) par `HallS03bis_Bascule.modifier`, valeur d'origine gardée. Version 464 | ⚠️ Vérifié par la géométrie (normale de la face tournée vers x < −45) ; **contrôle visuel à faire** (rendu indisponible) |
+| B-69 | L'avatar **montait sur les jardinières** des nouveaux palmiers et les traversait | Jardinière de 1,2 stud au-dessus du sol : franchie par la montée automatique de l'avatar | Cylindre de collision invisible `CollisionPalmier` (3,2 × 6 studs) dans chacun des 15 palmiers et dans les 2 gabarits ; aucun contact gênant (`GetPartsInPart`). Version 466 | ✅ défaut trouvé à pied en Play (profil isolé). ⚠️ Nouvelle marche **après** correction à faire |
+
 ## Économie V2 (01/12/2026)
 
 | N° | Symptôme | Cause | Correction | Test |

@@ -21,6 +21,20 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 15/12/2026 — Section 03 bis du hall : finitions et identité visuelle (D-70), versions 464 et 466
+- **Version 460 validée** par le propriétaire ; section 03 bis lancée.
+- **Réalisé**, avec retour en arrière par `ServerStorage.HallS03bis_Bascule` (à retirer avant la section 03) :
+  - plafonniers : famille `PlafonnierGC` (8 plafonniers, 40 pièces, 8 lumières) à la place des anciens lustres (112 pièces, 8 lumières, rangés) ;
+  - reflets orange supprimés et caissons atténués (dont 760 caissons des étages × 0,82) ;
+  - flancs des 8 escaliers : panneaux continus et filets de laiton ;
+  - portes d'ascenseur : cadres, pilastres cannelés, éventails (fonctionnement inchangé ; motifs de l'ascenseur ouest retournés, B-68) ;
+  - 15 palmiers aux formes naturelles (107 anciens objets rangés), arche de l'Aile dégagée ; collisions invisibles ajoutées après l'essai à pied (B-69) ;
+  - kit `IdentiteGC` (monogramme GC, 6 pictogrammes, flèches), 3 totems refaits, 2 totems au pied des escaliers, 68 enseignes et 4 inscriptions harmonisées (français accentué, noms de zones officiels ; « POKER » retiré).
+- **Propositions** (rien d'installé) : 3 maquettes de statues (`HallS03bis_Propositions`), plan d'implantation du mobilier (`Tests/Hall/Section 03 bis/propositions/plan-mobilier-rdc.png`), [[Ascenseurs - Étude cabines fonctionnelles]], analyse des 665 balustres (garder tel quel recommandé).
+- **Essais en Play** (profil isolé vérifié) : escaliers, sauts latéraux, 10 trajets d'ascenseur, recherche de chemin, bascule dans les deux sens, mesures comparées (−75 pièces, rendu processeur inchangé).
+- ⚠️ **Aucune capture** : vue 3D de Studio indisponible (K-47).
+- Module exporté : `Scripts/ServerStorage/HallS03bis_Bascule.luau` (`274e0033`). Détail : [[Hall - Section 03 bis (finitions et identité)]].
+
 ### 15/12/2026 — Section 03 du hall : hall et accès (D-69), versions 458 et 460
 - **Essai S01 validé** par le propriétaire (marbre sombre, principe des balustrades) ; section 03 lancée.
 - **Sécurisation** : isolation du profil de test vérifiée avant chaque Play. Incident S01 vérifié en lecture seule : une seule écriture automatique, compteurs mineurs, ≈ 1 min 25 s (et non 3 min) ; profil non modifié.
