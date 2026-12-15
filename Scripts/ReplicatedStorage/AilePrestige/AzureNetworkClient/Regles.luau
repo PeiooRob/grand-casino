@@ -6,6 +6,7 @@
 --     de jeu (memoire de session AN.introVues, sans sauvegarde) :
 --       Normal / Avance : petite carte non bloquante (Compris / Toutes les regles), qui s'efface des la premiere selection ;
 --       Expert / Hyper  : simple bandeau discret qui disparait seul (le temps compte : rien n'arrete le joueur).
+--   * (15/12/2026, D-66) R.Autonome : le meme panneau, hors partie, pour le bouton RÈGLES du menu commun.
 local TweenService = game:GetService("TweenService")
 local AP = script.Parent.Parent
 local K = require(AP:WaitForChild("InterfaceLuxe"))
@@ -176,6 +177,72 @@ function R.Fermer(an)
 	R.Construire(an)
 end
 
+-- ================= panneau autonome (menu commun, 15/12/2026, D-66) =================
+-- Bouton RÈGLES du menu commun (option CONFIG.BOUTON_REGLES) : memes textes que le panneau de partie, sans moteur.
+-- parent = racine 1920 x 1080 du client commun (mise a l'echelle par son UIScale). Affichage seulement.
+-- Sur petit ecran (echelle < 0,55 : telephone), textes et panneau agrandis.
+function R.Autonome(parent, appareil, fermer)
+	local k = (parent.AbsoluteSize.Y > 0) and (parent.AbsoluteSize.Y / 1080) or 1
+	local grand = k < 0.55
+	local W, H = grand and 1640 or 1180, grand and 1010 or 900
+	local ts, tt, tsec = grand and 31 or 22, grand and 40 or 32, grand and 27 or 19
+	local voile = K.new("TextButton", { Name = "ReglesMenu", Text = "", AutoButtonColor = false, BackgroundColor3 = RGB(2, 4, 12), BackgroundTransparency = 0.3,
+		BorderSizePixel = 0, Size = v2(1920, 1080), ZIndex = 50, Selectable = false }, parent)
+	local f = verre(voile, { Name = "Panneau", AnchorPoint = Vector2.new(0.5, 0.5), Position = v2(960, 540), Size = v2(W, H) }, 24)
+	f.BackgroundTransparency = 0.03
+	local tete = K.new("Frame", { BackgroundTransparency = 1, Position = v2(40, 22), Size = v2(W - 80, grand and 70 or 60) }, f)
+	texte(tete, "RÈGLES D'AZURE NETWORK", tt, T.orp, P_B, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 0, 0.5, 0), Size = v2(W - 420, tt + 6),
+		TextXAlignment = Enum.TextXAlignment.Left })
+	local libFermer = (appareil == "manette") and "Fermer   B" or ((appareil == "tactile") and "Fermer" or "Fermer   Retour arrière")
+	local bf = K.new("TextButton", { Name = "Fermer", Text = "", AutoButtonColor = true, BackgroundColor3 = T.nuit, BackgroundTransparency = 0.1, BorderSizePixel = 0,
+		AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = v2(0, grand and 70 or 56), AutomaticSize = Enum.AutomaticSize.X }, tete)
+	K.new("UICorner", { CornerRadius = UDim.new(0, 14) }, bf)
+	K.new("UIStroke", { Color = T.filet, Transparency = 0.3, Thickness = 1.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, bf)
+	marge(bf, 22)
+	liste(bf, Enum.FillDirection.Horizontal, 10, nil, Enum.VerticalAlignment.Center)
+	I.Icone(bf, "retirer", grand and 26 or 20, T.doux)
+	texte(bf, libFermer, grand and 26 or 20, T.texte, P_G, { Size = v2(0, (grand and 26 or 20) + 6), AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = 2 })
+	local hautTete = 22 + (grand and 70 or 60) + 10
+	K.new("Frame", { BorderSizePixel = 0, BackgroundColor3 = T.filet, BackgroundTransparency = 0.5, Position = v2(40, hautTete), Size = v2(W - 80, 1) }, f)
+	local sc = K.new("ScrollingFrame", { Name = "Defilement", BackgroundTransparency = 1, BorderSizePixel = 0, Position = v2(0, hautTete + 8),
+		Size = UDim2.new(1, 0, 1, -(hautTete + 8 + 24)), CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		ScrollingDirection = Enum.ScrollingDirection.Y, ScrollBarThickness = grand and 12 or 8, ScrollBarImageColor3 = T.filet, Active = true, Selectable = false }, f)
+	marge(sc, 40, 48, 4, 20)
+	liste(sc, Enum.FillDirection.Vertical, grand and 12 or 9)
+	local li = W - 88
+	local ordre = 0
+	for _, s in ipairs(R.SECTIONS) do
+		ordre += 1
+		texte(sc, s[1], tsec, T.orp, P_B, { Size = v2(li, tsec + 20), TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Bottom, LayoutOrder = ordre })
+		for _, l in ipairs(s[2]) do
+			ordre += 1
+			local row = K.new("Frame", { BackgroundTransparency = 1, Size = v2(li, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = ordre }, sc)
+			local dec = math.floor(ts * 1.4)
+			if l[1] then formeRole(row, l[1], math.floor(ts * 1.15)).Position = v2(0, 0); dec = math.floor(ts * 1.6)
+			else K.new("Frame", { BorderSizePixel = 0, BackgroundColor3 = T.azur, Position = v2(math.floor(ts * 0.3), math.floor(ts * 0.42)), Size = v2(math.floor(ts * 0.3), math.floor(ts * 0.3)), Rotation = 45 }, row) end
+			texte(row, l[2], ts, T.texte, P_N, { Position = v2(dec, 0), Size = v2(li - dec, 0), AutomaticSize = Enum.AutomaticSize.Y, TextWrapped = true,
+				TextXAlignment = Enum.TextXAlignment.Left })
+		end
+	end
+	I.Pop(f, 1.03)
+	local h = { cadre = voile, bouton = bf, defilement = sc }
+	local ferme = false
+	local function demander() if not ferme and fermer then fermer() end end
+	voile.MouseButton1Click:Connect(demander) -- appui hors du panneau
+	bf.MouseButton1Click:Connect(demander)
+	function h.Fermer()
+		if ferme then return end
+		ferme = true
+		if voile.Parent then voile:Destroy() end
+	end
+	function h.Defiler(sens)
+		local maxY = math.max(0, sc.AbsoluteCanvasSize.Y - sc.AbsoluteWindowSize.Y)
+		local pas = sc.AbsoluteWindowSize.Y * 0.4
+		sc.CanvasPosition = Vector2.new(0, math.clamp(sc.CanvasPosition.Y + sens * pas, 0, maxY))
+	end
+	return h
+end
+
 -- ================= presentations a la decouverte =================
 -- mecaniques presentes sur la carte qui n'ont pas encore ete presentees dans cette session de jeu
 function R.Nouvelles(an)
@@ -195,6 +262,32 @@ function R.Intro(an)
 	R.ConstruireIntro(an)
 end
 
+-- (8 finalisation, 15/12/2026, B-60) Hyper : la carte "Prochaine avarie" occupe la place du bandeau discret
+-- (sous le titre, a gauche). Le bandeau se pose alors juste SOUS cette carte (hauteur reelle, connue apres mise en page).
+local function hautBandeau(an)
+	local ui = an.ui
+	local y = ui.hautGauche + ui.u(64)
+	local c = ui.z and ui.z.avarie
+	if c and c.Visible and c.Parent and ui.ecran and ui.ecran.AbsoluteSize.Y > 0 then
+		local k = ui.ecran.AbsoluteSize.Y / ui.H -- pixels reels par unite de l'interface
+		if c.AbsoluteSize.Y > 0 then y = math.max(y, c.Position.Y.Offset + c.AbsoluteSize.Y / k + ui.u(10)) end
+	end
+	return y
+end
+-- (15/12/2026, B-61) telephone (mode "colonnes") : le bandeau se pose dans la colonne de gauche, sous les compteurs
+-- et sous la carte "Prochaine avarie" (avant : au centre, sur la colonne de compteurs et la premiere rangee de badges)
+local function hautColonne(an)
+	local ui = an.ui
+	local col = ui.z and ui.z.colonneG
+	local y = col and (col.Position.Y.Offset + col.Size.Y.Offset + ui.u(8)) or (ui.pad + ui.u(64))
+	local c = ui.z and ui.z.avarie
+	if c and c.Visible and c.Parent and ui.ecran and ui.ecran.AbsoluteSize.Y > 0 and c.AbsoluteSize.Y > 0 then
+		local k = ui.ecran.AbsoluteSize.Y / ui.H
+		y = math.max(y, c.Position.Y.Offset + c.AbsoluteSize.Y / k + ui.u(10))
+	end
+	return y
+end
+
 function R.ConstruireIntro(an)
 	local st = an.intro
 	if not st then return end
@@ -206,14 +299,15 @@ function R.ConstruireIntro(an)
 	if st.discret then
 		-- Expert / Hyper : bandeau discret en haut, qui ne capte aucun appui et disparait seul
 		local noms = {}
-		for _, m in ipairs(st.mecas) do table.insert(noms, (string.gsub(string.lower(R.INTROS[m][1]), "É", "é"))) end -- string.lower ignore les lettres accentuees
+		-- string.lower ignore les lettres accentuees et les ligatures : É et Œ convertis a part (B-61 : « nŒuds »)
+		for _, m in ipairs(st.mecas) do table.insert(noms, (string.gsub((string.gsub(string.lower(R.INTROS[m][1]), "É", "é")), "Œ", "œ"))) end
 		local ch = chip(an, "regles")
 		local txt = "Nouveau : " .. table.concat(noms, ", ") .. (ch and ("   ·   " .. ch .. " : toutes les règles") or "   ·   légende : toutes les règles")
 		local f
 		if barres then
 			-- PC, tablette : sous le titre, a gauche (au-dessus de la grille, les badges de la premiere rangee restent lisibles)
 			local larg = u(352)
-			f = verre(ui.ecran, { Name = "IntroMecanique", Position = v2(ui.pad, ui.hautGauche + u(64)), Size = v2(larg, 0), AutomaticSize = Enum.AutomaticSize.Y,
+			f = verre(ui.ecran, { Name = "IntroMecanique", Position = v2(ui.pad, hautBandeau(an)), Size = v2(larg, 0), AutomaticSize = Enum.AutomaticSize.Y,
 				Active = false, ZIndex = 4 }, u(18))
 			f.BackgroundTransparency = 0.18
 			marge(f, u(16), u(16), u(10), u(10))
@@ -222,13 +316,17 @@ function R.ConstruireIntro(an)
 			texte(f, txt, u(14), T.texte, P_G, { Size = v2(larg - u(32) - u(28), 0), AutomaticSize = Enum.AutomaticSize.Y, TextWrapped = true,
 				TextXAlignment = Enum.TextXAlignment.Left, LayoutOrder = 2 })
 		else
-			f = verre(ui.ecran, { Name = "IntroMecanique", AnchorPoint = Vector2.new(0.5, 0), Size = v2(0, u(44)), AutomaticSize = Enum.AutomaticSize.X,
-				Position = v2(W / 2, ui.pad + u(64)), Active = false, ZIndex = 4 }, u(22))
+			-- ~~au centre, en haut (W / 2, pad + 64), largeur libre~~ (B-61) colonne de gauche, texte replie a sa largeur
+			local col = ui.z and ui.z.colonneG
+			local larg = col and col.Size.X.Offset or u(240)
+			f = verre(ui.ecran, { Name = "IntroMecanique", Position = v2(ui.pad, hautColonne(an)), Size = v2(larg, 0), AutomaticSize = Enum.AutomaticSize.Y,
+				Active = false, ZIndex = 4 }, u(16))
 			f.BackgroundTransparency = 0.18
-			marge(f, u(18), u(18), 0, 0)
-			liste(f, Enum.FillDirection.Horizontal, u(10), nil, Enum.VerticalAlignment.Center)
-			Ai.Picto(f, "aide", T.orp, { Size = v2(u(18), u(18)) })
-			texte(f, txt, u(14), T.texte, P_G, { Size = v2(0, u(20)), AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = 2 })
+			marge(f, u(12), u(12), u(8), u(8))
+			liste(f, Enum.FillDirection.Horizontal, u(8), nil, Enum.VerticalAlignment.Center)
+			Ai.Picto(f, "aide", T.orp, { Size = v2(u(16), u(16)) })
+			texte(f, txt, u(13), T.texte, P_G, { Size = v2(larg - u(24) - u(24), 0), AutomaticSize = Enum.AutomaticSize.Y, TextWrapped = true,
+				TextXAlignment = Enum.TextXAlignment.Left, LayoutOrder = 2 })
 		end
 		st.cadre = f
 		return
@@ -283,7 +381,13 @@ function R.Maj(an)
 	local st = an.intro
 	if not st or st.ferme then return end
 	if st.discret then
-		if os.clock() - st.t0 > 8 then R.FermerIntro(an) end
+		if os.clock() - st.t0 > 8 then R.FermerIntro(an) return end
+		-- (B-60) suit la carte d'avarie (apparition ou changement de taille apres la construction du bandeau)
+		local f = st.cadre
+		if f and f.Parent and an.ui then
+			local y = (an.ui.mode == "barres") and hautBandeau(an) or hautColonne(an) -- (B-61) les deux modes
+			if math.abs(f.Position.Y.Offset - y) > 0.5 then f.Position = v2(f.Position.X.Offset, y) end
+		end
 	elseif an.sel or an.selLien or (an.poses or 0) > 0 or an.fini then
 		R.FermerIntro(an)
 	end

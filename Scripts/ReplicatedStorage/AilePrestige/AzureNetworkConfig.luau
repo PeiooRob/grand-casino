@@ -105,6 +105,19 @@ C.PROGRESSION = { condition = "victoire", recordVictoire = true }
 -- Option du client commun, desactivee par defaut : seuls les jeux qui la declarent l'utilisent.
 C.NOTES_COULEURS = true
 
+-- (15/12/2026, D-66, accord du proprietaire) options REUTILISABLES du client commun et du serveur commun, activees
+-- ici seulement ; un jeu qui ne les declare pas garde exactement le comportement d'avant.
+--   TUTO_JOUER_DIRECT : « Jouer directement » (accueil du tutoriel) et « Jouer en Normal » (ecran final) lancent une
+--                       vraie partie de cette difficulte (1 = NORMAL), par la demande habituelle : le serveur refait
+--                       tous ses controles (acces, borne, distance, progression).
+--   BOUTON_REGLES     : bouton RÈGLES du menu commun (touche H, X a la manette) ; panneau fourni par le client du jeu.
+--   TUTO_INACTIF, TUTO_MAX : mode "tutoriel" du menu cote serveur (s) : fermeture apres 5 min sans activite ou 30 min
+--                       au total ; le serveur borne ces valeurs (au plus 10 min et 1 h).
+C.TUTO_JOUER_DIRECT = 1
+C.BOUTON_REGLES = true
+C.TUTO_INACTIF = 300
+C.TUTO_MAX = 1800
+
 -- (14/12/2026, etape 7 bis, maquette 5 validee avec ajustements) assistance visuelle, AFFICHAGE SEULEMENT :
 -- aucun effet sur les regles, le score, les etoiles, les recompenses ni la progression. Aucune aide ne donne la solution.
 -- Toujours disponibles, quel que soit le niveau : cout, capacite et apercu du conduit, badges dynamiques, legende (touche L),

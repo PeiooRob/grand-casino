@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: incertain
-maj: 2026-12-14
+maj: 2026-12-15
 source: Note de reprise (01/12/2026), notes de conception, list_roblox_studios (09/12/2026)
 tags: [grand-casino, historique, statut/incertain]
 ---
@@ -63,6 +63,10 @@ Retour : [[Journal de développement]].
 | 432 à 435 | 14/12/2026 | ⚠️ Non faites par Claude dans cette session (essais du propriétaire ou sauvegardes automatiques) ; contenu non vérifié | ⚠️ inconnu |
 | **436** | 14/12/2026 | Étape 8 d'Azure Network (D-64) : `AzureNetworkClient` (`925d13ba`), `AzureNetworkClient.Interface` (`29fd080a`), **nouveaux** `AzureNetworkClient.Tutoriel` (`055eb422`) et `AzureNetworkClient.Regles` (`6991d30e`). Archives `_AvantEtape8` (4 ; `AzureNetworkClient` et `Interface` identiques à la version 431). Serveur, profils et client commun (`0f019754`) inchangés. `ModeTestStudio` **activé**. Attribut de test absent, `STATUT = a_programmer`, attribut `ToutesDifficultes` absent. Sans publication | Claude |
 | **437** | 14/12/2026 | Commentaire renuméroté dans `AzureNetworkClient` (B-40 → B-54, numéro déjà pris) : `76fe8de3`. Mêmes contrôles. Sans publication | Claude |
+| 438 à 440 | 14-15/12/2026 | ⚠️ Non faites par Claude (essais du propriétaire ou sauvegardes automatiques) ; contenu non vérifié | ⚠️ inconnu |
+| **441** | 15/12/2026 | Finalisation de l'étape 8 d'Azure Network : `AzureNetworkClient` (`d9034fda` : choix 3D des conduits posés, B-59) et `AzureNetworkClient.Regles` (`bd73d8ac` : bandeau Hyper sous la carte d'avarie, B-60) ; archives `*_AvantEtape8Finalisation` (2). Contrôles : `AzureNetworkTest` et `ToutesDifficultes` absents, `STATUT = a_programmer`, `ModeTestStudio` actif. Serveur et client commun inchangés. Sans publication | Claude |
+| 442 à 443 | 15/12/2026 | ⚠️ Non faites par Claude (essais du propriétaire ou sauvegardes automatiques) ; contenu non vérifié | ⚠️ inconnu |
+| **444** | 15/12/2026 | Finalisation de l'étape 8, suite (D-66) : `ClientAilePrestigeJeux` (`c33fdf80` : bouton RÈGLES, `TUTO_JOUER_DIRECT`, signal d'activité du tutoriel), `AilePrestigeJeux` (`d3e30405` : mode « tutoriel » du menu, 5 min / 30 min, passerelle `vieillirMenu`), `AzureNetworkClient` (`bb707477`), `AzureNetworkClient.Tutoriel` (`2685eece`), `AzureNetworkClient.Regles` (`61f8d55c`, B-61), `AzureNetworkConfig` (`f32dbd04`). Archives `_AvantEtape8Finalisation` (4) et `_AvantEtape8FinalisationD66` (2). Contrôles : `AzureNetworkTest` et `ToutesDifficultes` absents, `STATUT = a_programmer`, `ModeTestStudio` actif. Sans publication | Claude |
 | — | — | *(prochaine sauvegarde)* | — |
 
 ## Identifiants de session Studio (MCP)

@@ -12,6 +12,11 @@
 --  * acces : conditions du registre + acces acquis definitivement (DonneesAile.AccesOk) a chaque ouverture et a chaque depart
 --  * une borne = un joueur ; un joueur = une partie. Rien n'est partage entre joueurs (Aile Prestige = solo)
 --  * le serveur genere, juge et compte tout ; le client n'envoie que ses appuis
+--  * mode "tutoriel" du menu (15/12/2026, D-66) : un jeu dont la config declare TUTO_INACTIF et TUTO_MAX garde son menu
+--    ouvert pendant son tutoriel (commandes "tutoDebut" et "tutoActivite") ; le serveur reste maitre des delais :
+--    fermeture apres TUTO_INACTIF s sans activite ou TUTO_MAX s au total (compte depuis le PREMIER tutoDebut du menu,
+--    jamais remis a zero) ; distance inchangee. Sans ces reglages, la limite MENU_INACTIF (150 s) reste la seule.
+--    Les parties (sessions) ne lisent jamais l'horloge du menu : leurs limites sont inchangees.
 --  * etoiles et records sauvegardes dans le profil (champ AilePrestige) ; recompenses versees UNE fois par etoile
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -35,6 +40,15 @@ local RE_Entree = remotes:WaitForChild("Entree")
 
 local DISTANCE_MAX = 11        -- distance maximale entre le joueur et le poste de la borne
 local MENU_INACTIF = 150       -- un menu ouvert sans partie se ferme au bout de 2 min 30
+-- (D-66) bornes de securite du mode tutoriel, quels que soient les reglages d'un jeu
+local TUTO_INACTIF_PLAFOND, TUTO_MAX_PLAFOND = 600, 3600
+local function limitesTuto(mod)
+	local c = mod and mod.CONFIG
+	local ina, tot = c and tonumber(c.TUTO_INACTIF), c and tonumber(c.TUTO_MAX)
+	if not ina or not tot then return nil end
+	ina = math.clamp(ina, MENU_INACTIF, TUTO_INACTIF_PLAFOND)
+	return ina, math.clamp(tot, ina, TUTO_MAX_PLAFOND)
+end
 
 local JEUX, parAttribut = {}, {}
 for _, m in ipairs(script:GetChildren()) do
@@ -433,6 +447,7 @@ local function commencer(player, diff)
 	sessions[player] = s
 	geler(player, true)
 	m.t = os.clock()
+	m.mode = nil -- (D-66) une vraie partie remet le menu en mode normal
 	return { ok = true, info = info }
 end
 
@@ -465,7 +480,24 @@ RF_Commande.OnServerInvoke = function(player, cmd, arg)
 		if not m then return { ok = false } end
 		local j = profilJeu(player, m.jeu)
 		if j and not j.Tuto then j.Tuto = true; Profils.Marquer(player) end
-		if m then m.t = os.clock() end
+		if m then m.t = os.clock(); m.mode = nil end -- (D-66) fin du tutoriel : retour au mode normal (150 s)
+		return { ok = true }
+	elseif cmd == "tutoDebut" then
+		-- (D-66) mode tutoriel : seulement pour un jeu qui le declare, hors partie. La duree totale part du PREMIER
+		-- tutoDebut de ce menu et n'est jamais remise a zero (demandes repetees sans effet sur elle).
+		if not m then return { ok = false, erreur = "menu" } end
+		if sessions[player] then return { ok = false, erreur = "partie" } end
+		local ina, tot = limitesTuto(m.jeu)
+		if not ina then return { ok = false, erreur = "non_prevu" } end
+		if m.tutoDepuis and t - m.tutoDepuis >= tot then return { ok = false, erreur = "duree" } end
+		m.tutoDepuis = m.tutoDepuis or t
+		m.mode = "tuto"
+		m.t = t
+		return { ok = true, restant = tot - (t - m.tutoDepuis), inactif = ina }
+	elseif cmd == "tutoActivite" then
+		-- (D-66) activite reelle pendant le tutoriel : repousse la limite d'inactivite, jamais la duree totale
+		if not m or m.mode ~= "tuto" then return { ok = false } end
+		m.t = t
 		return { ok = true }
 	elseif cmd == "profil" then
 		if not m then return { ok = false } end
@@ -521,9 +553,15 @@ RunService.Heartbeat:Connect(function(dt)
 			end
 		end
 	end
+	local horloge = os.clock()
 	for player, m in pairs(menus) do
-		if not sessions[player] and (os.clock() - m.t > MENU_INACTIF or distanceBorne(player, m.borne) > DISTANCE_MAX + 4) then
-			fermerMenu(player, "loin")
+		if not sessions[player] then
+			local ina, tot = nil, nil
+			if m.mode == "tuto" then ina, tot = limitesTuto(m.jeu) end
+			if distanceBorne(player, m.borne) > DISTANCE_MAX + 4 then fermerMenu(player, "loin")
+			elseif ina and horloge - (m.tutoDepuis or m.t) > tot then fermerMenu(player, "tuto_duree")       -- (D-66) 30 min au total
+			elseif ina and horloge - m.t > ina then fermerMenu(player, "tuto_inactif")                       -- (D-66) 5 min sans activite
+			elseif not ina and horloge - m.t > MENU_INACTIF then fermerMenu(player, "loin") end               -- menu normal : inchange
 		end
 	end
 end)
@@ -565,6 +603,16 @@ if RunService:IsStudio() then
 		if cmd == "registre" then return registreTest end
 		if cmd == "session" then return sessions[player] end
 		if cmd == "menu" then return menus[player] end
+		-- (D-66) tests des delais du mode tutoriel sans attendre : vieillit l'horloge du menu de a.activite et a.debut secondes
+		if cmd == "vieillirMenu" then
+			local m = menus[player]
+			if not m then return nil end
+			if type(a) == "table" then
+				m.t -= tonumber(a.activite) or 0
+				if m.tutoDepuis then m.tutoDepuis -= tonumber(a.debut) or 0 end
+			end
+			return { mode = m.mode, inactif = os.clock() - m.t, total = m.tutoDepuis and (os.clock() - m.tutoDepuis) or nil }
+		end
 		if cmd == "bornes" then local r = {} for m, b in pairs(bornes) do r[#r + 1] = { nom = m.Name, occupant = b.occupant and b.occupant.Name, jeu = b.jeu.ID } end return r end
 		if cmd == "ouvrir" then local st = nil for m in pairs(bornes) do if m.Name == a then st = m end end if st then ouvrir(player, st) end return st ~= nil end
 		if cmd == "commencer" then return commencer(player, a) end

@@ -1,6 +1,8 @@
 -- ClientAilePrestigeJeux : ecrans des mini-jeux SOLO de l'Aile Prestige (menu, tutoriel, partie, resultats)
 -- + affichage local des panneaux du salon (etoiles, records, meilleurs scores).
 -- Le client ne decide de rien : il affiche, envoie les appuis et montre ce que le serveur repond.
+-- (15/12/2026, D-66) options par jeu, sans effet sur les jeux qui ne les declarent pas : TUTO_JOUER_DIRECT (fin du
+-- tutoriel -> vraie partie), BOUTON_REGLES (bouton RÈGLES du menu, touche H), TUTO_INACTIF (mode "tutoriel" du serveur).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local UIS = game:GetService("UserInputService")
@@ -230,6 +232,8 @@ local function ornement(parent, y, largeur)
 end
 
 local construireMenu, afficherResultats, lancerTutoriel, commencerPartie, fermerTout
+-- (15/12/2026, D-66) panneau des regles ouvert depuis le menu (option CONFIG.BOUTON_REGLES, fourni par le client du jeu)
+local ecranRegles, ouvrirReglesMenu, fermerReglesMenu
 
 -- ================= PROGRESSION DES DIFFICULTES (D-58) =================
 -- cadenas dore dessine (aucune image) dans un CanvasGroup (fondu d'ensemble) : anse, corps, serrure
@@ -351,6 +355,7 @@ local function animerDeblocage(i)
 end
 
 construireMenu = function()
+	if ecranRegles then pcall(ecranRegles.Fermer); ecranRegles = nil end -- (D-66)
 	viderEcran(ecranMenu)
 	local e = { cartes = {} }
 	ecranMenu = e
@@ -443,18 +448,25 @@ construireMenu = function()
 		K.new("UITextSizeConstraint", { MaxTextSize = 19 }, tl)
 	end
 	-- boutons
+	-- (D-66) option BOUTON_REGLES (Azure Network seulement) : RÈGLES a cote de TUTORIEL ; sans l'option, disposition d'origine
+	local avecRegles = cfg.BOUTON_REGLES == true and JEUX[jeuId].moteur.AfficherRegles ~= nil
 	local bJouer = K.bouton(f, "JOUER", v2(770, 870), v2(380, 92), "or")
-	local bTuto = K.bouton(f, "TUTORIEL", v2(400, 882), v2(320, 72), "sombre")
-	local bQuit = K.bouton(f, "QUITTER", v2(1200, 882), v2(320, 72), "sombre")
+	local bTuto = avecRegles and K.bouton(f, "TUTORIEL", v2(460, 882), v2(280, 72), "sombre") or K.bouton(f, "TUTORIEL", v2(400, 882), v2(320, 72), "sombre")
+	local bQuit = avecRegles and K.bouton(f, "QUITTER", v2(1180, 882), v2(280, 72), "sombre") or K.bouton(f, "QUITTER", v2(1200, 882), v2(320, 72), "sombre")
+	if avecRegles then
+		local bRegles = K.bouton(f, "RÈGLES", v2(180, 882), v2(260, 72), "sombre")
+		bRegles.MouseButton1Click:Connect(function() ouvrirReglesMenu() end)
+		e.bRegles = bRegles
+	end
 	bJouer.MouseButton1Click:Connect(function() commencerPartie(diffChoisie) end)
 	bTuto.MouseButton1Click:Connect(function() lancerTutoriel(false) end)
 	bQuit.MouseButton1Click:Connect(function() fermerTout(true) end)
 	e.bJouer = bJouer
 	local aide = K.texte(f, "", 21, { Position = v2(960, 1012), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(1600, 28), TextColor3 = K.C.gris, FontFace = K.POLICE_FINE })
 	e.aide = function()
-		if appareil == "manette" then aide.Text = "Croix : choisir la difficulté   ·   A : jouer   ·   Y : tutoriel   ·   B : quitter"
+		if appareil == "manette" then aide.Text = "Croix : choisir la difficulté   ·   A : jouer   ·   Y : tutoriel   ·   " .. (avecRegles and "X : règles   ·   " or "") .. "B : quitter"
 		elseif appareil == "tactile" then aide.Text = "Touche une difficulté puis JOUER"
-		else aide.Text = "↑ ↓ : difficulté   ·   Entrée : jouer   ·   T : tutoriel   ·   Retour arrière : quitter" end
+		else aide.Text = "↑ ↓ : difficulté   ·   Entrée : jouer   ·   T : tutoriel   ·   " .. (avecRegles and "H : règles   ·   " or "") .. "Retour arrière : quitter" end
 	end
 	e.aide()
 	majSelectionMenu()
@@ -465,6 +477,7 @@ end
 
 local function bindMenu(mode)
 	CAS:UnbindAction("APMenu")
+	CAS:UnbindAction("APMenuRegles")
 	if not mode then return end
 	CAS:BindActionAtPriority("APMenu", function(_, st, input)
 		if st ~= Enum.UserInputState.Begin then return Enum.ContextActionResult.Sink end
@@ -483,7 +496,13 @@ local function bindMenu(mode)
 				majSelectionMenu(); K.son(nil, 0.2, 1.3)
 			elseif k == K_.Return or k == K_.Space or k == K_.ButtonA or k == K_.KeypadEnter then commencerPartie(diffChoisie)
 			elseif k == K_.T or k == K_.ButtonY then lancerTutoriel(false)
+			elseif k == K_.ButtonX and ecranMenu and ecranMenu.bRegles then ouvrirReglesMenu() -- (D-66) ; H : action APMenuRegles
 			elseif k == K_.Backspace or k == K_.ButtonB then fermerTout(true) end
+		elseif mode == "regles" then
+			-- (D-66) panneau des regles du menu : fleches = defilement ; Retour arriere, B, H, X, Entree, A = fermer
+			if k == K_.Up or k == K_.W or k == K_.Z or k == K_.DPadUp then if ecranRegles and ecranRegles.Defiler then ecranRegles.Defiler(-1) end
+			elseif k == K_.Down or k == K_.S or k == K_.DPadDown then if ecranRegles and ecranRegles.Defiler then ecranRegles.Defiler(1) end
+			else fermerReglesMenu() end
 		elseif mode == "resultats" then
 			if k == K_.Return or k == K_.Space or k == K_.ButtonA or k == K_.KeypadEnter then commencerPartie(diffChoisie)
 			elseif k == K_.M or k == K_.ButtonX then etat = "menu"; viderEcran(ecranResultats); construireMenu(); bindMenu("menu")
@@ -491,6 +510,38 @@ local function bindMenu(mode)
 		end
 		return Enum.ContextActionResult.Sink
 	end, false, 3000, K_.Up, K_.Down, K_.W, K_.S, K_.Z, K_.DPadUp, K_.DPadDown, K_.Return, K_.Space, K_.KeypadEnter, K_.ButtonA, K_.T, K_.ButtonY, K_.Backspace, K_.ButtonB, K_.M, K_.ButtonX)
+	-- (D-66) touche H seulement pour un jeu qui declare BOUTON_REGLES (les autres menus ne la captent pas, comme avant)
+	if cfg and cfg.BOUTON_REGLES == true and (mode == "menu" or mode == "regles") then
+		CAS:BindActionAtPriority("APMenuRegles", function(_, st)
+			if st ~= Enum.UserInputState.Begin then return Enum.ContextActionResult.Sink end
+			if mode == "regles" then fermerReglesMenu()
+			elseif ecranMenu and ecranMenu.bRegles then ouvrirReglesMenu() end
+			return Enum.ContextActionResult.Sink
+		end, false, 3000, K_.H)
+	end
+end
+
+-- (D-66) panneau des regles depuis le menu : affichage seulement, fourni par le client du jeu (moteur.AfficherRegles)
+ouvrirReglesMenu = function()
+	if ecranRegles or etat ~= "menu" or not ecranMenu then return end
+	local mot = JEUX[jeuId] and JEUX[jeuId].moteur
+	if not (cfg.BOUTON_REGLES == true and mot and mot.AfficherRegles) then return end
+	local ok, h = pcall(mot.AfficherRegles, racine, appareil, function() fermerReglesMenu() end)
+	if not ok or not h then if not ok then warn("[AilePrestige] regles : " .. tostring(h)) end return end
+	ecranRegles = h
+	K.son(nil, 0.22, 1.2)
+	bindMenu("regles")
+	if appareil == "manette" and h.bouton then GuiService.SelectedObject = h.bouton end
+end
+fermerReglesMenu = function()
+	if not ecranRegles then return end
+	local h = ecranRegles
+	ecranRegles = nil
+	pcall(h.Fermer)
+	if etat == "menu" and ecranMenu then
+		bindMenu("menu")
+		if appareil == "manette" then GuiService.SelectedObject = ecranMenu.bRegles or ecranMenu.bJouer end
+	end
 end
 
 -- ================= PARTIE =================
@@ -808,6 +859,24 @@ afficherResultats = function(d)
 end
 
 -- ================= TUTORIEL =================
+-- (D-66) activite reelle pendant un tutoriel en mode "tutoriel" du serveur : touche, clic, toucher ou molette
+-- (jamais un simple mouvement de souris), signalee au plus toutes les 20 s. Le serveur ne repousse que la limite
+-- d'inactivite : la duree totale ne change pas.
+local derniereActiviteTuto = 0
+local function activiteTuto()
+	if etat ~= "tuto" or not cfg or not cfg.TUTO_INACTIF then return end
+	local t = os.clock()
+	if t - derniereActiviteTuto < 20 then return end
+	derniereActiviteTuto = t
+	task.spawn(function() pcall(function() RF:InvokeServer("tutoActivite") end) end)
+end
+UIS.InputBegan:Connect(function(input)
+	if input.UserInputType ~= Enum.UserInputType.MouseMovement then activiteTuto() end
+end)
+UIS.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseWheel or input.UserInputType == Enum.UserInputType.Touch then activiteTuto() end
+end)
+
 local ETAPES = {
 	{ titre = "LES IMPULSIONS", texte = "Les impulsions glissent vers le cristal. Appuie sur la bonne facette quand elles touchent l'anneau doré.",
 		liste = { { t = 0, f = 1 }, { t = 1.3, f = 2 }, { t = 2.6, f = 3 }, { t = 3.9, f = 4 } }, ok = function(m) return m.tutoReussites >= 3 end },
@@ -835,7 +904,15 @@ lancerTutoriel = function(premier)
 		local bPasser = K.bouton(moteur.scene, "PASSER", v2(1700, 30), v2(190, 52), "sombre")
 		bPasser.ZIndex = 60
 		bPasser.MouseButton1Click:Connect(function() e.passer = true end)
-		moteur:LancerTutoriel(e, function(passe)
+		-- (D-66) mode "tutoriel" du menu cote serveur (jeux qui declarent TUTO_INACTIF) : le serveur garde la borne
+		-- pendant le tutoriel, avec ses propres delais ; l'activite reelle du joueur est signalee (au plus toutes les 20 s)
+		if cfg.TUTO_INACTIF then
+			derniereActiviteTuto = os.clock()
+			task.spawn(function() pcall(function() RF:InvokeServer("tutoDebut") end) end)
+		end
+		-- rappel(passe, suite) : suite = "jouer" -> vraie partie de la difficulte CONFIG.TUTO_JOUER_DIRECT (option, D-66),
+		-- lancee par la demande habituelle (le serveur refait tous ses controles) ; sinon retour au menu, comme avant
+		moteur:LancerTutoriel(e, function(passe, suite)
 			pcall(function() RF:InvokeServer("tuto") end)
 			if profil then profil.tuto = true end
 			arreterMoteur()
@@ -844,7 +921,9 @@ lancerTutoriel = function(premier)
 				etat = "menu"
 				construireMenu()
 				bindMenu("menu")
-				if not passe then avis("Tutoriel terminé : à toi de jouer !") end
+				local direct = suite == "jouer" and tonumber(cfg.TUTO_JOUER_DIRECT)
+				if direct and cfg.DIFFICULTES[direct] then commencerPartie(direct)
+				elseif not passe then avis("Tutoriel terminé : à toi de jouer !") end
 			end
 		end)
 		return
@@ -916,6 +995,7 @@ fermerTout = function(demander)
 	local etaitJeu = etat == "jeu"
 	etat = "ferme"
 	arreterMoteur()
+	if ecranRegles then pcall(ecranRegles.Fermer); ecranRegles = nil end -- (D-66)
 	bindMenu(nil)
 	viderEcran(ecranMenu); ecranMenu = nil
 	viderEcran(ecranResultats); ecranResultats = nil
@@ -952,7 +1032,14 @@ RE_Etat.OnClientEvent:Connect(function(d)
 	if type(d) ~= "table" then return end
 	local t = d.type
 	if t == "ouvrir" then ouvrir(d)
-	elseif t == "fermer" then if etat ~= "ferme" then fermerTout(false); if d.raison == "loin" then avis("Tu t'es éloigné de la borne.") end end
+	elseif t == "fermer" then if etat ~= "ferme" then
+			local c = cfg
+			fermerTout(false)
+			if d.raison == "loin" then avis("Tu t'es éloigné de la borne.")
+			-- (D-66) fermetures du mode tutoriel (delais du serveur)
+			elseif d.raison == "tuto_inactif" then avis("Tutoriel fermé après " .. math.floor((tonumber(c and c.TUTO_INACTIF) or 300) / 60) .. " minutes sans activité. La borne est libérée.")
+			elseif d.raison == "tuto_duree" then avis("Tutoriel fermé : durée maximale de " .. math.floor((tonumber(c and c.TUTO_MAX) or 1800) / 60) .. " minutes atteinte.") end
+		end
 	elseif t == "refus" then
 		if d.raison == "acces" then avis(d.texte or ("Accès réservé au " .. (d.salon or "salon") .. " : niveau " .. d.niveau .. " ou un Prestige requis."))
 		elseif d.raison == "occupee" then avis("Cette borne est occupée. Essaie l'autre borne du salon.")
@@ -987,6 +1074,7 @@ if RunService:IsStudio() then
 			return enveloppe:etatEpreuve()
 		end
 		if cmd == "etat" then return etat end
+		if cmd == "reglesMenu" then return ecranRegles ~= nil end -- (D-66)
 		if cmd == "echelle" then
 			if a then echelle.Scale = a; local c = a < 0.55; if c ~= compact then compact = c; for _, o in ipairs(racine:GetDescendants()) do if compact then agrandir(o) elseif o:GetAttribute("APTaille") then o.TextSize = o:GetAttribute("APTaille"); o:SetAttribute("APTaille", nil) end end end
 			else ajuster() end

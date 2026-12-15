@@ -35,6 +35,11 @@ local Ai = require(script:WaitForChild("Aides"))
 -- LOCAL, sans aucun echange avec le serveur de jeu, donc sans recompense possible), regles completes (touche H) et
 -- presentations courtes des mecaniques avancees a leur decouverte (module Regles). Serveur, client commun et profils
 -- inchanges : la fin du tutoriel passe par la commande "tuto" existante du client commun (option A).
+-- Finalisation de l'etape 8 (15/12/2026, K-32 / B-59) : choix en 3D des conduits poses (AN:conduitVise), pour qu'un
+-- conduit d'une seule case se selectionne sans prendre une tour voisine. Regles, serveur et client commun inchanges.
+-- Finalisation (suite, 15/12/2026, D-66) : AN.AfficherRegles (bouton RÈGLES du menu commun), fin du tutoriel avec suite
+-- "jouer" (vraie partie Normal lancee par le client commun), retrait du signal "profil" toutes les 45 s (mode "tutoriel"
+-- du serveur a la place).
 local Tu = require(script:WaitForChild("Tutoriel"))
 local Re = require(script:WaitForChild("Regles"))
 
@@ -789,7 +794,7 @@ function AN:suivreGlisse(pos)
 		self:majElements()
 		self:majInterface()
 	end
-	local i = self:elementSous(pos)
+	local i = self:elementSous(pos, true)
 	local cible = (i and i ~= gl.source and self:destinationsCompatibles()[i]) and i or nil
 	if cible ~= gl.cible then
 		gl.cible = cible
@@ -803,7 +808,7 @@ function AN:finGlisse(pos)
 	local gl = self.glisse
 	self.glisse = nil
 	if not gl or self.detruit then return end
-	local i = self:elementSous(pos)
+	local i = self:elementSous(pos, true)
 	local id = i and i ~= gl.source and self:destinationsCompatibles()[i]
 	if not id then
 		self:effacerApercu()
@@ -1507,13 +1512,134 @@ function AN:conduitSous(p)
 	return meilleur
 end
 
+-- (8 finalisation, 15/12/2026, K-32 / B-59) conduits courts : choix en 3D, d'apres le trace REELLEMENT dessine.
+-- Les silhouettes des tours (Aides.NoeudSous) sont des disques vus de face : elles debordent sur l'espace entre deux
+-- tours voisines et couvraient entierement un conduit d'une case. Ici, le rayon du pointeur est compare au segment
+-- visible du conduit (memes mesures que Flux.Conduit : retrait au bord des socles, hauteur, largeur des brins).
+-- Le conduit n'est retenu que s'il est vraiment visible a cet endroit : ni cache par le volume d'une tour placee
+-- devant lui, ni sous la pastille d'une tour. Aucune regle du jeu ne change : seul le choix de l'element vise change.
+AN.TOL_CONDUIT = 7            -- pixels au-dela du bord dessine d'un conduit (souris) ; au toucher : 12
+AN.TOL_CONDUIT_TACTILE = 12
+
+-- rayon (en studs) du volume d'une tour a la hauteur y au-dessus de son point d'ancrage (profil des echantillons, sans le badge)
+local function rayonTour(t, y)
+	local h = Ai.HAUT[t]
+	if not h or y < 0 or y > h then return nil end
+	local pts = Ai.Echantillons(t)
+	if y <= pts[1][1] then return pts[1][2] end
+	for k = 1, 4 do
+		local a, b = pts[k], pts[k + 1]
+		if y <= b[1] then return a[2] + (b[2] - a[2]) * (y - a[1]) / math.max(b[1] - a[1], 1e-3) end
+	end
+	return pts[5][2]
+end
+
+-- le rayon (origine O, direction unitaire D) traverse-t-il une tour avant d'atteindre la distance tMax ?
+function AN:rayonMasque(O, D, tMax)
+	if D.Y > -1e-4 then return false end
+	for i, e in pairs(self.carte.cases) do
+		local h = L.NOEUD[e.t] and Ai.HAUT[e.t]
+		if h then
+			local base = Wm.Point(self.monde, i)
+			local t1 = math.max((base.Y + h - O.Y) / D.Y, 0)
+			local t0 = math.min((base.Y - O.Y) / D.Y, tMax - 0.05)
+			if t0 > t1 then
+				for k = 0, 10 do
+					local q = O + D * (t1 + (t0 - t1) * k / 10)
+					local r = rayonTour(e.t, q.Y - base.Y)
+					if r and (Vector2.new(q.X - base.X, q.Z - base.Z)).Magnitude <= r then return true end
+				end
+			end
+		end
+	end
+	return false
+end
+
+-- le pointeur est-il sur la pastille (badge) d'une tour ? (rectangle reellement affiche : forme + valeur, + etat si visible)
+function AN:surBadge(cam, pos)
+	for _, bd in pairs(self.badges or {}) do
+		local b = bd.b
+		if b and b.Enabled and b.Adornee and b.Parent then
+			local p = cam:WorldToScreenPoint(b.Adornee.WorldPosition)
+			if p.Z > 0 then
+				local w, h = b.Size.X.Offset, b.Size.Y.Offset
+				local bas = (bd.tag and bd.tag.Visible) and 0.5 or 0.12
+				if pos.X >= p.X - w * 0.5 and pos.X <= p.X + w * 0.47 and pos.Y >= p.Y - h * 0.5 and pos.Y <= p.Y + h * bas then return true end
+			end
+		end
+	end
+	return false
+end
+
+-- conduit pose vise par le pointeur : renvoie id, ecart (pixels hors du trace dessine ; <= 0 = sur le trace)
+function AN:conduitVise(pos)
+	if not self.reseau or not next(self.reseau) or not self.monde or not self.g then return nil end
+	local cam = workspace.CurrentCamera
+	local rayon = cam:ScreenPointToRay(pos.X, pos.Y)
+	local O, D = rayon.Origin, rayon.Direction.Unit
+	local regard = cam.CFrame.LookVector
+	local focale = (cam.ViewportSize.Y / 2) / math.tan(math.rad(cam.FieldOfView / 2))
+	local tol = (self.appareil == "tactile") and AN.TOL_CONDUIT_TACTILE or AN.TOL_CONDUIT
+	local candidats = {}
+	for id, s in pairs(self.reseau) do
+		local lien = self.g.liens[id]
+		if lien then
+			local pa, pb = Wm.Point(self.monde, lien.a), Wm.Point(self.monde, lien.b)
+			local dir = (pb - pa).Unit
+			local h = (math.abs(dir.X) > 0.5) and Fx.H_HORIZONTAL or Fx.H_VERTICAL
+			local A0 = pa + dir * Fx.RETRAIT + V(0, h, 0)
+			local B0 = pb - dir * Fx.RETRAIT + V(0, h, 0)
+			local L0 = (B0 - A0).Magnitude
+			local w = (B0 - A0) / L0
+			local r = O - A0
+			local b, d, e = D:Dot(w), D:Dot(r), w:Dot(r)
+			local den = 1 - b * b
+			if den > 1e-6 then
+				local t = (b * e - d) / den
+				local u = e + b * t
+				-- point le plus proche a l'interieur du trace (pas au-dela des extremites : celles-ci touchent les socles)
+				if t > 0 and u >= 0 and u <= L0 then
+					local prof = t * D:Dot(regard)
+					if prof > 0.1 then
+						local px = ((O + D * t) - (A0 + w * u)).Magnitude * focale / prof
+						local demi = ((s.j == 2) and 0.6 or 0.32) * focale / prof
+						local ecart = px - demi
+						if ecart <= tol then table.insert(candidats, { id, ecart, t }) end
+					end
+				end
+				-- chiffre du conduit (au milieu, 0,7 stud plus haut) : il fait partie du conduit
+				local m = cam:WorldToScreenPoint((A0 + B0) / 2 + V(0, 0.7, 0))
+				if m.Z > 0 and math.abs(pos.X - m.X) <= 12 + tol * 0.5 and math.abs(pos.Y - m.Y) <= 11 + tol * 0.5 then
+					table.insert(candidats, { id, 0, (((A0 + B0) / 2 + V(0, 0.7, 0)) - O):Dot(D) })
+				end
+			end
+		end
+	end
+	if #candidats == 0 then return nil end
+	if self:surBadge(cam, pos) then return nil end
+	table.sort(candidats, function(x, y) return x[2] < y[2] end)
+	for _, c in ipairs(candidats) do
+		if not self:rayonMasque(O, D, c[3]) then return c[1], c[2] end
+	end
+	return nil
+end
+
 -- (7 bis) element vise : d'abord la silhouette ENTIERE des tours (socle, corps, cristal, badge), puis la case au sol
 -- (echangeurs, failles). Meme fonction pour le survol, le clic, le toucher et le glissement.
-function AN:elementSous(pos)
+-- (8 finalisation, K-32) 3e valeur : id d'un conduit pose, quand il est vise la ou une tour l'aurait emporte a tort :
+-- pointeur sur le trace visible du conduit (ou dans sa marge, si le pointeur n'est pas dans la silhouette de la tour).
+-- sansConduit = true pendant un glissement (on y cherche une tour de destination).
+function AN:elementSous(pos, sansConduit)
 	if not self.carte or not self.monde or not pos then return nil end
 	local tol = (self.appareil == "tactile") and 22 or AN.TOLERANCE
-	local i = Ai.NoeudSous(workspace.CurrentCamera, self.monde, self.carte, Wm, pos, tol)
-	if i then return i, self:pointPlateau(pos) end
+	local i, coeur = Ai.NoeudSous(workspace.CurrentCamera, self.monde, self.carte, Wm, pos, tol)
+	if i then
+		if not sansConduit then
+			local id, ecart = self:conduitVise(pos)
+			if id and (not coeur or ecart <= 0) then return nil, self:pointPlateau(pos), id end
+		end
+		return i, self:pointPlateau(pos)
+	end
 	return self:caseSous(pos)
 end
 
@@ -1522,10 +1648,10 @@ function AN:appuiEcran(pos)
 	if not self:pret() then if self.transition then self:passer() end; return end
 	self.derniereAction = os.clock()
 	self.rappelTexte = nil
-	local i, p = self:elementSous(pos)
+	local i, p, idVise = self:elementSous(pos)
 	if self.journal then table.insert(self.journal, { math.floor(pos.X + 0.5), math.floor(pos.Y + 0.5), i or 0 }) end -- tests Studio
 	if i and self.carte.cases[i] then self:selectionner(i); self.curseur = i; return end
-	local id = self:conduitSous(p)
+	local id = idVise or self:conduitSous(p)
 	if id then self.sel = nil; self:choisirLien(id); return end
 	self:deselectionner() -- appui dans le vide : deselection simple
 end
@@ -1965,19 +2091,14 @@ function AN:LancerTutoriel(e, rappel)
 		self:majInterface()
 	end)
 	task.delay(0.25, function() if not self.detruit then self:cacherQuitter() end end)
-	-- (8, B-54) le serveur ferme un menu sans partie apres 150 s (MENU_INACTIF), meme si le joueur joue le tutoriel.
-	-- La commande existante "profil" (lecture seule) rafraichit son horloge : un appel toutes les 45 s tant que le tutoriel vit.
-	local tu = self.tuto
-	task.spawn(function()
-		local rem = AP:FindFirstChild("Remotes")
-		local rf = rem and rem:FindFirstChild("Commande")
-		if not rf then return end
-		while true do
-			task.wait(45)
-			if self.detruit or not self.tuto or self.tuto ~= tu or tu.termine then return end
-			pcall(function() rf:InvokeServer("profil") end)
-		end
-	end)
+	-- ~~(8, B-54) signal "profil" toutes les 45 s pour tenir le menu ouvert~~ retire le 15/12/2026 (D-66) : le serveur
+	-- garde la borne en mode "tutoriel" (CONFIG.TUTO_INACTIF / TUTO_MAX), avec ses propres delais (client commun).
+end
+
+-- (15/12/2026, D-66) panneau "Toutes les regles" hors partie, pour le bouton RÈGLES du menu commun (CONFIG.BOUTON_REGLES).
+-- Affichage seulement ; renvoie { cadre, bouton, Fermer, Defiler }.
+function AN.AfficherRegles(parent, appareil, fermer)
+	return Re.Autonome(parent, appareil, fermer)
 end
 
 -- ================= fin =================
@@ -2214,6 +2335,8 @@ if RunService:IsStudio() then
 		end
 		if cmd == "inset" then local g = GuiService:GetGuiInset() return { g.X, g.Y, workspace.CurrentCamera.ViewportSize.X, workspace.CurrentCamera.ViewportSize.Y } end
 		if cmd == "elementSous" then return (s:elementSous(Vector2.new(a, b))) end
+		-- (K-32) element vise detaille : { tour, conduit } (tour = index, conduit = id), sans rien selectionner
+		if cmd == "vise" then local i, _, id = s:elementSous(Vector2.new(a, b)) return { i or 0, id or 0 } end
 		if cmd == "survolInfo" then
 			local C3 = s.contours
 			local function nomA(h) return h and h.Enabled and h.Adornee and h.Adornee.Name or nil end

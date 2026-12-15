@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-14
+maj: 2026-12-15
 source: ServerStorage.DOC_ArchitectureAilePrestige (01/12/2026), en-têtes des scripts, configs des salons (lus le 09/12/2026)
 tags: [grand-casino, architecture, zone/aile-prestige, statut/verifie]
 ---
@@ -128,9 +128,26 @@ Deux enfants de plus dans `AzureNetworkClient` (version 436) : **`Tutoriel`** et
 - **Jeton :** chaque passage d'étape incrémente `jeton` ; les réponses et délais anciens sont ignorés ; garde-fou de 1,5 s sur les transitions ; `Detruire` invalide tout.
 - **Mise en page :** `Tu:Disposer` est appelé par `AN:disposer(force)` ; marges de caméra propres au tutoriel (carte et fiche à gauche, diagnostic à droite) et option `marges.fovMax` (plafond du champ de vision) prise en compte par `AN.CalculerCadrage`.
 - **Touches absorbées (B-39) :** le client commun lie `APBloque` (`ContextActionService`, priorité 2999) sur W A S D Z Q, flèches, Espace, joystick gauche et A pendant tout l'écran de jeu. `AzureNetworkClient` rattrape ces seules touches par `UserInputService.InputBegan` quand elles arrivent « traitées » (ni saisie de texte, ni bouton d'interface sélectionné à la manette) et attend 50 ms pour ne jamais doubler une action reçue normalement.
-- **Maintien du menu (B-54) :** commande existante `profil` toutes les 45 s tant que le tutoriel vit (le serveur ferme un menu sans partie après `MENU_INACTIF = 150` s).
+- ~~**Maintien du menu (B-54) :** commande existante `profil` toutes les 45 s tant que le tutoriel vit (le serveur ferme un menu sans partie après `MENU_INACTIF = 150` s).~~ Retiré le 15/12/2026 (D-66, version 444) : remplacé par le mode « tutoriel » du serveur (ci-dessous).
 - **Règles :** `Regles.Basculer` (touche H, boutons `regles` / `reglesFermer`) ; présentations `Regles.Intro` par mécanique, mémorisées dans `AN.introVues` pour la session.
-- Passerelle `ANTest` : `tuto` (`etat`, `bouton`, `commande`, `aller`, `resoudre`), `regles`, `toucheRepli`, `gabarit` (interface réelle disposée pour une taille d'écran donnée, tests seulement).
+- Passerelle `ANTest` : `tuto` (`etat`, `bouton`, `commande`, `aller`, `resoudre`), `regles`, `toucheRepli`, `gabarit` (interface réelle disposée pour une taille d'écran donnée, tests seulement) ; depuis le 15/12/2026 : `vise` (élément visé à un point de l'écran, `{ tour, conduit }`, sans rien sélectionner).
+- **Choix des conduits posés (15/12/2026, B-59, version 441) :** `AN:elementSous(pos, sansConduit)` renvoie une 3e valeur, l'id d'un conduit, quand `AN:conduitVise` le trouve sous le pointeur alors qu'une tour l'aurait emporté. Calcul : point le plus proche entre le rayon `ScreenPointToRay` et le segment visible du conduit (retrait `Flux.RETRAIT`, hauteur `Flux.H_HORIZONTAL` / `H_VERTICAL`, demi-largeur 0,32 ou 0,6 stud), écart converti en pixels ; chiffre du conduit compris. Le conduit est écarté si le pointeur est sur une pastille (`surBadge`, rectangle réellement affiché) ou si le rayon traverse le volume d'une tour avant lui (`rayonMasque`, profil des `Aides.Echantillons` sans le badge). Il gagne sur son tracé ; dans sa marge (7 px, 12 au toucher) seulement hors de la silhouette d'une tour. Glissements : `sansConduit = true`. `Aides.NoeudSous` est inchangé.
+- **Bandeau des mécaniques en Hyper (B-60) :** `Regles` le pose sous la carte `ProchaineAvarie` (hauteur réelle, suivie dans `Regles.Maj`) en mode « barres ». En mode « colonnes » (téléphone, B-61, version 444) : dans la colonne de gauche, sous les compteurs et la carte d'avarie, texte replié à la largeur de la colonne.
+
+### 5 ter. Mode « tutoriel » du menu et options du client commun (15/12/2026, D-66, version 444)
+
+- **Serveur (`AilePrestigeJeux`) :** `menus[player] = { borne, jeu, t, mode, tutoDepuis }`. `limitesTuto(mod)` lit `CONFIG.TUTO_INACTIF` (borné entre 150 et 600 s) et `CONFIG.TUTO_MAX` (entre l'inactivité et 3 600 s) ; un jeu qui ne les déclare pas n'a pas de mode tutoriel.
+  - `tutoDebut` : refusé sans menu (`menu`), pendant une partie (`partie`), pour un jeu sans l'option (`non_prevu`) ou si la durée totale est atteinte (`duree`) ; sinon `tutoDepuis` est fixé **à la première demande seulement** (jamais remis à zéro), `mode = "tuto"`, `t = maintenant` ; renvoie `restant` et `inactif`.
+  - `tutoActivite` : seulement en mode tutoriel ; remet `t` (inactivité) à jour, jamais `tutoDepuis`.
+  - Commandes `tuto` (retour au menu) et `commencer` : `mode = nil`. Les commandes restent limitées à 15 par 2 s.
+  - Boucle `Heartbeat` (menus sans partie) : distance → `loin` ; en mode tutoriel, total > `TUTO_MAX` → `tuto_duree`, inactivité > `TUTO_INACTIF` → `tuto_inactif` ; sinon `MENU_INACTIF = 150` s → `loin` (inchangé pour tous les jeux).
+  - Passerelle `ServerStorage.TestAilePrestige` : `vieillirMenu` (`{ activite = s, debut = s }` recule les horloges ; tests seulement).
+- **Client commun (`ClientAilePrestigeJeux`) :** options lues dans la configuration du jeu :
+  - `TUTO_JOUER_DIRECT = <difficulté>` : le rappel du tutoriel propre devient `(passe, suite)` ; `suite == "jouer"` lance aussitôt `commencerPartie` de cette difficulté (contrôlée par le serveur comme toute partie).
+  - `BOUTON_REGLES = true` (si le moteur fournit `AfficherRegles`) : bouton RÈGLES au menu, action `APMenuRegles` (H, priorité 3000), manette X ; mode `regles` de `bindMenu` (flèches : défilement, autre touche : fermeture).
+  - `TUTO_INACTIF` : signal `tutoActivite` sur entrée réelle (hors mouvement de souris), au plus toutes les 20 s ; `tutoDebut` à l'ouverture du tutoriel. Messages de fermeture `tuto_inactif` et `tuto_duree`.
+  - Activées dans `AzureNetworkConfig` seulement (`TUTO_JOUER_DIRECT = 1`, `BOUTON_REGLES = true`, `TUTO_INACTIF = 300`, `TUTO_MAX = 1800`).
+- **Azure :** `AN.AfficherRegles(parent, appareil, fermer)` → `Regles.Autonome` (voile plein écran, panneau défilant de `R.SECTIONS`, renvoie `{ cadre, bouton, defilement, Fermer, Defiler }`). Tutoriel : « Toutes les règles » dans la pause (K-35) ; écran final `tuto_jouer` (doré), `tuto_revoir`, `tuto_menu` ; en mode étape, « Aide » ferme d'abord les règles ouvertes (B-62).
 
 ## 6. Titres et cosmétiques exclusifs
 

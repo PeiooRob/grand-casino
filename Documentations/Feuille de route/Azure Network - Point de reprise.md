@@ -1,12 +1,24 @@
 ---
 type: feuille-de-route
 statut: en-cours
-maj: 2026-12-14
+maj: 2026-12-15
 source: fin des étapes 4 et 5 le 10/12/2026 (message du propriétaire : « arrête-toi après l'étape 5 pour me présenter ton rapport ») ; [[Azure Network - Étapes 4 et 5 (intégration au moteur)]]
 tags: [grand-casino, feuille-de-route, azure-network, zone/salon-saphir, reprise]
 ---
 
 # Azure Network — Point de reprise (étape 8 faite, 14/12/2026)
+
+> [!important] 15/12/2026 : propositions 1 et 2 validées (D-66) ; **finalisation de l'étape 8 terminée**, version 444
+> - **Fait :** mode « tutoriel » du menu côté serveur (5 min sans activité, 30 min au total depuis la première ouverture, distance conservée ; autres jeux à 150 s) ; signal de 45 s retiré ; « Jouer directement » et « Jouer en Normal » lancent une vraie partie Normal (`TUTO_JOUER_DIRECT`) ; bouton RÈGLES du menu (`BOUTON_REGLES`, touche H) ; « Toutes les règles » dans la pause (K-35) ; écran final à trois boutons ; B-61 (bandeau Hyper sur téléphone) ; B-62.
+> - **Vérifié :** voir [[Registre des tests]] (D-66). Délais vérifiés en reculant les horloges ; **déconnexion non rejouée** ; vrais appareils mobiles et manette non testés.
+> - **Proposé, non appliqué :** K-37 (Crimson Code, ~2,8 s après « Passer ») et K-38 (Épreuve Rubis, Retour arrière ignoré pendant la cinématique) ; scripts de ces jeux non modifiés. K-36 : piste « conduits masqués depuis la fiche d'une tour » à étudier plus tard.
+> - `ModeTestStudio` toujours **activé**. **Prochaine étape :** essais du propriétaire. **Ne pas commencer l'étape 9.**
+
+> [!note] 15/12/2026 : étape 8 validée sous réserve des essais personnels (D-65) ; finalisation faite en partie, version 441 (suite : D-66 ci-dessus)
+> - **Fait :** conduits d'une case sélectionnables en partie réelle (B-59, choix 3D) ; bandeau Hyper sous la carte d'avarie (B-60). Archives `*_AvantEtape8Finalisation`.
+> - **Vérifié :** B-39 absent des cinq autres jeux (vraies touches) ; H ; mémorisation du tutoriel ; 10 ouvertures et fermetures ; captures choisies dans `Tests/Azure Network/Etape 8/Selection/`.
+> - ~~**En attente de validation (rien d'appliqué) :**~~ (validé et appliqué : D-66) client commun (« Jouer directement » → vraie partie Normal ; bouton RÈGLES ; options `TUTO_JOUER_DIRECT` et `BOUTON_REGLES`) ; serveur (mode « tutoriel » du menu : inactivité réelle 5 min, plafond 30 min) ; K-35 (règles dans la pause de l'étape 6).
+> - `ModeTestStudio` toujours **activé**. **Prochaine étape :** accord du propriétaire sur les deux propositions, puis ses essais. Ne pas commencer l'étape 9.
 
 > [!important] 14/12/2026 : étape 8 (tutoriel) validée (D-64) et **faite**, versions 436 et 437 ; **validation personnelle du propriétaire attendue avant l'étape 9**
 > - **Ajouté :** modules `AzureNetworkClient.Tutoriel` (accueil « Jouer directement / Commencer le tutoriel / Toutes les règles », six étapes sur le vrai plateau, main fantôme, validations automatiques, remarques sur les erreurs, indice, pause, finale renforcée) et `AzureNetworkClient.Regles` (règles complètes, touche H ; présentations des échangeurs, pertes, nœuds instables et avaries : carte en Normal / Avancé, bandeau de 8 s en Expert / Hyper). Dernière énigme : deux solutions au coût 13, budget 18 (38 %).

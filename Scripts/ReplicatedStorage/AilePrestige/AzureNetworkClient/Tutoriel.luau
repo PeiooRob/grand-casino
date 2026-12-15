@@ -7,6 +7,9 @@
 -- Seule la fin du tutoriel est signalee, par le client commun (commande "tuto", champ Tuto existant, option A de D-64).
 -- Le tutoriel ne bloque jamais : chaque passage d'etape porte un jeton (les rappels anciens sont ignores), un garde-fou
 -- termine toute transition au bout de 1,5 s, et "Passer l'etape" / "Recommencer l'etape" restent toujours disponibles.
+-- (15/12/2026, D-66) ecran final : Jouer en Normal (principal) / Revoir le tutoriel / Retour au menu ; « Jouer directement »
+-- et « Jouer en Normal » demandent au client commun une vraie partie (rappel(passe, "jouer")) ; « Toutes les regles »
+-- ajoute a la pause (K-35). Le tutoriel lui-meme ne parle toujours pas au serveur de jeu.
 local TweenService = game:GetService("TweenService")
 local AP = script.Parent.Parent
 local K = require(AP:WaitForChild("InterfaceLuxe"))
@@ -43,9 +46,9 @@ local NB = 6
 -- touches affichees par le tutoriel (Echap et Tab sont reserves par Roblox ; Start aussi a la manette)
 local CHIPS = {
 	clavier = { continuer = "Entrée", recommencer = "R", passer = "P", quitter = "Q", indice = "H", regles = "H", direct = "Retour",
-		commencer = "Entrée", jouer = "Entrée", revoir = "R", reprendre = "Entrée" },
+		commencer = "Entrée", jouer = "Entrée", revoir = "R", reprendre = "Entrée", menu = "Retour" },
 	manette = { continuer = "A", recommencer = "Y", passer = "X", quitter = "LB", indice = "Select", regles = "X", direct = "B",
-		commencer = "A", jouer = "A", revoir = "Y", reprendre = "A" },
+		commencer = "A", jouer = "A", revoir = "Y", reprendre = "A", menu = "B" },
 }
 
 local function nomCase(i) return L.Nom(5, i) end
@@ -356,7 +359,8 @@ function Tu:passerEtape()
 end
 
 -- fin du tutoriel : rappel unique, differe (le client commun detruit alors ce moteur)
-function Tu:terminer(passe)
+-- (15/12/2026, D-66) suite = "jouer" : le client commun lance une vraie partie (CONFIG.TUTO_JOUER_DIRECT) ; sinon menu
+function Tu:terminer(passe, suite)
 	if self.termine then return end
 	self.termine = true
 	self.bloque = true
@@ -365,7 +369,7 @@ function Tu:terminer(passe)
 		if an.detruit then return end
 		local r = self.rappel
 		self.rappel = nil
-		if r then r(passe) end
+		if r then r(passe, suite) end
 	end)
 end
 
@@ -544,7 +548,7 @@ function Tu:bouton(parent, nom, libelle, props, style, chipNom, icone)
 	local ui = self.an.ui
 	local u = ui.u
 	local p = props or {}
-	local b = ui:bouton(parent, nom, { LayoutOrder = p.LayoutOrder or 1, Size = p.Size or v2(0, ui:ut(44)), AutomaticSize = p.Size and Enum.AutomaticSize.None or Enum.AutomaticSize.X }, style)
+	local b = ui:bouton(parent, nom, { LayoutOrder = p.LayoutOrder or 1, Size = p.Size or v2(0, p.hauteur or ui:ut(44)), AutomaticSize = p.Size and Enum.AutomaticSize.None or Enum.AutomaticSize.X }, style)
 	if p.ZIndex then b.ZIndex = p.ZIndex end
 	marge(b, u(style == "or" and 20 or 14))
 	liste(b, Enum.FillDirection.Horizontal, u(8), p.Size and Enum.HorizontalAlignment.Center or nil, Enum.VerticalAlignment.Center)
@@ -820,8 +824,10 @@ function Tu:ouvrirPause()
 	b(3, "tuto_reprendre", "Continuer", "or", "reprendre", "passer")
 	b(4, "tuto_recommencer", "Recommencer l'étape", nil, "recommencer", "recommencer")
 	b(5, "tuto_passer", (self.etape or 1) < NB and "Passer l'étape" or "Terminer le tutoriel", nil, "passer", "passer")
-	if ETAPES[self.etape or 1].indice then b(6, "tuto_indice", "Indice", nil, "indice", "7b:aide") end
-	b(7, "tuto_quitter", "Quitter le tutoriel", "rouge", "quitter", "quitter")
+	-- (15/12/2026, D-66, K-35) dans la pause, H ouvre les regles : l'indice garde son bouton, sans touche affichee
+	if ETAPES[self.etape or 1].indice then b(6, "tuto_indice", "Indice", nil, nil, "7b:aide") end
+	b(7, "regles", "Toutes les règles", nil, (an.appareil == "clavier") and "regles" or nil, "7b:aide")
+	b(8, "tuto_quitter", "Quitter le tutoriel", "rouge", "quitter", "quitter")
 	I.Pop(c, 1.04)
 end
 
@@ -869,11 +875,14 @@ function Tu:finale(victoire, reconstruction)
 		u(barres and 18 or 16), T.texte, P_N, { Size = v2(li, 0), AutomaticSize = Enum.AutomaticSize.Y, TextWrapped = true, LayoutOrder = 2, ZIndex = 10 })
 	texte(bloc, "Échangeurs, pertes d'énergie, nœuds instables et avaries vous seront présentés à leur découverte.", u(barres and 15 or 13), T.doux, P_N,
 		{ Size = v2(li, 0), AutomaticSize = Enum.AutomaticSize.Y, TextWrapped = true, LayoutOrder = 3, ZIndex = 10 })
-	local r = K.new("Frame", { BackgroundTransparency = 1, Size = v2(li, ui:ut(48)), LayoutOrder = 4, ZIndex = 10 }, bloc)
-	liste(r, Enum.FillDirection.Horizontal, u(12), Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)
-	self:bouton(r, "regles", "Toutes les règles", { LayoutOrder = 1, ZIndex = 10, taille = 14 }, nil, "regles", "7b:aide")
-	self:bouton(r, "tuto_revoir", "Revoir le tutoriel", { LayoutOrder = 2, ZIndex = 10 }, nil, "revoir", "recommencer")
-	self:bouton(r, "tuto_jouer", "Jouer", { LayoutOrder = 3, ZIndex = 10 }, "or", "jouer", "activer")
+	-- (15/12/2026, D-66) trois choix : JOUER EN NORMAL (principal, dore, plus grand, au centre), REVOIR LE TUTORIEL, RETOUR AU MENU.
+	-- ~~Toutes les regles / Revoir le tutoriel / Jouer~~ (les regles restent dans le menu : bouton RÈGLES)
+	local hP = ui:ut(barres and 58 or 52)
+	local r = K.new("Frame", { BackgroundTransparency = 1, Size = v2(li, hP + u(4)), LayoutOrder = 4, ZIndex = 10 }, bloc)
+	liste(r, Enum.FillDirection.Horizontal, u(barres and 16 or 10), Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)
+	self:bouton(r, "tuto_revoir", "Revoir le tutoriel", { LayoutOrder = 1, ZIndex = 10 }, nil, "revoir", "recommencer")
+	self:bouton(r, "tuto_jouer", "Jouer en Normal", { LayoutOrder = 2, ZIndex = 10, hauteur = hP, taille = barres and 19 or 16 }, "or", "jouer", "activer")
+	self:bouton(r, "tuto_menu", "Retour au menu", { LayoutOrder = 3, ZIndex = 10 }, nil, "menu", "quitter")
 	if reconstruction then return end
 	-- apparition : le bandeau s'ouvre a partir d'une ligne, le titre grandit, le reflet passe, puis les eclats
 	b.Size = v2(W, 2)
@@ -923,7 +932,8 @@ end
 -- renvoie true si le bouton est traite par le tutoriel
 function Tu:SurBouton(n)
 	if self.termine then return true end
-	if n == "tuto_direct" then self:fermerAccueil(); self:terminer(true) return true end
+	-- (D-66) « Jouer directement » et « Jouer en Normal » : vraie partie (suite "jouer") ; « Retour au menu » : menu
+	if n == "tuto_direct" then self:fermerAccueil(); self:terminer(true, "jouer") return true end
 	if n == "tuto_commencer" then
 		self:fermerAccueil()
 		self.mode = "etape"
@@ -932,7 +942,10 @@ function Tu:SurBouton(n)
 		K.son(self.an.SONS.souffle, 0.2, 1.2)
 		return true
 	end
-	if n == "tuto_jouer" then self:terminer(false) return true end
+	if n == "tuto_jouer" then self:terminer(false, "jouer") return true end
+	if n == "tuto_menu" then self:terminer(false) return true end
+	-- (D-66, K-35) "Toutes les regles" depuis la pause : la pause se ferme, le client Azure ouvre le panneau des regles
+	if n == "regles" and self.pause then self:fermerPause() return false end
 	if n == "tuto_revoir" then self:fermerFinale(); self:aller(1) return true end
 	if n == "tuto_reprendre" then self:fermerPause() return true end
 	if n == "tuto_quitter" then self:fermerPause(); self:terminer(true) return true end
@@ -970,17 +983,20 @@ function Tu:Commande(c)
 		return true
 	end
 	if self.mode == "final" then
+		-- (D-66) Entree / A : Jouer en Normal ; R / Y : revoir ; Retour arriere / B : retour au menu
+		-- ~~Aide / Jauge : regles~~ (le panneau des regles passerait sous le bandeau final ; bouton RÈGLES du menu)
 		if c == "Activer" or c == "Choisir" then self:SurBouton("tuto_jouer")
 		elseif c == "Recommencer" or c == "Inverser" then self:SurBouton("tuto_revoir")
-		elseif c == "Aide" or c == "Jauge" then an:surBouton("regles")
-		elseif c == "Quitter" then self:SurBouton("tuto_jouer") end
+		elseif c == "Quitter" or c == "Deselectionner" then self:SurBouton("tuto_menu") end
 		return true
 	end
 	if self.pause then
 		if c == "Activer" or c == "Choisir" or c == "Deselectionner" then self:fermerPause()
 		elseif c == "Recommencer" or c == "Inverser" then self:recommencerEtape()
 		elseif c == "PasserEtape" or c == "Jauge" then self:passerEtape()
-		elseif c == "Diagnostic" or c == "Aide" then if ETAPES[self.etape].indice then self:fermerPause(); self:indiceSuivant() end
+		-- (D-66, K-35) H dans la pause : toutes les regles (la pause se ferme) ; l'indice garde son bouton
+		elseif c == "Aide" then self:fermerPause(); an:surBouton("regles")
+		elseif c == "Diagnostic" then if ETAPES[self.etape].indice then self:fermerPause(); self:indiceSuivant() end
 		elseif c == "Quitter" or c == "Annuler" then self:fermerPause(); self:terminer(true) end
 		return true
 	end
@@ -989,7 +1005,9 @@ function Tu:Commande(c)
 	if c == "PasserEtape" then self:passerEtape() return true end
 	if c == "Recommencer" then self:recommencerEtape() return true end
 	if c == "Aide" then
-		if ETAPES[self.etape].indice and not self.reussi then self:indiceSuivant() else an:surBouton("regles") end
+		-- (D-66) regles ouvertes (depuis la pause) : H les referme, comme l'indique leur bouton « Fermer H »
+		if an.regles and an.regles.ouvert then an:surBouton("regles")
+		elseif ETAPES[self.etape].indice and not self.reussi then self:indiceSuivant() else an:surBouton("regles") end
 		return true
 	end
 	if self.reussi then

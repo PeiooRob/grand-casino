@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-14
+maj: 2026-12-15
 source: DOC V2 sections E et F, NOTES_IdeesFutures (audit Rubis), référence de test du 01/12/2026, note de reprise Sapphire Tactics
 tags: [grand-casino, bug, systeme/tests]
 ---
@@ -146,6 +146,51 @@ Play Studio, `ModeTestStudio` activé, profil de test isolé de l'Aile (niveau 6
 - Vrai téléphone, vrai toucher, pincement, manette (curseur aimanté vers les destinations : code seulement).
 - Formats autres que 1215 × 764 **en Play** : simulés seulement. En vue rapprochée, des tours de bord peuvent passer sous la barre d'actions, les compteurs ou la fiche (la tour localisée reste dégagée ; « Recentrer » rend la vue d'ensemble).
 - Images par seconde mesurées (seul un relevé des objets 3D : 433 pièces, 34 panneaux, 1 lumière, 0 particule en Normal).
+
+### Finalisation de l'étape 8, suite (15/12/2026, D-66, version 444)
+
+Tests en **Play dans Studio**, mode test Studio actif, **profils de test isolés** : aucune donnée réelle touchée. Captures : `Tests/Azure Network/Etape 8/T8_47` à `T8_57` et `Selection/09` à `12`. Les délais de 5 et 30 min ont été vérifiés en **reculant les horloges du serveur** (passerelle `vieillirMenu`), pas en attendant réellement.
+
+**Réalisés ✅**
+- **Mode « tutoriel » du serveur** : profil neuf ouvrant Azure → `mode = tuto`. 10 demandes `tutoDebut` et 5 `tutoActivite` envoyées depuis le client (simulation de triche) : **durée totale inchangée** (~1 009 s, reste 791 s), seule l'inactivité est remise à zéro. Vrai clic de souris → signal d'activité (inactivité 212 s → 0,75 s) ; second clic dans les 20 s → aucun envoi (limitation vérifiée).
+- **Expirations** : inactivité > 300 s → menu fermé `tuto_inactif`, borne libre, invite réactivée, message côté client (`T8_55`) ; total 1 799 s → ouvert, 1 801 s → fermé `tuto_duree` (`T8_56`). Après retour au menu normal avec un total > 1 800 s : `tutoDebut` refusé (`duree`) 3 fois, `tutoActivite` refusé. Pendant une vraie partie : `tutoDebut` → `partie`, `tutoActivite` refusé.
+- **Libération de la borne** : distance 30 studs en mode tutoriel (fermé, borne libre, caméra Custom) ; réapparition du personnage (`LoadCharacter`) ; fermeture du tutoriel ; expirations ci-dessus.
+- **Lancement direct** : accueil, vraie touche Retour arrière (« Jouer directement ») → session serveur `diff = 1`, menu revenu en mode normal (`T8_57`) ; écran final, vraie touche Entrée → `diff = 1` ; vrai clic sur « Jouer en Normal » (gabarit téléphone) → `diff = 1` ; écran final, Retour arrière → menu, sans partie.
+- **Aucune récompense ni progression par le tutoriel** : après tutoriels et lancements, Crédits 0, XP 0, aucune étoile, records vides, aucune difficulté ouverte, 0 partie ; seul `Tuto = true`.
+- **Bouton RÈGLES du menu** : vraie touche H → panneau (`T8_47`, `T8_48`) ; flèches ↓ → défilement jusqu'au bas ; Retour arrière → fermé, menu toujours ouvert ; H / H bascule ; vrai clic sur RÈGLES puis clic à l'extérieur ; `ButtonX` / `ButtonB` simulés.
+- **K-35** : pause de l'étape 6 avec « Toutes les règles (H) » (`T8_49`) ; H → règles, pause fermée (`T8_50`) ; H → fermées ; H → indice 1 (après correctif B-62).
+- **Écran final** : trois boutons, « Jouer en Normal » doré et plus haut, sur PC (`T8_51`) et gabarit téléphone (`T8_52` : 213 / 247 / 212 px, une seule rangée).
+- **Bandeau Hyper sur téléphone** : avant (`T8_53`, chevauchement et « nŒuds ») ; après B-61 (`T8_54`), colonne de gauche sous la carte d'avarie, « nœuds ».
+- **Cinq autres jeux, vraies touches** : Ruby Pulse (pas de bouton RÈGLES, H sans effet, menu, partie à 690 points, bilan, M, fermeture) ; Ruby Prism (tutoriel D S, Retour arrière → menu, partie, Espace, bilan, fermeture) ; Crimson Code (partie, Espace, bilan, fermeture) ; Sapphire Tactics (1 → Gardien, clic PASSER, H sans effet, partie, 2 → Lancier, fermeture) ; Épreuve Rubis (briefing fini seul à 18,2 s, partie, bilan, fermeture). À chaque fois : borne libre, caméra Custom, serveur sans mode tutoriel (150 s conservées).
+- **Anomalies intermittentes retestées** : Crimson Code, Entrée 300 ms après « Passer » perdue — **reproduite**, cause trouvée (K-37) ; Épreuve Rubis, Retour arrière sans effet **pendant la cinématique d'introduction** — reproduit, cause trouvée (K-38). Scripts non modifiés.
+- **8 cycles automatiques** d'ouverture et fermeture (fermeture directe, partie, tutoriel, « Jouer directement ») : borne libre avant chaque ouverture ; état final : borne libre, aucun menu, aucune session. Côté client, états propres aux cycles 3, 5 et 8 (les autres rouverts par le script de test).
+- **Console** sans erreur. **Mode édition avant sauvegarde** : `AzureNetworkTest` absent, `ToutesDifficultes` absent, `ModeTestStudio` actif, `STATUT = a_programmer`. Export : taille, lignes et FNV-1a identiques à Studio pour les 6 scripts.
+
+**Non testés ⚠️**
+- **Déconnexion** pendant le tutoriel (code de nettoyage du serveur inchangé, non rejoué).
+- Attente réelle de 5 et 30 min (horloges reculées).
+- Vrai téléphone, vraie tablette, vraie manette (touches de manette simulées).
+- Persistance réelle dans le DataStore.
+
+### Finalisation de l'étape 8 (15/12/2026, version 441)
+
+Tests en **Play dans Studio**, mode test Studio actif, **profils de test isolés** (`profilTest`) : aucune donnée réelle touchée. Captures : `Tests/Azure Network/Etape 8/T8_40` à `T8_46` et sélection dans `Tests/Azure Network/Etape 8/Selection/`.
+
+**Réalisés ✅**
+- **Conduits d'une case (K-32 → B-59), avant correctif** : carte Normal avec conduits verticaux A4–A5 et D4–D5 posés ; 11 points le long de chacun → **22/22 donnaient une tour**.
+- **Après correctif, vrais clics de souris** (carte Normal avec D4–E4 horizontal et D4–D5 vertical d'une case, plus B4–D4 double) : conduit vertical → fiche « CONDUIT D4 → D5 » ; conduit horizontal → conduit ; tours D4, E4, D5 et pastille de D5 → la bonne tour.
+- **Balayage par passerelle** (`vise`, même fonction que le clic) : 21 points par conduit, zooms 1,00 / 0,86 / 0,72, souris et toucher, gabarits 844 × 390 (téléphone) et 1180 × 820 (tablette). Conduit horizontal : 13 à 14 points sur 21 retenus (le reste = tours aux extrémités) ; vertical : 8 à 10 points aux zooms 1,00 et téléphone, 4 au zoom 0,86, **0 au zoom 0,72** (conduit entièrement caché par la tour de devant, K-36). Tours testées à 3 hauteurs : **jamais prises par un conduit** (un seul écart, préexistant : la base de D4 cachée par la tour D5 au zoom maximal).
+- **B-39 dans les 5 autres jeux, vraies touches** : Ruby Pulse (menu ↓ / ↑ / Entrée, W A S D et flèches en partie : 5 notes réussies, Retour arrière → bilan, M → menu, Retour arrière → fermeture) ; Ruby Prism (tutoriel : D S A ↑ ← W Q Z déplacent le curseur ; partie : Espace tourne un miroir) ; Crimson Code (D W S Q Z → ← ↑ ↓ et A déplacent le curseur, Espace touche une plaque) ; Sapphire Tactics (1 choisit une unité ; 10 touches de déplacement font changer la case survolée) ; Épreuve Rubis (Entrée lance ; phase 1 : 3 notes réussies avec W A S D et flèches ; Retour arrière → bilan). **Aucun blocage** : leurs liaisons sont de priorité 3000 ou 3001, au-dessus du blocage commun (2999).
+- **H** : en partie Hyper, H ouvre puis ferme les règles, Retour arrière les ferme sans demander l'abandon ; tutoriel étape 3 : H → règles ; étape 6 : H → indice (règles fermées). Voir K-35.
+- **Mémorisation du tutoriel** (profil isolé neuf) : accueil affiché ; vraie touche Retour arrière (« Jouer directement ») → menu, `profil.tuto = true` côté serveur ; fermeture au clavier puis réouverture → **menu directement**, sans tutoriel.
+- **Ouvertures et fermetures répétées** : 10 cycles (fermer, tutoriel puis fermer, partie puis fermer) : caméra rendue (Custom), 0 contexte de touches Azure restant (seuls les 6 contextes par défaut de Roblox), plateau retiré, moteur inactif, console sans erreur.
+- **Hyper** : carte « Prochaine avarie · phase 2 » lisible (capture `T8_43`) ; bandeau des 4 nouvelles mécaniques **posé sur cette carte** (B-60, capture `T8_45`), corrigé puis vérifié (capture `T8_46`).
+
+**Non testés ⚠️**
+- Vrai téléphone, vraie tablette, vraie manette (gabarits et passerelle seulement).
+- Persistance réelle du champ `Tuto` dans le DataStore (le mode test garde le profil en mémoire, par conception).
+- Hyper en mode « colonnes » (téléphone) après B-60 : code de ce mode inchangé, non recapturé.
+- Observation non reproduite : une première frappe Entrée envoyée juste après la sortie du tutoriel de Crimson Code n'a pas lancé la partie (la seconde oui) ; une frappe Retour arrière dans l'Épreuve Rubis est restée sans effet une fois, puis a fonctionné. Le briefing de l'Épreuve ne se passe pas au clavier (bouton PASSER seulement) : comportement d'origine.
 
 ### Étape 8 : tutoriel interactif, règles, mécaniques avancées (14/12/2026, D-64, versions 436 et 437)
 

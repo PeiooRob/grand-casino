@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: verifie
-maj: 2026-12-14
+maj: 2026-12-15
 source: NOTES_IdeesFutures, DOC_ dans Studio, noms des archives, dates des fichiers de travail et des captures (22/11 → 01/12/2026), résumé de conversation
 tags: [grand-casino, historique]
 ---
@@ -20,6 +20,23 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 ---
 
 ## Décembre 2026
+
+### 15/12/2026 — Finalisation de l'étape 8, suite (D-66), version 444
+- **Validation** des propositions 1 (client commun) et 2 (serveur) par le propriétaire (D-66).
+- **Serveur** (`AilePrestigeJeux`) : mode « tutoriel » du menu pour les jeux qui le déclarent (`TUTO_INACTIF = 300`, `TUTO_MAX = 1800`, Azure seulement) : 5 min sans activité, 30 min au total comptées depuis la **première** ouverture du tutoriel (jamais remises à zéro), distance conservée ; commandes `tutoDebut` et `tutoActivite` ; autres jeux : 150 s inchangées. Passerelle de test `vieillirMenu`. Ancien signal `profil` de 45 s retiré d'Azure.
+- **Client commun** : options `TUTO_JOUER_DIRECT` (« Jouer directement » et « Jouer en Normal » lancent une vraie partie Normal) et `BOUTON_REGLES` (bouton RÈGLES, touche H, manette X) ; signal d'activité limité à un envoi toutes les 20 s ; messages de fermeture du tutoriel.
+- **Azure** : « Toutes les règles » dans la pause du tutoriel (K-35) ; écran final à trois boutons (« Jouer en Normal » doré, « Revoir le tutoriel », « Retour au menu ») ; panneau de règles autonome pour le menu (`R.Autonome`, `AN.AfficherRegles`) ; B-61 (bandeau Hyper sur téléphone, « nœuds ») ; B-62 trouvé et corrigé pendant les tests.
+- **Tests** : expirations (horloges reculées), triche par demandes répétées, libération de la borne (expiration, distance, réapparition, fermeture), lancements directs, absence de récompense, cinq autres jeux, 8 cycles. Anomalies de Crimson Code (K-37) et de l'Épreuve Rubis (K-38) reproduites et expliquées : **propositions non appliquées**. Déconnexion non rejouée.
+- Archives `_AvantEtape8Finalisation` / `_AvantEtape8FinalisationD66` (6). Exports de 6 scripts vérifiés. `ModeTestStudio` actif. Étape 9 non commencée.
+
+### 15/12/2026 — Finalisation de l'étape 8 (D-65), version 441
+- **Validation** de l'étape 8 sous réserve des essais personnels du propriétaire (D-65), avec cinq points à finaliser avant l'étape 9.
+- **Conduits d'une case (K-32 → B-59)** : nouveau choix en 3D des conduits posés dans `AzureNetworkClient` (`AN:conduitVise`) : rayon du pointeur comparé au tracé visible, conduit retenu seulement s'il est visible (tours devant lui, pastilles). Avant : 22/22 points donnaient une tour. Après : vrais clics corrects dans les deux orientations ; balayage à 3 zooms, souris et toucher, téléphone et tablette simulés.
+- **B-60** : en Hyper, le bandeau des nouvelles mécaniques recouvrait la carte « Prochaine avarie » ; il se pose désormais dessous (module `Regles`).
+- **B-39 dans les cinq autres jeux** (vraies touches) : aucun blocage ; leurs liaisons passent avant le blocage commun.
+- Tests : touche H (K-35 : règles inaccessibles à l'étape 6 du tutoriel), mémorisation du tutoriel avec un profil isolé, 10 ouvertures et fermetures répétées sans trace, sélection de 8 captures réelles (`Tests/Azure Network/Etape 8/Selection/`).
+- **Présentés, non appliqués** (en attente de validation) : option du client commun « Jouer directement » + bouton RÈGLES (réutilisable, activée pour Azure seulement) ; mode « tutoriel » du menu côté serveur pour remplacer le maintien par `profil`.
+- Serveur, client commun, profils **inchangés**. Archives `*_AvantEtape8Finalisation` (2). Exports de 2 scripts vérifiés. Étape 9 non commencée.
 
 ### 14/12/2026 — Étape 8 réalisée (D-64), versions 436 et 437
 - **Validation** du propriétaire (D-64) : 9 maquettes, déroulement, option A (champ `Tuto` existant), avec ajustements (« Jouer directement », six messages pédagogiques, dernière énigme à deux solutions et marge de 30 à 40 %, célébration renforcée, présentations des mécaniques avancées, règles depuis le menu).
