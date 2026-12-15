@@ -375,6 +375,25 @@ Depuis, +15 cylindres de collision invisibles ont été ajoutés : bilan net ≈
 - **K-49 (B-75)** : panneaux `Orientation` et `TablesOuvertes` écartés de 4 studs (x ±17) ; captures `K-49/` ; marche vérifiée.
 - **Deux occupants** (personnage non joueur + joueur) sur `Canape_E0_S` : assises simultanées, invites cohérentes, places libérées après départ, mort, destruction du personnage et réapparition.
 
+## 10 quinquies. Velours, panneaux et choix des statues (D-76, version 485) ✅
+
+- **Velours bordeaux profond.** Le rouge vif venait des **unions** du mobilier : avec `UsePartColor = false`, leur couleur restait figée.
+  - Les 85 pièces Fabric (72 dans `HallMobilier`, 13 dans les gabarits) passent en (48, 9, 18), soit 300912 à l'affichage. Attribut `VeloursAvant` = 601424.
+  - Les 20 unions passent en `UsePartColor = true`. Attribut `VeloursUsePartColorAvant`.
+  - 55 sièges et leur fonctionnement : inchangés.
+  - Captures : `Tests/Hall/D-76 statues velours panneaux/velours/` (M02 avant et après, M01, M04).
+- **Panneaux devant les Gardiens** (K-49 conservée). Étude en Play seulement, **rien d'appliqué** :
+
+  | Option | Position (`Orientation` / `TablesOuvertes`) | Depuis l'entrée | Depuis l'allée | Passages |
+  |---|---|---|---|---|
+  | Actuelle | (±17 ; −36) | masquent le bas des socles | lisibles | ✅ |
+  | A | (±21 ; −46) | socles dégagés | sortis du champ | ✅ |
+  | **B (recommandée)** | (±23 ; −40) | socles dégagés, panneaux lisibles | lisibles | ✅ marche en x ±13, ±14, ±18,5, ±27 |
+
+  Captures : `panneaux/S01-*`, `S02-*`. Application sur accord du propriétaire : déplacement des deux modèles, attributs `K49_PivotOrigine` conservés.
+- **Statues** : choix D-76, Gardiens **face à l'entrée**, Stratèges **face à la scène** (`statues/S07`). **Installation définitive seulement après validation visuelle.**
+- **ZIP** pour le propriétaire : `~/Desktop/Hall-v483.zip` (77 fichiers ; 1 statues v483, 2 mobilier v483, 3 K-49, 4 statues choix final, 5 panneaux, 6 velours, 7 ascenseurs J1 ; page `index.html`).
+
 ## 11. Non vérifié, à faire dès que le rendu revient ⚠️
 
 1. ~~Captures **avant/après** aux cadrages de `Tests/Hall/Section 03/apres` (01 à 10), avec la bascule sur le serveur en Play, et gros plans : plafonnier, flanc d'escalier, porte d'ascenseur, palmier et jardinière, totems, monogramme.~~ ✅ Fait (§ 10 bis).
@@ -391,6 +410,7 @@ Depuis, +15 cylindres de collision invisibles ont été ajoutés : bilan net ≈
 
 - ~~Statues : A, B, C, un mélange (un personnage par emplacement) ou autre ?~~ ✅ 2 A et 2 C (D-74) ; **validation visuelle en situation attendue**.
 - ~~Mobilier : propositions M1 à M6 retenues ? Teinte du velours (bordeaux, bleu nuit, vert bouteille) ?~~ ✅ M1, M2, M3, M4, M6, velours bordeaux (D-74), installés.
-- ~~Ascenseurs : solution A, B, C ou C2 ([[Ascenseurs - Étude cabines fonctionnelles]]) ?~~ ✅ Principe C (D-74) ; **accord sur le plan technique attendu** : [[Ascenseurs - Plan technique option C]] § 12.
+- ~~Ascenseurs : solution A, B, C ou C2 ([[Ascenseurs - Étude cabines fonctionnelles]]) ?~~ ✅ Principe C (D-74) ; ~~**accord sur le plan technique attendu**~~ paramètres validés, J1 fait (D-76) ; **examen avant J2** : [[Ascenseurs - Plan technique option C]] § 13 à 15.
+- Panneaux devant les Gardiens : option A, **B (recommandée)** ou inchangés ? (§ 10 quinquies)
 - ~~Balustres : garder tel quel (recommandé) ?~~ ✅ O1 validée (D-72).
 - ~~**Validation définitive** de la section 03 bis, au vu de `comparatif-v474.html` et de `final_v474/` (D-72).~~ ✅ D-73.

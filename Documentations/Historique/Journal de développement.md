@@ -21,6 +21,17 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 15/12/2026 — Velours bordeaux, étude des panneaux, ascenseurs option C : plan complété et J1 (D-76), version 485
+- Le propriétaire fait de la **483** le point de retour technique (la 474 reste la référence visuelle), choisit Gardiens face à l'entrée et Stratèges face à la scène, demande un velours plus sombre, une étude des panneaux devant les Gardiens et un ZIP de captures ; il valide le principe des ascenseurs option C avec leurs paramètres, demande de compléter le plan sur 9 points et autorise **J1**.
+- **Velours** : la couleur des unions était figée (`UsePartColor = false`) : c'est ce qui laissait le velours rouge vif. 85 pièces Fabric en (48, 9, 18) ; 20 unions en `UsePartColor = true`. Attributs `VeloursAvant` et `VeloursUsePartColorAvant` pour revenir en arrière. 55 places inchangées.
+- **Panneaux devant les Gardiens** : options A (±21 ; −46) et B (±23 ; −40) essayées en Play, puis rétablies. **B recommandée**, car lisible depuis l'entrée et l'allée. Marche vérifiée. **Non appliquée.**
+- **Statues** : variante finale (Stratèges face à la scène) capturée. **Non installées.**
+- **ZIP** `Hall-v483.zip` sur le bureau du Mac : 77 fichiers, avec une page `index.html`.
+- **Ascenseurs, J1** : archives des deux scripts ; 10 cabines jumelles Art déco et 8 transits à y −250, construits de façon réversible ; seuils ; masquage local (`AscenseursCabinesVisibilite`) ; bascule `AscenseursCabines_Bascule`. Scripts des ascenseurs **inchangés**, trajets actuels revérifiés ; garde-corps K-44 **conservé**, son remplacement essayé sans chute.
+- **Transit** : y stable, aucun renvoi par `Zones`. L'éclairage y passe en ambiance de nuit (K-50).
+- **Plan complété** ([[Ascenseurs - Plan technique option C]] § 13 à 15). La simulation d'affluence (modèle, `Tests/Ascenseurs/simulation/`) montre jusqu'à 8 transits simultanés par ascenseur : il faut une **réserve dynamique**.
+- Sauvegarde 485. Rien publié, aucun commit. **J2 attend l'accord du propriétaire.**
+
 ### 15/12/2026 — Hall : captures des statues et du mobilier, K-49 corrigé, essai à deux occupants (D-74), version 483
 - Le propriétaire conserve le mobilier et la version 474 comme point de retour, et demande les captures manquantes, la correction de K-49, la vérification des exports et un essai à deux joueurs. Il demande à **examiner le plan complet des ascenseurs** avant validation.
 - Rendu de Studio revenu (K-47) : **statues A et C en situation** (9 vues avant/après, variante des Stratèges face à la scène) et **mobilier avant/après** (8 vues) dans `Tests/Hall/D-74 statues et mobilier/`. Mesures comparatives : +61 primitives, +0,2 à 0,4 ms de processeur (15 images/s plafonnées).

@@ -1248,7 +1248,25 @@
    "octets": 2767,
    "fnv": "96e66968",
    "maj": "2026-12-15 v480 (nouveau : retour arriere du mobilier du hall, D-74)"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.AscenseursCabinesVisibilite",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/AscenseursCabinesVisibilite.client.luau",
+   "lignes": 95,
+   "octets": 4095,
+   "fnv": "fa24927d",
+   "maj": "2026-12-15 v485 (nouveau : ascenseurs J1, masquage local des cabines des autres etages, D-76)"
+  },
+  {
+   "path": "ServerStorage.AscenseursCabines_Bascule",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AscenseursCabines_Bascule.luau",
+   "lignes": 55,
+   "octets": 2285,
+   "fnv": "a60031f6",
+   "maj": "2026-12-15 v485 (nouveau : retour arriere des cabines d'ascenseur, D-76)"
   }
  ],
- "derniere_mise_a_jour": "2026-12-15 v481 (D-74 : SiegesHall, SiegesHallClient, HallMobilier_Bascule ; aucun script existant modifie)"
+ "derniere_mise_a_jour": "2026-12-15 v485 (D-76 : AscenseursCabinesVisibilite, AscenseursCabines_Bascule ; aucun script existant modifie)"
 }

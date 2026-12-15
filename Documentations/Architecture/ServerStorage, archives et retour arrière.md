@@ -184,6 +184,7 @@ B.appliquer() -- remet la section 03
 > La section 03 a repris des objets déjà retouchés par l'essai S01 (balcon nord, eau de la fontaine). Ses valeurs « d'origine » sont donc celles de l'essai S01. Pour revenir au hall intact : **d'abord** `HallS03_Bascule.retirer()`, **ensuite** `HallEssai_S01_Bascule.retirer()`. Ou rouvrir la version **451** (essai S01 seul) ou **448** (hall intact).
 > **Depuis le 15/12/2026 (D-70)**, retirer d'abord la section 03 bis : `HallS03bis_Bascule` → `HallS03_Bascule` → `HallEssai_S01_Bascule`.
 > **Depuis le 15/12/2026 (D-74)**, retirer d'abord le mobilier : `HallMobilier_Bascule` → `HallS03bis_Bascule` → `HallS03_Bascule` → `HallEssai_S01_Bascule`.
+> **Depuis le 15/12/2026 (D-76, version 485)**, retirer d'abord les cabines d'ascenseur : `AscenseursCabines_Bascule` → `HallMobilier_Bascule` → `HallS03bis_Bascule` → `HallS03_Bascule` → `HallEssai_S01_Bascule`. Le velours (D-76) se rétablit par les attributs `VeloursAvant` et `VeloursUsePartColorAvant`.
 
 ## Section 03 bis du hall (15/12/2026, D-70) ✅
 
@@ -212,3 +213,18 @@ Retour arrière du **décor** uniquement. Aucun script du jeu n'est concerné.
 | `ServerStorage.HallMobilier_Stock` | Créé par `retirer()` pour y ranger `HallMobilier` |
 
 **Bascule :** module `ServerStorage.HallMobilier_Bascule` (export `Scripts/ServerStorage/HallMobilier_Bascule.luau`, empreinte `96e66968`). Testé en Play dans les deux sens. Le charger par une copie : `require(game.ServerStorage.HallMobilier_Bascule:Clone())`. Fonctions : `etat()` (`mobilier`, `origine` ou `inconnu`), `retirer()`, `appliquer()`. À retirer **avant** `HallS03bis_Bascule`. Scripts associés (laissés en place par la bascule, sans effet sans sièges) : `SiegesHall`, `SiegesHallClient`.
+
+## Ascenseurs, cabines option C, J1 (15/12/2026, D-76) ✅
+
+| Élément | Contenu |
+|---|---|
+| `Workspace.GrandCasino.AscenseursCabines` | `Jumelles` : `Cabine_Est_n` et `Cabine_Ouest_n` (n = 0 à 4) ; `Transit` : `Transit_Est_k` et `Transit_Ouest_k` (k = 1 à 4), à y −250. 602 pièces, 18 lumières `LumiereCasino`, modèles persistants |
+| `ServerStorage.AscenseursCabines_Modeles` | Gabarits `CabineGC` (jumelle, avec seuil) et `CabineTransitGC` (portes fermées) |
+| `ServerStorage.AscenseursCabines_Retires` | 22 pièces de décor de l'ancienne cabine vitrée du RDC (attribut `ParentOrigine`) ; le `Plancher` reste en place, invisible (attribut `J1_TransparenceAvant`), car `Zones` s'en sert |
+| `ServerStorage.AscenseursCabines_Range` | Créé par `retirer()` pour y ranger `AscenseursCabines` |
+| `ServerStorage.AncienneVersionScripts` | `AscenseursTeleport_AvantCabines`, `ClientAscenseurs_AvantCabines` (archives préalables ; originaux **inchangés**) |
+
+**Bascule :** module `ServerStorage.AscenseursCabines_Bascule` (export `Scripts/ServerStorage/AscenseursCabines_Bascule.luau`, empreinte `a60031f6`). Elle a été essayée en Edit dans les deux sens.
+- Fonctions : `etat()` (`cabines` ou `origine`), `retirer()` (range le dossier, remet le décor retiré, rétablit le plancher et désactive `AscenseursCabinesVisibilite`) et `appliquer()`.
+- À retirer **avant** `HallMobilier_Bascule`.
+

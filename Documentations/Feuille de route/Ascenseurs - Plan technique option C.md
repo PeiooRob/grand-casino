@@ -1,16 +1,16 @@
 ---
 type: feuille-de-route
-statut: proposition
+statut: valide-J1-fait
 maj: 2026-12-15
-source: Studio (version 481, lecture seule), scripts AscenseursTeleport (eb58b3b3) et ClientAscenseurs (e0a01934), module Zones ; message du propriétaire (D-74)
-tags: [grand-casino, zone/casino, zone/hall, ascenseurs, multijoueur, statut/proposition]
+source: Studio (version 481, lecture seule ; J1 en version 485), scripts AscenseursTeleport (eb58b3b3) et ClientAscenseurs (e0a01934), module Zones ; message du propriétaire (D-74)
+tags: [grand-casino, zone/casino, zone/hall, ascenseurs, multijoueur, statut/valide]
 ---
 
 # Ascenseurs : plan technique de l'option C (voyage collectif)
 
 Retour : [[Ascenseurs - Étude cabines fonctionnelles]] · [[Hall - Section 03 bis (finitions et identité)]] · Décision : [[Décisions validées]] (D-74) · Problèmes : [[Problèmes connus]] (K-44) · Bugs : [[Bugs - Index]] (B-41).
 
-> [!warning] Plan à valider, rien n'est programmé
+> [!warning] ~~Plan à valider, rien n'est programmé~~ Principe et paramètres validés (D-76) ; **J1 fait (version 485)** ; J2 seulement après examen des captures de J1 et de ce plan complété (§ 13 à 15)
 > Le propriétaire a validé le **principe** de l'option C (D-74) et demande ce plan **avant toute modification des scripts** : « Prépare d'abord le plan technique détaillé des ascenseurs et attends mon accord avant de modifier leurs scripts. »
 > Les ascenseurs fonctionnent toujours comme avant (téléportation individuelle).
 > **15/12/2026 (D-75)** : plan transmis en entier au propriétaire dans la conversation, à sa demande ; **examen et validation définitive attendus**. Rien n'est commencé.
@@ -44,7 +44,7 @@ Retour : [[Ascenseurs - Étude cabines fonctionnelles]] · [[Hall - Section 03 b
 ## 3. Principe retenu : cabines jumelles et cabine de transit
 
 - **Une cabine identique derrière les portes de chaque étage** (8 nouvelles : niveaux 1 à 4 × 2 ascenseurs), plus la cabine existante du rez-de-chaussée. Aucune pièce ne bouge dans la cage : **aucun risque de type B-41**.
-- **Une cabine de transit** par trajet en cours, prise dans une réserve (4 par ascenseur), placée **hors du casino**, loin sous la ville (y ≈ −250, sous le Vault qui descend à y −64 ; limite de destruction des chutes à −500 ; aucune zone de `CasinoConfig` à cet endroit, vérifié) et fermée de toutes parts. Elle est identique à l'intérieur d'une cabine.
+- **Une cabine de transit** par trajet en cours, prise dans une réserve ~~(4 par ascenseur)~~ **dynamique : 4 par ascenseur au départ, agrandie à la demande** (§ 14, point 1), placée **hors du casino**, loin sous la ville (y ≈ −250, sous le Vault qui descend à y −64 ; limite de destruction des chutes à −500 ; aucune zone de `CasinoConfig` à cet endroit, vérifié) et fermée de toutes parts. Elle est identique à l'intérieur d'une cabine.
 - Au départ, les passagers passent **instantanément** dans la cabine de transit. **La cabine de départ est libérée tout de suite** : les portes se rouvrent pour les joueurs restés (refusés ou non-participants), comme le demande le propriétaire.
 - Pendant la simulation, les passagers sont dans le transit : portes fermées, indicateur qui défile, son du moteur. Puis ils sont placés dans la cabine d'arrivée, portes fermées, et les portes s'ouvrent.
 - **Pourquoi le transit** : sans lui, la cabine de départ serait occupée pendant tout le trajet. Les joueurs restés y seraient enfermés, et deux groupes qui échangent leurs étages (0 → 3 et 3 → 0) s'attendraient l'un l'autre indéfiniment.
@@ -57,15 +57,15 @@ Retour : [[Ascenseurs - Étude cabines fonctionnelles]] · [[Hall - Section 03 b
 | 2. Ouverture | 0,8 s | Vantaux palier et cabine animés **côté client** (fluide) ; carillon doux |
 | 3. Embarquement | portes ouvertes tant que quelqu'un est dans la cabine ou le seuil (8 s si vide) | Tableau des étages actif pour les joueurs **dans** la cabine |
 | 4. Choix | — | Chaque joueur choisit **son** étage (tableau mural ou menu). Sans choix, il ne part pas. Voyants : étages autorisés en or, interdits avec cadenas (propres à chaque joueur) |
-| 5. Annonce de départ | 3 s après le premier choix | Compte à rebours sur l'indicateur, bip ; les autres peuvent encore choisir ; chaque nouveau choix ne relance pas le délai (pas de blocage) |
+| 5. Annonce de départ | ~~3 s~~ **2,5 s** (D-76) après le premier choix | Compte à rebours sur l'indicateur, bip ; les autres peuvent encore choisir ; chaque nouveau choix ne relance pas le délai (pas de blocage) |
 | 6. Fermeture | 0,8 s | Si un joueur est dans le **seuil** : réouverture (2 fois au plus), puis fermeture |
 | 7. Départ | instantané | Le serveur relève les joueurs **dans** la cabine, vérifie **chacun** (accès, choix, vivant, encore connecté) et envoie les passagers dans le transit |
 | 8. Réouverture au départ | 0,8 s | S'il reste des joueurs (refusés ou sans choix), les portes de départ se rouvrent ; message aux refusés |
-| 9. Simulation | 1,5 s + 0,6 s par étage (0 → 4 : 3,9 s) | Indicateur qui défile (1… 2… 3…), son du moteur, légère vibration de caméra (désactivable) |
+| 9. Simulation | 1,5 s + 0,6 s par étage (0 → 4 : 3,9 s) | Indicateur qui défile (1… 2… 3…), son du moteur, vibration de caméra **très légère et désactivable, coupée si la réduction des mouvements est active** (D-76, § 13) |
 | 10. Arrivée | 0,3 s | Passagers placés dans la cabine d'arrivée, portes fermées, **à des places distinctes** |
 | 11. Ouverture à l'arrivée | 0,8 s | Carillon d'arrivée (son 3D sur le palier), nom de l'étage, portes ouvertes 4 s minimum |
 
-Durée totale d'un trajet 0 → 4 : environ 9 s (contre 3,2 s aujourd'hui), dont 3 s d'attente des autres joueurs.
+Durée totale d'un trajet 0 → 4 : ~~environ 9 s~~ environ **8,5 s** avec l'annonce de 2,5 s (contre 3,2 s aujourd'hui).
 
 ## 5. Cas particuliers
 
@@ -115,7 +115,7 @@ Un trajet produit environ 5 messages par passager. Aucun envoi image par image.
 - **Indicateurs lumineux** : au-dessus de chaque porte de palier (les enseignes « Ascenseur » actuelles peuvent l'accueillir) et dans la cabine : numéro d'étage et flèche, en Neon (aucune lumière réelle ajoutée).
 - **Sons** : bip de fermeture, moteur doux pendant la simulation, carillon d'arrivée en 3D sur le palier. Sons à choisir dans les ressources autorisées pour le jeu, et à faire écouter au propriétaire.
 - **Visibilité** : à travers la cage vitrée, on verrait 5 cabines empilées. Chaque client n'affiche donc que la cabine de **son** étage (masquage local des autres). Vu de l'atrium, il n'y a qu'une cabine, à votre niveau.
-- **Décor des cabines** : Art déco, dans la famille du hall (marbre noir, laiton brossé, velours bordeaux pour une banquette d'appoint en option). Maquette présentée avant la construction des 8 cabines.
+- **Décor des cabines** : Art déco, dans la famille du hall (marbre noir, laiton brossé, ~~velours bordeaux pour une banquette d'appoint en option~~ **aucune banquette**, D-76). ~~Maquette présentée avant la construction des 8 cabines.~~ Construites en J1 (§ 15).
 
 ## 9. Fichiers et objets touchés (après accord seulement)
 
@@ -153,3 +153,119 @@ Un trajet produit environ 5 messages par passager. Aucun envoi image par image.
 5. Tableau mural **et** invite « Choisir l'étage » (proposé), ou tableau seul ?
 6. Masquage local des cabines des autres étages (proposé) ?
 7. Ordre de réalisation proposé : **J1** cabines jumelles, seuils et visibilité (décor, sans changer le fonctionnement) → captures ; **J2** serveur et ordonnanceur avec ses essais ; **J3** tableau, indicateurs, portes animées et sons ; **J4** essai à plusieurs joueurs avec le propriétaire.
+
+> [!success] Réponses du propriétaire (D-76, 15/12/2026)
+> 1. ✅ Principe des cabines jumelles et des cabines de transit validé.
+> 2. ✅ Annonce de départ **2,5 s** ; trajet 1,5 s + 0,6 s par étage ; vibration **très légère, désactivable, respectant la réduction des mouvements**.
+> 3. ✅ Capacité **9**.
+> 4. ✅ Inactivité **60 s**, avec **avertissement à 45 s**.
+> 5. ✅ Tableau mural interactif **avec** invite complémentaire.
+> 6. ✅ Masquage local des autres cabines.
+> 7. ✅ Organisation J1 à J4 ; **J1 autorisé**, J2 après présentation des captures de J1 et du plan complété.
+> Intérieur : Art déco haut de gamme, marbre noir, laiton brossé, éclairage blanc chaud, miroirs décoratifs si leur coût reste raisonnable, **aucune banquette**.
+
+## 13. Paramètres retenus (D-76)
+
+| Paramètre | Valeur | Mise en œuvre prévue |
+|---|---|---|
+| Annonce du départ | 2,5 s après le premier choix, non relancée par les choix suivants | Serveur (`AscenseursConfig.ANNONCE = 2.5`) |
+| Trajet | 1,5 s + 0,6 s par étage | Serveur ; le client affiche le défilement à partir de l'heure de départ (`GetServerTimeNow`) |
+| Vibration | Amplitude ≤ 0,03 stud, au démarrage et à l'arrêt seulement (0,4 s chacun), rien pendant le trajet | Client. **Coupée** si `GuiService.ReducedMotionEnabled` est vrai (propriété présente dans Studio, vérifié le 15/12/2026) ou si le joueur la désactive sur le tableau. Préférence gardée **pour la session seulement** : aucun champ ajouté au profil |
+| Capacité | 9 places (3 × 3) | Serveur ; « Cabine complète » au-delà |
+| Inactivité | Avertissement à **45 s** (« Choisissez un étage ou sortez »), placement doux sur le palier à **60 s** | Serveur ; temps compté depuis l'entrée dans la cabine, **pas remis à zéro** par des choix annulés (anti-abus, point 3) |
+| Tableau | Tableau mural (SurfaceGui par client, souris et toucher) **et** invite « Choisir l'étage » (manette, petits écrans) | Client (J3) |
+| Masquage | Chaque joueur ne voit que les cabines de son étage, **et** une cabine dont les portes sont ouvertes (la cabine « est là ») | Client : `AscenseursCabinesVisibilite` (J1) ; règle des portes ouvertes ajoutée en J3 |
+| Intérieur | Marbre noir, laiton brossé, panneau lumineux blanc chaud et une lumière réelle par cabine (`LumiereCasino`), panneaux de **miroir fumé bronze**, aucune banquette | Fait en J1 (§ 15). Les vrais miroirs n'existent pas dans Roblox : un reflet (`Reflectance`) montre le ciel, ce qui a été essayé et écarté (`Tests/Ascenseurs/J1/essais-miroir/`) |
+
+## 14. Points techniques obligatoires (D-76)
+
+### Point 1. Réserve de transits et saturation
+- **Constat** (simulation, § 14 point 9) : départs depuis le rez-de-chaussée seuls → **4** transits simultanés au plus par ascenseur ; montées et descentes mêlées (40 + 16 joueurs) → **8**. Le pire cas théorique est bien plus haut : 5 cabines × 4 destinations, et une cabine peut repartir (cycle ≥ 4,1 s) avant la fin de ses transits (≤ 8,2 s avec l'attente d'arrivée). **La réserve fixe de 4 ne suffit pas.**
+- **Solution** : réserve **dynamique**. 4 transits par ascenseur sont construits d'avance (fait en J1) ; au-delà, le serveur clone le gabarit `CabineTransitGC` (≈ 35 pièces, quelques millisecondes) sur une grille à y = −250 (pas de 14 studs). **Plafond : 24 par ascenseur.** Les transits ajoutés restent en réserve (jamais détruits pendant la partie).
+- **Saturation (plafond atteint)** : le départ est **différé** : les portes restent ouvertes, l'indicateur affiche « Départ imminent », nouvel essai toutes les 0,25 s. L'attente est bornée : chaque transit se libère au plus 8,2 s après son départ, et le chien de garde (point 6) libère tout transit bloqué. Un compteur `SaturationsTransit` (attribut serveur) permet de mesurer le phénomène en essai.
+
+### Point 2. Cabine d'arrivée encore complète après 4 s
+- **Aucun chevauchement** : un passager n'est placé que sur une **place libre**, vérifiée par le serveur (`GetPartBoundsInBox` de la place, aucun personnage ni pièce solide).
+- **Après 4 s** : les passagers sans place arrivent **sur le palier**, devant les portes, sur une grille de 12 emplacements prédéfinis (pas de 2,5 studs, entre 3 et 9 studs des portes), chacun vérifié libre ; puis une seconde couronne de 12 ; en dernier recours, le point sûr de l'étage (attribut `PointSur`, vérifié de même). Message : « Cabine complète : arrivée sur le palier ». **Aucune attente au-delà de 4 s.**
+- Simulation : avec 40 montées et 16 descentes simultanées, ce repli touche **0,35 joueur par épisode en moyenne (6 au pire sur 500)** : rare, mais il doit exister.
+
+### Point 3. Portes : aucun blocage volontaire, jamais de fermeture sur un avatar
+- **Jamais sur un avatar** : pendant l'animation (0,8 s), les vantaux sont **sans collision** (animation seulement). L'état « fermé » solide est un **rideau invisible fixe** dans le plan de la porte, activé par le serveur **seulement si le volume du seuil est vide** au même instant. Un rideau fixe ne pousse et n'écrase personne.
+- **Réouverture** si quelqu'un entre dans le seuil pendant la fermeture : **2 fois au plus par cycle**.
+- **Anti-blocage** : au 3ᵉ blocage, le ou les joueurs du seuil sont **déplacés doucement côté palier** (1,5 stud, jamais vers la cabine), avec le message « Merci de ne pas bloquer les portes », puis la fermeture reprend. Pendant 10 s, ce joueur ne provoque plus de réouverture : s'il revient dans le seuil pendant une fermeture, il est de nouveau replacé sur le palier.
+- **Choix et annulations répétés** : limite de 0,3 s entre deux demandes et de 10 changements par cycle ; l'annonce de 2,5 s n'est **jamais relancée** ; l'inactivité est comptée depuis l'entrée (point 4 du § 13).
+- Durée maximale pendant laquelle un joueur peut retenir un départ : environ 2,5 + 3 × 0,8 ≈ **5 s**.
+
+### Point 4. Transits, limites verticales, StreamingEnabled et contrôles de zones (vérifié en J1 ✅)
+- `FallenPartsDestroyHeight` = −500 ; aucune pièce sous y = −100 ; aucun terrain entre −260 et −240 (lecture des voxels) : y = −250 est libre et au-dessus de la limite de destruction.
+- `Zones` ne contrôle que l'intérieur du casino (y > −2) ; volumes de `CasinoConfig` : Vault y −62 à −34, Palace y 99,5 à 140, Neon y −2 à 30 → **aucun** ne contient les transits.
+- **Essai réel (Play, profil isolé)** : joueur placé dans `Transit_Est_1` pendant plus de 30 s : y stable (−245,95), santé 100, `GameplayPaused = false`, **aucun renvoi** par le contrôle de zones ; `RequestStreamAroundAsync` en 0,03 s ; transits en `ModelStreamingMode = Persistent`.
+- ⚠️ **Constat** : à y = −250, `ClientLumiereCasino` applique l'éclairage **extérieur** (nuit) : la cabine de transit est très sombre (`Tests/Ascenseurs/J1/transit/D01`). Avec l'éclairage du casino, simulé localement, elle ressemble aux autres cabines (`D02`). **Correction proposée pour J2** : ajouter le volume des transits aux volumes « intérieur » de `ClientLumiereCasino` (une condition, script archivé avant). C'est la modification d'un script existant **hors ascenseurs** : **à valider par le propriétaire**. Sinon, solution de repli sans toucher ce script : éclairage propre plus fort dans les transits (moins fidèle).
+
+### Point 5. Masquage : ni avatar flottant, ni élément invisible gênant (vérifié en J1 ✅)
+- Masquage **local et visuel seulement** (`LocalTransparencyModifier`) : collisions, accès et serveur inchangés.
+- Au rez-de-chaussée, seules les cabines du rez-de-chaussée sont visibles (captures `A01` et `A02`) ; au niveau 2, seules celles du niveau 2 (`A03`).
+- **Personnages** : tout personnage (joueur ou non) dont la racine est **dans** une cabine masquée est masqué, nom compris (vérifié avec un personnage non joueur dans la cabine du niveau 1, vu du rez-de-chaussée, et dans celle du rez-de-chaussée, vu du niveau 2) ; un joueur sur le seuil ou sur le palier reste visible.
+- **Lumières** des cabines masquées éteintes (`Desactivee`, géré par `GestionLumieres`).
+- **Éléments invisibles gênants** : une cabine masquée n'est atteignable que par ses portes, qui ne s'ouvrent qu'à son étage, où elle est visible. En J1, les cabines des étages restent derrière le garde-corps K-44.
+- Reste à faire en J3 : afficher aussi une cabine **dont les portes sont ouvertes** (sinon, vu d'un autre étage, on verrait des portes ouvertes sur un puits vide).
+
+### Point 6. Récupération automatique
+- **Chaque trajet est un enregistrement serveur** (joueur, départ, destination, transit, échéance) ; chaque étape est protégée par `pcall`.
+- **En cas d'erreur, ou d'échéance dépassée de 6 s** (chien de garde à 1 Hz), le joueur est **récupéré** : palier de destination s'il est autorisé et qu'une place est libre, sinon palier de départ, sinon le hall (0 ; 4 ; −40). Le client reçoit `Trajet{fin}` et retrouve aussitôt caméra, interface et commandes.
+- **Filet de sécurité à 2 Hz** : un joueur dans la zone des transits **sans trajet actif** depuis plus de 1 s est récupéré ; un joueur dans un puits hors cabine est replacé sur le palier autorisé le plus proche.
+- **Côté client** : le serveur ne bloque jamais les commandes. Si l'arrivée n'est pas reçue dans la durée prévue + 8 s, le client rend seul caméra et commandes, puis envoie une demande `Secours` que le serveur vérifie.
+- **Chargement** : `RequestStreamAroundAsync` (3 s au plus) avant l'arrivée ; les cabines sont persistantes, donc le plancher est toujours là.
+- **Panne du nouveau système** : `AscenseursTeleport` est conservé, **désactivé** ; si `AscenseursCabines` échoue à son démarrage (`pcall`), il réactive l'ancien système de téléportation et le signale dans la console. Les joueurs ne restent jamais sans ascenseur.
+- Mort, réinitialisation ou déconnexion pendant un trajet : retrait immédiat de l'enregistrement (`CharacterRemoving`, `PlayerRemoving`) ; le transit est libéré.
+
+### Point 7. Modifier ou annuler sa destination
+- Toucher un autre étage sur le tableau **remplace** la destination ; toucher l'étage déjà choisi, ou « Annuler », **retire** le choix.
+- Accepté **jusqu'à la fermeture effective** (instant du départ) ; une demande arrivée après le départ reçoit « Ascenseur déjà parti ».
+- Si plus personne n'a de choix, l'annonce s'arrête et les portes restent ouvertes. Un joueur qui annule pendant la fermeture ne part pas : les portes se rouvrent juste après le départ des autres (étape 8 du § 4), sans réouverture supplémentaire.
+
+### Point 8. Autorisations vérifiées trois fois
+- Au **choix**, au **départ** et à l'**arrivée** (`Zones.PeutAllerEtage`, module inchangé).
+- Refus à l'arrivée (cas exceptionnel : données changées pendant le trajet) : le joueur revient sur le **palier de départ** (emplacement libre), avec le message de `Zones.Refus` ; si ce palier n'est plus autorisé non plus, le hall.
+
+### Point 9. Forte affluence (simulation, modèle) ⚠️
+Simulation à événements discrets des règles de ce plan (`Tests/Ascenseurs/simulation/`, 500 tirages par ligne). Hypothèses : entrée en cabine 0,5 s par joueur, choix 1 à 3 s après l'entrée, sortie 1,5 à 3 s, 10 % de refus, destinations 1 : 40 %, 2 : 25 %, 3 : 20 %, 4 : 15 %. **Ce n'est pas un essai avec de vrais joueurs.**
+
+| Situation | Dernier arrivé (médiane / 95ᵉ centile / pire) | Arrivée moyenne | Transits simultanés par ascenseur (max) | Replis sur le palier |
+|---|---|---|---|---|
+| 20 joueurs quittent le RDC | 17,7 / 19,1 / 23,7 s | 12,4 s | 4 | 0 |
+| 30 joueurs quittent le RDC | 23,5 / 25,1 / 29,1 s | 14,6 s | 4 | 0 |
+| 40 joueurs quittent le RDC | 28,6 / 30,7 / 32,4 s | 16,9 s | 4 | 0 |
+| 20 montent + 16 descendent | 17,8 / 19,3 / 23,8 s | 11,8 s | 8 | 1 au pire |
+| 40 montent + 16 descendent | 28,8 / 30,9 / 32,4 s | 15,3 s | 8 | 0,35 en moyenne, 6 au pire |
+
+Conclusions :
+- le goulot est la **cabine du rez-de-chaussée** (2 × 9 places) : 40 joueurs partent en 3 vagues par ascenseur, le dernier arrive vers 29 s, et les escaliers soulagent ;
+- la réserve de transits doit être **dynamique** (point 1) ;
+- le repli sur le palier (point 2) est **rare, mais réel** en trafic mêlé.
+
+En J2 :
+- un essai de charge **côté serveur** avec des passagers simulés (enregistrements fictifs, sans profil) vérifiera ces chiffres sur le vrai code ;
+- l'essai à 2 ou 3 vrais joueurs reste prévu en J4.
+
+## 15. J1 réalisé (15/12/2026, version 485) ✅
+
+- **Archives** (scripts **non modifiés**, par précaution) : `AscenseursTeleport_AvantCabines`, `ClientAscenseurs_AvantCabines` dans `ServerStorage.AncienneVersionScripts`.
+- **Construction réversible**, `Workspace.GrandCasino.AscenseursCabines` :
+  - `Jumelles` : 10 cabines Art déco (niveaux 0 à 4 × Est, Ouest), dont celle du rez-de-chaussée à la place de l'ancienne cabine vitrée ;
+  - `Transit` : 8 cabines de transit fermées (4 par ascenseur), à y = −250 ;
+  - 602 pièces, 18 lumières (`LumiereCasino`), modèles persistants ;
+  - gabarits dans `ServerStorage.AscenseursCabines_Modeles`.
+- **Ancienne cabine du rez-de-chaussée** : ses 22 pièces de décor sont rangées dans `ServerStorage.AscenseursCabines_Retires` ; son `Plancher` reste en place, rendu invisible (utilisé par `Zones`).
+- **Seuils** : un seuil en laiton à chaque porte (10), affleurant le palier.
+- **Masquage** : nouveau `StarterPlayerScripts.AscenseursCabinesVisibilite`.
+- **Retour en arrière** : `ServerStorage.AscenseursCabines_Bascule` (`etat`, `retirer`, `appliquer`), vérifié dans les deux sens. À retirer **avant** `HallMobilier_Bascule`.
+- **Fonctionnement actuel préservé** : trajets réels Est 0 → 2 → 0 et Ouest 0 → 3 → 0 en Play, arrivées correctes ; `AscenseursTeleport` et `ClientAscenseurs` identiques (empreintes `eb58b3b3`, `e0a01934`).
+- **Garde-corps K-44 conservé.** Son remplacement a été **essayé** en Play : garde-corps rendu traversable le temps de l'essai, portes du niveau 1 ouvertes. L'avatar entre dans la cabine du niveau 1, y circule, saute deux fois et ressort : aucune chute, hauteur constante (24,2). Garde-corps rétabli. **Il ne sera retiré qu'en J2, avec les portes gérées par le nouveau serveur.**
+- **Captures** : `Tests/Ascenseurs/J1/` :
+  - masquage : A01 à A03 ;
+  - palier et intérieur : B01, C00 à C02 ;
+  - transit : D01, D02 ;
+  - essais de miroir écartés.
+- **Non fait en J1** : portes de cabine, tableau, indicateurs, sons (J3) ; mesures de performances avec les cabines ; essai sur téléphone.
+

@@ -174,6 +174,34 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
 
+### Hall et ascenseurs J1 : velours, panneaux, cabines, masquage, transit, affluence (15/12/2026, D-76, version 485)
+
+Deux Play réels, avec `ModeTestStudio` **réactivé le temps des essais**, puis désactivé avant la sauvegarde 485. Isolation vérifiée avant chaque Play avec `ModeTestStudioEtat:Invoke("etat")` : clé unique `J_12009691821`, profil marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur.
+
+**Réalisés ✅**
+- **Velours** : captures avant et après (M01, M02, M04), `Tests/Hall/D-76 statues velours panneaux/velours/`. Couleur affichée 300912 ; 55 sièges, 139 pièces.
+- **Panneaux** : options A et B essayées sur le serveur, puis rétablies ; captures depuis l'entrée et l'allée (`panneaux/`). Marche avec l'option B en x ±13, ±14, ±18,5 et ±27 : toutes les arrivées sont atteintes (écart ≤ 0,51 à ±18,5, dû au socle de la statue).
+- **Statues** : variante Stratèges face à la scène (`statues/S07`). Statues d'origine remises.
+- **Ascenseurs actuels inchangés** : Est 0 → 2 (y 44,2) → 0 ; Ouest 0 → 3 (y 64,2) → 0 ; arrivées correctes, portes animées.
+- **Masquage** :
+  - au RDC, seules les cabines du RDC sont visibles (A01, et A02 sans masquage) ;
+  - au niveau 2, seules celles du niveau 2 (A03) ;
+  - personnage non joueur dans la cabine du RDC vu du niveau 2, puis dans celle du niveau 1 vu du RDC : masqué, nom compris ;
+  - lumière de la cabine 3 `Desactivee`.
+  Revérifié avec le script installé (second Play).
+- **Remplacement du garde-corps K-44**, Est niveau 1 : garde-corps rendu traversable et portes ouvertes à la main, pendant le Play seulement. Entrée, marche, angles, deux sauts, sortie : y minimal 24,19, **aucune chute**. Garde-corps rétabli (`CanCollide = true`, vérifié en Edit).
+- **Transit** `Transit_Est_1` : `RequestStreamAroundAsync` en 0,03 s ; plus de 30 s sur place, y stable à −245,95, santé 100, `GameplayPaused = false`, **aucun renvoi** par `Zones`. Éclairage de nuit constaté (K-50) ; rendu avec l'éclairage du casino simulé localement (D02).
+- **Bascule** `AscenseursCabines_Bascule` en Edit : `cabines` → `origine` → `cabines`.
+- Console : aucune erreur.
+
+**Simulation (modèle, pas un essai réel) 💡** : `Tests/Ascenseurs/simulation/` (500 tirages par ligne). Pour 20, 30 et 40 joueurs qui quittent le RDC, le dernier arrive en médiane à 17,7, 23,5 et 28,6 s. Il faut 4 transits par ascenseur au plus, et 8 en trafic mêlé. En trafic mêlé, des replis sur le palier se produisent (0,35 par épisode en moyenne). Voir [[Ascenseurs - Plan technique option C]] § 14, point 9.
+
+**Non testés ⚠️**
+- Masquage avec un deuxième **vrai** joueur (fait avec un personnage non joueur) ;
+- essai à plusieurs clients ;
+- téléphone ;
+- mesures de performances avec les cabines.
+
 ### Hall : bascule après v474, statues A et C, mobilier (15/12/2026, D-74, versions 480 et 481)
 
 Plusieurs sessions Play avec `ModeTestStudio` **réactivé le temps des essais**, désactivé avant les sauvegardes 480 et 481. Isolation vérifiée avant **chaque** Play : `ModeTestStudioEtat:Invoke("etat")` → clé unique `J_12009691821`, profil marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur. Détail : [[Hall - Section 03 bis (finitions et identité)]] § 8 bis.

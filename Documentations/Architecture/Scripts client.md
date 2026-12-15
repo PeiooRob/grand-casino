@@ -68,6 +68,7 @@ Retour : [[Architecture - Vue d'ensemble]].
 | `ClientFeux` | 40 | Feux tricolores (cycle de 54 s). |
 | `ClientEntree` | 37 | Ampoules des arches et podiums de voitures de l'entrée. |
 | `SiegesHallClient` | 33 | Mobilier du hall (D-74, 15/12/2026) : toutes les 0,2 s, active l'invite d'un siège proche (12 studs) seulement si la place est libre, le joueur debout et **devant** l'assise (B-74). |
+| `AscenseursCabinesVisibilite` | 95 | Ascenseurs option C, J1 (D-76, 15/12/2026). Toutes les 0,25 s, il montre seulement les cabines jumelles de l'étage du joueur (seuils y 18, 38, 58, 78) et masque les autres, localement : `LocalTransparencyModifier`, interfaces des cabines, lumières `Desactivee`. Il masque aussi tout personnage dont la racine est **dans** une cabine masquée, nom compris. Aucune collision modifiée. Empreinte `fa24927d`. |
 | `ClientDJ` | 65 | Écran LED, piste de danse, projecteurs, au rythme de la musique. |
 
 > [!warning] Point d'attention
