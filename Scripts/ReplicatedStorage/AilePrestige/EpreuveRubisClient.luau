@@ -3,8 +3,11 @@
 -- cree le moteur du jeu concerne, et cette interface ajoute par-dessus les vies, le chronometre general,
 -- l'indicateur des phases, les transitions cinematiques et les ecrans de victoire et de defaite.
 -- Affichage seulement : le serveur decide de tout (vies, temps, reussite, recompenses).
+-- 15/12/2026 (D-67, K-38) : abandon possible pendant l'introduction et les transitions, avec confirmation.
 local RunService = game:GetService("RunService")
 local Players = game:GetService("Players")
+local CAS = game:GetService("ContextActionService") -- K-38 (D-67)
+local GuiService = game:GetService("GuiService") -- K-38 (D-67)
 local AP = script.Parent
 local K = require(AP:WaitForChild("InterfaceLuxe"))
 local C = require(AP:WaitForChild("EpreuveRubisConfig"))
@@ -371,6 +374,84 @@ function ER:ecranDefaite(d)
 	K.son(SONS.erreur, 0.5, 0.55)
 end
 
+-- ================= ABANDON PENDANT LES CINEMATIQUES (K-38, 15/12/2026, D-67) =================
+-- Avant : pendant l'introduction et les transitions entre phases, aucune touche ne permettait de quitter
+-- (Retour arriere n'est lie qu'une fois une phase lancee). Desormais, Retour arriere / Select / B ouvrent une
+-- confirmation ; « Abandonner » envoie la demande habituelle (surQuitter -> commande serveur "quitter") : le serveur
+-- clot la session comme un abandon en cours de phase (aucune phase validee, aucune etoile ni recompense).
+-- Affichage et commandes seulement : rien n'est decide ici. Le compte a rebours du serveur continue pendant la question ;
+-- si la phase demarre, la question se ferme (Retour arriere quitte alors comme avant, pendant la phase).
+local ACTION_CINE = "APEpreuveCine"
+-- ouvrir : Retour arriere, Select, B ; fermer : les memes ; confirmer : Entree (clavier) ou le bouton selectionne a la
+-- manette (A sur ABANDONNER ; CONTINUER est selectionne par defaut). A n'est jamais un raccourci d'abandon : il ne
+-- peut pas valider deux choses a la fois. Une touche qui vient de fermer la question ne la rouvre pas (0,3 s).
+local TOUCHES_OUVRIR = { [Enum.KeyCode.Backspace] = true, [Enum.KeyCode.ButtonSelect] = true, [Enum.KeyCode.ButtonB] = true }
+local TOUCHES_FERMER = { [Enum.KeyCode.Backspace] = true, [Enum.KeyCode.ButtonSelect] = true, [Enum.KeyCode.ButtonB] = true }
+
+function ER:fermerConfirmationCine()
+	local f = self.confirmCine
+	self.confirmCine = nil
+	if f then self.fermeA = os.clock() end
+	if self.cxnConfirm then self.cxnConfirm:Disconnect(); self.cxnConfirm = nil end
+	if f and f.Parent then f:Destroy() end
+	if GuiService.SelectedObject and not GuiService.SelectedObject:IsDescendantOf(game) then GuiService.SelectedObject = nil end
+end
+
+function ER:abandonCine(actif)
+	CAS:UnbindAction(ACTION_CINE)
+	if not actif then self:fermerConfirmationCine() return end
+	if self.detruit or self.abandonDemande then return end
+	CAS:BindActionAtPriority(ACTION_CINE, function(_, st, io)
+		if st ~= Enum.UserInputState.Begin then return Enum.ContextActionResult.Sink end
+		if self.detruit or not (self.etape == "intro" or self.etape == "transition") then return Enum.ContextActionResult.Pass end
+		local k = io.KeyCode
+		if self.confirmCine then
+			if TOUCHES_FERMER[k] then self:fermerConfirmationCine()
+			elseif k == Enum.KeyCode.Return or k == Enum.KeyCode.KeypadEnter then self:confirmerAbandonCine() end
+		elseif TOUCHES_OUVRIR[k] then
+			if os.clock() - (self.fermeA or 0) > 0.3 then self:ouvrirConfirmationCine() end
+		else
+			return Enum.ContextActionResult.Pass -- Entree / B sans question ouverte : comportement d'avant
+		end
+		return Enum.ContextActionResult.Sink
+	end, false, 3002, Enum.KeyCode.Backspace, Enum.KeyCode.ButtonSelect, Enum.KeyCode.ButtonB, Enum.KeyCode.Return, Enum.KeyCode.KeypadEnter)
+end
+
+function ER:confirmerAbandonCine()
+	if self.abandonDemande or self.detruit then return end
+	self.abandonDemande = true
+	self:fermerConfirmationCine()
+	CAS:UnbindAction(ACTION_CINE)
+	if self.surQuitter then self.surQuitter() end
+end
+
+function ER:ouvrirConfirmationCine()
+	if self.confirmCine or self.detruit or self.abandonDemande then return end
+	local voile = K.cadre(self.scene, { Name = "ConfirmationAbandon", Size = v2(1920, 1080), BackgroundColor3 = Color3.fromRGB(4, 0, 2), BackgroundTransparency = 0.35, ZIndex = 120, Active = true })
+	self.confirmCine = voile
+	local p = K.panneau(voile, v2(560, 330), v2(800, 400), { ZIndex = 121 })
+	local t1 = K.texte(p, "ABANDONNER L'ÉPREUVE ?", 40, { Position = v2(400, 66), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(720, 48), TextColor3 = Color3.new(1, 1, 1), ZIndex = 123 })
+	K.or_(t1, 90)
+	K.texte(p, "L'épreuve s'arrête et n'est pas validée : aucun record, aucune étoile ni récompense.\nTu pourras la recommencer depuis la phase 1.", 22,
+		{ Position = v2(400, 150), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(700, 80), TextWrapped = true, ZIndex = 123, FontFace = K.POLICE_FINE })
+	K.texte(p, "Le compte à rebours continue pendant cette question.", 18,
+		{ Position = v2(400, 214), AnchorPoint = Vector2.new(0.5, 0.5), Size = v2(700, 24), TextColor3 = K.C.rose, ZIndex = 123, FontFace = K.POLICE_FINE })
+	local manette = self.appareil == "manette"
+	local bOui, lOui = K.bouton(p, manette and "ABANDONNER" or "ABANDONNER  ·  Entrée", v2(60, 280), v2(330, 72), "sombre")
+	local bNon, lNon = K.bouton(p, manette and "CONTINUER  ·  B" or "CONTINUER  ·  Retour", v2(410, 280), v2(330, 72), "or")
+	self.ouvertA = os.clock()
+	lOui.TextSize, lNon.TextSize = 22, 22
+	for _, o in ipairs({ p, bOui, bNon }) do z(o, o == p and 121 or 124) end
+	bOui.MouseButton1Click:Connect(function() self:confirmerAbandonCine() end)
+	bNon.MouseButton1Click:Connect(function() self:fermerConfirmationCine() end)
+	if manette or GuiService.SelectedObject then GuiService.SelectedObject = bNon end
+	-- B avec un bouton selectionne : la navigation de l'interface le recoit avant les actions ; on l'ecoute donc aussi ici
+	self.cxnConfirm = game:GetService("UserInputService").InputBegan:Connect(function(io)
+		if io.KeyCode == Enum.KeyCode.ButtonB and self.confirmCine == voile and os.clock() - (self.ouvertA or 0) > 0.3 then self:fermerConfirmationCine() end
+	end)
+	K.son(nil, 0.25, 1.1)
+end
+
 -- ================= PHASES =================
 function ER:detruireSous()
 	if self.sous then
@@ -403,6 +484,7 @@ end
 
 function ER:evt(d)
 	if d.evt == "phase" then
+		self:abandonCine(false) -- K-38 : la phase commence, la question eventuelle se ferme
 		self.phase, self.etape = d.phase, "jeu"
 		self.vies = d.vies or self.vies
 		self.chronoBase, self.tPhase = d.chrono or 0, d.tPhase
@@ -438,7 +520,9 @@ function ER:evt(d)
 		self:detruireSous()
 		self:majPhases(); self:majVies()
 		self:ecranTransition(d)
+		self:abandonCine(true) -- K-38
 	elseif d.evt == "victoire" then
+		self:abandonCine(false) -- K-38
 		self.etape = "final"
 		self.phaseReussie = 3
 		self.phase = 4
@@ -447,6 +531,7 @@ function ER:evt(d)
 		self:majPhases()
 		self:ecranVictoire(d)
 	elseif d.evt == "defaite" then
+		self:abandonCine(false) -- K-38
 		self.etape = "final"
 		self.chronoBase, self.tPhase = d.temps, nil
 		self.vies = 0
@@ -473,6 +558,7 @@ function ER:Demarrer(info, envoyer)
 	self.vies = info.vies or C.VIES
 	self:majVies()
 	self:ecranIntro(info)
+	self:abandonCine(true) -- K-38 : abandon possible pendant l'introduction (avec confirmation)
 end
 
 function ER:SurMessage(d)
@@ -558,6 +644,9 @@ end
 function ER:Detruire()
 	if self.detruit then return end
 	self.detruit = true
+	CAS:UnbindAction(ACTION_CINE) -- K-38
+	if self.cxnConfirm then self.cxnConfirm:Disconnect(); self.cxnConfirm = nil end
+	self.confirmCine = nil
 	self:detruireSous()
 	if self.connexion then self.connexion:Disconnect() end
 	if self.scene then self.scene:Destroy() end

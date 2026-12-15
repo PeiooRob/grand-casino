@@ -11,10 +11,12 @@ kanban-plugin: basic
 - [x] ~~Azure Network : sélection des conduits d'une seule case entre deux tours (K-32), amélioration à proposer~~ ✅ corrigé le 15/12/2026 (B-59, version 441) #zone/salon-saphir
 - [x] ~~Azure Network : validation des propositions de finalisation de l'étape 8 (client commun : « Jouer directement » → partie Normal, bouton RÈGLES ; serveur : mode « tutoriel » du menu, K-33)~~ ✅ validées (D-66) et faites (version 444) #zone/salon-saphir
 - [x] ~~Azure Network : règles inaccessibles à l'étape 6 du tutoriel (K-35), correction proposée dans le module `Tutoriel`~~ ✅ « Toutes les règles » dans la pause (D-66, version 444) #zone/salon-saphir
-- [ ] Azure Network : **essais du propriétaire** après D-66, puis étape 9 **seulement sur accord** #zone/salon-saphir
-- [ ] Azure Network : accéder aux conduits masqués **depuis la fiche d'une tour** (K-36), à étudier plus tard (D-66) #zone/salon-saphir
-- [ ] Crimson Code : Entrée perdue ~2,8 s après « Passer » du tutoriel (K-37), correctif proposé, **accord nécessaire**
-- [ ] Épreuve Rubis : Retour arrière ignoré pendant la cinématique d'introduction (K-38), correctif proposé, **accord nécessaire**
+- [ ] Azure Network : ~~**essais du propriétaire** après D-66~~ version 444 validée (D-67) ; étape 9 **seulement sur accord** #zone/salon-saphir
+- [ ] Azure Network : accéder aux conduits masqués **depuis la fiche d'une tour** (K-36), **à l'étape 10** (D-67) #zone/salon-saphir
+- [x] ~~Crimson Code : Entrée perdue ~2,8 s après « Passer » du tutoriel (K-37), correctif proposé, **accord nécessaire**~~ ✅ corrigé (D-67, version 447, B-63)
+- [x] ~~Épreuve Rubis : Retour arrière ignoré pendant la cinématique d'introduction (K-38), correctif proposé, **accord nécessaire**~~ ✅ abandon avec confirmation (D-67, version 447, B-64)
+- [ ] Épreuve Rubis : vérifier la touche Select avec une **vraie manette** (K-39) — propriétaire
+- [ ] Aile Prestige : confirmation d'abandon pour le bouton QUITTER commun (K-40), **à présenter** (client commun)
 - [ ] Azure Network : miniature holographique pour le Pavillon Network, **à étudier plus tard** (E6-5, D-53) #zone/salon-saphir
 - [ ] Panneau de progression Rubis qui compte toutes les étoiles de l'Aile (K-19) : **reporté** (J2-1, D-52), conservé au registre des bugs
 - [ ] Graphify : mise à jour **après la finalisation complète d'Azure Network** seulement (D-48) — propriétaire, depuis Claude Code

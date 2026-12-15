@@ -134,6 +134,16 @@ Deux enfants de plus dans `AzureNetworkClient` (version 436) : **`Tutoriel`** et
 - **Choix des conduits posés (15/12/2026, B-59, version 441) :** `AN:elementSous(pos, sansConduit)` renvoie une 3e valeur, l'id d'un conduit, quand `AN:conduitVise` le trouve sous le pointeur alors qu'une tour l'aurait emporté. Calcul : point le plus proche entre le rayon `ScreenPointToRay` et le segment visible du conduit (retrait `Flux.RETRAIT`, hauteur `Flux.H_HORIZONTAL` / `H_VERTICAL`, demi-largeur 0,32 ou 0,6 stud), écart converti en pixels ; chiffre du conduit compris. Le conduit est écarté si le pointeur est sur une pastille (`surBadge`, rectangle réellement affiché) ou si le rayon traverse le volume d'une tour avant lui (`rayonMasque`, profil des `Aides.Echantillons` sans le badge). Il gagne sur son tracé ; dans sa marge (7 px, 12 au toucher) seulement hors de la silhouette d'une tour. Glissements : `sansConduit = true`. `Aides.NoeudSous` est inchangé.
 - **Bandeau des mécaniques en Hyper (B-60) :** `Regles` le pose sous la carte `ProchaineAvarie` (hauteur réelle, suivie dans `Regles.Maj`) en mode « barres ». En mode « colonnes » (téléphone, B-61, version 444) : dans la colonne de gauche, sous les compteurs et la carte d'avarie, texte replié à la largeur de la colonne.
 
+### 5 quater. Correctifs Crimson Code et Épreuve Rubis (15/12/2026, D-67, version 447)
+
+- **`CrimsonCodeClient` (K-37)** : `LancerTutoriel` garde `self.ctrlTuto = ctrl` ; ses attentes passent par `attendre(d)`, interrompue dès `ctrl.passer` ; `montrerPaire` s'arrête aussi ; `CC:toucher` ignore toute plaque en tutoriel après « Passer ». Partie réelle et phase 3 de l'Épreuve : `ctrlTuto` absent, comportement inchangé.
+- **`EpreuveRubisClient` (K-38)** : action `APEpreuveCine` (`ContextActionService`, priorité 3002 : Retour arrière, Select, B, Entrée), liée par `ER:abandonCine(true)` dans `Demarrer` (introduction) et à l'événement `transition` ; retirée à `phase`, `victoire`, `defaite` et dans `Detruire`.
+  - `ouvrirConfirmationCine` affiche le voile `ConfirmationAbandon` (ZIndex 120, au-dessus des cinématiques et des boutons communs).
+  - `confirmerAbandonCine` appelle `surQuitter`, c'est-à-dire la commande serveur habituelle `quitter`. Le serveur clôt la session comme un abandon en phase (`victoire = false` : ni record, ni étoile, ni récompense).
+  - À la manette, A ne sert qu'au bouton sélectionné (CONTINUER par défaut).
+  - B est aussi écouté par `UserInputService`, parce que la navigation de l'interface le reçoit d'abord quand un bouton est sélectionné. Deux gardes de 0,3 s : une touche qui vient de fermer la question ne la rouvre pas, et une touche qui vient de l'ouvrir ne la referme pas.
+  - Serveur `EpreuveRubis` et client commun inchangés.
+
 ### 5 ter. Mode « tutoriel » du menu et options du client commun (15/12/2026, D-66, version 444)
 
 - **Serveur (`AilePrestigeJeux`) :** `menus[player] = { borne, jeu, t, mode, tutoDepuis }`. `limitesTuto(mod)` lit `CONFIG.TUTO_INACTIF` (borné entre 150 et 600 s) et `CONFIG.TUTO_MAX` (entre l'inactivité et 3 600 s) ; un jeu qui ne les déclare pas n'a pas de mode tutoriel.

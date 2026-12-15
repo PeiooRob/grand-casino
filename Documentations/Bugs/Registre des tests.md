@@ -147,6 +147,36 @@ Play Studio, `ModeTestStudio` activé, profil de test isolé de l'Aile (niveau 6
 - Formats autres que 1215 × 764 **en Play** : simulés seulement. En vue rapprochée, des tours de bord peuvent passer sous la barre d'actions, les compteurs ou la fiche (la tour localisée reste dégagée ; « Recentrer » rend la vue d'ensemble).
 - Images par seconde mesurées (seul un relevé des objets 3D : 433 pièces, 34 panneaux, 1 lumière, 0 particule en Normal).
 
+### Correctifs ciblés avant l'étape 9 (15/12/2026, D-67, version 447)
+
+Play dans Studio, mode test Studio actif, **profils de test isolés** (`profilTest`, économie simulée « registre ») : aucune donnée réelle touchée. Captures `Tests/Azure Network/Etape 8/T8_58` à `T8_60` et `Selection/13`.
+
+**Réalisés ✅**
+- **Crimson Code (K-37)** :
+  - vraies touches Retour arrière (« Passer ») puis Entrée 300 ms plus tard : menu à 0,16 s, puis une seule vraie partie (session `diff = 1`) ;
+  - même essai pendant l'attente qui suit une manche ratée : partie lancée ;
+  - mesure chronométrée dans le client : sans « Passer », l'attente normale après une manche ratée vaut 2,62 s (inchangée) ; « Passer » pendant cette attente → menu en **0,06 s** ;
+  - une plaque touchée juste après « Passer » est ignorée ;
+  - vraie partie : Espace touche toujours une plaque (1 erreur comptée) ; Retour arrière → bilan → fermeture ; borne libérée, rien versé.
+- **Épreuve Rubis (K-38)**, vraies touches et suivi de l'état :
+  - introduction : Retour arrière → question (1,7 s), Retour arrière → fermée, Entrée seule → sans effet, Retour arrière → question, Entrée → abandon et bilan « PARTIE ABANDONNÉE » ;
+  - la question laissée ouverte se ferme quand la phase 1 commence, l'action est libérée ; Retour arrière en phase quitte toujours comme avant ;
+  - **transition après une vraie phase 1** (jouée par un pilote automatique côté client qui appuie au bon moment) : Retour arrière → question (`T8_59`), Entrée → bilan « phase atteinte 1/3, phases réussies 1/3, aucun record ni étoile » ;
+  - clic souris sur ABANDONNER → abandon ;
+  - manette **simulée** : B ouvre, ferme, rouvre ; A ne provoque pas d'abandon ; Select pas toujours reçu (K-39) ;
+  - après chaque abandon : session close côté serveur, registre de récompenses vide, profil de test inchangé (Crédits 0, XP 0, aucun titre, `EpreuveRubis.Records` vide, étoiles vides, `Parties` 0), borne libérée après fermeture, caméra `Custom`, vitesse du personnage rendue, action `APEpreuveCine` retirée ; « Rejouer » repart de l'introduction (phase 1).
+- **Azure Network** :
+  - **déconnexion pendant le tutoriel** (joueur exclu par le serveur dans Studio) : menu supprimé, aucune session, borne libre, invite réactivée ;
+  - **après 30 minutes** (horloge reculée) : menu fermé, borne libre ; réouverture → nouvelle session légitime en mode tutoriel, durée repartie de 0 ;
+  - **aucun double lancement** : accueil, Retour arrière puis trois Entrée en 0,3 s → une seule session ; écran final, cinq appuis (Entrée, Espace) en 0,6 s → une seule session ; console sans erreur.
+- **Mode édition avant sauvegarde** : `AzureNetworkTest` absent, `ToutesDifficultes` absent, `ModeTestStudio` actif, `STATUT = a_programmer` ; archives identiques aux versions d'avant ; export identique à Studio.
+
+**Non testés ⚠️**
+- Vraie manette (A sur ABANDONNER, Select), vrai téléphone (bouton QUITTER commun, qui quitte sans question : K-40).
+- Abandon pendant la transition entre les phases 2 et 3 (même code que la transition 1 → 2).
+- Phase Crimson Code dans l'Épreuve après la modification (seul le tutoriel est concerné par le changement ; le jeu normal a été rejoué).
+- Déconnexion réelle depuis un vrai client (exclusion dans Studio seulement).
+
 ### Finalisation de l'étape 8, suite (15/12/2026, D-66, version 444)
 
 Tests en **Play dans Studio**, mode test Studio actif, **profils de test isolés** : aucune donnée réelle touchée. Captures : `Tests/Azure Network/Etape 8/T8_47` à `T8_57` et `Selection/09` à `12`. Les délais de 5 et 30 min ont été vérifiés en **reculant les horloges du serveur** (passerelle `vieillirMenu`), pas en attendant réellement.

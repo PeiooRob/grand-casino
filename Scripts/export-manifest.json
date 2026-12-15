@@ -514,9 +514,11 @@
    "path": "ReplicatedStorage.AilePrestige.CrimsonCodeClient",
    "cls": "ModuleScript",
    "fichier": "Scripts/ReplicatedStorage/AilePrestige/CrimsonCodeClient.luau",
-   "lignes": 1219,
-   "octets": 57986,
-   "fnv": "b22bfbfe"
+   "lignes": 1231,
+   "octets": 58962,
+   "fnv": "851d0226",
+   "maj": "2026-12-15 v447 (D-67 : K-37, Passer le tutoriel sans attente)",
+   "maj_precedentes": ["export initial : 1219 lignes, 57986 octets, b22bfbfe"]
   },
   {
    "path": "ReplicatedStorage.AilePrestige.EpreuveRubisConfig",
@@ -530,9 +532,11 @@
    "path": "ReplicatedStorage.AilePrestige.EpreuveRubisClient",
    "cls": "ModuleScript",
    "fichier": "Scripts/ReplicatedStorage/AilePrestige/EpreuveRubisClient.luau",
-   "lignes": 607,
-   "octets": 31466,
-   "fnv": "14e39ffd"
+   "lignes": 696,
+   "octets": 37421,
+   "fnv": "6b5244f4",
+   "maj": "2026-12-15 v447 (D-67 : K-38, abandon avec confirmation pendant les cinematiques)",
+   "maj_precedentes": ["export initial : 607 lignes, 31466 octets, 14e39ffd"]
   },
   {
    "path": "ReplicatedStorage.AilePrestige.SapphireTacticsConfig",

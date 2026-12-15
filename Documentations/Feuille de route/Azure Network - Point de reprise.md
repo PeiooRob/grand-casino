@@ -8,10 +8,15 @@ tags: [grand-casino, feuille-de-route, azure-network, zone/salon-saphir, reprise
 
 # Azure Network — Point de reprise (étape 8 faite, 14/12/2026)
 
-> [!important] 15/12/2026 : propositions 1 et 2 validées (D-66) ; **finalisation de l'étape 8 terminée**, version 444
+> [!important] 15/12/2026 : version 444 validée ; correctifs ciblés faits (D-67), version 447
+> - **Fait :** Crimson Code, « Passer » sans attente (K-37 / B-63) ; Épreuve Rubis, abandon avec confirmation pendant les cinématiques (K-38 / B-64). Azure Network inchangé : déconnexion, nouvelle session après 30 min et absence de double lancement **vérifiées**.
+> - **Gardé :** K-36 pour l'étape 10. Nouveaux points connus K-39 et K-40 (voir [[Problèmes connus]]).
+> - `ModeTestStudio` toujours **activé**. **Prochaine étape :** étape 9, **seulement sur accord**.
+
+> [!note] 15/12/2026 : propositions 1 et 2 validées (D-66) ; finalisation de l'étape 8 terminée, version 444
 > - **Fait :** mode « tutoriel » du menu côté serveur (5 min sans activité, 30 min au total depuis la première ouverture, distance conservée ; autres jeux à 150 s) ; signal de 45 s retiré ; « Jouer directement » et « Jouer en Normal » lancent une vraie partie Normal (`TUTO_JOUER_DIRECT`) ; bouton RÈGLES du menu (`BOUTON_REGLES`, touche H) ; « Toutes les règles » dans la pause (K-35) ; écran final à trois boutons ; B-61 (bandeau Hyper sur téléphone) ; B-62.
 > - **Vérifié :** voir [[Registre des tests]] (D-66). Délais vérifiés en reculant les horloges ; **déconnexion non rejouée** ; vrais appareils mobiles et manette non testés.
-> - **Proposé, non appliqué :** K-37 (Crimson Code, ~2,8 s après « Passer ») et K-38 (Épreuve Rubis, Retour arrière ignoré pendant la cinématique) ; scripts de ces jeux non modifiés. K-36 : piste « conduits masqués depuis la fiche d'une tour » à étudier plus tard.
+> - ~~**Proposé, non appliqué :** K-37 (Crimson Code, ~2,8 s après « Passer ») et K-38 (Épreuve Rubis, Retour arrière ignoré pendant la cinématique) ; scripts de ces jeux non modifiés.~~ Faits ensuite (D-67, version 447). K-36 : piste « conduits masqués depuis la fiche d'une tour » à étudier plus tard.
 > - `ModeTestStudio` toujours **activé**. **Prochaine étape :** essais du propriétaire. **Ne pas commencer l'étape 9.**
 
 > [!note] 15/12/2026 : étape 8 validée sous réserve des essais personnels (D-65) ; finalisation faite en partie, version 441 (suite : D-66 ci-dessus)

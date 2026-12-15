@@ -1,6 +1,7 @@
 -- CrimsonCodeClient : autel 3D de Crimson Code (plaques de pierre gravees de runes), interface, commandes, tutoriel.
 -- Affichage et prediction seulement : le serveur reste seul juge des runes touchees, des delais, des vies et du score.
 -- L'autel est construit localement (visible par ce joueur uniquement), loin au-dessus du Salon Rubis.
+-- 15/12/2026 (D-67, K-37) : « Passer » le tutoriel rend la main sans attente.
 local RunService = game:GetService("RunService")
 local UIS = game:GetService("UserInputService")
 local CAS = game:GetService("ContextActionService")
@@ -917,6 +918,7 @@ end
 
 function CC:toucher(c)
 	if self.phaseClient ~= "reponse" or self.verrou or not self.manche then return end
+	if self.local_ and self.ctrlTuto and self.ctrlTuto.passer then return end -- K-37 : tutoriel passe, plus aucune plaque
 	if os.clock() - (self.dernierAppui or 0) < 0.12 then return end
 	self.dernierAppui = os.clock()
 	local pl = self.parCase[c]
@@ -1149,7 +1151,7 @@ function CC:montrerPaire(info)
 		for _, e in ipairs(info.montre) do if e.c == c or e.c == j then deja = true end end
 		if j and not deja then
 			for _ = 1, 3 do
-				if self.detruit then return end
+				if self.detruit or (self.ctrlTuto and self.ctrlTuto.passer) then return end -- K-37
 				self:etatPlaque(self.parCase[c], "dore"); self:etatPlaque(self.parCase[j], "dore")
 				task.wait(0.55)
 				if self.detruit then return end
@@ -1161,8 +1163,16 @@ function CC:montrerPaire(info)
 	end
 end
 
+-- K-37 (15/12/2026, D-67) : « Passer » rend la main tout de suite. Les attentes du tutoriel s'interrompent des que
+-- ctrl.passer est vrai (avant : jusqu'a 1,4 + 0,45 x nb s, environ 2,8 s), et une plaque ne peut plus etre touchee
+-- apres « Passer » (pas de validation accidentelle avant le retour au menu).
 function CC:LancerTutoriel(ctrl, fin)
 	self.local_ = true
+	self.ctrlTuto = ctrl
+	local function attendre(d)
+		local t = os.clock() + d
+		while os.clock() < t and not ctrl.passer and not self.detruit do task.wait(0.05) end
+	end
 	self.viesMax, self.vies = 3, 3
 	self.panneauStats.Visible = false
 	self.panneauTuto.Visible = true
@@ -1198,17 +1208,19 @@ function CC:LancerTutoriel(ctrl, fin)
 				self:chargerManche(info)
 				self.pisteManches.Visible = false
 				if et.paire and essai == 1 then
-					task.wait(3.2)
+					attendre(3.2) -- K-37 (avant : task.wait(3.2))
+					if ctrl.passer or self.detruit then break end
 					self:phaseTexte("EXEMPLE : UNE RUNE ET SON REFLET", Color3.fromRGB(255, 210, 120))
 					self:montrerPaire(info)
 				end
 				self.tutoResultat = nil
 				while self.tutoResultat == nil and not ctrl.passer and not self.detruit do task.wait(0.1) end
+				if ctrl.passer or self.detruit then break end -- K-37 : retour immediat
 				if self.tutoResultat then
-					task.wait(1.4)
+					attendre(1.4) -- K-37 (avant : task.wait(1.4))
 					break
 				else
-					task.wait(1.4 + 0.45 * info.nb)
+					attendre(1.4 + 0.45 * info.nb) -- K-37 (avant : task.wait(1.4 + 0.45 * info.nb))
 				end
 			end
 		end

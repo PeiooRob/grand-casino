@@ -21,6 +21,14 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 15/12/2026 — Correctifs ciblés avant l'étape 9 (D-67), version 447
+- Version 444 validée par le propriétaire ; dernière passe de corrections avant l'étape 9.
+- **Crimson Code (K-37 → B-63)** : « Passer » le tutoriel rend la main en 0,06 s au lieu d'environ 2,8 s ; aucune plaque ne peut plus être touchée après « Passer ».
+- **Épreuve Rubis (K-38 → B-64)** : abandon possible pendant l'introduction et les transitions, avec la question « ABANDONNER L'ÉPREUVE ? » ; même abandon que pendant une phase, sans récompense ni record. Risque de double action à la manette trouvé pendant les tests et supprimé avant la sauvegarde.
+- **Azure Network** : déconnexion pendant le tutoriel, nouvelle session après 30 minutes et absence de double lancement vérifiées ; aucun changement de code. K-36 gardé pour l'étape 10.
+- Nouveaux points connus : K-39 (Select simulé), K-40 (QUITTER commun sans confirmation, d'origine).
+- Archives `_AvantEtapeCorrectifsD67` (2). Exports vérifiés. `ModeTestStudio` actif. Étape 9 non commencée.
+
 ### 15/12/2026 — Finalisation de l'étape 8, suite (D-66), version 444
 - **Validation** des propositions 1 (client commun) et 2 (serveur) par le propriétaire (D-66).
 - **Serveur** (`AilePrestigeJeux`) : mode « tutoriel » du menu pour les jeux qui le déclarent (`TUTO_INACTIF = 300`, `TUTO_MAX = 1800`, Azure seulement) : 5 min sans activité, 30 min au total comptées depuis la **première** ouverture du tutoriel (jamais remises à zéro), distance conservée ; commandes `tutoDebut` et `tutoActivite` ; autres jeux : 150 s inchangées. Passerelle de test `vieillirMenu`. Ancien signal `profil` de 45 s retiré d'Azure.
