@@ -24,6 +24,16 @@ Retour : [[Accueil]].
 
 ## Les idées les plus avancées (préparation déjà faite)
 
+- **Casino principal : suites de l'essai du hall S01** (15/12/2026, **non validées**, issues de l'audit) :
+  - (a) généraliser le marbre sombre atténué aux autres bandes du niveau 1, aux 8 sous-faces d'escalier, puis aux dalles des niveaux 2 à 5, avec la même variante isolée ;
+  - (b) balustrade fine et laiton sur les balcons des 4 niveaux (≈ 1 000 pièces ; variante 1 balustre sur 2) ;
+  - (c) faux plafond orange du hall en crème et or ; carrés néon bleus du niveau 1 en blanc chaud ;
+  - (d) garde-corps d'escaliers en laiton et verre neutre, repères au sol vers la volée suivante ;
+  - (e) ranger les 50 scripts `GeneratedLayout` dans `ServerStorage` (K-43) ;
+  - (f) variante commune « marbre sombre casino », appliquée zone par zone.
+
+  Voir [[Hall - Essai visuel S01 et audit]].
+
 - **Azure Network, Sapphire Control, Cœur de Saphir** : configurations prêtes, mais **ne pas commencer** sans demande (D-21). Voir [[Salon Saphir]].
 - **Progression obligatoire des difficultés dans tous les jeux de l'Aile** (14/12/2026) : règle validée pour Azure Network seulement (D-58), programmée le 14/12/2026 (D-59) avec un module réutilisable (`ProgressionDifficultes` : il suffira d'ajouter `CONFIG.PROGRESSION` à un jeu) ; sa généralisation (Ruby Pulse, Ruby Prism, Crimson Code, Sapphire Tactics, puis Sapphire Control) est **à étudier**. Points ouverts : définition d'une « victoire » propre à chaque jeu, préservation des acquis par lecture des records existants, protection du Salon Rubis. Voir [[Azure Network]], section 7 bis.
 - **Azure Network, étape 7 bis : ergonomie et compréhension** (proposée le 14/12/2026, ~~en attente d'accord~~ **validée le 14/12/2026 (D-62)** et réalisée, version 431 : voir [[Décisions validées]] ; reste une idée ici seulement pour l'historique) : sélection de toute la tour (rayon réel, tolérance, survol et sélection visibles) ; badges par rôle (générateur hexagone or « disponible / production », relais losange saphir avec ports, phare rond azur avec anneau « reçu / demande ») ; légende des rôles ; destinations compatibles, aperçu du conduit, coût réel simple et double, conséquences avant la pose ; état du réseau en direct et phrase cause ; assistance réduite avec la difficulté ; téléphone (carte de pose confirmée) et manette (curseur aimanté, LB / RB) ; vue énergie et bilan global. Règles, cartes, équilibrage, récompenses et progression inchangés. Maquettes : `Assets/UI/Azure Network/maquettes-7bis/`.

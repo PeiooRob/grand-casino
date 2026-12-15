@@ -20,6 +20,8 @@ Retour : [[Accueil]] · Vue en tableau : [[Tableau Kanban]].
 
 | Priorité | Tâche | Détail |
 |---|---|---|
+| P1 | **Casino principal : hall** (D-68, depuis le 15/12/2026) | Premier essai visuel S01 fait (version 451) : plafond, fontaine, balcon. **Avis du propriétaire attendu** avant toute généralisation. Audit en lecture seule et plan priorisé faits. Ensuite : section 03 du dossier (accès et décor), puis table de bluff. Voir [[Hall - Essai visuel S01 et audit]] |
+| 🔒 | **Aile Prestige en pause** (D-68) | Reprise par l'étape 9 d'Azure Network, sur accord. Voir [[Azure Network - Point de reprise]] |
 | P1 | **Terminer Sapphire Tactics** | Fait le 09/12/2026 : équilibre, revérification, correctif HUD, documentation, version 378. Reste le contrôle visuel de l'éblouissement par le propriétaire. Voir [[Sapphire Tactics - Point de reprise]] |
 
 ## 🔜 À venir

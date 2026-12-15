@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-10
+maj: 2026-12-15
 source: DOC_ArchitectureAilePrestige, DOC_EconomieGrandCasino_V2, NOTES_IdeesFutures, notes de travail Sapphire Tactics (01/12/2026)
 tags: [grand-casino, architecture, systeme/tests, statut/verifie]
 ---
@@ -13,6 +13,12 @@ Retour : [[Architecture - Vue d'ensemble]] · Résultats des tests : [[Registre 
 ## Règles 🔒
 
 - Ne jamais tester avec le profil réel du propriétaire. Utiliser des **profils isolés**.
+- **Depuis le 15/12/2026 (D-68), `ModeTestStudio` est désactivé** : un Play lancé sans lui charge le **vrai profil** du compte Studio (K-41). Pour tout essai en Play :
+  1. réactiver `ServerScriptService.ModeTestStudio` en Edit ;
+  2. vérifier l'isolement avec `ServerStorage.ModeTestStudioEtat:Invoke("etat")` (`marque = true`) ;
+  3. arrêter Play, puis désactiver `ModeTestStudio` **avant** la sauvegarde.
+- `Profils._isolerTest` appelé depuis l'outil MCP **ne fonctionne pas** sur un joueur déjà chargé : `require` y donne une autre instance du module, qui renvoie `profil_absent`. La passerelle `profilTest` n'isole que le profil de l'Aile. Seul `ModeTestStudio` isole le profil du casino dès le chargement (constaté le 15/12/2026).
+- L'outil MCP `execute_luau` **rétablit le type de caméra** après chaque appel. Pour des captures à caméra fixe, forcer la caméra à chaque image avec `RunService:BindToRenderStep`.
 - Ne jamais présenter un test simulé ou fictif comme un test réel.
 - Les classements mondiaux ne sont **jamais écrits** depuis Studio ni pour un profil de test.
 

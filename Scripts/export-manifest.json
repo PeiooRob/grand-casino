@@ -1190,7 +1190,16 @@
    "fnv": "61f8d55c",
    "maj_precedentes": "2026-12-14 v436 (nouveau, etape 8, fnv 6991d30e) ; 2026-12-15 v441 (bandeau Hyper sous la carte d'avarie, B-60) (fnv bd73d8ac)",
    "maj": "2026-12-15 v444 (D-66 : mode tutoriel du menu, Jouer en Normal, bouton RÈGLES, K-35, B-61)"
+  },
+  {
+   "path": "ServerStorage.HallEssai_S01_Bascule",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/HallEssai_S01_Bascule.luau",
+   "lignes": 82,
+   "octets": 3127,
+   "fnv": "3a2e73be",
+   "maj": "2026-12-15 v451 (nouveau : retour arriere de l'essai visuel du hall S01, D-68)"
   }
  ],
- "derniere_mise_a_jour": "2026-12-15 v444 (D-66 : mode tutoriel du menu, Jouer en Normal, bouton RÈGLES, K-35, B-61)"
+ "derniere_mise_a_jour": "2026-12-15 v451 (D-68 : module HallEssai_S01_Bascule ; ModeTestStudio desactive, code inchange)"
 }

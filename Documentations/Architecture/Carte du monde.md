@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-09
+maj: 2026-12-15
 source: Arborescence Workspace lue dans Studio le 09/12/2026 + CasinoConfig.ZONES / ZonePour
 tags: [grand-casino, architecture, zone/casino, zone/ville, zone/neon-district, zone/vault, zone/palace, zone/aile-prestige, statut/verifie]
 ---
@@ -27,7 +27,7 @@ La fonction `CasinoConfig.ZonePour` détermine la zone d'un joueur. Le bâtiment
 
 | Hauteur Y | Zone | Dossiers principaux dans `GrandCasino` |
 |---|---|---|
-| 0 à 18 | **Hall** (rez-de-chaussée) | `RezDeChaussee`, `RezDeChausseeDeco`, `RezDeChausseeNeon` (bornes témoin, podiums de classements, bibliothèque secrète, boutique avec Vincent), `HallFinition`, `RDC_ThemeMacao`, `DJ`, `FontaineClassique` |
+| 0 à 18 | **Hall** (rez-de-chaussée) | `RezDeChaussee`, `RezDeChausseeDeco`, `RezDeChausseeNeon` (bornes témoin, podiums de classements, bibliothèque secrète, boutique avec Vincent), `HallFinition`, `RDC_ThemeMacao`, `DJ`, `FontaineClassique` ; depuis le 15/12/2026, `HallEssai_S01` (essai visuel réversible, D-68 : voir [[Hall - Essai visuel S01 et audit]]) |
 | 18 à 38 | **Arcade** (niveau 1) | `Niveau1_BornesNeon` (≈ 565 bornes), `Niveau1_Decoration` (enseignes, kiosques, Place d'honneur), `Niveau1_Lumieres` |
 | 38 à 58 | **Salles de jeux** (niveau 2, High Roller Lounge) | `Niveau2_Salles` (salon des cartes, bar), `Niveau2_PokerRoom` (20 tables huit américain et rami), `Niveau2_SalonsChampions`, `Niveau2_Decoration` |
 | 58 à 78 | **Salle des cartes** (niveau 3, Diamond Club) | `Niveau3_SalleCartes` (12 tables de 4 à 10 places), `Niveau3_Poker` (4 salons privés I à IV), `Niveau3_DiamondClub` |

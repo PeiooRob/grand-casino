@@ -147,6 +147,33 @@ Play Studio, `ModeTestStudio` activé, profil de test isolé de l'Aile (niveau 6
 - Formats autres que 1215 × 764 **en Play** : simulés seulement. En vue rapprochée, des tours de bord peuvent passer sous la barre d'actions, les compteurs ou la fiche (la tour localisée reste dégagée ; « Recentrer » rend la vue d'ensemble).
 - Images par seconde mesurées (seul un relevé des objets 3D : 433 pièces, 34 panneaux, 1 lumière, 0 particule en Normal).
 
+### Premier essai visuel du hall S01 (15/12/2026, D-68, version 451)
+
+Play dans Studio avec `ModeTestStudio` **réactivé le temps des essais** :
+- profil en mémoire marqué, 50 000 Crédits de test, aucune écriture ;
+- `ModeTestStudio` désactivé ensuite, avant la sauvegarde.
+
+Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et audit]].
+
+**Réalisés ✅**
+- **Captures avant / après aux cadrages identiques** : 4 vues, caméra Scriptable aux mêmes coordonnées, FOV 70, qualité 10, interface masquée. L'avant et l'après sont obtenus dans la **même session** par la bascule côté serveur.
+- **Trajet à pied**, entrée (0 ; 3,5 ; −92) → fontaine → pied de l'escalier est → palier du niveau 1 :
+  - recherche de chemin réussie à chaque étape ;
+  - `MoveTo` sans blocage ; arrivée à 1,5 stud de chaque cible ;
+  - temps : 4 s, puis 2,2 s, puis 2,6 s.
+- **Garde-corps du balcon modifié** : marche contre le garde-corps avec sauts pendant 3 s, à x = 8, 20, −20 et −41. L'avatar est retenu partout : z minimal 46,44, pour un verre à 45,5.
+- **Visibilité** : l'avatar placé au balcon reste visible depuis le hall à travers la balustrade.
+- **Contacts** (`GetPartsInPart`, 66 pièces) : seulement des contacts sans effet.
+- **Performances** : 60 img/s avec et sans l'essai, soit la limite de l'écran (image la plus longue : 20,5 / 19,7 ms).
+- **Bascule** : retrait puis remise des 9 objets, valeurs vérifiées, en Edit et en Play.
+- **Console** : aucune erreur.
+
+**Non testés ⚠️**
+- Téléphone, tablette, autres niveaux de qualité graphique.
+- Ascenseurs en Play : seul le contrôle géométrique des 10 arrivées est fait (audit).
+
+**Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant environ 3 minutes. Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
+
 ### Correctifs ciblés avant l'étape 9 (15/12/2026, D-67, version 447)
 
 Play dans Studio, mode test Studio actif, **profils de test isolés** (`profilTest`, économie simulée « registre ») : aucune donnée réelle touchée. Captures `Tests/Azure Network/Etape 8/T8_58` à `T8_60` et `Selection/13`.

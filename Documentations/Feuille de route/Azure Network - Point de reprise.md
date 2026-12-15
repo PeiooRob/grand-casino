@@ -8,10 +8,28 @@ tags: [grand-casino, feuille-de-route, azure-network, zone/salon-saphir, reprise
 
 # Azure Network — Point de reprise (étape 8 faite, 14/12/2026)
 
-> [!important] 15/12/2026 : version 444 validée ; correctifs ciblés faits (D-67), version 447
+> [!important] 15/12/2026 : **AILE PRESTIGE EN PAUSE** (D-68) — point de reprise complet
+> Le propriétaire reprend le casino principal (voir [[Hall - Essai visuel S01 et audit]]).
+> - **Avancement d'Azure Network :**
+>   - étapes 0 à 8 faites et validées ; étape 7 bis faite ;
+>   - étape 8 validée (D-65 à D-67) ; dernière version de l'Aile : **447** ;
+>   - jeu toujours **invisible** (`STATUT = "a_programmer"`) jusqu'à l'étape 12.
+> - **Aucun correctif en cours** : D-67 était terminé avant la pause.
+> - **`ModeTestStudio` désactivé** le 15/12/2026, à la demande du propriétaire (point de retour : version **448**). Pour rejouer Azure Network en mode test : le réactiver, puis lancer Play. ⚠️ Sans lui, Play charge le **vrai profil** du compte Studio.
+> - **Problèmes restants :**
+>   - K-36 : accéder aux conduits masqués depuis la fiche d'une tour, prévu **à l'étape 10** ;
+>   - K-39 : Select simulé pas toujours reçu (outil de test) ;
+>   - K-40 : bouton QUITTER commun sans confirmation (comportement d'origine).
+> - **Jamais testé :**
+>   - vraie manette et vrai téléphone ;
+>   - abandon pendant la transition des phases 2 → 3 de l'Épreuve Rubis ;
+>   - déconnexion d'un vrai client.
+> - **Prochaine étape : étape 9, seulement sur accord du propriétaire**, quand l'Aile Prestige redeviendra prioritaire. Relire d'abord [[Azure Network - Plan de réalisation]] (étape 9) et ce point de reprise.
+
+> [!note] 15/12/2026 : version 444 validée ; correctifs ciblés faits (D-67), version 447
 > - **Fait :** Crimson Code, « Passer » sans attente (K-37 / B-63) ; Épreuve Rubis, abandon avec confirmation pendant les cinématiques (K-38 / B-64). Azure Network inchangé : déconnexion, nouvelle session après 30 min et absence de double lancement **vérifiées**.
 > - **Gardé :** K-36 pour l'étape 10. Nouveaux points connus K-39 et K-40 (voir [[Problèmes connus]]).
-> - `ModeTestStudio` toujours **activé**. **Prochaine étape :** étape 9, **seulement sur accord**.
+> - ~~`ModeTestStudio` toujours **activé**.~~ Désactivé le 15/12/2026 (D-68). **Prochaine étape :** étape 9, **seulement sur accord**.
 
 > [!note] 15/12/2026 : propositions 1 et 2 validées (D-66) ; finalisation de l'étape 8 terminée, version 444
 > - **Fait :** mode « tutoriel » du menu côté serveur (5 min sans activité, 30 min au total depuis la première ouverture, distance conservée ; autres jeux à 150 s) ; signal de 45 s retiré ; « Jouer directement » et « Jouer en Normal » lancent une vraie partie Normal (`TUTO_JOUER_DIRECT`) ; bouton RÈGLES du menu (`BOUTON_REGLES`, touche H) ; « Toutes les règles » dans la pause (K-35) ; écran final à trois boutons ; B-61 (bandeau Hyper sur téléphone) ; B-62.

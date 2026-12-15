@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-10
+maj: 2026-12-15
 source: Inventaire de ServerStorage et de AncienneVersionScripts lu dans Studio le 09/12/2026
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -133,3 +133,28 @@ RA.Restaurer("_AvantEconomieV2")  -- archive d'abord la version courante sous *_
 
 - Les nouveaux modules ajoutés depuis peuvent rester en place.
 - Après une restauration de l'Économie V2, désactiver `ClientRendement`. Il se masque seul sans son RemoteEvent.
+
+## Essai visuel du hall S01 (15/12/2026, D-68) ✅
+
+Ce retour arrière concerne le **décor**, pas les scripts.
+
+**Copies d'origine :** `ServerStorage.HallEssai_S01_Originaux` contient 8 copies, prises **avant** la modification :
+- `LumiereEau`, avec sa lumière ;
+- `EauBassin`, `EauVasque`, `FondBassin` ;
+- 2 `LisseOr` et 2 `VerreBalcon`.
+
+Chaque copie porte l'attribut `CheminOrigine`.
+
+**Objets modifiés en place :** ils portent l'attribut `EssaiS01_Orig`, qui contient leurs propriétés d'origine en JSON.
+
+**Bascule :** le module `ServerStorage.HallEssai_S01_Bascule` passe d'un état à l'autre (testé en Edit et en Play) :
+```lua
+local B = require(game.ServerStorage.HallEssai_S01_Bascule)
+B.etat()      -- "essai" ou "origine"
+B.retirer()   -- propriétés d'origine + dossier Workspace.GrandCasino.HallEssai_S01 rangé dans ServerStorage
+B.appliquer() -- remet l'essai
+```
+
+**Variante de matière de l'essai :** `MaterialService.HallEssai_S01.HallMarbreSombreEssai`. C'est une copie : `PrestigeMarbreNoir2` de l'Aile n'est pas modifiée.
+
+**Retour complet :** rouvrir la version **448**. Voir [[Hall - Essai visuel S01 et audit]].

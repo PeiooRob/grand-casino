@@ -21,6 +21,18 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 15/12/2026 — Pause de l'Aile Prestige ; premier essai visuel du hall (D-68), versions 448 et 451
+- **Aile Prestige en pause** : point de reprise d'Azure Network complété. `ModeTestStudio` est désactivé (version 448, point de retour). L'étape 9 n'est pas commencée.
+- **Hall du casino principal** (dossier du propriétaire, sections 01 et 02) :
+  - plafond : la bande sud sous la dalle du niveau 1 passe en marbre brun très sombre aux veines atténuées, avec une variante isolée ;
+  - fontaine : lumière et eau en blanc chaud et turquoise pâle, plus une petite lumière pour les éventails ;
+  - balcon nord du niveau 1 : 61 balustres fins sombres, main courante en laiton brossé, verre neutre.
+- Plusieurs passes de finition (variante trop chaude, lumière trop forte, balustres trop clairs). Une bande est, ajoutée par erreur de lecture de la vue, a été retirée.
+- Retour en arrière : module de bascule testé en Edit et en Play. Captures avant et après aux cadrages identiques, en Play.
+- Trajet entrée → fontaine → palier du niveau 1 sans blocage ; garde-corps retenant l'avatar ; 60 img/s avec ou sans l'essai.
+- Audit en lecture seule du casino principal et plan priorisé : voir [[Hall - Essai visuel S01 et audit]].
+- ⚠️ Incident : un premier Play sans `ModeTestStudio` a chargé le vrai profil pendant environ 3 minutes. Rien n'y a été modifié. Les essais suivants ont été faits en profil isolé.
+
 ### 15/12/2026 — Correctifs ciblés avant l'étape 9 (D-67), version 447
 - Version 444 validée par le propriétaire ; dernière passe de corrections avant l'étape 9.
 - **Crimson Code (K-37 → B-63)** : « Passer » le tutoriel rend la main en 0,06 s au lieu d'environ 2,8 s ; aucune plaque ne peut plus être touchée après « Passer ».
