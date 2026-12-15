@@ -24,13 +24,19 @@ Retour : [[Accueil]].
 
 ## Les idées les plus avancées (préparation déjà faite)
 
-- **Casino principal : suites de l'essai du hall S01** (15/12/2026, **non validées**, issues de l'audit) :
-  - (a) généraliser le marbre sombre atténué aux autres bandes du niveau 1, aux 8 sous-faces d'escalier, puis aux dalles des niveaux 2 à 5, avec la même variante isolée ;
-  - (b) balustrade fine et laiton sur les balcons des 4 niveaux (≈ 1 000 pièces ; variante 1 balustre sur 2) ;
-  - (c) faux plafond orange du hall en crème et or ; carrés néon bleus du niveau 1 en blanc chaud ;
-  - (d) garde-corps d'escaliers en laiton et verre neutre, repères au sol vers la volée suivante ;
-  - (e) ranger les 50 scripts `GeneratedLayout` dans `ServerStorage` (K-43) ;
-  - (f) variante commune « marbre sombre casino », appliquée zone par zone.
+- **Casino principal : suites de l'essai du hall S01** (15/12/2026, ~~**non validées**~~ (a) à (d) et (f) **demandées dans D-69 et réalisées** pour le hall, version 460 ; (e) reste une idée) :
+  - ~~(a) généraliser le marbre sombre atténué aux autres bandes du niveau 1, aux 8 sous-faces d'escalier, puis aux dalles des niveaux 2 à 5, avec la même variante isolée ;~~ fait (D-69) ;
+  - ~~(b) balustrade fine et laiton sur les balcons des 4 niveaux (≈ 1 000 pièces ; variante 1 balustre sur 2) ;~~ fait (D-69, 665 balustres) ;
+  - ~~(c) faux plafond orange du hall en crème et or ; carrés néon bleus du niveau 1 en blanc chaud ;~~ fait (D-69 : brun profond, blanc chaud et laiton) ;
+  - ~~(d) garde-corps d'escaliers en laiton et verre neutre, repères au sol vers la volée suivante ;~~ garde-corps faits (D-69) ; repères au sol vers la volée suivante **non faits** (idée) ;
+  - (e) ranger les 50 scripts `GeneratedLayout` dans `ServerStorage` (K-43) : **conservés** pendant la section 03 ;
+  - ~~(f) variante commune « marbre sombre casino », appliquée zone par zone.~~ `CasinoMarbreSombre` créée et appliquée au hall seulement (D-69) ; autres zones : **non validé**.
+- **Casino principal : pistes issues de la section 03** (15/12/2026, **non validées**) :
+  - (g) cabine d'ascenseur visible à chaque étage, ou garde-corps ouvert devant les portes avec un sas (K-44) : changement structurel, à décider ;
+  - (h) déplacer légèrement le palmier qui masque l'inscription « AILE PRESTIGE » depuis l'allée (K-46) ;
+  - (i) adoucir encore les disques des lustres du rez-de-chaussée et les projecteurs de la fontaine (K-46) ;
+  - (j) relier le totem « Tables ouvertes » aux vraies tables (section 13 du dossier) ;
+  - (k) repères au sol vers la volée suivante à chaque étage (reste de (d)).
 
   Voir [[Hall - Essai visuel S01 et audit]].
 

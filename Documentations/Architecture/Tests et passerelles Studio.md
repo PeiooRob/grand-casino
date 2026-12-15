@@ -19,6 +19,12 @@ Retour : [[Architecture - Vue d'ensemble]] · Résultats des tests : [[Registre 
   3. arrêter Play, puis désactiver `ModeTestStudio` **avant** la sauvegarde.
 - `Profils._isolerTest` appelé depuis l'outil MCP **ne fonctionne pas** sur un joueur déjà chargé : `require` y donne une autre instance du module, qui renvoie `profil_absent`. La passerelle `profilTest` n'isole que le profil de l'Aile. Seul `ModeTestStudio` isole le profil du casino dès le chargement (constaté le 15/12/2026).
 - L'outil MCP `execute_luau` **rétablit le type de caméra** après chaque appel. Pour des captures à caméra fixe, forcer la caméra à chaque image avec `RunService:BindToRenderStep`.
+- **Constaté pendant la section 03 du hall (15/12/2026, D-69)** :
+  - vérification d'isolation attendue : `appels` ne contient que la clé du profil en mémoire, `marque = true` ;
+  - ascenseurs : le remote est `ReplicatedStorage.AscenseurRemotes.Aller:InvokeServer(nomAscenseur, niveau)` (pas `RF_Aller`) ; arrivée en (±50 ; niveau × 20 + 4 ; −25) ;
+  - en Play, l'éclairage est géré côté client (exposition ≈ 0,85 près de l'entrée) : les teintes se calibrent **en Play**, pas dans l'aperçu Edit ;
+  - simulateur d'appareils : `StudioDeviceSimulatorService` dans le modèle Client ; les noms d'appareils sont traduits, chercher avec `Name:find("A06")` ; revenir avec `StopSimulationAsync()` ;
+  - mesures de rendu : `Stats.RenderCPUFrameTime` et `RenderGPUFrameTime` (secondes), `Stats.PrimitivesCount`.
 - Ne jamais présenter un test simulé ou fictif comme un test réel.
 - Les classements mondiaux ne sont **jamais écrits** depuis Studio ni pour un profil de test.
 

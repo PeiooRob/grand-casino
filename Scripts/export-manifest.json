@@ -1199,7 +1199,16 @@
    "octets": 3127,
    "fnv": "3a2e73be",
    "maj": "2026-12-15 v451 (nouveau : retour arriere de l'essai visuel du hall S01, D-68)"
+  },
+  {
+   "path": "ServerStorage.HallS03_Bascule",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/HallS03_Bascule.luau",
+   "lignes": 211,
+   "octets": 7438,
+   "fnv": "d0405253",
+   "maj": "2026-12-15 v460 (nouveau : retour arriere de la section 03 du hall, D-69)"
   }
  ],
- "derniere_mise_a_jour": "2026-12-15 v451 (D-68 : module HallEssai_S01_Bascule ; ModeTestStudio desactive, code inchange)"
+ "derniere_mise_a_jour": "2026-12-15 v460 (D-69 : module HallS03_Bascule ; aucun autre script modifie)"
 }

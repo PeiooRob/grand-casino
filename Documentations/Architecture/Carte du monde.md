@@ -27,7 +27,7 @@ La fonction `CasinoConfig.ZonePour` détermine la zone d'un joueur. Le bâtiment
 
 | Hauteur Y | Zone | Dossiers principaux dans `GrandCasino` |
 |---|---|---|
-| 0 à 18 | **Hall** (rez-de-chaussée) | `RezDeChaussee`, `RezDeChausseeDeco`, `RezDeChausseeNeon` (bornes témoin, podiums de classements, bibliothèque secrète, boutique avec Vincent), `HallFinition`, `RDC_ThemeMacao`, `DJ`, `FontaineClassique` ; depuis le 15/12/2026, `HallEssai_S01` (essai visuel réversible, D-68 : voir [[Hall - Essai visuel S01 et audit]]) |
+| 0 à 18 | **Hall** (rez-de-chaussée) | `RezDeChaussee`, `RezDeChausseeDeco`, `RezDeChausseeNeon` (bornes témoin, podiums de classements, bibliothèque secrète, boutique avec Vincent), `HallFinition`, `RDC_ThemeMacao`, `DJ`, `FontaineClassique` ; depuis le 15/12/2026, `HallEssai_S01` (essai visuel réversible, D-68 : voir [[Hall - Essai visuel S01 et audit]]) et `HallS03` (section 03 : plafonds, balcons et escaliers des 4 niveaux, paliers d'ascenseur, lustre central y 60,6 → 99,1, éventails au sol, arches de la galerie, totems, arche « AILE PRESTIGE » et filets de laiton ; réversible, D-69 : voir [[Hall - Section 03 (hall et accès)]]) |
 | 18 à 38 | **Arcade** (niveau 1) | `Niveau1_BornesNeon` (≈ 565 bornes), `Niveau1_Decoration` (enseignes, kiosques, Place d'honneur), `Niveau1_Lumieres` |
 | 38 à 58 | **Salles de jeux** (niveau 2, High Roller Lounge) | `Niveau2_Salles` (salon des cartes, bar), `Niveau2_PokerRoom` (20 tables huit américain et rami), `Niveau2_SalonsChampions`, `Niveau2_Decoration` |
 | 58 à 78 | **Salle des cartes** (niveau 3, Diamond Club) | `Niveau3_SalleCartes` (12 tables de 4 à 10 places), `Niveau3_Poker` (4 salons privés I à IV), `Niveau3_DiamondClub` |

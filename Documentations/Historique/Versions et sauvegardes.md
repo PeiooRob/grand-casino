@@ -72,6 +72,10 @@ Retour : [[Journal de développement]].
 | **448** | 15/12/2026 | **Pause de l'Aile Prestige (D-68)** : `ModeTestStudio` **désactivé**. Point de retour **avant l'essai du hall** : hall intact. Contrôles : `AzureNetworkTest` et `ToutesDifficultes` absents, `STATUT = a_programmer`. Sans publication | Claude |
 | 449 à 450 | 15/12/2026 | ⚠️ Non faites explicitement par Claude (probablement des sauvegardes automatiques de Team Create pendant l'essai) ; elles peuvent contenir un état intermédiaire : `ModeTestStudio` réactivé le temps des essais en Play, éclairage d'aperçu provisoire. **Ne pas s'en servir comme point de retour** | ⚠️ inconnu |
 | **451** | 15/12/2026 | **Premier essai visuel du hall (S01)** : plafond (bande sud), fontaine et balcon nord du niveau 1. 9 objets modifiés (attribut `EssaiS01_Orig`), 66 pièces et 1 lumière ajoutées dans `GrandCasino.HallEssai_S01`, variante `HallMarbreSombreEssai`, copies dans `ServerStorage.HallEssai_S01_Originaux`, module `ServerStorage.HallEssai_S01_Bascule`. Aucun script du jeu modifié. Contrôles : `ModeTestStudio` désactivé, `Lighting` d'origine, `AzureNetworkTest` absent. Sans publication. Voir [[Hall - Essai visuel S01 et audit]] | Claude |
+| 452 à 457 | 15/12/2026 | ⚠️ Non faites explicitement par Claude (probablement des sauvegardes automatiques pendant la section 03) ; état intermédiaire possible (`ModeTestStudio` réactivé, éclairage d'aperçu). **Ne pas s'en servir comme point de retour** | ⚠️ inconnu |
+| **458** | 15/12/2026 | **Section 03 du hall, sauvegarde intermédiaire** (D-69), avant les essais en Play : circulation (B-65, B-66), plafonds, marbre sombre, balcons, escaliers, ascenseurs, lustre. `ModeTestStudio` désactivé, `AzureNetworkTest` absent. Sans publication | Claude |
+| 459 | 15/12/2026 | ⚠️ Non faite explicitement par Claude ; état intermédiaire possible. **Ne pas s'en servir comme point de retour** | ⚠️ inconnu |
+| **460** | 15/12/2026 | **Section 03 du hall, version finale** (D-69) : 2 086 pièces et 3 lumières dans `GrandCasino.HallS03`, 2 316 objets existants retouchés (attribut `S03_Orig`), matière `MaterialService.HallS03.CasinoMarbreSombre`, copies dans `ServerStorage.HallS03_Originaux`, ancien `LustreAtrium` dans `HallS03_Retires`, nouveau module `ServerStorage.HallS03_Bascule` (`d0405253`). Aucun script du jeu modifié. Contrôles : `ModeTestStudio` désactivé, `Lighting` d'origine, `AzureNetworkTest` absent, `B.etat()` = `section03`. **En attente de validation visuelle.** Points de retour : 451 et 448. Sans publication. Voir [[Hall - Section 03 (hall et accès)]] | Claude |
 | — | — | *(prochaine sauvegarde)* | — |
 
 ## Identifiants de session Studio (MCP)
@@ -83,6 +87,7 @@ Ils changent à chaque ouverture de Studio. Toujours appeler `list_roblox_studio
 | 01/12/2026 | `949e86f6-9f10-469f-9982-0e9ead202489` |
 | 09/12/2026 | `556c41a7-a328-46cc-b5c2-dc571efd29ad` |
 | 10/12/2026 | `563811fc-3c95-433a-9cd1-5f4ccc9b8e1c` |
+| 15/12/2026 | `757421aa-5cc4-4715-81ec-a5badb0d23e0` |
 
 ## Correspondance entre archives et étapes
 

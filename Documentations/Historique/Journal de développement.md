@@ -21,6 +21,22 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 15/12/2026 — Section 03 du hall : hall et accès (D-69), versions 458 et 460
+- **Essai S01 validé** par le propriétaire (marbre sombre, principe des balustrades) ; section 03 lancée.
+- **Sécurisation** : isolation du profil de test vérifiée avant chaque Play. Incident S01 vérifié en lecture seule : une seule écriture automatique, compteurs mineurs, ≈ 1 min 25 s (et non 3 min) ; profil non modifié.
+- **Circulation** : 8 volées × 2 sens et 10 trajets d'ascenseur réussis en Play ; volées 3_N et 3_S débloquées (B-65) ; 3 interstices de garde-corps bouchés (B-66). Règles d'accès inchangées.
+- **Décor** (2 086 pièces ajoutées dans `GrandCasino.HallS03`, 2 316 objets existants retouchés avec `S03_Orig`) :
+  - plafond orange et carrés néon bleus ramenés au brun profond, au blanc chaud et au laiton ; caissons, moulures, losanges et corniches ;
+  - marbre sombre (`CasinoMarbreSombre`) sur les 20 dalles des niveaux 1 à 5 et les 8 sous-faces d'escalier ;
+  - balcons des 4 niveaux (verre neutre, poteaux sombres, laiton, 665 balustres, losanges Art déco) ; escaliers (marches crème, contremarches, seuils en laiton, garde-corps gris et violets remplacés) ;
+  - ascenseurs : cadres en laiton et marbre, portes à éventail, numéro et nom de zone à chaque palier, couleur propre par étage ;
+  - fontaine adoucie (or, eau, jets) ; **lustre central à trois niveaux** (l'ancien `LustreAtrium` est rangé) ;
+  - éventails au sol, 4 arches Art déco à la galerie, 3 totems (Tables ouvertes, orientation, relais de l'Aile) ; arche « AILE PRESTIGE » et deux filets de laiton.
+- **Retour en arrière** : nouveau module `ServerStorage.HallS03_Bascule`, testé en Edit et en Play. Copies dans `HallS03_Originaux`, objets retirés dans `HallS03_Retires`.
+- **Performances** : 60 img/s, + 0 à 0,2 ms de rendu, + 2 005 primitives ; téléphone et tablette simulés.
+- Captures avant et après aux mêmes positions : `Tests/Hall/Section 03/`. Note : [[Hall - Section 03 (hall et accès)]].
+- **En attente de la validation visuelle** du propriétaire. Table de bluff et sections 04 à 13 non commencées.
+
 ### 15/12/2026 — Pause de l'Aile Prestige ; premier essai visuel du hall (D-68), versions 448 et 451
 - **Aile Prestige en pause** : point de reprise d'Azure Network complété. `ModeTestStudio` est désactivé (version 448, point de retour). L'étape 9 n'est pas commencée.
 - **Hall du casino principal** (dossier du propriétaire, sections 01 et 02) :

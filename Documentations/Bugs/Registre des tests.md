@@ -172,7 +172,30 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 - Téléphone, tablette, autres niveaux de qualité graphique.
 - Ascenseurs en Play : seul le contrôle géométrique des 10 arrivées est fait (audit).
 
-**Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant environ 3 minutes. Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
+**Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
+
+### Section 03 du hall (15/12/2026, D-69, versions 458 et 460)
+
+Play dans Studio avec `ModeTestStudio` **réactivé le temps des essais** (deux sessions), désactivé avant chaque sauvegarde. Détail : [[Hall - Section 03 (hall et accès)]]. Captures : `Tests/Hall/Section 03/`.
+
+**Réalisés ✅**
+- **Isolation avant chaque Play** : `ModeTestStudioEtat:Invoke("etat")` → une seule clé, le profil en mémoire marqué (50 000 Crédits de test, niveau 60) ; aucun appel vers le vrai profil.
+- **Incident S01, vérification en lecture seule** des versions du DataStore `CasinoProfils_v1` : une seule écriture automatique (11:56:51 UTC), compteurs mineurs seulement ; Crédits, XP, niveau inchangés ; aucun verrou ouvert ; durée ≈ 1 min 25 s. Profil non modifié.
+- **Escaliers** (`Humanoid:MoveTo` côté client) : 8 volées × 2 sens réussies, 1,8 à 2,2 s, dont 3_N et 3_S après correction (B-65).
+- **Garde-corps** : sauts latéraux à mi-volée sur les 8 volées, retenus à 4,4–5,0 studs, aucune chute (B-66).
+- **Ascenseurs** : 10 trajets réels par `AscenseurRemotes.Aller` (Est et Ouest : 0→2, 2→4, 4→1, 1→3, 3→0), tous `ok` ; chaque arrêt desservi ; retour vers la porte arrêté à x ±46,5, aucune chute. Refus (distance, niveau invalide, ascenseur inconnu, joueur sans profil) vérifiés dans la séance précédente.
+- **Parcours des filets de laiton** : entrée → arche de l'Aile Prestige, 8 étapes atteintes en 12,8 s.
+- **Croisements** avec un second avatar (clone côté serveur, détruit ensuite) : escalier 0_E en sens inverse (distance minimale 2,4) et arche de l'Aile (2,1) ; les deux arrivent.
+- **Contacts** (`GetPartsInPart`) : seul contact entre les arches de la galerie et les `ChapiteauOr` existants (voulu).
+- **Performances** (avant = `B.retirer()` dans la même session) : qualités 1, 5 et 10 sur 3 vues ; 60 img/s partout ; rendu CPU + 0 à 0,2 ms, GPU + 0 à 0,14 ms ; primitives + 2 005. Tableau complet dans la note de la section.
+- **Simulateur** : Galaxy A06 (qualités 3 et 10), iPad 10ᵉ génération (qualité 5) ; plafond recalibré pour la qualité 3.
+- **Bascule** `HallS03_Bascule` : retrait et remise en Edit et en Play (serveur).
+- **Console** : aucune erreur due aux ajouts (avertissements de file d'attente DataStore pour les classements `voltage`, `reflexes`, `rush`, sans lien avec les profils, non approfondis).
+
+**Non testés ⚠️**
+- **Refus VIP** : impossible en solo (le propriétaire a tous les accès) ; essai à deux comptes nécessaire.
+- Circulation à plusieurs **vrais** joueurs (seulement un second avatar serveur) ; charge de 60 à 80 joueurs.
+- Vrai téléphone, vraie tablette.
 
 ### Correctifs ciblés avant l'étape 9 (15/12/2026, D-67, version 447)
 

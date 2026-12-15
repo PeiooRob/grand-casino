@@ -1,6 +1,6 @@
 ---
 type: feuille-de-route
-statut: en-attente-validation
+statut: valide
 maj: 2026-12-15
 source: Studio (versions 448 et 451, mesures et essais du 15/12/2026), dossier « Grand-Casino-Claude.pdf » (sections 01, 02 et 13)
 tags: [grand-casino, zone/casino, zone/hall, decor, audit, statut/a-valider]
@@ -10,8 +10,10 @@ tags: [grand-casino, zone/casino, zone/hall, decor, audit, statut/a-valider]
 
 Retour : [[Feuille de route]] · Décision : [[Décisions validées]] (D-68) · Tests : [[Registre des tests]] · Archives : [[ServerStorage, archives et retour arrière]].
 
-> [!important] État au 15/12/2026
-> - **Essai fait et sauvegardé** (version **451**), **en attente de l'avis du propriétaire**. Point de retour : version **448**.
+> [!success] Suite : essai S01 **validé** le 15/12/2026 (D-69), « particulièrement le nouveau marbre sombre et le principe des balustrades ». La section 03 a généralisé ce principe au hall (version 460) : voir **[[Hall - Section 03 (hall et accès)]]**, qui est désormais le point de reprise.
+
+> [!important] État au 15/12/2026 (avant D-69)
+> - **Essai fait et sauvegardé** (version **451**), ~~**en attente de l'avis du propriétaire**~~ validé (D-69). Point de retour : version **448**.
 > - Portée respectée : **trois retouches seulement** (plafond, fontaine, premier balcon derrière la fontaine), **sur une portion chacune**. Rien n'est généralisé.
 > - Sections 03 à 13 du dossier : **non commencées** (à attendre après le retour du propriétaire, section 01 du dossier).
 > - Aile Prestige, économie, profils et mécaniques de jeu : **non modifiés**. Aucun script du jeu modifié.
@@ -104,6 +106,7 @@ B.appliquer() -- remet l'essai
 > Le premier lancement de Play a été fait **sans `ModeTestStudio`**, puisqu'il venait d'être désactivé : le **profil réel** du compte Studio s'est alors chargé (8 991 Crédits, niveau 16).
 > - Claude n'y a **rien modifié** (déplacement de l'avatar seulement) et a arrêté Play après environ 3 minutes.
 > - Seul effet possible : la sauvegarde normale du jeu, dont le compteur de temps de jeu.
+> - **Vérifié ensuite (D-69, lecture seule)** : une seule écriture automatique, compteurs mineurs seulement ; Crédits, XP et niveau inchangés ; durée réelle ≈ **1 min 25 s** (et non 3 min).
 > - Les essais suivants ont tous été faits avec `ModeTestStudio` réactivé temporairement.
 > - **Règle retenue :** tout essai en Play de Claude réactive `ModeTestStudio` pendant l'essai et le désactive avant la sauvegarde.
 
@@ -172,6 +175,6 @@ Mesures du 15/12/2026 en Edit. Rien n'a été modifié.
 3. Ensuite seulement, la première table jouable (bluff), puis les autres lots.
 
 ## Décisions attendues du propriétaire
-- Teinte du plafond et intensité de la fontaine : à valider avant toute généralisation.
-- Faux plafond orange et carrés néon bleus : faut-il les traiter dans la section 03 ?
-- Rangement des 50 scripts `GeneratedLayout`.
+- ~~Teinte du plafond et intensité de la fontaine : à valider avant toute généralisation.~~ Validé (D-69).
+- ~~Faux plafond orange et carrés néon bleus : faut-il les traiter dans la section 03 ?~~ Oui (D-69), faits en version 460.
+- Rangement des 50 scripts `GeneratedLayout` : conservés pendant la section 03 (D-69), décision toujours ouverte.

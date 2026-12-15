@@ -158,3 +158,27 @@ B.appliquer() -- remet l'essai
 **Variante de matière de l'essai :** `MaterialService.HallEssai_S01.HallMarbreSombreEssai`. C'est une copie : `PrestigeMarbreNoir2` de l'Aile n'est pas modifiée.
 
 **Retour complet :** rouvrir la version **448**. Voir [[Hall - Essai visuel S01 et audit]].
+
+## Section 03 du hall (15/12/2026, D-69) ✅
+
+Ce retour arrière concerne aussi le **décor**, pas les scripts.
+
+| Élément | Contenu |
+|---|---|
+| `Workspace.GrandCasino.HallS03` | Tous les ajouts : 2 086 pièces et 3 lumières (`LumiereCasino`), en 10 sous-dossiers (Circulation, PlafondRDC, Lustre, Balcons, Escaliers, Ascenseurs, SolEventail, GalerieArches, Signaletique, AccesAile) |
+| Attribut `S03_Orig` | Sur les **2 316 objets existants retouchés** : propriétés d'origine en JSON, notées une seule fois par propriété |
+| Attribut `S03_AjoutDans` | Sur les 22 objets ajoutés **à l'intérieur** d'objets existants (SurfaceGui des vantaux d'ascenseur, émetteurs de la fontaine) |
+| `ServerStorage.HallS03_Originaux` | 103 copies prises **avant** modification (barrières, faux plafonds, caissons, dalles, sous-faces, garde-corps, lustres du RDC… et la **fontaine entière**) |
+| `ServerStorage.HallS03_Retires` | Objets retirés du décor : l'ancien `LustreAtrium` (128 pièces), jamais supprimé |
+| `MaterialService.HallS03.CasinoMarbreSombre` | Matière du marbre sombre validé (S01), généralisée au hall |
+
+**Bascule :** module `ServerStorage.HallS03_Bascule` (export `Scripts/ServerStorage/HallS03_Bascule.luau`, empreinte `d0405253`), testé en Edit et en Play (serveur) :
+```lua
+local B = require(game.ServerStorage.HallS03_Bascule)
+B.etat()      -- "section03" ou "origine"
+B.retirer()   -- propriétés d'origine, ajouts rangés dans ServerStorage
+B.appliquer() -- remet la section 03
+```
+
+> [!warning] Ordre des retours
+> La section 03 a repris des objets déjà retouchés par l'essai S01 (balcon nord, eau de la fontaine). Ses valeurs « d'origine » sont donc celles de l'essai S01. Pour revenir au hall intact : **d'abord** `HallS03_Bascule.retirer()`, **ensuite** `HallEssai_S01_Bascule.retirer()`. Ou rouvrir la version **451** (essai S01 seul) ou **448** (hall intact).
