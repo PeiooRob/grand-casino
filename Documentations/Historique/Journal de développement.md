@@ -21,12 +21,77 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
-### 16/12/2026 — Ascenseurs J4 : interface et validation multijoueur (D-78), version 515
+### 16/12/2026 — Ascenseurs J4 : interface et validation multijoueur (D-79), version 515 (PC)
 - **J3 validé** par le propriétaire (version 508, point de retour) ; esthétique du hall **définitive** ; J4 autorisé.
-- **Corrigé** dans `ClientAscenseursCabines` et `AscenseursCabines` (archives `_AvantJ4`) : contraste de l'étage choisi (B-72), lisibilité sur téléphone, pastille de rappel de destination, interfaces secondaires rangées puis rendues à l'identique, souris libérée en première personne (B-71), formulations françaises (B-73), toucher des boutons muraux (K-58, B-70).
-- **Testé** : 13 des 15 scénarios multijoueurs en solo avec passagers simulés, latence simulée, nettoyage après 16 trajets, bascule complète, 19 tests unitaires. Aucun essai à plusieurs clients réels ni sur vrai téléphone (K-62).
-- **Exporté** pour la première fois : 9 scripts des ascenseurs et des bascules du hall (n° 145 à 153), plus `GestionLumieres` et `ClientLumiereCasino`.
-- Documentation J1-J3 reconstituée : [[Ascenseurs - J1 à J4 (cabines collectives)]] (D-71 à D-77 et K-48 à K-57 non retrouvés).
+- **Corrigé** dans `ClientAscenseursCabines` et `AscenseursCabines` (archives `_AvantJ4`) : contraste de l'étage choisi (B-96), lisibilité sur téléphone, pastille de rappel de destination, interfaces secondaires rangées puis rendues à l'identique, souris libérée en première personne (B-95), formulations françaises (B-97), toucher des boutons muraux (K-58, B-94).
+- **Testé** : 13 des 15 scénarios multijoueurs en solo avec passagers simulés, latence simulée, nettoyage après 16 trajets, bascule complète, 19 tests unitaires. Aucun essai à plusieurs clients réels ni sur vrai téléphone (K-56, K-57).
+- **Exporté** : `AscenseursCabines` (n° 150) et `ClientAscenseursCabines` (n° 153) dans leur version J4.
+- ⚠️ Travail fait sur le PC sans avoir récupéré les 7 commits du Mac (J1 à J3) : conflit Git résolu le 16/12/2026 (numérotation J4 corrigée : D-79, B-94 à B-97 ; K-61 et K-62 fusionnés dans K-58, K-56 et K-57). Sauvegarde complète du dépôt avant résolution : `Documents\Sauvegardes-grand-casino\grand-casino_avant-resolution-conflit_2026-12-16`. Bilan : [[Ascenseurs - J1 à J4 (cabines collectives)]].
+
+### 16/12/2026 — Ascenseurs collectifs J3 (D-78), version 508
+- Le propriétaire valide le bilan de J2, fait de la **493** le nouveau point de retour technique et autorise J3 (corrections K-52 à K-55, tableau mural Art déco, animations, sons, essais, ZIP de captures).
+- **Archives `_AvantJ3`** des 6 scripts touchés. Serveur : un passager devant le tableau ne bloque plus les portes, PNJ replacé (K-55), annonce d'arrivée retirée si le trajet est interrompu, plus de nom de destination avant l'arrivée (K-52), tableau ouvert par l'invite de la cabine (K-53), `previsions()` de l'Ordonnanceur (K-54).
+- **Client** `ClientAscenseursCabines` réécrit : tableau mural et panneau à l'écran propres à chaque joueur (états, conditions de déblocage, Annuler, compte à rebours, occupation sur 9), portes animées, indicateurs, sons, vibration désactivable. `GestionLumieres` : lumière `Prioritaire`.
+- **Défauts trouvés et corrigés** pendant les essais : B-83 à B-93 (dont les vantaux visibles dans la poche vitrée, l'ordre `PortesT`/`PortesOuvertes` et les cabines arrivées tard sans écouteurs).
+- **Essais** en Play (un joueur, profil isolé) : 10 cabines, portes, K-52 à K-55, annulation, morts, 20 trajets, bascule, ordinateur et téléphone simulé ; voir [[Registre des tests]]. Non faits : vraie manette, vrai toucher, écoute des sons, deux clients.
+- **Livrables** : captures `Tests/Hall/J3-ascenseurs/` (16 captures et 3 comparatifs) ; `Hall-v508-J3.zip` sur le bureau ; exports `Scripts/` (7 fichiers). Arrêt avant J4.
+
+### 16/12/2026 — Hall définitif, monogramme des cabines et ascenseurs collectifs J2 (D-77), version 493
+- Le propriétaire valide le hall (mobilier, 55 places, statues, panneaux en option B, cages, seuils, panneaux fumés), garde la **485** comme point de retour, demande un marbre moins lumineux et un monogramme GC dans les cabines, valide **J1** et autorise **J2**, ainsi que la modification de `ClientLumiereCasino` pour les trajets.
+- **Statues installées** (`GrandCasino.HallStatues`, originales dans `HallStatues_Originales`) ; marbre clair × 0,84 (vert × 0,985, bleu × 0,92 : reste ivoire), éclairage global inchangé ; panneaux en (±23 ; −40) ; module `HallFinitions_Bascule`. 14 trajets de circulation : aucun blocage.
+- **Monogramme** GC et filets Art déco sur le panneau bronze du fond des 20 cabines ; murs latéraux inchangés.
+- **J2** : serveur `AscenseursCabines` + `Ordonnanceur`, `AscenseursConfig`, `ClientAscenseursCabines`, essais `AscenseursCabines_Essais` ; `AscenseursTeleport` désactivé ; rideaux de portes, vantaux sans collision ; K-44 ouvert après vérification (B-82) ; transits éclairés (B-81).
+- **Essais** : 19 essais de l'Ordonnanceur en temps simulé ; 5 scénarios d'affluence × 200 tirages (simulation) ; trajets, refus, annulation, inactivité, portes, filets, mort en transit, bascule et compatibilité observés en Play (profil isolé vérifié avant chaque Play). Défauts trouvés et corrigés : B-76 à B-80.
+- Mesures : 0,06 à 0,14 ms par pas à 10 Hz (solo) ; 1 632 pièces au plafond de 48 transits.
+- Sauvegarde **493**. Rien publié, aucun commit, Graphify non relancé. **J3 attend l'accord du propriétaire.**
+
+### 15/12/2026 — Velours bordeaux, étude des panneaux, ascenseurs option C : plan complété et J1 (D-76), version 485
+- Le propriétaire fait de la **483** le point de retour technique (la 474 reste la référence visuelle), choisit Gardiens face à l'entrée et Stratèges face à la scène, demande un velours plus sombre, une étude des panneaux devant les Gardiens et un ZIP de captures ; il valide le principe des ascenseurs option C avec leurs paramètres, demande de compléter le plan sur 9 points et autorise **J1**.
+- **Velours** : la couleur des unions était figée (`UsePartColor = false`) : c'est ce qui laissait le velours rouge vif. 85 pièces Fabric en (48, 9, 18) ; 20 unions en `UsePartColor = true`. Attributs `VeloursAvant` et `VeloursUsePartColorAvant` pour revenir en arrière. 55 places inchangées.
+- **Panneaux devant les Gardiens** : options A (±21 ; −46) et B (±23 ; −40) essayées en Play, puis rétablies. **B recommandée**, car lisible depuis l'entrée et l'allée. Marche vérifiée. **Non appliquée.**
+- **Statues** : variante finale (Stratèges face à la scène) capturée. **Non installées.**
+- **ZIP** `Hall-v483.zip` sur le bureau du Mac : 77 fichiers, avec une page `index.html`.
+- **Ascenseurs, J1** : archives des deux scripts ; 10 cabines jumelles Art déco et 8 transits à y −250, construits de façon réversible ; seuils ; masquage local (`AscenseursCabinesVisibilite`) ; bascule `AscenseursCabines_Bascule`. Scripts des ascenseurs **inchangés**, trajets actuels revérifiés ; garde-corps K-44 **conservé**, son remplacement essayé sans chute.
+- **Transit** : y stable, aucun renvoi par `Zones`. L'éclairage y passe en ambiance de nuit (K-50).
+- **Plan complété** ([[Ascenseurs - Plan technique option C]] § 13 à 15). La simulation d'affluence (modèle, `Tests/Ascenseurs/simulation/`) montre jusqu'à 8 transits simultanés par ascenseur : il faut une **réserve dynamique**.
+- Sauvegarde 485. Rien publié, aucun commit. **J2 attend l'accord du propriétaire.**
+
+### 15/12/2026 — Hall : captures des statues et du mobilier, K-49 corrigé, essai à deux occupants (D-74), version 483
+- Le propriétaire conserve le mobilier et la version 474 comme point de retour, et demande les captures manquantes, la correction de K-49, la vérification des exports et un essai à deux joueurs. Il demande à **examiner le plan complet des ascenseurs** avant validation.
+- Rendu de Studio revenu (K-47) : **statues A et C en situation** (9 vues avant/après, variante des Stratèges face à la scène) et **mobilier avant/après** (8 vues) dans `Tests/Hall/D-74 statues et mobilier/`. Mesures comparatives : +61 primitives, +0,2 à 0,4 ms de processeur (15 images/s plafonnées).
+- **K-49 corrigé (B-75)** : panneaux `Orientation` et `TablesOuvertes` écartés de 4 studs vers l'extérieur ; marche vérifiée.
+- **Essai à deux occupants** avec un personnage non joueur : assises simultanées, invite masquée pour la place prise, libération après départ, mort, destruction du personnage et réapparition.
+- Exports des 3 scripts du mobilier revérifiés. Statues **non installées**, ascenseurs **non commencés**.
+- Sauvegarde 483. Rien publié, aucun commit.
+
+### 15/12/2026 — Hall : version 474 validée (D-73) ; mobilier installé, statues essayées, plan des ascenseurs (D-74), versions 480 et 481
+- Le propriétaire **valide définitivement la version 474** et en fait un point de retour (D-73). Il choisit 2 Gardiens A et 2 Stratèges C, valide le mobilier M1, M2, M3, M4 et M6 (M5 reporté à la boutique) et le principe de l'option C des ascenseurs (D-74).
+- **Étape 1** : bascule 03 bis rejouée en Play dans les deux sens, 48 passages sur les 8 volées : aucun défaut.
+- **Étape 2** : statues A et C posées **temporairement** en Play ; aucun contact gênant. **Aucune capture** : la vue 3D de Studio est de nouveau blanche (K-47). Rien n'est installé.
+- **Étape 3** : mobilier Art déco (velours bordeaux, laiton brossé, marbre noir) : 6 salons rénovés (12 canapés, 6 tables), 4 banquettes, 2 consoles au monogramme, banquette et guéridon de la réception, 2 vases monumentaux. 84 pièces, 55 places assises. Les 78 pièces des anciens salons sont rangées dans `ServerStorage.HallMobilier_Retires` (pots, tapis, lampadaires, vases et livres gardés).
+- **Sièges sans assise accidentelle** : `Seat` sans contact (`CanTouch = false`), invite « S'asseoir » au bord avant de l'assise. Nouveaux scripts `SiegesHall` (serveur) et `SiegesHallClient` (client) ; aucun script existant modifié. **B-74** trouvé et corrigé (invite visible derrière le dossier).
+- Nouveau retour en arrière : `ServerStorage.HallMobilier_Bascule`, à retirer **avant** les bascules du hall.
+- **Étape 4** : [[Ascenseurs - Plan technique option C]] rédigé (cabines jumelles et cabine de transit, cas particuliers, sécurité, échanges, essais). **Accord du propriétaire attendu** ; aucun script d'ascenseur modifié.
+- Signalé : K-49 (totem « Orientation » au bord de l'axe d'entrée, existant).
+- Sauvegardes 480 et 481. Exports des 3 nouveaux scripts vérifiés. Rien publié, aucun commit.
+
+### 15/12/2026 — Section 03 bis du hall : préparation de la validation définitive (D-72), version 474
+- Le propriétaire valide **O1** pour les balustres (rien ne change) et demande K-48, le contrôle de B-68 et les captures finales avant de valider la section 03 bis.
+- **K-48 corrigé** : arrivées d'escalier (lisses raccourcies, 16 joues `JoueArrivee`) ; titre du DJ dégagé (la boule disco le masquait, remontée de 2,8 studs).
+- **Trouvés et corrigés** : B-72 (8 lisses basses de 0,45 stud sur les volées en x), B-73 (coin de vitre devant les pilastres de départ). Totem ramené à 23.
+- **B-68 vérifié à l'image** en Play (profil isolé vérifié avant le lancement).
+- Captures finales : `Tests/Hall/Section 03 bis/final_v474/` (10 vues, B-68, gros plans) et page de comparaison `comparatif-v474.html` (section 03 / version 466 / version 474).
+- Aucun script modifié. Aucune proposition (statues, mobilier, ascenseurs) commencée.
+
+### 15/12/2026 — Section 03 bis du hall : compléments depuis le Mac (D-71), version 471
+- Reprise depuis le Mac : `git pull` (commit `2520ec9`), état de Studio vérifié en lecture seule (version 466 conforme à la note).
+- **Cage d'ascenseur habillée sur ses 4 faces** (« que l'ascenseur fasse le tour ») : 3 unions par cage (laiton, marbre, socle), fonctionnement inchangé.
+- **Escaliers** : 24 pilastres `PilastreGC` aux départs et aux arrivées, recalés pour englober l'extrémité des limons ; 7 filets de laiton aux paliers.
+- **Plafonniers** calibrés (verre, cœur et bandeau plus sombres) après un essai en Play.
+- **Captures** enfin faites (le rendu fonctionne sur le Mac) : 10 vues avant/après, gros plans, Galaxy A06 et iPad au simulateur.
+- **Essais en Play** (profil isolé vérifié avant chaque lancement) : marche contre les jardinières (B-69 vérifié), escaliers, socle de cage. Défaut trouvé et corrigé : B-70 (socle). Corrigé aussi : B-71 (titre du totem). Nouvelles petites réserves : K-48.
+- Aucun script modifié (pas d'export nécessaire). Détail : [[Hall - Section 03 bis (finitions et identité)]].
+
 ### 15/12/2026 — Section 03 bis du hall : finitions et identité visuelle (D-70), versions 464 et 466
 - **Version 460 validée** par le propriétaire ; section 03 bis lancée.
 - **Réalisé**, avec retour en arrière par `ServerStorage.HallS03bis_Bascule` (à retirer avant la section 03) :

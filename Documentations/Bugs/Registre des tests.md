@@ -195,6 +195,192 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
 
+### Ascenseurs J3 : tableau, portes animées, sons, K-52 à K-55 (16/12/2026, D-78, version 508)
+
+Sessions Play réelles avec `ModeTestStudio` **réactivé le temps des essais**, puis désactivé avant la sauvegarde 508. Isolation vérifiée avant chaque Play (`cles = ["J_12009691821"]`, `Hydraa111111` marqué, niveau 60, `actifs = 1`). Un seul vrai joueur. Les refus d'accès passent par la passerelle Studio `TestAscenseurs` (`refuser`), car le profil d'essai a accès à tout.
+
+**Observés en Play ✅**
+- **K-53** : sur le palier, seule l'invite « Appeler l'ascenseur » ; dans la cabine, seule « Choisir l'étage », qui ouvre le tableau du joueur (vraie touche E, caméra vers le tableau).
+- **K-54** : lumière du transit allumée et prioritaire du choix jusqu'à l'arrivée ; suit un changement de destination, s'éteint à l'annulation (comparatif `J3-C2`).
+- **K-55** : joueur qui reste dans le seuil : 2 réouvertures, replacement à x 7,5 sur le palier, départ en 6,9 s. PNJ mobile replacé ; PNJ ancré ignoré (les portes n'ont pas de collision).
+- **Dix cabines** : trajets 0 → 4 → 2 → 1 → 3 → 0 des deux côtés : arrivées, indicateurs et portes corrects. Portes : 20 images intermédiaires par mouvement sur les 10 cabines, transparence en fin de course 1, cadre décoratif revenu sur son vantail (après B-91 et B-92).
+- **Palier** : flèche d'arrivée « ▼ 0 ▼ » des deux côtés (`J3-02`) ; portes fermées, ouvertes, en mouvement (`J3-03` à `J3-05`).
+- **Tableau mural** : en-tête « 2 ▼ 0 », « Départ dans 2 s », verrous « Niveau 50 requis » et « Niveau 35 requis », destination éclairée, « Vous êtes ici », Annuler, occupation 1/9 (`J3-06`, `J3-07`).
+- **Trajet** : « ▲ 1 ▲ » en progression, tableau « Vers VIP Lounge » (`J3-08`).
+- **K-52** : accès retiré en vol : tableau « Retour : Hall », Hall « en route », VIP verrouillé (`J3-09`) ; à l'arrivée, message « Accès à VIP Lounge retiré pendant le trajet : retour à Hall. » pendant 3 s (`J3-10`).
+- **Modifier, annuler** : choix 3 puis annulation 1,8 s plus tard (bouton Annuler cliqué) : aucun départ, joueur resté au niveau 1.
+- **Panneau à l'écran sur ordinateur** : ouvert par E ; choix « 2 » à la souris ; compte à rebours (`J3-13`, `J3-14`).
+- **Mort pendant l'annonce et pendant le trajet** : annonce d'arrivée retirée en moins de 0,5 s, portes d'arrivée fermées, palier 4 sans flèche (`J3-12`) ; après la réapparition : 0 son d'ascenseur, panneau et message fermés, choix effacé, 37 surfaces, caméra `Custom`.
+- **Durée** : 20 trajets successifs sans dégradation (aucune surface, son ni écouteur en trop).
+- **Bascule** : `AscenseursCabines_Bascule.retirer()` puis `appliquer()` complets (vantaux refermés, collision et K-44 rendus puis rouverts) ; trajet réussi ensuite.
+- **Avant la sauvegarde (Edit)** : `ModeTestStudio` désactivé ; `AzureNetworkTest`, `ToutesDifficultes` et `MannequinEssaiJ2` absents ; décor J3 : 128 pièces, aucune avec collision, requête ou contact ; 10 indicateurs par côté ; aucun vantail hors position fermée ; `AscenseursTeleport` inactif.
+
+**Téléphone simulé (iPhone 17 Pro, paysage) ⚠️ partiel**
+- Tableau mural lisible (`J3-15`). Panneau ouvert **par le secours serveur** (le clic de l'outil ne produit pas de vrai toucher) ; boutons d'environ 76 px ; verrous et compte à rebours visibles (`J3-16`, `J3-17`).
+- L'invite de proximité est active mais sa bulle n'apparaît pas dans la capture (K-58).
+
+**Essais de l'Ordonnanceur (temps simulé) 🧪** : 19 / 19 réussis. **Chevauchement des départs d'un même étage** : cas « étage » 7 transits sur 24 au plus ; cas extrême « colonne » 24 atteints, 4 départs différés portes ouvertes, 0 secours.
+
+**Non testés ⚠️** (intervention du propriétaire : K-56, K-57) : vraie manette (la manette simulée n'est pas reconnue), vrai toucher, **écoute des sons**, essai à deux vrais clients (deux joueurs sur le même tableau).
+
+**Captures** : `Tests/Hall/J3-ascenseurs/` (J3-02 à J3-17, comparatifs J3-C1 à J3-C3) ; ZIP `Hall-v508-J3.zip` sur le bureau.
+
+### Hall définitif et ascenseurs J2 (16/12/2026, D-77, version 493)
+
+Quatre sessions Play réelles, avec `ModeTestStudio` **réactivé le temps des essais**, puis désactivé avant la sauvegarde 493. Isolation vérifiée avant **chaque** Play : clé unique `J_12009691821`, profil `Hydraa111111` marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur. Captures : `Tests/Hall/D-77 finitions/`. Détail : [[Ascenseurs - Plan technique option C]] § 16.
+
+**Observés en Play ✅** (un seul vrai joueur)
+- **Marbre des statues** : 4 variantes capturées (× 1, 0,90, 0,82, 0,84) ; 0,84 retenu (`statues-marbre/`). Statues installées, captures définitives `final_v493/F1`, `F2`.
+- **Circulations du hall après installation** : 14 trajets à pied (x ±27, ±18,5, ±14, ±13 de z −62 à −8 ; x ±27, ±13 de z 8 à 48 ; traversées z = ±31) : arrêt final à 1,0–1,3 stud du but, identique à une ligne de référence dégagée ; aucun blocage.
+- **Monogramme** dans la cabine du RDC : `cabines/H1`, `final_v493/F3`.
+- **Trajet individuel complet**, Est 0 → 3 : appel, portes ouvertes en 0,8 s, entrée à pied (`MoveTo` côté client), choix par `Choisir`, départ à 3,5 s, arrivée à 6,9 s dans la cabine `Est_3` ; sortie à pied sur le palier du 3e, garde-corps ouvert ; portes refermées derrière l'avatar.
+- **Trajets supplémentaires** : Est 1 → 4 (menu d'origine ouvert par la **vraie touche E**, choix par `Aller`), Ouest 0 → 1, Ouest 0 → 4 (refus à l'arrivée), Ouest 4 → 0, Est 0 → 2 (départ 3,5 s, arrivée 6,4 s).
+- **Éclairage pendant le transit** : Ambient 178 et exposition 0,85 constants du départ à l'arrivée (relevé toutes les 0,5 s). Après une mort en transit, réapparition en ville : éclairage extérieur rétabli (Ambient 105, exposition 0,30).
+- **Modifier, annuler** : choix 3 → 4 → annulation : aucun départ.
+- **Refus d'accès** (refus d'essai de la passerelle Studio : le propriétaire a accès à tout, un vrai refus `Zones` ne se produit pas en solo) : au choix (« Accès réservé »), au départ (le joueur reste, aucun départ), à l'arrivée (retour dans la cabine de départ, message).
+- **Inactivité** (passerelle `decaler`) : avertissement à 45 s, sortie sur le palier à 60 s (1re couronne, (7,5 ; −3,75)), puis fermeture.
+- **Portes bloquées par un avatar non joueur** (mannequin dans le passage) : 4 réouvertures en 5,4 s, **aucune fermeture sur l'avatar** ; départ 1,5 s après son retrait.
+- **Protections de remplacement du K-44, avant de garder son retrait** : sur les 8 paliers des niveaux 1 à 4, rayons horizontaux tous les 0,5 stud de 0,5 à 19,5 au-dessus du sol, en 5 positions de l'ouverture : **aucun vide**, portes fermées (rideau solide jusqu'à 7,7, linteau au-dessus). Sauts répétés contre les portes fermées du 3e et aux deux bords de l'ouverture : l'avatar ne passe jamais sous x 45,9 (les portes s'ouvrent quand il atteint le seuil, il entre alors dans la cabine).
+- **Filet du puits** : avatar placé entre deux cabines de l'ouest : replacé sur le palier du 2e en moins de 0,53 s.
+- **Filet des transits** : avatar placé dans un transit sans trajet : ramené au hall en 1,3 s.
+- **Mort pendant le trajet** : trajet clos et transit rendu **0,3 s** après la mort (après le correctif B-79) ; modèles de transit tous `Libre` après 0,8 s (après B-80).
+- **Réserve extensible** : 40 transits clonés (5 à 24 des deux côtés) en 48 ms ; 48 cabines, 1 632 pièces, étendue |x| ≤ 86,9 et z ≤ 48,6 (dans la zone du filet), lumières étiquetées `LumiereCasino` ; tous retirés ensuite.
+- **Un seul système** : avec les cabines, `AscenseursTeleport` désactivé, attribut `AscenseursSysteme = cabines`. Après `AscenseursCabines_Bascule.retirer()` : ancien système seul (invite « Prendre l'ascenseur », 3 remotes d'origine, téléportation Est 0 → 2 réussie). Après `appliquer()` : retour aux cabines.
+- **Compatibilité des bascules** (Edit) : `AscenseursCabines.retirer` → `HallFinitions.retirer` (statues d'origine) → `HallFinitions.appliquer` → `AscenseursCabines.appliquer` ; mobilier inchangé.
+- **Mesures** : coût moyen d'un pas de l'adaptateur (10 Hz) **0,06 à 0,14 ms**, en solo ; 612 pièces dans `AscenseursCabines` ; console sans erreur ; attribut `Erreurs` absent.
+- **Captures** : `final_v493/` (hall, Gardien et panneau, cabine) ; `J2-ascenseurs/` (palier du 3e ouvert, transit avant et après la lumière renforcée).
+
+**Essais de l'Ordonnanceur (temps simulé, vrai module, joueurs simulés) 🧪** : 19 / 19 réussis (T1 à T16, T6b, T7b), `AscenseursCabines_Essais.unitaires()`.
+
+**Simulation d'affluence (modèle, pas un essai réel) 💡** : `AscenseursCabines_Essais.affluence`, 200 tirages par ligne, 10 % de refus d'accès tirés au hasard, entrées toutes les 0,5 s, choix 1 à 3 s après l'entrée.
+
+| Scénario | Dernier arrivé (médiane / 95e centile / pire) | Arrivée moyenne | Transits simultanés max | Replis sur le palier | Saturations, secours, non-arrivés | Fin propre |
+|---|---|---|---|---|---|---|
+| 20 montées | 13,8 / 16,5 / 17,6 s | 10,0 s | 6 | 0 | 0 | 200 / 200 |
+| 30 montées | 17,4 / 19,0 / 20,4 s | 11,6 s | 6 | 0 | 0 | 200 / 200 |
+| 40 montées | 21,0 / 22,8 / 23,9 s | 13,3 s | 7 | 0 | 0 | 200 / 200 |
+| 20 montées + 16 descentes | 19,6 / 20,5 / 21,6 s | 11,1 s | 9 | 0 | 0 | 200 / 200 |
+| 40 montées + 16 descentes | 23,0 / 24,4 / 25,9 s | 14,3 s | 8 | 5,5 en moyenne, 8 au plus (tous au RDC) | 0 | 200 / 200 |
+
+Dans le dernier scénario, la file de 20 joueurs par ascenseur remplit sans cesse la cabine du RDC : les descendants qui arrivent trouvent la cabine complète et sont placés **devant les portes du RDC** après 4 s (repli prévu, aucun chevauchement). Dernier descendant arrivé au plus à 15,0 s. Un premier passage (10 tirages, avant correctif) donnait 7,2 replis, dont une part venait d'un défaut : une cabine en annonce de départ refusait les arrivants (B-76, corrigé, essai T7b ajouté).
+
+**Non testés ⚠️**
+- **Deux vrais clients** : blocage des portes par un **joueur** (réouvertures puis replacement doux) seulement en temps simulé (T6) ; cabines complètes, arrivées simultanées, paliers encombrés et masquage croisé seulement en simulation.
+- Un vrai refus par `Zones` (compte sans accès).
+- Téléphone, tablette, manette ; latence réseau réelle.
+- Charge à 60–80 joueurs (le coût mesuré est en solo).
+
+### Hall et ascenseurs J1 : velours, panneaux, cabines, masquage, transit, affluence (15/12/2026, D-76, version 485)
+
+Deux Play réels, avec `ModeTestStudio` **réactivé le temps des essais**, puis désactivé avant la sauvegarde 485. Isolation vérifiée avant chaque Play avec `ModeTestStudioEtat:Invoke("etat")` : clé unique `J_12009691821`, profil marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur.
+
+**Réalisés ✅**
+- **Velours** : captures avant et après (M01, M02, M04), `Tests/Hall/D-76 statues velours panneaux/velours/`. Couleur affichée 300912 ; 55 sièges, 139 pièces.
+- **Panneaux** : options A et B essayées sur le serveur, puis rétablies ; captures depuis l'entrée et l'allée (`panneaux/`). Marche avec l'option B en x ±13, ±14, ±18,5 et ±27 : toutes les arrivées sont atteintes (écart ≤ 0,51 à ±18,5, dû au socle de la statue).
+- **Statues** : variante Stratèges face à la scène (`statues/S07`). Statues d'origine remises.
+- **Ascenseurs actuels inchangés** : Est 0 → 2 (y 44,2) → 0 ; Ouest 0 → 3 (y 64,2) → 0 ; arrivées correctes, portes animées.
+- **Masquage** :
+  - au RDC, seules les cabines du RDC sont visibles (A01, et A02 sans masquage) ;
+  - au niveau 2, seules celles du niveau 2 (A03) ;
+  - personnage non joueur dans la cabine du RDC vu du niveau 2, puis dans celle du niveau 1 vu du RDC : masqué, nom compris ;
+  - lumière de la cabine 3 `Desactivee`.
+  Revérifié avec le script installé (second Play).
+- **Remplacement du garde-corps K-44**, Est niveau 1 : garde-corps rendu traversable et portes ouvertes à la main, pendant le Play seulement. Entrée, marche, angles, deux sauts, sortie : y minimal 24,19, **aucune chute**. Garde-corps rétabli (`CanCollide = true`, vérifié en Edit).
+- **Transit** `Transit_Est_1` : `RequestStreamAroundAsync` en 0,03 s ; plus de 30 s sur place, y stable à −245,95, santé 100, `GameplayPaused = false`, **aucun renvoi** par `Zones`. Éclairage de nuit constaté (K-50) ; rendu avec l'éclairage du casino simulé localement (D02).
+- **Bascule** `AscenseursCabines_Bascule` en Edit : `cabines` → `origine` → `cabines`.
+- Console : aucune erreur.
+
+**Simulation (modèle, pas un essai réel) 💡** : `Tests/Ascenseurs/simulation/` (500 tirages par ligne). Pour 20, 30 et 40 joueurs qui quittent le RDC, le dernier arrive en médiane à 17,7, 23,5 et 28,6 s. Il faut 4 transits par ascenseur au plus, et 8 en trafic mêlé. En trafic mêlé, des replis sur le palier se produisent (0,35 par épisode en moyenne). Voir [[Ascenseurs - Plan technique option C]] § 14, point 9.
+
+**Non testés ⚠️**
+- Masquage avec un deuxième **vrai** joueur (fait avec un personnage non joueur) ;
+- essai à plusieurs clients ;
+- téléphone ;
+- mesures de performances avec les cabines.
+
+### Hall : bascule après v474, statues A et C, mobilier (15/12/2026, D-74, versions 480 et 481)
+
+Plusieurs sessions Play avec `ModeTestStudio` **réactivé le temps des essais**, désactivé avant les sauvegardes 480 et 481. Isolation vérifiée avant **chaque** Play : `ModeTestStudioEtat:Invoke("etat")` → clé unique `J_12009691821`, profil marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur. Détail : [[Hall - Section 03 bis (finitions et identité)]] § 8 bis.
+
+**Réalisés ✅**
+- **Bascule 03 bis après v474** (serveur, Play) : `retirer()` puis `appliquer()` sans erreur, en 0,06 s environ. Valeurs relues dans les deux sens : boule disco 15,80 → 13,00 → 15,80 ; lisse 1_N 39,52 → 0,45 → 39,52 ; lisse 0_E 39,52 → 41,18 → 39,52 ; 8 vitres `VerrePente` 40,99/41,00 → 41,18 → 40,99/41,00 ; titres du totem à 23.
+- **Marche sur les 8 volées** après B-73 : 3 trajectoires (centre, ±5,2), montée et descente, 48 passages : tous arrivés à 1,5 stud au plus, aucune chute. Les arrêts à environ 1 stud sont des butées normales (balustrade, totem). Hauteur anormale relevée en descente de 1_N et 1_S : **fausse alerte**, mesure prise en pleine marche (au repos 0,5 s plus tard, HRP 24,25 au sol) ; même comportement en section 03.
+- **Statues A et C** (essai temporaire en Play, rien d'enregistré) : `Statues` mises de côté, 2 `Statue_A_Gardien` en (±22 ; 0 ; −22) face à l'entrée, 2 `Statue_C_Stratege` en (±22 ; 0 ; 22) face à la scène ; aucun contact gênant ; socles hors de la fontaine. Après l'arrêt du Play, l'Edit est propre.
+- **Mobilier, assises accidentelles** : aucune en longeant les meubles, en butant contre eux, en marchant sur une assise, en traversant un salon ni en sautant devant un canapé.
+- **Mobilier, assise volontaire** par l'invite « S'asseoir » : `Canape_E0_S` (places 1 et 2), `Banquette_O_N` (place 1), y compris après un aller-retour de la bascule ; on se relève en sautant.
+- **Tailles d'avatar ×0,8, ×1 et ×1,3** sur canapé et banquette : hanches entre 2,15 et 2,38 pour une assise à 1,8 ; tête de 4,7 à 6,5 ; pieds au plus 0,64 devant le bord.
+- **B-74** trouvé (invite visible derrière un dossier), corrigé par `SiegesHallClient`, retesté.
+- **12 trajets de passage** (C1, vers les vases M6, couloir est devant la console, porte de Neon District, réception vers M4, allées C4 est et ouest, entre les salons, couloir ouest devant les banquettes) : tous arrivés à 0,7–0,9 stud. Seule gêne : bords de C1 en x ±13 contre le totem existant (K-49).
+- **Points d'apparition** : tous dehors (z ≤ −125), loin du mobilier.
+- **Bascule du mobilier** (`HallMobilier_Bascule`) : `retirer()` remet les 78 anciennes pièces et range le mobilier ; `appliquer()` remet 55 sièges actifs et range les 78 pièces.
+- **Mesures client comparatives** (sans / avec mobilier) : primitives 75 977 → 76 038 ; instances 156 353 → 156 618 ; mémoire 5 414 → 5 423 Mo (bruit). Console : aucune erreur.
+- **Contrôles avant sauvegarde** : `ModeTestStudio` désactivé ; `AzureNetworkTest` absent ; bascules `section03bis`, `section03`, `mobilier` ; 1 085 objets `S03b_Orig` ; `HallS03bis` 286 pièces et 8 lumières ; mobilier 84 pièces, 55 sièges, 0 lumière ; `Statues` d'origine présentes, aucune trace d'essai.
+- **Exports** : `SiegesHall`, `SiegesHallClient`, `HallMobilier_Bascule` identiques à Studio (taille, sauts de ligne, empreinte FNV-1a exacte).
+
+**Non testés ⚠️**
+- ~~**Aucune capture** : vue 3D blanche (K-47). Statues en situation (entrée, fontaine, escaliers, étages) et avant/après du mobilier **à faire**.~~ ✅ Faites le 15/12/2026 (version 483, section suivante).
+- Rendu par la carte graphique : le temps de rendu processeur mesuré (1,57 → 1,99 ms) n'a pas de valeur, le rendu étant figé.
+- Plusieurs joueurs (deux avatars sur un même canapé, invite masquée pour l'autre), vrai téléphone et manette (invite tactile), refus VIP (aucune règle d'accès modifiée). *(15/12/2026 : deux occupants simulés avec un personnage non joueur, section suivante ; vrai essai à deux clients toujours à faire.)*
+- Ascenseurs : plan seulement, aucun essai (aucun script modifié).
+
+
+### Hall : captures des statues et du mobilier, mesures, K-49, deux occupants (15/12/2026, D-74, version 483)
+
+Un Play avec `ModeTestStudio` **réactivé le temps de l'essai**, désactivé avant la sauvegarde 483. Isolation vérifiée avant le Play : `ModeTestStudioEtat:Invoke("etat")` → clé unique `J_12009691821`, profil marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur.
+
+**Réalisés ✅**
+- **Statues en situation** (essai temporaire sur le serveur, 2 `Statue_A_Gardien` en (±22 ; 0 ; −22), 2 `Statue_C_Stratege` en (±22 ; 0 ; 22)) : 9 vues avant (statues actuelles) et après, interface et avatar masqués : entrée, allée, fontaine vers la scène, escalier 0_E, balcons des niveaux 1 et 2, scène vers l'entrée, gros plans d'un Gardien et d'un Stratège. Variante « Stratèges face à la scène » (2 vues). `Tests/Hall/D-74 statues et mobilier/statues/`. Statues d'origine remises, aucune trace d'essai (vérifié sur le serveur puis en Edit).
+- **Mobilier avant/après** (`HallMobilier_Bascule.retirer()` en 0,02 s, puis `appliquer()` : état `mobilier`, 55 sièges actifs) : 8 vues (salons est et ouest, gros plan d'un salon, banquette, console, réception, vases de l'entrée, côté ouest). `Tests/Hall/D-74 statues et mobilier/mobilier/`.
+- **Mesures client comparatives** (moyenne sur 3 s ; Studio en arrière-plan : 15 images/s plafonnées, `RenderGPUFrameTime = 0`) : processeur avec / sans mobilier : entrée 12,38 / 11,97 ms ; salons est 10,37 / 9,94 ms ; salons ouest 10,74 / 10,51 ms ; primitives 75 376 / 75 315 (+61) ; instances ≈ 155 827 / 155 562 (+265) ; mémoire 5 767–5 809 / 5 770–5 775 Mo (bruit).
+- **K-49 (B-75)** : marche serveur (`Humanoid:MoveTo`, z −80 → −14 et retour) : x ±13 arrivée à 0,8–1,2 stud, écart latéral 0,00 à 0,03, ≈ 3,3 s ; x ±14 frôle le panneau (écart 0,53 et 0,68) sans arrêt ; x ±21 (z −70 → −28) écart 0, ≈ 2,2 s. Captures avant/après en Edit depuis l'entrée.
+- **Deux occupants sur un canapé** (`Canape_E0_S`) : un personnage non joueur R15 (`TestSiege_PNJ`) assis sur la place 1 → invite de la place 1 désactivée côté serveur **et** côté client ; le joueur s'assoit sur la place 2 par l'invite (`InputHoldBegin`) pendant que le personnage reste sur la place 1 ; une fois assis, aucune invite.
+- **Libération des places** : personnage détruit → place 1 libre, invite rétablie ; joueur mort assis (Health = 0) → place 2 libérée ; joueur assis puis `Character:Destroy()` (équivalent d'une déconnexion) → place 3 libérée ; assis puis `LoadCharacter()` → libérée. **0 place occupée** à la fin.
+- **Console** : aucune erreur du jeu.
+- **Contrôles avant sauvegarde** (Edit) : `ModeTestStudio` désactivé ; `AzureNetworkTest` absent ; bascules `section03bis`, `section03`, `mobilier` ; 1 085 objets `S03b_Orig` ; `HallS03bis` 286 pièces et 8 lumières ; mobilier 139 pièces dont 55 sièges, 0 lumière ; 78 retraits ; `Statues` présentes ; ni `EssaiStatues`, ni `TestSiege_PNJ`, ni `_EssaiStatuesOrigine`.
+- **Exports** : `SiegesHall` (2 610 octets, `eab2191f`), `SiegesHallClient` (1 346, `01cf3467`), `HallMobilier_Bascule` (2 767, `96e66968`) revérifiés identiques à Studio.
+
+**Non testés ⚠️**
+- **Vrai essai à deux clients** (onglet Test de Studio, 2 joueurs) : le second occupant était un personnage non joueur. Le refus d'une place déjà occupée (`siege.Occupant ~= nil`) n'est vérifié **qu'à la lecture du code**.
+- Vraie déconnexion d'un client (simulée par `Character:Destroy()`).
+- Rendu par la carte graphique (Studio en arrière-plan) ; vrai téléphone ; manette.
+- Pilotage : l'Assistant de Studio rétablit le type de caméra après chaque appel ; les invites n'apparaissent qu'en vue à la première personne, caméra tournée vers l'assise. Artefact de l'outil, pas un défaut du jeu.
+### Section 03 bis du hall : validation, K-48 et B-68 (15/12/2026, D-72, version 474)
+
+Une session Play avec `ModeTestStudio` **réactivé le temps de l'essai**, désactivé avant la sauvegarde 474. Détail : [[Hall - Section 03 bis (finitions et identité)]] § 4 ter et § 10 ter. Captures : `Tests/Hall/Section 03 bis/final_v474/` et page `comparatif-v474.html`.
+
+**Réalisés ✅**
+- **Isolation avant le Play** : `ModeTestStudioEtat:Invoke("etat")` → clé unique `J_12009691821`, profil marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur.
+- **10 vues finales** aux cadrages des vues « avant », champ de vision 70, interface et avatar masqués.
+- **B-68** : contrôle visuel en Play, ascenseur ouest, rez-de-chaussée et niveau 2 : éventails tournés vers le palier.
+- **K-48 (a)** : arrivées d'escalier en gros plan avant/après (Edit) ; **K-48 (b)** : titre « DJ GRAND CASINO » lisible depuis la fontaine (vue 08 et gros plan).
+- **B-72, B-73, totem à 23** : géométrie et `TextBounds` relus, gros plans en Edit.
+- **Contrôles avant sauvegarde** : `ModeTestStudio` désactivé ; `AzureNetworkTest` absent ; bascules `section03bis` et `section03` ; 286 pièces et 8 lumières dans `HallS03bis` ; 1 085 objets marqués `S03b_Orig` ; 26 copies dans `HallS03bis_Originaux`.
+
+**Non testés ⚠️**
+- `retirer()` / `appliquer()` non rejoués après les modifications de la version 474.
+- Marche à pied après le raccourcissement des vitres (B-73) ; les barrières solides sont inchangées.
+- Rendu par la carte graphique, vrai téléphone, plusieurs joueurs, refus VIP.
+- Les vues finales en Play précèdent B-73 et le totem à 23 (gros plans en Edit pour ces deux points).
+
+### Section 03 bis du hall : compléments sur Mac (15/12/2026, D-71, version 471)
+
+Deux sessions Play avec `ModeTestStudio` **réactivé le temps de l'essai**, désactivé avant la sauvegarde 471. Détail : [[Hall - Section 03 bis (finitions et identité)]] § 10 bis. Captures : `Tests/Hall/Section 03 bis/`.
+
+**Réalisés ✅**
+- **Isolation avant chaque Play** : `ModeTestStudioEtat:Invoke("etat")` → clé unique `J_12009691821`, profil `marque = true` (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur.
+- **Captures avant/après** (10 vues, bascule `retirer()` puis `appliquer()` sur le serveur en Play), gros plans, simulateur d'appareils (Galaxy A06, iPad 10e génération), puis retour à l'affichage par défaut.
+- **Jardinières après B-69** : arrêt net, aucune montée.
+- **Escaliers** : 0_E (centre, bords intérieur et extérieur, montée et descente), 0_W (bord intérieur), 2_W, 1_S (centre et bord extérieur) : montées complètes en 1,97 à 2,35 s, départs dégagés après le recalage des pilastres.
+- **Socle de cage** : défaut B-70 trouvé (montée de 0,3 à 0,45), corrigé, puis revérifié à pied sur les deux cages.
+- **Contrôle géométrique** des 16 pilastres de départ : aucun coin de limon, de filet ni de poteau ne dépasse du fût. Parois invisibles : aucun contact solide (`GetPartsInPart`).
+- **Mesures comparées** (fenêtre en arrière-plan) : rendu processeur 12,15 → 11,96 ms (entrée), 9,73 → 10,28 ms (étage), 9,14 → 9,32 ms (cage) ; +358 instances.
+
+**Non testés ⚠️**
+- Rendu par la carte graphique (fenêtre en arrière-plan).
+- Vrai téléphone, plusieurs joueurs, refus VIP (aucune règle d'accès modifiée).
+- Statues en situation (propositions).
+- ~~Contrôle visuel de B-68 (portes de l'ascenseur ouest).~~ ✅ fait en version 474.
+
 ### Section 03 bis du hall (15/12/2026, D-70, versions 464 et 466)
 
 Play dans Studio avec `ModeTestStudio` **réactivé le temps de l'essai** (une session), désactivé avant la sauvegarde 466. Détail : [[Hall - Section 03 bis (finitions et identité)]].

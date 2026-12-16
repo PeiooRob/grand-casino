@@ -1,0 +1,8 @@
+Simulation a evenements discrets (MODELE, pas un essai avec de vrais joueurs) - 15/12/2026, D-76
+500 tirages par ligne ; 10 % des joueurs refuses ; destinations 1:40 %, 2:25 %, 3:20 %, 4:15 % ; joueurs repartis sur les 2 ascenseurs
+
+ 20 depuis le RDC +  0 vers le RDC | dernier arrive : mediane  17.7 s, 95e centile  19.1 s, pire  23.7 s | arrivee moyenne 12.4 s | transits simultanes par ascenseur : max 4 (95e c. 4) | replis palier : moyenne 0.00, max 0
+ 30 depuis le RDC +  0 vers le RDC | dernier arrive : mediane  23.5 s, 95e centile  25.1 s, pire  29.1 s | arrivee moyenne 14.6 s | transits simultanes par ascenseur : max 4 (95e c. 4) | replis palier : moyenne 0.00, max 0
+ 40 depuis le RDC +  0 vers le RDC | dernier arrive : mediane  28.6 s, 95e centile  30.7 s, pire  32.4 s | arrivee moyenne 16.9 s | transits simultanes par ascenseur : max 4 (95e c. 4) | replis palier : moyenne 0.00, max 0
+ 20 depuis le RDC + 16 vers le RDC | dernier arrive : mediane  17.8 s, 95e centile  19.3 s, pire  23.8 s | arrivee moyenne 11.8 s | transits simultanes par ascenseur : max 8 (95e c. 8) | replis palier : moyenne 0.00, max 1
+ 40 depuis le RDC + 16 vers le RDC | dernier arrive : mediane  28.8 s, 95e centile  30.9 s, pire  32.4 s | arrivee moyenne 15.3 s | transits simultanes par ascenseur : max 8 (95e c. 8) | replis palier : moyenne 0.35, max 6

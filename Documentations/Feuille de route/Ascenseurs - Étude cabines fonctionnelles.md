@@ -11,6 +11,12 @@ tags: [grand-casino, zone/casino, zone/hall, ascenseurs, multijoueur, statut/pro
 Retour : [[Hall - Section 03 bis (finitions et identité)]] · [[Feuille de route]] · Problèmes : [[Problèmes connus]] (K-44) · Bugs : [[Bugs - Index]] (B-41).
 
 > [!note] Suite (16/12/2026)
+> L'option C a été réalisée en J1 à J4 : J1 à J3 dans [[Ascenseurs - Plan technique option C]], J4 et bilan de clôture dans [[Ascenseurs - J1 à J4 (cabines collectives)]]. Cette étude est conservée comme historique.
+
+> [!note] Suite (D-74, 15/12/2026)
+> Le propriétaire valide le **principe de l'option C** (voyage collectif, tableau d'étages dans la cabine). Plan détaillé : [[Ascenseurs - Plan technique option C]]. **Aucun script modifié avant son accord sur ce plan.**
+
+> [!warning] Proposition, rien n'est appliqué
 > Le propriétaire a demandé cette étude **avant toute intervention** (D-70) : « Ne modifie pas encore leur fonctionnement structurel. Présente-moi les solutions possibles, leurs avantages et leurs risques avant intervention. »
 > Le fonctionnement actuel est **inchangé**. La section 03 bis n'a touché qu'à l'habillage (cadres des vantaux, pilastres, éventails, sens d'un motif).
 
