@@ -1,7 +1,7 @@
 ---
 type: etude-technique
-statut: proposition
-maj: 2026-12-15
+statut: realise
+maj: 2026-12-16
 source: Studio (version 464, mesures du 15/12/2026), script `AscenseursTeleport` (lu dans Studio et dans Scripts/), message du propriétaire (section 03 bis, D-70)
 tags: [grand-casino, zone/casino, zone/hall, ascenseurs, multijoueur, statut/proposition]
 ---
@@ -10,7 +10,7 @@ tags: [grand-casino, zone/casino, zone/hall, ascenseurs, multijoueur, statut/pro
 
 Retour : [[Hall - Section 03 bis (finitions et identité)]] · [[Feuille de route]] · Problèmes : [[Problèmes connus]] (K-44) · Bugs : [[Bugs - Index]] (B-41).
 
-> [!warning] Proposition, rien n'est appliqué
+> [!note] Suite (16/12/2026)
 > Le propriétaire a demandé cette étude **avant toute intervention** (D-70) : « Ne modifie pas encore leur fonctionnement structurel. Présente-moi les solutions possibles, leurs avantages et leurs risques avant intervention. »
 > Le fonctionnement actuel est **inchangé**. La section 03 bis n'a touché qu'à l'habillage (cadres des vantaux, pilastres, éventails, sens d'un motif).
 

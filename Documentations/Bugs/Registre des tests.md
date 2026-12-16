@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: DOC V2 sections E et F, NOTES_IdeesFutures (audit Rubis), référence de test du 01/12/2026, note de reprise Sapphire Tactics
 tags: [grand-casino, bug, systeme/tests]
 ---
@@ -147,6 +147,27 @@ Play Studio, `ModeTestStudio` activé, profil de test isolé de l'Aile (niveau 6
 - Formats autres que 1215 × 764 **en Play** : simulés seulement. En vue rapprochée, des tours de bord peuvent passer sous la barre d'actions, les compteurs ou la fiche (la tour localisée reste dégagée ; « Recentrer » rend la vue d'ensemble).
 - Images par seconde mesurées (seul un relevé des objets 3D : 433 pièces, 34 panneaux, 1 lumière, 0 particule en Normal).
 
+### Ascenseurs J4 : interface et validation multijoueur (16/12/2026, D-78, version 515)
+
+Play solo dans Studio avec `ModeTestStudio` **réactivé le temps des essais**, désactivé avant la sauvegarde 515. Isolation vérifiée avant les séries (`ModeTestStudioEtat:Invoke("etat")` : clé unique `J_12009691821`, `marque = true`). Passagers supplémentaires **simulés** côté serveur par `TestAscenseurs`. Détail et tableau des 15 scénarios : [[Ascenseurs - J1 à J4 (cabines collectives)]].
+
+**Réalisés ✅ (client réel solo + passagers simulés)**
+- Scénarios S1 à S12 et S15 réussis ; bilan propre après chacun (trajets 0, transits occupés 0/8, réservations 0, arrivants 0).
+- Interface : panneau ouvert à E, 20 → 7 interfaces visibles, toutes rendues ensuite ; mort et raccourci Rebirth avec le panneau ouvert : interfaces rendues, caméra correcte ; disque champagne clair et chiffre sombre (capture).
+- Toucher (simulateur d'appareils, Galaxy A06) : appel, ouverture du panneau, choix d'un étage, pastille de rappel (K-58, B-70).
+- 16 trajets répétés : aucune instance, aucun son ni aucune interface résiduels ; coût serveur 0,10 ms par pas au plus.
+- Bascule complète en Play (`retirer`, `appliquer`) : géométrie identique, trajet correct ensuite.
+- Tests unitaires `AscenseursCabines_Essais` : 19/19 ; chevauchement 180 s et affluence (30 tirages) propres.
+- Console : aucune erreur.
+
+**Simulations ⚙️**
+- Latence (simulateur réseau, préréglage 3G, ping d'environ 390 ms) : portes fermées avant le transfert, lumière du transit dès la première image, arrivée exacte.
+
+**Code seulement 📖**
+- S14 (interfaces, sons, lumières propres à chaque joueur) ; départ du serveur pendant un trajet (test unitaire T11).
+
+**Non testés ⚠️**
+- Plusieurs clients réels (S13, S14), vrai téléphone, écoute des sons, rendu 3D (K-47), menu de l'ancien système après bascule (K-60). Procédure : [[Ascenseurs - J1 à J4 (cabines collectives)]], § 7.
 ### Premier essai visuel du hall S01 (15/12/2026, D-68, version 451)
 
 Play dans Studio avec `ModeTestStudio` **réactivé le temps des essais** :

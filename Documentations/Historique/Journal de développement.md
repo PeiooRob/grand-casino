@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: NOTES_IdeesFutures, DOC_ dans Studio, noms des archives, dates des fichiers de travail et des captures (22/11 → 01/12/2026), résumé de conversation
 tags: [grand-casino, historique]
 ---
@@ -21,6 +21,12 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 16/12/2026 — Ascenseurs J4 : interface et validation multijoueur (D-78), version 515
+- **J3 validé** par le propriétaire (version 508, point de retour) ; esthétique du hall **définitive** ; J4 autorisé.
+- **Corrigé** dans `ClientAscenseursCabines` et `AscenseursCabines` (archives `_AvantJ4`) : contraste de l'étage choisi (B-72), lisibilité sur téléphone, pastille de rappel de destination, interfaces secondaires rangées puis rendues à l'identique, souris libérée en première personne (B-71), formulations françaises (B-73), toucher des boutons muraux (K-58, B-70).
+- **Testé** : 13 des 15 scénarios multijoueurs en solo avec passagers simulés, latence simulée, nettoyage après 16 trajets, bascule complète, 19 tests unitaires. Aucun essai à plusieurs clients réels ni sur vrai téléphone (K-62).
+- **Exporté** pour la première fois : 9 scripts des ascenseurs et des bascules du hall (n° 145 à 153), plus `GestionLumieres` et `ClientLumiereCasino`.
+- Documentation J1-J3 reconstituée : [[Ascenseurs - J1 à J4 (cabines collectives)]] (D-71 à D-77 et K-48 à K-57 non retrouvés).
 ### 15/12/2026 — Section 03 bis du hall : finitions et identité visuelle (D-70), versions 464 et 466
 - **Version 460 validée** par le propriétaire ; section 03 bis lancée.
 - **Réalisé**, avec retour en arrière par `ServerStorage.HallS03bis_Bascule` (à retirer avant la section 03) :

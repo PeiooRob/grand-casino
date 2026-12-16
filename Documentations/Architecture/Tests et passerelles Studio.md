@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: DOC_ArchitectureAilePrestige, DOC_EconomieGrandCasino_V2, NOTES_IdeesFutures, notes de travail Sapphire Tactics (01/12/2026)
 tags: [grand-casino, architecture, systeme/tests, statut/verifie]
 ---
@@ -47,6 +47,8 @@ Retour : [[Architecture - Vue d'ensemble]] · Résultats des tests : [[Registre 
 | `TestAzureNetwork` | BindableFunction dans `ServerStorage`, créée à l'exécution **dans Studio seulement**, par le module `AzureNetwork` | `etat` (réserve, statistiques, mode test), `graine(joueur, diff, graine)` (carte imposée pour la prochaine partie), `partie`, `intentionsPlan`, `intentionsPiege`, `intentionsSousOptimal`, `vieillir(joueur, s)`, `limitesVerification` (brider les contrôles pour tester le secours), `reserve`. Le jeu ne s'active que si l'attribut `Workspace.AzureNetworkTest = true` est posé **avant** Play ; **le retirer avant toute sauvegarde** |
 | `AzureNetworkDev.TestsHyper` | `ServerStorage` (module) | Tests des étapes 3 à 5 (dont 11 tests de la vérification de secours) : `require(module).Lancer(L, S, Gen, A, P)`. Il fournit aussi `Intentions(g, r0, r1)`, qui convertit un réseau cible en intentions de joueur |
 | `AzureNetworkDev.CampagneHyper` | `ServerStorage` (module) | `Lancer(L, S, Gen, A, P, T, debut, fin, etat)` : campagne Hyper (plan rejoué, pièges, viabilité comparée à un contrôle indépendant, temps). Voir [[Azure Network - Jalon 1 bis (étape 3)]] |
+| `TestAscenseurs` | BindableFunction dans `ServerStorage`, créée à l'exécution **dans Studio seulement** par `AscenseursCabines` (ajoutée le 16/12/2026 à cette note) | `bilan` (trajets, transits, réservations, arrivants, statistiques), `cabine(cle)`, `joueur(id)`, `appel(asc, niveau)`, `choisir(userId, etage)`, `annuler(id)`, `refuser(userId, etage, bool)` (refus d'accès d'essai), `decaler`, `previsions`, `fantome(cle, negId, etage)` (passager **simulé** côté serveur, identifiant négatif, sans profil), `fantomesVider`. ⚠️ Un passager simulé reste inscrit dans sa cabine d'origine : appeler `fantomesVider` après chaque essai. Voir [[Ascenseurs - J1 à J4 (cabines collectives)]] |
+| `AscenseursCabines_Essais` | `ServerStorage` (module) | `unitaires()` (19 tests de l'Ordonnanceur), `chevauchement(mode, duree)`, `affluence(scenario, tirages, graine)` : temps simulé, aucun joueur ni profil |
 | `TestArcade` | ⚠️ | Passerelle des jeux d'arcade. **Ne trouve plus de borne** depuis la V2 (voir [[Problèmes connus]]). |
 | Points de test historiques | `TestCompagnons`, `TestMur`, `TestLounge`, `TestZones`, `TestPrestige`, `TestEvenements`, `TestStatistiques`, `TestTitres` | Listés dans `NOTES_IdeesFutures`, à **retirer avant l'ouverture**. ⚠️ Leur présence actuelle n'a pas été vérifiée : ils sont absents de l'arborescence en mode Edit, donc probablement créés à l'exécution. |
 
@@ -68,6 +70,10 @@ Retour : [[Architecture - Vue d'ensemble]] · Résultats des tests : [[Registre 
 ## Conseils techniques (MCP)
 - **Cache de `require` (constaté le 09/12/2026) :** dans Studio, l'outil MCP garde en mémoire un module déjà chargé, d'un appel à l'autre, même après modification de son code. Pour tester une nouvelle version, il faut remplacer l'instance par un clone (`local c = m:Clone(); c.Parent = m.Parent; m:Destroy()`), puis `require(c)`. N'appliquer cette méthode qu'aux modules en cours de création.
 - **Calculs longs :** les lancer dans un `task.spawn` qui cède la main toutes les 0,2 s, puis lire le résultat dans un second appel. Un appel trop long coupe la liaison avec Studio (constaté avec une énumération complète).
+
+- **Simulateur d'appareils (16/12/2026, K-61) :** piloté par MCP, `user_mouse_input` pose toujours le toucher au même point (305 ; 111 de l'interface), quelles que soient les coordonnées. On peut vérifier qu'un toucher réel déclenche une invite ou un bouton, mais pas viser un bouton précis. Arrêter le simulateur après l'essai.
+- **Simulateur réseau (16/12/2026) :** les préréglages (3G…) s'appliquent pendant le Play ; remettre les réglages à 0 après l'essai.
+- **Taille des sorties :** `execute_luau` coupe au-delà de 100 000 caractères ; pour exporter de gros scripts, les envoyer par lots en base64 et les décoder sur le PC.
 
 - Les appels `execute_luau` de plus de 30 s environ expirent. Lancer le travail dans un `task.spawn` et lire le résultat dans `_G` (par exemple `_G.ST_LOG`).
 - Un `BindableFunction` renvoie des **copies** de tables : pour modifier un état de test, passer par les fonctions du module.

@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: Export en lecture seule depuis Roblox Studio (place « Casino royal », 136175970921620), 09/12/2026
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -34,6 +34,7 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 15/12/2026 | Finalisation de l'étape 8 : `AzureNetworkClient` (choix 3D des conduits posés, K-32 / B-59 ; commande de test `vise`) et `AzureNetworkClient.Regles` (bandeau Hyper sous la carte d'avarie, B-60) réexportés ; archives `AzureNetworkClient_AvantEtape8Finalisation` (`76fe8de3`) et `Regles_AvantEtape8Finalisation` (`6991d30e`) ; vérifiés identiques à Studio (taille, lignes, FNV-1a) ; serveur et client commun inchangés | Finalisation de l'étape 8 d'Azure Network | 441 |
 | 15/12/2026 | Finalisation de l'étape 8 (suite, D-66) : client commun `ClientAilePrestigeJeux` (options `TUTO_JOUER_DIRECT`, `BOUTON_REGLES`, mode tutoriel), moteur `AilePrestigeJeux` (commandes `tutoDebut` / `tutoActivite`, délais du mode tutoriel, passerelle `vieillirMenu`), `AzureNetworkConfig` (4 options), `AzureNetworkClient` (`AfficherRegles`, retrait du signal de 45 s), `Tutoriel` (écran final à trois choix, règles dans la pause, K-35), `Regles` (panneau du menu, bandeau téléphone B-61) réexportés ; archives `*_AvantEtape8Finalisation` (4) et `*_AvantEtape8FinalisationD66` (2) ; vérifiés identiques à Studio (taille, sauts de ligne, FNV-1a) | Finalisation de l'étape 8 d'Azure Network (D-66) | 444 |
 | 15/12/2026 | Correctifs ciblés avant l'étape 9 (D-67) : `CrimsonCodeClient` (« Passer » le tutoriel sans attente, plaques ignorées après « Passer », K-37) et `EpreuveRubisClient` (abandon avec confirmation pendant l'introduction et les transitions, K-38) réexportés ; archives `*_AvantEtapeCorrectifsD67` (2) ; vérifiés identiques à Studio (taille, sauts de ligne, FNV-1a) ; serveur et client commun inchangés | Correctifs K-37 et K-38 (D-67) | 447 |
+| 16/12/2026 | Ascenseurs à cabines collectives (J1 à J4, faits dans Studio sans export jusque-là) et bascules du hall : **nouveaux** n° 145 à 153 (`AscenseursCabines` et `Ordonnanceur`, `AscenseursConfig`, `ClientAscenseursCabines`, `AscenseursCabinesVisibilite`, `AscenseursCabines_Bascule`, `AscenseursCabines_Essais`, `HallMobilier_Bascule`, `HallFinitions_Bascule`) ; `GestionLumieres` (n° 25) et `ClientLumiereCasino` (n° 37) réexportés (modifiés en J1-J3) ; archives J4 : `AscenseursCabines_AvantJ4`, `ClientAscenseursCabines_AvantJ4` ; vérifiés identiques à Studio (taille, sauts de ligne, FNV-1a) ; `AscenseursTeleport` (n° 17) et `ClientAscenseurs` (n° 50) inchangés | Ascenseurs J4 (validation multijoueur et correctifs d'interface) | 515 (point de retour : 508) |
 
 ## Résumé
 
@@ -80,7 +81,7 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 
 | N° | Emplacement dans Studio | Fichier | Lignes | Octets | Empreinte |
 |---|---|---|---|---|---|
-| 25 | `StarterPlayer.StarterPlayerScripts.GestionLumieres` | [StarterPlayer/StarterPlayerScripts/GestionLumieres.client.luau](StarterPlayer/StarterPlayerScripts/GestionLumieres.client.luau) | 48 | 2025 | `72fd3a0c` |
+| 25 | `StarterPlayer.StarterPlayerScripts.GestionLumieres` | *(réexporté le 16/12/2026 : modifié pendant J1-J3, ancienne copie 48 lignes, 2 025 octets, `72fd3a0c`)* [StarterPlayer/StarterPlayerScripts/GestionLumieres.client.luau](StarterPlayer/StarterPlayerScripts/GestionLumieres.client.luau) | 49 | 2179 | `fff902ba` |
 | 26 | `StarterPlayer.StarterPlayerScripts.ClientArcade` | [StarterPlayer/StarterPlayerScripts/ClientArcade.client.luau](StarterPlayer/StarterPlayerScripts/ClientArcade.client.luau) | 477 | 26423 | `c73446ff` |
 | 27 | `StarterPlayer.StarterPlayerScripts.ClientEconomie` | [StarterPlayer/StarterPlayerScripts/ClientEconomie.client.luau](StarterPlayer/StarterPlayerScripts/ClientEconomie.client.luau) | 425 | 28753 | `4a22c419` |
 | 28 | `StarterPlayer.StarterPlayerScripts.ClientDJ` | [StarterPlayer/StarterPlayerScripts/ClientDJ.client.luau](StarterPlayer/StarterPlayerScripts/ClientDJ.client.luau) | 64 | 2937 | `2704dafc` |
@@ -92,7 +93,7 @@ Retour : [[Accueil]] · Explications : [README](README.md) · Architecture : [[A
 | 34 | `StarterPlayer.StarterPlayerScripts.ClientEntree` | [StarterPlayer/StarterPlayerScripts/ClientEntree.client.luau](StarterPlayer/StarterPlayerScripts/ClientEntree.client.luau) | 36 | 1632 | `6c57ad12` |
 | 35 | `StarterPlayer.StarterPlayerScripts.ClientEvenements` | [StarterPlayer/StarterPlayerScripts/ClientEvenements.client.luau](StarterPlayer/StarterPlayerScripts/ClientEvenements.client.luau) | 116 | 10273 | `55954767` |
 | 36 | `StarterPlayer.StarterPlayerScripts.ClientGains` | [StarterPlayer/StarterPlayerScripts/ClientGains.client.luau](StarterPlayer/StarterPlayerScripts/ClientGains.client.luau) | 28 | 2079 | `bc5f04c4` |
-| 37 | `StarterPlayer.StarterPlayerScripts.ClientLumiereCasino` | [StarterPlayer/StarterPlayerScripts/ClientLumiereCasino.client.luau](StarterPlayer/StarterPlayerScripts/ClientLumiereCasino.client.luau) | 35 | 1918 | `5d8fea85` |
+| 37 | `StarterPlayer.StarterPlayerScripts.ClientLumiereCasino` | *(réexporté le 16/12/2026 : modifié pendant J1-J3, ancienne copie 35 lignes, 1 918 octets, `5d8fea85`)* [StarterPlayer/StarterPlayerScripts/ClientLumiereCasino.client.luau](StarterPlayer/StarterPlayerScripts/ClientLumiereCasino.client.luau) | 42 | 2445 | `9c5149a0` |
 | 38 | `StarterPlayer.StarterPlayerScripts.ClientAnalyse` | [StarterPlayer/StarterPlayerScripts/ClientAnalyse.client.luau](StarterPlayer/StarterPlayerScripts/ClientAnalyse.client.luau) | 53 | 3985 | `69850b50` |
 | 39 | `StarterPlayer.StarterPlayerScripts.ClientNiveau` | [StarterPlayer/StarterPlayerScripts/ClientNiveau.client.luau](StarterPlayer/StarterPlayerScripts/ClientNiveau.client.luau) | 38 | 2681 | `340fd5cb` |
 | 40 | `StarterPlayer.StarterPlayerScripts.ClientHud` | [StarterPlayer/StarterPlayerScripts/ClientHud.client.luau](StarterPlayer/StarterPlayerScripts/ClientHud.client.luau) | 199 | 13558 | `429540fd` |
@@ -219,6 +220,21 @@ Les fichiers n° 118, 119, 122 et 123 sont **historiques** : versions de l'étap
 | 142 | `ServerStorage.HallEssai_S01_Bascule` *(nouveau, 15/12/2026 : outil de retour arrière de l'essai visuel du hall S01, D-68 ; ModuleScript dans ServerStorage, jamais exécuté par le jeu, seulement s'il est appelé à la main)* | [ServerStorage/HallEssai_S01_Bascule.luau](ServerStorage/HallEssai_S01_Bascule.luau) | 82 | 3127 | `3a2e73be` |
 | 143 | `ServerStorage.HallS03_Bascule` *(nouveau, 15/12/2026 : outil de retour arrière de la section 03 du hall, D-69 ; ModuleScript dans ServerStorage, jamais exécuté par le jeu, seulement s'il est appelé à la main ; `etat`, `retirer`, `appliquer`, `modifier`, `retirerObjet`, `ajouterDans`)* | [ServerStorage/HallS03_Bascule.luau](ServerStorage/HallS03_Bascule.luau) | 211 | 7438 | `d0405253` |
 | 144 | `ServerStorage.HallS03bis_Bascule` *(nouveau, 15/12/2026 : outil de retour arrière de la section 03 bis du hall, D-70 ; même interface que le n° 143 ; à retirer **avant** la section 03 ; jamais exécuté par le jeu, seulement s'il est appelé à la main)* | [ServerStorage/HallS03bis_Bascule.luau](ServerStorage/HallS03bis_Bascule.luau) | 211 | 7592 | `274e0033` |
+## Ascenseurs à cabines collectives et bascules du hall (export du 16/12/2026, version 515)
+
+| N° | Emplacement dans Studio | Fichier | Lignes | Octets | Empreinte |
+|---|---|---|---|---|---|
+| 145 | `ServerScriptService.AscenseursCabines` *(Script ; J1-J4 : adaptateur serveur des cabines jumelles, cabines de transit, passerelle Studio `TestAscenseurs`)* | [ServerScriptService/AscenseursCabines/init.server.luau](ServerScriptService/AscenseursCabines/init.server.luau) | 935 | 36530 | `0b333413` |
+| 146 | `ServerScriptService.AscenseursCabines.Ordonnanceur` *(ModuleScript ; logique pure : départs, capacité, portes, réouvertures, transits)* | [ServerScriptService/AscenseursCabines/Ordonnanceur.luau](ServerScriptService/AscenseursCabines/Ordonnanceur.luau) | 684 | 21510 | `fc894895` |
+| 147 | `ReplicatedStorage.AscenseursConfig` *(ModuleScript ; réglages : délais, capacité, sons)* | [ReplicatedStorage/AscenseursConfig.luau](ReplicatedStorage/AscenseursConfig.luau) | 45 | 2529 | `4c46a96d` |
+| 148 | `StarterPlayer.StarterPlayerScripts.ClientAscenseursCabines` *(LocalScript ; panneau d'étages, rappel tactile, sons, portes, rangement des interfaces J4)* | [StarterPlayer/StarterPlayerScripts/ClientAscenseursCabines.client.luau](StarterPlayer/StarterPlayerScripts/ClientAscenseursCabines.client.luau) | 1075 | 50619 | `38b2c597` |
+| 149 | `StarterPlayer.StarterPlayerScripts.AscenseursCabinesVisibilite` *(LocalScript ; visibilité locale des cabines)* | [StarterPlayer/StarterPlayerScripts/AscenseursCabinesVisibilite.client.luau](StarterPlayer/StarterPlayerScripts/AscenseursCabinesVisibilite.client.luau) | 95 | 4095 | `fa24927d` |
+| 150 | `ServerStorage.AscenseursCabines_Bascule` *(ModuleScript ; retour à l'ancien système d'ascenseurs : `etat`, `retirer`, `appliquer` ; jamais exécuté par le jeu)* | [ServerStorage/AscenseursCabines_Bascule.luau](ServerStorage/AscenseursCabines_Bascule.luau) | 136 | 4727 | `52257f25` |
+| 151 | `ServerStorage.AscenseursCabines_Essais` *(ModuleScript ; 19 tests unitaires de l'ordonnanceur, Studio seulement)* | [ServerStorage/AscenseursCabines_Essais.luau](ServerStorage/AscenseursCabines_Essais.luau) | 594 | 24952 | `4aebc46a` |
+| 152 | `ServerStorage.HallMobilier_Bascule` *(ModuleScript ; retour arrière du mobilier du hall ; jamais exécuté par le jeu)* | [ServerStorage/HallMobilier_Bascule.luau](ServerStorage/HallMobilier_Bascule.luau) | 93 | 2767 | `96e66968` |
+| 153 | `ServerStorage.HallFinitions_Bascule` *(ModuleScript ; retour arrière des finitions du hall ; jamais exécuté par le jeu)* | [ServerStorage/HallFinitions_Bascule.luau](ServerStorage/HallFinitions_Bascule.luau) | 53 | 1910 | `3af44b09` |
+
+Les n° 145 à 153 ont été faits en J1-J3 dans une autre conversation et n'avaient pas été exportés : ils le sont pour la première fois le 16/12/2026. Les chiffres du « Résumé » ci-dessus ne les incluent pas (9 fichiers, 3 710 lignes, 149 639 octets).
 
 Étape 6 (13/12/2026) : les n° 131 à 133 ne sont chargés par **aucun** script tant que le client commun ne connaît pas le type `azure` (J2-2, étape 7). Le dossier `AzureNetworkClient.Modeles` contient 6 gabarits CSG (pas de code). Les n° 134 et 135 sont des outils Studio, jamais exécutés en jeu.
 

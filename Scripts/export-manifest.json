@@ -650,9 +650,10 @@
    "path": "StarterPlayer.StarterPlayerScripts.GestionLumieres",
    "cls": "LocalScript",
    "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/GestionLumieres.client.luau",
-   "lignes": 48,
-   "octets": 2025,
-   "fnv": "72fd3a0c"
+   "lignes": 49,
+   "octets": 2179,
+   "fnv": "fff902ba",
+   "maj": "2026-12-16 v515 (reexporte : modifie pendant les etapes J1-J3 des ascenseurs)"
   },
   {
    "path": "StarterPlayer.StarterPlayerScripts.ClientArcade",
@@ -746,9 +747,10 @@
    "path": "StarterPlayer.StarterPlayerScripts.ClientLumiereCasino",
    "cls": "LocalScript",
    "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientLumiereCasino.client.luau",
-   "lignes": 35,
-   "octets": 1918,
-   "fnv": "5d8fea85"
+   "lignes": 42,
+   "octets": 2445,
+   "fnv": "9c5149a0",
+   "maj": "2026-12-16 v515 (reexporte : modifie pendant les etapes J1-J3 des ascenseurs)"
   },
   {
    "path": "StarterPlayer.StarterPlayerScripts.ClientAnalyse",
@@ -1217,7 +1219,88 @@
    "octets": 7592,
    "fnv": "274e0033",
    "maj": "2026-12-15 v464 (nouveau : retour arriere de la section 03 bis du hall, D-70)"
+  },
+  {
+   "path": "ServerScriptService.AscenseursCabines",
+   "cls": "Script",
+   "fichier": "Scripts/ServerScriptService/AscenseursCabines/init.server.luau",
+   "lignes": 935,
+   "octets": 36530,
+   "fnv": "0b333413",
+   "maj": "2026-12-16 v515 (nouveau : ascenseurs a cabines collectives J1-J4, adaptateur serveur)"
+  },
+  {
+   "path": "ServerScriptService.AscenseursCabines.Ordonnanceur",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerScriptService/AscenseursCabines/Ordonnanceur.luau",
+   "lignes": 684,
+   "octets": 21510,
+   "fnv": "fc894895",
+   "maj": "2026-12-16 v515 (nouveau : logique pure des ascenseurs)"
+  },
+  {
+   "path": "ReplicatedStorage.AscenseursConfig",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ReplicatedStorage/AscenseursConfig.luau",
+   "lignes": 45,
+   "octets": 2529,
+   "fnv": "4c46a96d",
+   "maj": "2026-12-16 v515 (nouveau : reglages des ascenseurs)"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.ClientAscenseursCabines",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientAscenseursCabines.client.luau",
+   "lignes": 1075,
+   "octets": 50619,
+   "fnv": "38b2c597",
+   "maj": "2026-12-16 v515 (nouveau : client des ascenseurs, correctifs J4)"
+  },
+  {
+   "path": "StarterPlayer.StarterPlayerScripts.AscenseursCabinesVisibilite",
+   "cls": "LocalScript",
+   "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/AscenseursCabinesVisibilite.client.luau",
+   "lignes": 95,
+   "octets": 4095,
+   "fnv": "fa24927d",
+   "maj": "2026-12-16 v515 (nouveau : visibilite locale des cabines)"
+  },
+  {
+   "path": "ServerStorage.AscenseursCabines_Bascule",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AscenseursCabines_Bascule.luau",
+   "lignes": 136,
+   "octets": 4727,
+   "fnv": "52257f25",
+   "maj": "2026-12-16 v515 (nouveau : retour a l'ancien systeme d'ascenseurs)"
+  },
+  {
+   "path": "ServerStorage.AscenseursCabines_Essais",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/AscenseursCabines_Essais.luau",
+   "lignes": 594,
+   "octets": 24952,
+   "fnv": "4aebc46a",
+   "maj": "2026-12-16 v515 (nouveau : 19 tests unitaires de l'ordonnanceur, Studio seulement)"
+  },
+  {
+   "path": "ServerStorage.HallMobilier_Bascule",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/HallMobilier_Bascule.luau",
+   "lignes": 93,
+   "octets": 2767,
+   "fnv": "96e66968",
+   "maj": "2026-12-16 v515 (nouveau : retour arriere du mobilier du hall)"
+  },
+  {
+   "path": "ServerStorage.HallFinitions_Bascule",
+   "cls": "ModuleScript",
+   "fichier": "Scripts/ServerStorage/HallFinitions_Bascule.luau",
+   "lignes": 53,
+   "octets": 1910,
+   "fnv": "3af44b09",
+   "maj": "2026-12-16 v515 (nouveau : retour arriere des finitions du hall)"
   }
  ],
- "derniere_mise_a_jour": "2026-12-15 v466 (D-70 : module HallS03bis_Bascule ; aucun autre script modifie)"
+ "derniere_mise_a_jour": "2026-12-16 v515 (ascenseurs J1-J4 : 9 nouveaux fichiers, GestionLumieres et ClientLumiereCasino reexportes ; precedente : 2026-12-15 v466)"
 }

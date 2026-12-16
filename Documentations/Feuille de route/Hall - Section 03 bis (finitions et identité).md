@@ -1,7 +1,7 @@
 ---
 type: feuille-de-route
 statut: en-cours
-maj: 2026-12-15
+maj: 2026-12-16
 source: Studio (versions 464 et 466, mesures et essais en Play du 15/12/2026), message du propriétaire (section 03 bis, D-70)
 tags: [grand-casino, zone/casino, zone/hall, decor, identite-visuelle, statut/en-cours]
 ---
@@ -10,7 +10,7 @@ tags: [grand-casino, zone/casino, zone/hall, decor, identite-visuelle, statut/en
 
 Retour : [[Feuille de route]] · Décision : [[Décisions validées]] (D-70) · Section précédente : [[Hall - Section 03 (hall et accès)]] · Étude séparée : [[Ascenseurs - Étude cabines fonctionnelles]] · Tests : [[Registre des tests]] · Archives : [[ServerStorage, archives et retour arrière]].
 
-> [!important] Point de reprise au 15/12/2026
+> [!note] Suite (16/12/2026)
 > - **Finitions réalisées** et sauvegardées : version **466** (dernière), version **464** (intermédiaire). Base : version **460** (section 03 validée).
 > - **Propositions en attente** de l'accord du propriétaire, rien d'installé : statues (§ 7), plan du mobilier (§ 8), cabines d'ascenseur fonctionnelles (note séparée), optimisation des balustres (§ 9).
 > - ⚠️ **Aucune capture n'a pu être faite** : la vue 3D de Studio ne s'affiche plus (image blanche en Edit comme en Play, `RenderGPUFrameTime = 0`). Elle reprendra quand la fenêtre de Studio sera au premier plan. Les captures avant/après, les gros plans, les essais sur simulateur d'appareils et la calibration visuelle des teintes restent donc **à faire** (§ 11).

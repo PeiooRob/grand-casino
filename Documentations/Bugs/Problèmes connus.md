@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: a-faire
-maj: 2026-12-15
+maj: 2026-12-16
 source: NOTES_IdeesFutures, DOC V2, note de reprise, inventaire Studio (09/12/2026)
 tags: [grand-casino, bug, statut/a-faire]
 ---
@@ -19,7 +19,7 @@ Retour : [[Bugs - Index]].
 | K-05 | Les tranches de rendement à 25 % (fin) et à 10 % sont **inaccessibles** avec le plafond de 9 000 | Conception | Conséquence connue et acceptée du plafond provisoire |
 | K-06 | Mur « Meilleurs du salon » (Rubis) : un trait du décor **barre la 2e ligne** | Cosmétique | Défaut d'origine, volontairement **non modifié** (protection du Rubis) |
 | K-07 | Ruby Prism : le bouton **Annuler** ne connaît que les coups joués à l'écran | Faible | Le serveur reste la référence |
-| K-08 | **Sons non écoutés** : Salon Rubis, Ruby Prism, Crimson Code | À valider | Choisis dans la bibliothèque pendant des tests automatiques |
+| K-08 | **Sons non écoutés** : Salon Rubis, Ruby Prism, Crimson Code ; depuis le 16/12/2026 aussi les ascenseurs (carillon 0,32, moteur 0,10, choix 0,22 ; voir [[Ascenseurs - J1 à J4 (cabines collectives)]], § 7 C) | À valider | Choisis dans la bibliothèque pendant des tests automatiques |
 | K-09 | Écrans communs de l'Aile **aux couleurs du Rubis** pour Sapphire Tactics | Cosmétique | Thème Saphir facultatif |
 | K-10 | `DOC_ArchitectureAilePrestige` (Studio) **ne décrit pas Sapphire Tactics** | Documentation | À mettre à jour à la reprise |
 | K-11 | Accès total ou de visite du **propriétaire** (`Zones.estProprio`, `AccesAilePrestige`) | À retirer avant publication | Voir [[Checklist avant publication]] |
@@ -58,6 +58,11 @@ Retour : [[Bugs - Index]].
 | K-44 | Hall, ascenseurs : le garde-corps des balcons (`LisseOr`, `VerreBalcon`, `PoteauOr`, avec collision) passe **devant les portes d'ascenseur des niveaux 1 à 4**. Il protège de la cage vide : la cabine n'existe qu'au rez-de-chaussée, l'arrivée aux étages se fait par téléportation | Moyenne (cohérence) | Antérieur à la section 03. Une cabine à chaque étage serait un changement structurel risqué : **documenté, non modifié** (D-69). Voir [[Hall - Section 03 (hall et accès)]]. Solutions étudiées le 15/12/2026 (D-70), **en attente du choix du propriétaire** : [[Ascenseurs - Étude cabines fonctionnelles]] |
 | K-45 | Hall, paliers d'ascenseur des étages : les SurfaceGui (numéro, nom de zone, motif des portes) **ne s'affichent pas dans l'aperçu du mode Edit** | Faible (outil) | En Play, l'affichage est correct (vérifié le 15/12/2026). Sans effet pour les joueurs |
 | K-46 | Hall (section 03) : petits défauts visuels restants : ~~reflet jaune-orangé des disques des lustres du rez-de-chaussée près de l'entrée~~ ; ~~palmier existant masquant en partie l'inscription « AILE PRESTIGE » depuis l'allée~~ ; fontaine encore assez claire sous ses projecteurs | Cosmétique | Retouches possibles après l'avis du propriétaire (D-69). **15/12/2026 (D-70, section 03 bis)** : anciens lustres remplacés par les plafonniers `PlafonnierGC`, palmier de l'arche déplacé en (88 ; 93) ; ⚠️ résultat **non vérifié à l'image** (rendu indisponible). Reste : la fontaine |
-| K-47 | Studio (15/12/2026) : la **vue 3D ne se dessine plus** (image blanche en Edit et en Play ; l'interface 2D et le cube d'orientation s'affichent ; `Stats.RenderGPUFrameTime = 0`, cadence limitée à 15 images/s) | Outil (captures) | Probablement la fenêtre de Studio réduite ou masquée. **Intervention du propriétaire** : remettre Studio au premier plan (ou le redémarrer). Sans effet sur le jeu. Toutes les captures de la section 03 bis sont en attente |
+| K-47 | Studio (15/12/2026) : la **vue 3D ne se dessine plus** (image blanche en Edit et en Play ; l'interface 2D et le cube d'orientation s'affichent ; `Stats.RenderGPUFrameTime = 0`, cadence limitée à 15 images/s) | Outil (captures) | Probablement la fenêtre de Studio réduite ou masquée. **Intervention du propriétaire** : remettre Studio au premier plan (ou le redémarrer). Sans effet sur le jeu. Toutes les captures de la section 03 bis sont en attente. **16/12/2026 : toujours présent** (Edit et Play) ; les interfaces 2D se capturent, pas les invites `ProximityPrompt` ni la scène |
+| K-48 à K-57 | ⚠️ Numéros attribués pendant J1-J3 des ascenseurs (conversation Claude Desktop) et **non reportés** ici. Le code cite K-52 (accès retiré en vol : retour au départ), K-53 (une seule invite selon la position), K-54 (lumière du transit prévu), K-55 (avatar immobile replacé après 2 réouvertures), traités en J3 d'après le code. K-56 et K-57 ne sont retrouvés nulle part | Documentation | À reprendre de la conversation Claude Desktop. K-58 : corrigé en J4, voir [[Bugs - Index]] (B-70) |
+| K-59 | Refus d'accès à un étage : **deux bandeaux en même temps** (bandeau 🔒 de `ClientZones` en haut et message d'ascenseur juste dessous) | Faible | Antérieur à J4, constaté le 16/12/2026. Non corrigé : il touche l'interface commune des zones (règles d'accès à ne pas modifier) ; à décider |
+| K-60 | Bascule des ascenseurs : en mode d'origine, l'attribut `AscenseursSysteme` reste « cabines » ; le menu de l'ancien système n'a pas été essayé après `retirer()` | Faible (outil de retour arrière) | Constaté le 16/12/2026 ; voir [[Ascenseurs - J1 à J4 (cabines collectives)]], § 6 |
+| K-61 | Simulateur d'appareils piloté par MCP : `user_mouse_input` pose le toucher **toujours au même point** (305 ; 111 de l'interface), quelles que soient les coordonnées | Outil de test | Constaté le 16/12/2026. Impossible de viser un bouton précis au toucher par MCP. Ce n'est pas un bug du jeu |
+| K-62 | Ascenseurs : **aucun essai à plusieurs clients réels ni sur vrai téléphone** (visibilité des avatars S13, indépendance des interfaces S14) | **Bloquant avant publication** | Procédure : [[Ascenseurs - J1 à J4 (cabines collectives)]], § 7 |
 
 Quand un problème est résolu : déplacer l'entrée dans [[Bugs - Index]] avec la correction et le test, puis l'inscrire au [[Journal de développement]].

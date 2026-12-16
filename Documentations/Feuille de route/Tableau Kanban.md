@@ -6,17 +6,20 @@ kanban-plugin: basic
 
 ## 🔒 En attente du propriétaire
 
-- [ ] **Casino principal — hall, section 03 bis (D-70)** : finitions faites (version 466) ; **choix du propriétaire** sur les statues (A, B, C), le mobilier (M1 à M6), les cabines d'ascenseur (A, B, C, C2) et les balustres. Voir [[Hall - Section 03 bis (finitions et identité)]] et [[Ascenseurs - Étude cabines fonctionnelles]] #zone/casino
+- [ ] **Ascenseurs J4 (D-78)** : faits (version 515, point de retour 508) ; **validation définitive du propriétaire** ; essais à plusieurs joueurs, vrai téléphone et écoute des sons (K-62, § 7 de [[Ascenseurs - J1 à J4 (cabines collectives)]]) #zone/casino
+- [ ] Reporter dans le dépôt les décisions D-71 à D-77 et les problèmes K-48 à K-57 de la conversation Claude Desktop #zone/casino
+- [ ] Double bandeau au refus d'accès (K-59) : **à décider** (interface commune des zones) #zone/casino
+- [x] ~~**Casino principal — hall, section 03 bis (D-70)** : finitions faites (version 466) ; **choix du propriétaire** sur les statues (A, B, C), le mobilier (M1 à M6), les cabines d'ascenseur (A, B, C, C2) et les balustres. Voir [[Hall - Section 03 bis (finitions et identité)]] et [[Ascenseurs - Étude cabines fonctionnelles]]~~ ✅ choix faits et réalisés (J1 à J3), validés à la version 508 (D-78) #zone/casino
 - [ ] **Remettre la fenêtre de Studio au premier plan** (K-47) — propriétaire : puis captures avant/après, gros plans, statues en situation, simulateur d'appareils et marche au contact des jardinières (B-69) #zone/casino
 - [x] ~~**Casino principal — hall, section 03 (D-69)** : **validation visuelle du propriétaire** (version 460, captures `Tests/Hall/Section 03/comparatifs/`). Voir [[Hall - Section 03 (hall et accès)]]~~ ✅ validée (D-70) #zone/casino
-- [ ] Casino principal : **essai à deux comptes** par le propriétaire (refus VIP des ascenseurs et barrières, circulation à plusieurs) #zone/casino
+- [ ] Casino principal : **essai à deux comptes** par le propriétaire (refus VIP des ascenseurs et barrières, circulation à plusieurs) ; procédure détaillée le 16/12/2026 : [[Ascenseurs - J1 à J4 (cabines collectives)]], § 7 #zone/casino
 - [x] ~~**Casino principal — hall (D-68)** : avis du propriétaire sur le premier essai visuel S01~~ ✅ validé (D-69) #zone/casino
 - [ ] Casino principal : décisions de l'audit, à prendre par le propriétaire :
   - ~~faux plafond orange et carrés néon bleus du hall~~ traités dans la section 03 (D-69) ;
   - rangement des 50 scripts `GeneratedLayout` (K-43) : conservés pendant la section 03 ;
   - ~~ordre de généralisation (P1)~~ fait dans la section 03 pour le hall. #zone/casino
 - [ ] Casino principal : ~~sections 03 à 13 du dossier seulement après le retour du propriétaire~~ section 03 faite et validée ; section 03 bis en cours ; **table de bluff et sections 04 à 13 seulement après accord** (D-70 : « Ne commence pas les sections 04 à 13 ») #zone/casino
-- [ ] Hall : cabine d'ascenseur aux étages / garde-corps devant les portes (K-44), **à décider** (changement structurel) ; étude des solutions présentée le 15/12/2026 (D-70) #zone/casino
+- [x] ~~Hall : cabine d'ascenseur aux étages / garde-corps devant les portes (K-44), **à décider** (changement structurel) ; étude des solutions présentée le 15/12/2026 (D-70)~~ cabines jumelles faites (option C, J1 à J4) #zone/casino
 - [ ] **Aile Prestige en pause (D-68)** : reprise avec l'étape 9 d'Azure Network, sur accord. Voir [[Azure Network - Point de reprise]] #zone/salon-saphir
 
 - [ ] Azure Network : **étape 7**, ~~validation de la modification J2-2 du client commun et du plan technique avant toute programmation (D-54)~~ ✅ validés (D-55) ; 7a et 7b faites ; ~~validation des maquettes HTML en attente, puis 7c et 7d sur accord~~ ✅ maquettes validées, **7c et 7d faites** (D-56, version 415) et validées (D-57) ; correctifs et mode test Studio (version 417) ; **parties du propriétaire avant l'étape 8** ; progression des difficultés (D-58) : ~~plan présenté, accord attendu pour le moteur commun~~ ✅ programmée (D-59, version 421) avec K-22, K-26 et K-27 ; ✅ validée et vérifiée (D-60, version 423), K-28 corrigé, mode test activé ; couleurs du losange (K-29) : ~~modification du client commun présentée, accord attendu~~ ✅ faites (D-61, version 425). **Étape 7 bis** (ergonomie et compréhension, avant le tutoriel) : diagnostic, propositions et maquettes présentés le 14/12/2026, ~~accord attendu~~ ✅ validée (D-62) et **faite** (version 431) ; ~~**essais du propriétaire, puis étape 8 sur accord**~~ ✅ validée par le propriétaire après ses parties (D-63) ; ~~**étape 8 (tutoriel) : déroulement et 9 maquettes présentés, accord attendu** (rien de programmé)~~ ✅ validée (D-64) et **faite** (versions 436 et 437) ; **validation personnelle du propriétaire attendue avant l'étape 9** ; ~~propositions en attente : démarrage direct par « Jouer directement » et bouton « Règles » du menu (client commun), `MENU_INACTIF` pendant un tutoriel (serveur)~~ ✅ validées (D-66) et faites (version 444). Voir [[Azure Network - Étape 7 (interface et commandes)]]. ~~Jalon 2 : validation des captures de la finition~~ ✅ validé le 14/12/2026. Voir [[Azure Network - Étape 6 (table holographique)]] #zone/salon-saphir
@@ -52,6 +55,7 @@ kanban-plugin: basic
 
 ## 🧪 Tests à faire
 
+- [ ] Ascenseurs : plusieurs clients réels (S13, S14), vrai téléphone, écoute (carillon, moteur, choix), captures 3D après K-47 (propriétaire)
 - [ ] Azure Network étape 8 : tutoriel sur vrai téléphone, tablette et manette ; écoute du son de la finale (propriétaire)
 
 - [ ] Abandon d'arcade en vraie partie (réparer TestArcade)

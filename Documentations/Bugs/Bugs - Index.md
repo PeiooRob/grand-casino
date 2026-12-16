@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: NOTES_IdeesFutures, DOC V2, note de reprise Sapphire Tactics, résumé de conversation (01/12/2026), noms des archives
 tags: [grand-casino, bug]
 ---
@@ -84,6 +84,17 @@ Retour : [[Accueil]] · Problèmes ouverts : [[Problèmes connus]] · Tests : [[
 |---|---|---|---|---|
 | B-68 | Les 10 motifs d'éventail des vantaux de l'**ascenseur ouest** (ajoutés en section 03) regardaient l'intérieur de la cabine | `SurfaceGui.Face = Left` recopiée de l'ascenseur est, alors que le palier ouest est du côté opposé | `Face = Right` (vers le palier) par `HallS03bis_Bascule.modifier`, valeur d'origine gardée. Version 464 | ⚠️ Vérifié par la géométrie (normale de la face tournée vers x < −45) ; **contrôle visuel à faire** (rendu indisponible) |
 | B-69 | L'avatar **montait sur les jardinières** des nouveaux palmiers et les traversait | Jardinière de 1,2 stud au-dessus du sol : franchie par la montée automatique de l'avatar | Cylindre de collision invisible `CollisionPalmier` (3,2 × 6 studs) dans chacun des 15 palmiers et dans les 2 gabarits ; aucun contact gênant (`GetPartsInPart`). Version 466 | ✅ défaut trouvé à pied en Play (profil isolé). ⚠️ Nouvelle marche **après** correction à faire |
+
+## Casino principal : ascenseurs J4 (16/12/2026, D-78)
+
+> ⚠️ Les bugs trouvés pendant J1-J3 (conversation Claude Desktop) n'ont pas été reportés ici. Si cette conversation a déjà utilisé les numéros B-70 et suivants, renuméroter ceux-ci.
+
+| N° | Problème | Cause | Correction | Test |
+|---|---|---|---|---|
+| B-70 | Joueur tactile : boutons d'étage muraux difficiles à toucher ; double appui possible (K-58) | Boutons de 0,25 stud et tolérance de visée de 0,19 stud ; l'invite « Choisir l'étage » restait active sous le panneau ouvert | Tolérance au toucher 0,3 stud (le plus proche gagne) ; invite effacée pendant le panneau ; pastille de rappel de destination qui rouvre le panneau. `ClientAscenseursCabines`, version 515 | ✅ simulateur d'appareils, vraies entrées tactiles simulées (appel, ouverture, choix, rappel). ⚠️ Vrai téléphone non essayé ; toucher précis impossible par MCP (K-61) |
+| B-71 | PC : le panneau d'étages se commandait mal à la souris | La vue est verrouillée à la première personne (`ClientPremierePersonne`) : la souris restait bloquée au centre | Bouton Fermer en `Modal` : la souris est libérée tant que le panneau est ouvert | ✅ Play solo : clic sur l'étage 2 accepté |
+| B-72 | Étage choisi peu lisible (J3-14, J3-17) ; fond du disque resté brun après une annulation | Contraste insuffisant entre le chiffre et le fond de l'état « choisi » ; fond du disque non remis dans les autres états | Fond champagne clair, chiffre sombre (contraste supérieur à 12:1) ; fond remis à chaque état | ✅ capture de l'interface en Play |
+| B-73 | Message « retour à Hall » (signalé par le propriétaire) et autres messages d'accès | Nom d'étage inséré sans article ni préposition adaptée | Fonction `lieu()` (« au hall », « à l'Arcade », « au Diamond Club ») côté serveur et client | ✅ messages lus en Play (refus, retour en vol, arrivée) |
 
 ## Économie V2 (01/12/2026)
 

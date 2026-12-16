@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: incertain
-maj: 2026-12-15
+maj: 2026-12-16
 source: Note de reprise (01/12/2026), notes de conception, list_roblox_studios (09/12/2026)
 tags: [grand-casino, historique, statut/incertain]
 ---
@@ -80,7 +80,10 @@ Retour : [[Journal de développement]].
 | **464** | 15/12/2026 | **Section 03 bis, sauvegarde intermédiaire** (D-70) : plafonniers `PlafonnierGC` (anciens lustres dans `HallS03bis_Retires`), reflets orange et caissons atténués, flancs d'escalier, finitions des portes d'ascenseur (B-68), 15 palmiers, kit `IdentiteGC`, totems, textes harmonisés ; module `ServerStorage.HallS03bis_Bascule` (`274e0033`). Contrôles : `ModeTestStudio` désactivé, `AzureNetworkTest` absent, `Lighting` d'origine, `etat()` = `section03bis`. Sans publication | Claude |
 | 465 | 15/12/2026 | ⚠️ Non faite explicitement par Claude ; état intermédiaire possible. **Ne pas s'en servir comme point de retour** | ⚠️ inconnu |
 | **466** | 15/12/2026 | **Section 03 bis, après les essais en Play** : collisions invisibles des 15 palmiers et des 2 gabarits (B-69) ; maquettes de statues A, B, C rangées dans `ServerStorage.HallS03bis_Propositions` (non installées). Aucun script du jeu modifié. Contrôles : `ModeTestStudio` désactivé, `AzureNetworkTest` absent, `Lighting` d'origine (exposition 0,15, heure 14), `etat()` = `section03bis` et `section03`. **Captures non faites** (K-47). Points de retour : 460, 451, 448. Sans publication. Voir [[Hall - Section 03 bis (finitions et identité)]] | Claude |
-| — | — | *(prochaine sauvegarde)* | — |
+| 467 à 507 | 15-16/12/2026 | ⚠️ Sauvegardes de la conversation Claude Desktop (statues, mobilier, panneaux, ascenseurs J1 à J3) **non consignées ici** ; contenu exact inconnu. **Ne pas s'en servir comme point de retour**, sauf 508 | ⚠️ inconnu |
+| **508** | 16/12/2026 | **Fin de J3 des ascenseurs** : rendu validé par le propriétaire (D-78). **Point de retour avant J4.** Contenu reconstitué : [[Ascenseurs - J1 à J4 (cabines collectives)]] | Propriétaire (validation) ; sauvegarde faite dans Claude Desktop |
+| 509 à 514 | 16/12/2026 | ⚠️ Non faites explicitement par Claude (sauvegardes automatiques probables pendant les essais J4) ; état intermédiaire possible (`ModeTestStudio` réactivé). **Ne pas s'en servir comme point de retour** | ⚠️ inconnu |
+| **515** | 16/12/2026 | **Ascenseurs J4** (D-78) : `AscenseursCabines` (`0b333413`) et `ClientAscenseursCabines` (`38b2c597`) modifiés, archives `AscenseursCabines_AvantJ4` et `ClientAscenseursCabines_AvantJ4`. Contrôles : `ModeTestStudio` désactivé, `AzureNetworkTest` absent, aucun obstacle de test laissé, réglages de Studio (simulateur d'appareils, réseau) remis. **En attente de validation définitive.** Points de retour : 508, puis 466, 460, 451, 448. Sans publication | Claude || — | — | *(prochaine sauvegarde)* | — |
 
 ## Identifiants de session Studio (MCP)
 
@@ -92,6 +95,7 @@ Ils changent à chaque ouverture de Studio. Toujours appeler `list_roblox_studio
 | 09/12/2026 | `556c41a7-a328-46cc-b5c2-dc571efd29ad` |
 | 10/12/2026 | `563811fc-3c95-433a-9cd1-5f4ccc9b8e1c` |
 | 15/12/2026 | `757421aa-5cc4-4715-81ec-a5badb0d23e0` |
+| 16/12/2026 | `e626f948-9cc4-44c0-b067-6507618085a6` |
 
 ## Correspondance entre archives et étapes
 

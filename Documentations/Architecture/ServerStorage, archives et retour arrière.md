@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: verifie
-maj: 2026-12-15
+maj: 2026-12-16
 source: Inventaire de ServerStorage et de AncienneVersionScripts lu dans Studio le 09/12/2026
 tags: [grand-casino, architecture, statut/verifie]
 ---
@@ -200,3 +200,17 @@ Retour arrière du **décor** uniquement. Aucun script du jeu n'est concerné.
 | `ServerStorage.HallS03bis_Propositions` | Maquettes de statues A, B et C, **non installées** (en attente du choix du propriétaire) |
 
 **Bascule :** module `ServerStorage.HallS03bis_Bascule` (export `Scripts/ServerStorage/HallS03bis_Bascule.luau`, empreinte `274e0033`). Il a été testé en Play (serveur) dans les deux sens. Toujours le charger par une copie : `require(game.ServerStorage.HallS03bis_Bascule:Clone())`. Fonctions : `etat()` (`section03bis` ou `origine`), `retirer()`, `appliquer()`.
+
+## Mobilier, statues, panneaux et ascenseurs collectifs (15-16/12/2026, D-74 à D-78)
+
+⚠️ Faits en partie dans la conversation Claude Desktop (J1 à J3) : le détail des dossiers de décor de cette période n'a pas été relevé dans ce dépôt. Ce qui est vérifié le 16/12/2026 :
+
+| Élément | Contenu |
+|---|---|
+| `ServerStorage.AscenseursCabines_Bascule` | Retour à l'ancien système d'ascenseurs : `etat()`, `retirer()` (ancien `AscenseursTeleport` réactivé, dossier des cabines retiré, vantaux et garde-corps K-44 d'origine), `appliquer()`. Testé en Play dans les deux sens le 16/12/2026 (géométrie identique : 390 pièces). Export `Scripts/ServerStorage/AscenseursCabines_Bascule.luau` (`52257f25`) |
+| `ServerStorage.HallMobilier_Bascule` | Retour arrière du mobilier du hall (D-74 : M1, M2, M3, M4, M6) : `retirer()` range `GrandCasino.HallMobilier` dans `ServerStorage.HallMobilier_Stock` et remet l'ancien mobilier (`HallMobilier_Retires`). Export `Scripts/ServerStorage/HallMobilier_Bascule.luau` (`96e66968`). Non essayé le 16/12/2026 |
+| `ServerStorage.HallFinitions_Bascule` | Statues définitives (2 Gardiens face à l'entrée, 2 Stratèges face à la scène) et panneaux d'orientation option B (D-77) : `retirer()` remet les statues d'origine et les panneaux en (±17 ; −36). Export `Scripts/ServerStorage/HallFinitions_Bascule.luau` (`3af44b09`). Non essayé le 16/12/2026 |
+| `AncienneVersionScripts.AscenseursCabines_AvantJ4` | Serveur des ascenseurs avant J4 (35 989 octets, avec son `Ordonnanceur`) ; attributs `ParentOrigine`, `NomOrigine`, `ArchiveLe` = « 2026-12-16 J4 » |
+| `AncienneVersionScripts.ClientAscenseursCabines_AvantJ4` | Client des ascenseurs avant J4 (43 914 octets) ; mêmes attributs |
+
+Ordre de retour arrière complet (écrit dans l'en-tête de `HallFinitions_Bascule`) : `AscenseursCabines_Bascule` → `HallFinitions_Bascule` → `HallMobilier_Bascule` → `HallS03bis_Bascule` → `HallS03_Bascule` → `HallEssai_S01_Bascule`. Pour annuler seulement J4, le plus simple est de rouvrir la version 508.

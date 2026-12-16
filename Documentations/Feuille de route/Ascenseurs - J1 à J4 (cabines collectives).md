@@ -1,0 +1,200 @@
+---
+type: feuille-de-route
+statut: en-attente-validation
+maj: 2026-12-16
+source: Studio (versions 508 et 515, lecture des scripts et essais en Play du 16/12/2026), scripts exportés le 16/12/2026, message du propriétaire du 16/12/2026 (D-78)
+tags: [grand-casino, zone/casino, zone/hall, ascenseurs, multijoueur, statut/en-attente]
+---
+
+# Ascenseurs : cabines collectives (J1 à J4) et bilan de clôture du hall
+
+Retour : [[Feuille de route]] · Décision : [[Décisions validées]] (D-78) · Étude d'origine : [[Ascenseurs - Étude cabines fonctionnelles]] · Hall : [[Hall - Section 03 bis (finitions et identité)]], [[Hall - Section 03 (hall et accès)]] · Tests : [[Registre des tests]] · Problèmes : [[Problèmes connus]] · Outils : [[Tests et passerelles Studio]].
+
+> [!important] Point de reprise au 16/12/2026
+> - **J4 fait**, place sauvegardée en **version 515** ; **point de retour : version 508** (fin de J3, validée par le propriétaire). Points plus anciens conservés : 466, 460, 451, 448.
+> - **En attente de la validation définitive du propriétaire.** Ne pas commencer la table de bluff, les sections 04 à 13 ni l'Aile Prestige.
+> - Esthétique **définitive** (D-78) : plus aucune modification architecturale ou décorative sans nécessité fonctionnelle.
+> - Les vérifications qui demandent le propriétaire (plusieurs clients réels, vrai téléphone, écoute, rendu 3D) sont décrites au § 7.
+
+> [!warning] Documentation reconstituée
+> Les étapes J1 à J3 ont été faites dans une autre conversation (Claude Desktop) et **n'avaient pas été documentées** dans ce dépôt. Les § 1 et 2 sont reconstitués le 16/12/2026 à partir de Studio et des commentaires du code. Les décisions D-71 à D-77, citées dans le code (D-74 : mobilier ; D-76 : J1 et paramètres validés ; D-77 : J2, statues définitives et panneaux option B), et les problèmes K-48 à K-57 **ne sont pas retrouvés** dans le dépôt. Leur formulation exacte reste à reprendre de cette conversation.
+
+## 1. Système en place (option C) ✅ vérifié dans Studio
+
+| Élément | Rôle |
+|---|---|
+| `ServerScriptService.AscenseursCabines` (Script) | Adaptateur serveur : cabines jumelles, cabines de transit, portes, accès, passerelle Studio `TestAscenseurs` |
+| `…AscenseursCabines.Ordonnanceur` (ModuleScript) | Logique pure : départs groupés, capacité, réouvertures, anti-blocage, réservation des transits |
+| `ReplicatedStorage.AscenseursConfig` | Réglages validés (D-76) : annonce 2,5 s, portes 0,8 s, trajet 1,5 s + 0,6 s par étage, capacité 9, inactivité 45 s (avertissement) puis 60 s (sortie), 2 réouvertures au plus, anti-blocage 10, attente d'arrivée 4 s au plus |
+| `StarterPlayerScripts.ClientAscenseursCabines` | Tableau mural, panneau d'étages, sons, portes et indicateurs vus par chaque joueur |
+| `StarterPlayerScripts.AscenseursCabinesVisibilite` | Chaque joueur ne voit que les cabines de **son** étage |
+| `ServerStorage.AscenseursCabines_Bascule` | Retour à l'ancien système (`AscenseursTeleport`) : `etat`, `retirer`, `appliquer` |
+| `ServerStorage.AscenseursCabines_Essais` | 19 tests unitaires et simulations d'affluence (temps simulé, aucun joueur ni profil) |
+
+Principe : une cabine « jumelle » par ascenseur et par étage (`Workspace.GrandCasino.AscenseursCabines.Jumelles.Cabine_<Est|Ouest>_<0-4>`). Au départ, les passagers sont transférés, portes fermées, dans une cabine de **transit** cachée sous la carte (y −250 ; 4 par ascenseur au départ, 24 au plus, les cabines supplémentaires sont retirées après 60 s), puis dans la jumelle de l'étage d'arrivée. Les règles d'accès (`Zones.PeutAllerEtage`) sont vérifiées au choix **et** à l'arrivée.
+
+Ancien système conservé : `AscenseursTeleport` (désactivé) et `ClientAscenseurs` ; il revient avec la bascule.
+
+## 2. Étapes
+
+| Étape | Contenu (reconstitué) | Version |
+|---|---|---|
+| J1 (D-76) | Cabines jumelles par étage, visibilité par étage | inconnue |
+| J2 (D-77) | Ordonnanceur, cabines de transit, client, bandeau de messages, tests unitaires | inconnue |
+| J3 | Tableau mural en laiton, états des boutons, indicateurs de palier, sons, vibration, K-52 à K-55, tests T17 à T19, finitions (statues, panneaux option B, mobilier, cabines, monogramme GC, portes, tableau mural) | jusqu'à **508** |
+| **J4** (D-78) | Correctifs d'interface et validation multijoueur, ci-dessous | **515** |
+
+## 3. J4 : correctifs (16/12/2026) ✅
+
+Archives avant modification (`ServerStorage.AncienneVersionScripts`, attributs `ParentOrigine`, `NomOrigine`, `ArchiveLe`) : `AscenseursCabines_AvantJ4`, `ClientAscenseursCabines_AvantJ4`.
+
+| Demande | Correction |
+|---|---|
+| J3-14, J3-17 : contraste de l'étage choisi | Bouton mural : fond champagne clair, halo or, chiffre sombre. Disque de l'écran : fond clair dégradé, anneau or, chiffre sombre (contraste supérieur à 12:1). Le fond du disque est remis à chaque changement d'état : il restait brun après une annulation |
+| Lisibilité sur téléphone | Carte agrandie (384 × 240) ; compteur d'occupation 14 px ; noms d'étages 13 px (10 au minimum pour les noms longs) ; boutons Fermer 48 × 48, Annuler 110 × 48, Vibration 104 × 48 |
+| Rappel de destination sur téléphone | Nouvelle pastille en bas de l'écran (`AscenseurRappel`) : « Destination : X · départ dans N s », « En route vers … », « Retour au … ». La toucher rouvre le panneau. Affichée seulement quand la commande préférée est le toucher |
+| Interfaces secondaires masquées | Pendant le panneau, les interfaces du casino déjà ouvertes sont rangées. Restent : commandes tactiles, invites, chat, première personne, messages d'ascenseur. À la fermeture, après une mort ou si une autre fenêtre s'ouvre, elles reviennent **exactement** dans leur état précédent. Si une autre fenêtre s'ouvre (raccourci), le panneau se ferme |
+| Souris en première personne | Le jeu verrouille la souris (vue à la première personne) ; le panneau la libère maintenant (`Modal`). Avant, le panneau ne se commandait au clic qu'avec difficulté |
+| Formulations françaises | « retour au hall », « Accès au Diamond Club réservé », « Accès à l'Arcade… », « Vers le … », « Vous êtes au … », « Rez-de-chaussée · Hall », « Étage N · nom ». Messages serveur et client relus |
+| K-58 (joueur tactile) | Voir § 4 |
+
+Fichiers modifiés : `AscenseursCabines` (messages d'accès seulement) et `ClientAscenseursCabines`. Inchangés : `Ordonnanceur`, `AscenseursConfig`, bascules, essais, visibilité, éclairage, règles d'accès, économie, profils, autres jeux.
+
+## 4. K-58 : le joueur tactile peut-il appeler et choisir ? ✅ (simulateur) · ⚠️ (vrai téléphone non essayé)
+
+K-58 n'est défini nulle part dans le dépôt ni dans Studio : il est traité d'après la demande du propriétaire (« Vérifie que le joueur tactile peut réellement appeler l'ascenseur et choisir sa destination »).
+
+Causes trouvées et corrigées :
+1. Les boutons muraux font 0,25 stud : trop petits pour un doigt. La tolérance de visée au toucher passe de 0,19 à 0,3 stud (le bouton le plus proche l'emporte).
+2. L'invite « Choisir l'étage » restait active sous le panneau ouvert : risque de double appui. Elle s'efface tant que le panneau est ouvert.
+3. Pas de rappel de destination sur un petit écran : ajouté (§ 3).
+
+Vérifié dans le simulateur d'appareils de Studio (Galaxy A06, 705 × 338, commande préférée « toucher »), avec de **vraies entrées tactiles simulées** :
+- toucher l'invite « Appeler l'ascenseur » ouvre les portes ;
+- toucher l'invite « Choisir l'étage » ouvre le panneau, qui tient entre le joystick et le bouton de saut ;
+- toucher un bouton du panneau choisit l'étage ;
+- la pastille de rappel s'affiche (« En route vers le Diamond Club »).
+
+Limite : dans le simulateur, l'outil MCP pose toujours le toucher au même point, quelles que soient les coordonnées. Il est donc impossible de viser un bouton précis : seul le bouton situé à ce point (étage 1) a été touché. Ce n'est pas un défaut du jeu.
+
+## 5. J4 : validation multijoueur (15 scénarios)
+
+> [!note] Comment lire ce tableau
+> - **Aucun essai avec plusieurs clients réels** n'a été fait : l'outil MCP pilote un seul client.
+> - « Solo + simulés » : un vrai joueur en Play, profil de test isolé (clé `J_12009691821`, `marque = true`, vérifiée avant chaque série). Les autres passagers sont **simulés** côté serveur par la passerelle `TestAscenseurs` (`fantome`, `appel`, `choisir`, `refuser`).
+> - « Code » : vérification par lecture du code, sans exécution.
+
+| N° | Scénario | Type de test | Résultat |
+|---|---|---|---|
+| S1 | Même cabine, même destination | Solo + simulés | ✅ 1 seul départ, arrivée en 6,0 s |
+| S2 | Même cabine, destinations différentes (4 et 0) | Solo + simulés | ✅ 2 départs, 2 transits simultanés |
+| S3 | Un joueur reste à l'étage de départ | Solo + simulés | ✅ la cabine se rouvre avec son occupant ; le joueur arrive à l'étage 1 |
+| S4 | Changement ou annulation pendant le compte à rebours | Solo + simulés | ✅ changement 3 → 0 après 1 s : un départ vers 0. Annulation pendant le compte à rebours et pendant la fermeture : aucun départ, cabine ouverte |
+| S5 | Droits différents, un seul accès VIP | Solo + simulés | ✅ joueur refusé (« Accès au Diamond Club réservé. »), le passager simulé part. Accès retiré en vol : retour au hall avec le message « Accès au Diamond Club retiré pendant le trajet : retour au hall. » |
+| S6 | Est et Ouest en même temps | Solo + simulés | ✅ 4 départs, aucune saturation, aucun palier |
+| S7 | Trajets inverses | Solo + simulés | ✅ (même série que S6) |
+| S8 | Portes bloquées | Solo + simulés | ✅ 2 réouvertures, puis le gêneur est replacé sur le palier à 6,6 s (« Merci de ne pas bloquer les portes. »), puis départ |
+| S9 | Entrée pendant la fermeture | Solo + simulés (avatar déplacé par `MoveTo`) | ✅ 1 réouverture ; le passager part seul ; le joueur reste dans la cabine sans choix |
+| S10 | Mort, départ ou réapparition pendant le trajet | Solo (mort réelle) ; départ du serveur : test unitaire T11 | ✅ trajet et transit libérés aussitôt ; côté client, plus de son moteur, de surface de transit ni de rappel ; caméra correcte |
+| S11 | Cabine pleine et joueurs en trop | Solo + simulés | ✅ le 10ᵉ reçoit « complet » ; après le départ des 9, son choix fonctionne |
+| S12 | Arrivée dans une cabine ou un palier encombrés | Solo + simulés | ✅ cabine pleine : placé sur le palier (x local 7,5). Palier avec 3 obstacles : placé en (10 ; −3,8), sans chevauchement |
+| S13 | Visibilité des autres avatars | **Non vérifié** (plusieurs clients nécessaires) | ⚠️ à faire par le propriétaire (§ 7) |
+| S14 | Interfaces, sons et lumières propres à chaque joueur | **Code seulement** | ⚠️ tout est créé côté client et rien n'est répliqué ; à confirmer à plusieurs (§ 7) |
+| S15 | Libération des ressources après des trajets répétés | Solo + simulés | ✅ 16 trajets sans échec ; mesures au § 6 |
+
+Après chaque scénario, le bilan était propre : trajets 0, transits occupés 0/8, réservations 0, arrivants 0. Les passagers simulés ont été vidés (`fantomesVider`) après chaque essai.
+
+Autres essais réels en solo (Play, profil isolé) :
+- touche E : le panneau s'ouvre, 7 interfaces visibles au lieu de 20 ; clic sur l'étage 2 accepté ; disque champagne clair et chiffre sombre confirmés par capture ;
+- après le trajet, les 20 interfaces ouvertes avant sont rendues, aucune ne manque ;
+- mort avec le panneau ouvert : interfaces rendues, caméra normale sur le nouveau personnage ;
+- raccourci 2 (Rebirth) avec le panneau ouvert : le panneau se ferme, Rebirth s'ouvre, interfaces rendues.
+
+Tests unitaires (`AscenseursCabines_Essais`, temps simulé) : **19/19 réussis**.
+- Chevauchement d'une colonne pendant 180 s : 1 140 passagers, 1 139 embarqués, 984 arrivés en cabine (les autres sur le palier), 24/24 transits au plus, 4 saturations, aucun secours, état propre.
+- Affluence (40 montées, 12 descentes, 30 tirages) : médiane 22,8 s, 95ᵉ centile 26,0 s, pire cas 26,4 s, 8 transits au plus, 2,8 paliers en moyenne (6 au plus), aucune saturation, aucun secours, tous arrivés, 30/30 propres.
+
+## 6. Performances et fiabilité
+
+| Mesure | Type | Résultat |
+|---|---|---|
+| Serveur, 16 trajets (S15) | Solo + simulés | Instances 184 802 → 184 802 ; mémoire Lua 223 → 193 Ko ; transits 8 → 8 ; coût par pas 0,10 ms au plus |
+| Client, 16 trajets | Solo | Descendants de `PlayerGui` 958 → 958 ; sons 0 → 0 ; instances 159 286 → 159 286 ; Lua 291 → 295 Ko ; 37 surfaces stables |
+| Transits supplémentaires | Tests unitaires + code | Retirés après 60 s ; aucun transit en trop à la fin des essais |
+| Latence (préréglage 3G, ping d'environ 390 ms) | **Simulation** (simulateur réseau de Studio) | Choix confirmé en 0,42 s ; portes visuellement fermées à 3,45 s, avant le transfert à 3,82 s ; lumière du transit allumée dès la première image ; arrivée exacte dans la cabine |
+| Caméra | Solo | Rendue après trajet, mort et fermeture |
+| Bascule complète | Solo, en Play | `retirer()` : ancien système actif (`AscenseursTeleport` activé, dossier des cabines retiré, ancienne invite). `appliquer()` : géométrie identique (390 pièces, empreinte 960550). Passerelle et trajet de nouveau corrects après la bascule |
+| Console | Solo | Aucune erreur ni avertissement pendant la session |
+
+Réglages de Studio remis à leur état de départ après les essais (simulateur d'appareils arrêté, réseau à 0).
+
+**Volumes à écouter** (aucun son n'a été écouté par Claude) : carillon d'arrivée `rbxassetid://1840084286` (volume 0,32, portée 45), moteur `9125446543` (0,10, vitesse 0,75), choix d'étage `9114213189` (0,22).
+
+## 7. Procédure pour le propriétaire (vérifications manuelles)
+
+**A. Plusieurs joueurs (S13, S14, S8 et S9 avec de vrais avatars)**
+
+⚠️ Profils : `ModeTestStudio` est désactivé (D-68). Sans lui, un serveur local de Studio chargerait et **sauvegarderait dans le vrai magasin de données** les profils des comptes de test (« Player1 », « Player2 »…, identifiants négatifs). Votre profil réel ne serait pas touché, mais des profils de test resteraient dans les données du jeu. Avec `ModeTestStudio` actif, chaque joueur reçoit un profil **en mémoire**, jamais sauvegardé (lu dans le code : `Players.PlayerAdded`, magasin en mémoire).
+
+1. Demander à Claude d'activer `ModeTestStudio` pour cet essai (ou, dans l'Explorateur, `ServerScriptService` > `ModeTestStudio` > cocher `Enabled`).
+2. Dans Studio, onglet **Test**, choisir **Local Server** et **2 joueurs** (3 si possible), puis **Start**.
+3. Dans la fenêtre Player1, aller devant l'ascenseur Est au rez-de-chaussée ; dans Player2, faire de même.
+4. Player1 appelle l'ascenseur. Vérifier que Player2 voit les portes s'ouvrir.
+5. Les deux entrent. Player1 choisit l'étage 1, Player2 l'étage 2. Vérifier que chacun voit **son** étage en champagne clair, et pas celui de l'autre.
+6. Pendant le trajet, vérifier que chacun entend son propre moteur et voit l'autre avatar dans la cabine.
+7. À l'arrivée de Player1 à l'étage 1, vérifier depuis Player2 (resté dans la cabine jusqu'à l'étage 2) qu'il n'y a ni saut ni avatar fantôme.
+8. Ramener les deux au rez-de-chaussée. Player2 se place dans l'embrasure pendant la fermeture : les portes doivent se rouvrir (2 fois au plus), puis Player2 est replacé sur le palier avec un message.
+9. Monter par l'escalier avec Player1 pendant que Player2 prend l'ascenseur : vérifier que chacun voit l'autre depuis les balcons.
+10. Fermer avec **Stop** (Cleanup), puis désactiver `ModeTestStudio` (ou le demander à Claude) **avant** toute sauvegarde.
+
+**B. Vrai téléphone (seulement après une publication que vous aurez décidée : rien n'est publié aujourd'hui)**
+
+11. Toucher l'invite « Appeler l'ascenseur », puis « Choisir l'étage ».
+12. Vérifier la lecture des noms d'étages, du compteur et de la pastille de rappel, et toucher chaque bouton d'étage.
+
+**C. Écoute**
+
+13. Pendant l'essai A, écouter le carillon, le moteur et le son du choix d'étage (volumes au § 6). Dire si l'un est trop fort ou trop faible.
+
+**D. Rendu 3D (quand K-47 sera résolu)**
+
+14. Remettre la fenêtre de Studio au premier plan (ou redémarrer Studio) pour que Claude refasse les captures 3D (portes, tableaux, invites).
+
+## 8. Bilan de clôture : sections 03, 03 bis, mobilier et ascenseurs J1 à J4
+
+### 8.1 Défauts restants
+
+| Réf. | Défaut | Gravité |
+|---|---|---|
+| K-62 | Aucun essai avec **plusieurs clients réels** (S13, S14) | **Bloquant avant publication** (à faire par le propriétaire, § 7 A) |
+| K-62 | Aucun essai sur **vrai téléphone** | **Bloquant avant publication** (§ 7 B) |
+| K-61 | Toucher précis impossible par MCP dans le simulateur | Outil de test |
+| K-47 | Vue 3D de Studio blanche : pas de captures 3D récentes | Outil ; bloque la vérification visuelle par Claude |
+| K-08 (élargi) | Sons des ascenseurs non écoutés | À valider (§ 7 C) |
+| K-59 | Refus d'accès : deux bandeaux en même temps (bandeau 🔒 des zones et message d'ascenseur) | Faible, antérieur à J4 |
+| K-60 | Bascule : l'attribut `AscenseursSysteme` reste « cabines » en mode d'origine ; le menu de l'ancien système n'a pas été essayé après la bascule | Faible (outil de retour arrière) |
+| K-43 | 50 scripts `GeneratedLayout` désactivés conservés | Technique, décision du propriétaire |
+| K-11, K-18, K-25 | Accès propriétaire, passerelles Studio (`TestAscenseurs` comprise, Studio seulement) | À retirer ou vérifier avant publication |
+| K-56, K-57 | Non retrouvés dans le dépôt ni dans Studio | À reprendre de la conversation Claude Desktop |
+
+Aucun défaut bloquant n'est connu dans le **fonctionnement** des ascenseurs : tous les scénarios exécutés ont réussi.
+
+### 8.2 Performances
+
+Coût serveur négligeable (0,10 ms par pas au plus), mémoire stable sur 16 trajets, aucune instance ni connexion résiduelle constatée côté client ou serveur. Les mesures de rendu (images par seconde) ne sont pas fiables tant que K-47 persiste.
+
+### 8.3 Limites connues
+
+- 9 passagers par cabine ; au-delà, palier.
+- Les cabines jumelles ne sont vues que depuis leur étage : un joueur dans l'escalier ne voit pas une cabine « monter ».
+- L'outil MCP ne permet ni plusieurs clients ni un toucher précis.
+
+### 8.4 Avant publication (rappel)
+
+[[Checklist avant publication]], plus : essais du § 7, retrait ou neutralisation des passerelles Studio, décision sur `GeneratedLayout`, captures 3D.
+
+## 9. Retour en arrière
+
+1. Ascenseurs : `require(game.ServerStorage.AscenseursCabines_Bascule:Clone()).retirer()` rend l'ancien système ; `appliquer()` remet les cabines. Ordre complet des bascules : `AscenseursCabines` → `HallFinitions` → `HallMobilier` → `HallS03bis` → `HallS03` → `HallEssai_S01` (voir [[ServerStorage, archives et retour arrière]]).
+2. Scripts J4 seulement : archives `AscenseursCabines_AvantJ4` et `ClientAscenseursCabines_AvantJ4`.
+3. Place entière : version **508** (avant J4), puis 466, 460, 451, 448.

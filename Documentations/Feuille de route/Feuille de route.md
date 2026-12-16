@@ -1,7 +1,7 @@
 ---
 type: feuille-de-route
 statut: en-cours
-maj: 2026-12-15
+maj: 2026-12-16
 source: NOTES_IdeesFutures, DOC_EconomieGrandCasino_V2 (sections F et I), note de reprise Sapphire Tactics, inventaire Studio
 tags: [grand-casino, feuille-de-route, statut/en-cours]
 ---
@@ -20,7 +20,7 @@ Retour : [[Accueil]] · Vue en tableau : [[Tableau Kanban]].
 
 | Priorité | Tâche | Détail |
 |---|---|---|
-| P1 | **Casino principal : hall** (D-68, depuis le 15/12/2026) | ~~Premier essai visuel S01 fait (version 451) : plafond, fontaine, balcon. **Avis du propriétaire attendu** avant toute généralisation.~~ Essai S01 **validé** (D-69). ~~**Section 03 (hall et accès) réalisée, version 460 : validation visuelle du propriétaire attendue.**~~ Section 03 **validée** (D-70). **Section 03 bis (finitions et identité) : finitions réalisées (version 466) ; propositions statues, mobilier, cabines d'ascenseur et balustres en attente de choix ; captures à faire quand la vue 3D de Studio reviendra (K-47).** Ensuite seulement, sur accord : table de bluff, puis sections 04 à 13. Voir [[Hall - Section 03 bis (finitions et identité)]], [[Ascenseurs - Étude cabines fonctionnelles]], [[Hall - Section 03 (hall et accès)]] et [[Hall - Essai visuel S01 et audit]] |
+| P1 | **Casino principal : hall** (D-68, depuis le 15/12/2026) | ~~Premier essai visuel S01 fait (version 451) : plafond, fontaine, balcon. **Avis du propriétaire attendu** avant toute généralisation.~~ Essai S01 **validé** (D-69). ~~**Section 03 (hall et accès) réalisée, version 460 : validation visuelle du propriétaire attendue.**~~ Section 03 **validée** (D-70). ~~**Section 03 bis (finitions et identité) : finitions réalisées (version 466) ; propositions statues, mobilier, cabines d'ascenseur et balustres en attente de choix ; captures à faire quand la vue 3D de Studio reviendra (K-47).**~~ Section 03 bis, mobilier et ascenseurs J1 à J3 faits et **validés à la version 508** (D-78, esthétique définitive). **Ascenseurs J4 faits (version 515) : validation définitive du propriétaire attendue**, avec ses essais à plusieurs joueurs et sur téléphone ([[Ascenseurs - J1 à J4 (cabines collectives)]], § 7). Ensuite seulement, sur accord : table de bluff, puis sections 04 à 13. Voir [[Ascenseurs - J1 à J4 (cabines collectives)]], [[Hall - Section 03 bis (finitions et identité)]], [[Ascenseurs - Étude cabines fonctionnelles]], [[Hall - Section 03 (hall et accès)]] et [[Hall - Essai visuel S01 et audit]] |
 | 🔒 | **Aile Prestige en pause** (D-68) | Reprise par l'étape 9 d'Azure Network, sur accord. Voir [[Azure Network - Point de reprise]] |
 | P1 | **Terminer Sapphire Tactics** | Fait le 09/12/2026 : équilibre, revérification, correctif HUD, documentation, version 378. Reste le contrôle visuel de l'éblouissement par le propriétaire. Voir [[Sapphire Tactics - Point de reprise]] |
 
