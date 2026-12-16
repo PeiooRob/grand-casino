@@ -7,6 +7,8 @@
 -- Un seul systeme a la fois : si l'ancien AscenseursTeleport est actif, ce script ne demarre pas ;
 -- si ce script echoue au demarrage, il reactive l'ancien systeme.
 -- J4 : formulations francaises des messages d'acces ("retour au hall", "Accès à l'Arcade réservé").
+-- K-59 (16/12/2026) : un seul bandeau de refus. L'ascenseur n'appelle plus Zones.Refus (bandeau 🔒 de ClientZones) ;
+-- son propre message reprend le niveau requis. Zones, ClientZones et les regles d'acces sont inchanges.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local SS = game:GetService("ServerStorage")
@@ -56,6 +58,13 @@ local function demarrer()
 		if prep == "à" then return voyelle and ("à l'" .. base) or ("au " .. base) end
 		local art = voyelle and ("l'" .. base) or ("le " .. base)
 		return prep and (prep .. " " .. art) or art
+	end
+	-- K-59 : meme information que l'ancien bandeau 🔒 (niveau de la zone de l'etage), lue sans modifier Zones
+	local function exigence(etage)
+		for _, z in pairs(Zones.ParId) do
+			if z.etage == etage and z.niveau then return (" (niveau %d requis)"):format(z.niveau) end
+		end
+		return ""
 	end
 
 	-- ===== echanges =====
@@ -331,8 +340,7 @@ local function demarrer()
 	function executer.refus(a)
 		local p = joueurDe(a.id)
 		if p then
-			Zones.Refus(p, a.etage)
-			message(p, "refus", ("Accès %s réservé : vous restez ici."):format(lieu(a.etage, "à")))
+			message(p, "refus", ("Accès %s réservé%s : vous restez ici."):format(lieu(a.etage, "à"), exigence(a.etage)))
 		end
 	end
 	function executer.message(a)
@@ -495,7 +503,6 @@ local function demarrer()
 			local p = joueurDe(id)
 			enTrajet[id] = nil
 			if p and racineDe(p) then
-				Zones.Refus(p, a.etage)
 				local cab = cabineDe(a.asc, a.niveau)
 				if not (cab and dansCabine(p, cab, nil)) then secours(p, a.asc, a.niveau) end
 				message(p, "retour", ("Accès %s retiré pendant le trajet : retour %s."):format(lieu(a.etage, "à"), lieu(a.niveau, "à")))
@@ -651,8 +658,7 @@ local function demarrer()
 		if ok then
 			message(p, "choix", ("Destination : %s."):format(nomEtage(etage)))
 		elseif code == "refus" then
-			Zones.Refus(p, etage)
-			message(p, "refus", ("Accès %s réservé."):format(lieu(etage, "à")))
+			message(p, "refus", ("Accès %s réservé%s."):format(lieu(etage, "à"), exigence(etage)))
 		elseif TEXTES[code] then
 			message(p, code, TEXTES[code])
 		end

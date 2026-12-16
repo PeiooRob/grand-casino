@@ -10,10 +10,10 @@ tags: [grand-casino, zone/casino, zone/hall, ascenseurs, multijoueur, statut/val
 
 Retour : [[Ascenseurs - Étude cabines fonctionnelles]] · [[Hall - Section 03 bis (finitions et identité)]] · Décision : [[Décisions validées]] (D-74) · Problèmes : [[Problèmes connus]] (K-44) · Bugs : [[Bugs - Index]] (B-41).
 
-> [!warning] ~~Plan à valider, rien n'est programmé~~ Principe et paramètres validés (D-76) ; **J1 fait (version 485)** ; ~~J2 seulement après examen des captures de J1 et de ce plan complété (§ 13 à 15)~~ J1 validé, **J2 fait (D-77, version 493, § 16)** ; **J3 seulement sur accord du propriétaire**
+> [!warning] ~~Plan à valider, rien n'est programmé~~ Principe et paramètres validés (D-76) ; **J1 fait (version 485)** ; ~~J2 seulement après examen des captures de J1 et de ce plan complété (§ 13 à 15)~~ J1 validé, **J2 fait (D-77, version 493, § 16)** ; ~~**J3 seulement sur accord du propriétaire**~~ **J3 fait** (D-78, version 508, § 17) ; **J4 fait** (D-79, version 515) et **clôture validée** sous réserve des essais multijoueurs et matériels (D-80) ; K-59 et K-60 corrigés (version 517). Suite et point de reprise : [[Ascenseurs - J1 à J4 (cabines collectives)]]
 > Le propriétaire a validé le **principe** de l'option C (D-74) et demande ce plan **avant toute modification des scripts** : « Prépare d'abord le plan technique détaillé des ascenseurs et attends mon accord avant de modifier leurs scripts. »
-> Les ascenseurs fonctionnent toujours comme avant (téléportation individuelle).
-> **15/12/2026 (D-75)** : plan transmis en entier au propriétaire dans la conversation, à sa demande ; **examen et validation définitive attendus**. Rien n'est commencé.
+> ~~Les ascenseurs fonctionnent toujours comme avant (téléportation individuelle).~~ *(périmé : depuis J2, voyage collectif ; l'ancien système ne revient que par la bascule)*
+> **15/12/2026 (D-75)** : plan transmis en entier au propriétaire dans la conversation, à sa demande ; ~~**examen et validation définitive attendus**. Rien n'est commencé.~~ *(périmé : examiné et validé, D-76 et D-77)*
 
 ## 1. Demande du propriétaire (D-74)
 

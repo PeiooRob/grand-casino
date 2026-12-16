@@ -265,4 +265,12 @@ Retour arrière du **décor** uniquement. Aucun script du jeu n'est concerné.
 |---|---|
 | `ServerStorage.AncienneVersionScripts` | `AscenseursCabines_AvantJ4` (avec son `Ordonnanceur` ; 35 989 octets, `f68e80c1`) et `ClientAscenseursCabines_AvantJ4` (43 914 octets, `0e1fa478`), soit les scripts de la version 508 ; attributs `ParentOrigine`, `NomOrigine`, `ArchiveLe` = « 2026-12-16 J4 » |
 
-Aucun objet du décor n'a été ajouté ni retiré en J4 (esthétique définitive, D-79). La bascule `AscenseursCabines_Bascule` (`52257f25`, inchangée) a été essayée **en Play** dans les deux sens le 16/12/2026 : géométrie identique (390 pièces), trajet réussi ensuite ; l'attribut `AscenseursSysteme` reste « cabines » en mode d'origine (K-60). Pour annuler seulement J4, le plus simple est de rouvrir la version 508. Voir [[Ascenseurs - J1 à J4 (cabines collectives)]].
+Aucun objet du décor n'a été ajouté ni retiré en J4 (esthétique définitive, D-79). La bascule `AscenseursCabines_Bascule` (`52257f25`, inchangée) a été essayée **en Play** dans les deux sens le 16/12/2026 : géométrie identique (390 pièces), trajet réussi ensuite ; ~~l'attribut `AscenseursSysteme` reste « cabines » en mode d'origine (K-60)~~ (corrigé en version 517, B-98). Pour annuler seulement J4, le plus simple est de rouvrir la version 508. Voir [[Ascenseurs - J1 à J4 (cabines collectives)]].
+
+## Dernière intervention sur le hall (16/12/2026, D-80, version 517) ✅
+
+| Élément | Contenu |
+|---|---|
+| `ServerStorage.AncienneVersionScripts` | `AscenseursCabines_AvantK59` (avec son `Ordonnanceur` ; 36 530 octets, `0b333413`, version 515) et `AscenseursCabines_Bascule_AvantK60` (4 727 octets, `52257f25`) ; attributs `ParentOrigine`, `NomOrigine`, `ArchiveLe` = « 2026-12-16 » |
+
+**Bascule :** `AscenseursCabines_Bascule` (`e4a84053`) règle maintenant l'attribut informatif `ServerScriptService.AscenseursSysteme` (« cabines » ou « teleport », K-60). Essayée en Edit dans les deux sens le 16/12/2026, avec un Play dans chaque état : ancien menu ouvert et voyage correct (défaut K-63 sur la souris), puis cabines rétablies (1 176 descendants) et voyage correct. **Point de retour : version 515** (J4 validé, D-80). Aucun objet du décor ajouté ni retiré.

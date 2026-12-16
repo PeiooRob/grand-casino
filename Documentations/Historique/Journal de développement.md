@@ -21,6 +21,14 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 16/12/2026 — Clôture du hall : K-59, K-60, K-47, ancien menu ; audit de la table de bluff (D-80), version 517 (PC)
+- Le propriétaire **valide la clôture de J4 en version 515**, sous réserve des essais multijoueurs et matériels avant publication, après avoir fusionné le travail du Mac et du PC sur GitHub (commits `14221af` et `6e755c8`). Numérotation conservée : D-79, B-94 à B-97.
+- **Corrigé** (archives `AscenseursCabines_AvantK59` et `AscenseursCabines_Bascule_AvantK60`) : K-60 (B-98), la bascule règle l'attribut `AscenseursSysteme` ; K-59 (B-99), un seul bandeau de refus, celui de l'ascenseur, avec le niveau requis ; `Zones`, `ClientZones` et règles d'accès inchangés.
+- **Vérifié** : ancien menu après `retirer()` (s'ouvre, voyage correct ; défaut **K-63** trouvé : souris verrouillée en première personne, non corrigé) ; retour aux cabines par `appliquer()`.
+- **K-47 expliqué** : la fenêtre de Studio était réduite sur le PC (même cause que K-20) ; aucun réglage modifié.
+- **Documentation** : protocole multijoueur corrigé (même destination / destinations différentes), [[Checklist avant publication]] complétée (§ A), doublon B-20 désigné « B-20 bis », 17 lignes de l'index des scripts et 3 entrées du manifeste ramenées au compte des sauts de ligne, en-têtes périmés barrés.
+- **Rénovation du hall clôturée.** Audit en lecture seule de la table de bluff : [[Table de bluff - Audit préalable]] (rien de programmé).
+
 ### 16/12/2026 — Ascenseurs J4 : interface et validation multijoueur (D-79), version 515 (PC)
 - **J3 validé** par le propriétaire (version 508, point de retour) ; esthétique du hall **définitive** ; J4 autorisé.
 - **Corrigé** dans `ClientAscenseursCabines` et `AscenseursCabines` (archives `_AvantJ4`) : contraste de l'étage choisi (B-96), lisibilité sur téléphone, pastille de rappel de destination, interfaces secondaires rangées puis rendues à l'identique, souris libérée en première personne (B-95), formulations françaises (B-97), toucher des boutons muraux (K-58, B-94).

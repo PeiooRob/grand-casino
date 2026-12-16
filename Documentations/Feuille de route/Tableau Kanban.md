@@ -10,20 +10,20 @@ kanban-plugin: basic
 - [x] **Statues A et C (D-74)** : ✅ **installées (D-77, version 493)**, marbre atténué ×0,84 ; essai de pose en Play fait ; ~~captures en situation à faire (K-47)~~ captures faites (version 483, `Tests/Hall/D-74 statues et mobilier/statues/`) ; **validation visuelle du propriétaire** attendue avant installation ; ~~(et choix : Stratèges face à l'entrée ou face à la scène)~~ choix fait : Gardiens face à l'entrée, Stratèges face à la scène (D-76) ; captures dans `Hall-v483.zip` #zone/casino
 - [x] **Panneaux devant les Gardiens (D-76)** : étude faite (options A et B, `Tests/Hall/D-76 statues velours panneaux/panneaux/`), **option B recommandée**, ~~choix du propriétaire attendu~~ ✅ option B validée et appliquée (D-77, version 493) #zone/casino
 - [x] **Velours bordeaux profond (D-76)** : fait (version 485) #zone/casino
-- [ ] **Ascenseurs option C (D-74, D-76)** : ~~plan technique rédigé et transmis en entier au propriétaire (15/12/2026), **accord attendu** (7 questions, § 12) avant toute modification des scripts~~ principe et paramètres validés (D-76) ; **J1 fait** (version 485) et validé ; plan complété (§ 13 à 15) ; ~~**examen des captures de J1 et du plan attendu avant J2**~~ **J2 fait** (D-77, version 493, § 16) ; ~~**J3 sur accord du propriétaire**~~ **J3 fait** (D-78, version 508, § 17 ; captures dans `Hall-v508-J3.zip`) ; ~~**J4 sur accord du propriétaire**~~ J3 validé (D-79, version 508 = point de retour) ; **J4 fait (version 515), validation définitive du propriétaire attendue** ([[Ascenseurs - J1 à J4 (cabines collectives)]]) ; essai à deux vrais clients à faire (K-56). Voir [[Ascenseurs - Plan technique option C]] #zone/casino
+- [x] **Ascenseurs option C (D-74, D-76)** : ~~plan technique rédigé et transmis en entier au propriétaire (15/12/2026), **accord attendu** (7 questions, § 12) avant toute modification des scripts~~ principe et paramètres validés (D-76) ; **J1 fait** (version 485) et validé ; plan complété (§ 13 à 15) ; ~~**examen des captures de J1 et du plan attendu avant J2**~~ **J2 fait** (D-77, version 493, § 16) ; ~~**J3 sur accord du propriétaire**~~ **J3 fait** (D-78, version 508, § 17 ; captures dans `Hall-v508-J3.zip`) ; ~~**J4 sur accord du propriétaire**~~ J3 validé (D-79, version 508 = point de retour) ; ~~**J4 fait (version 515), validation définitive du propriétaire attendue**~~ ✅ **clôture de J4 validée en version 515 (D-80)**, sous réserve des essais multijoueurs et matériels ([[Checklist avant publication]] § A) ; K-59 et K-60 corrigés (version 517) ([[Ascenseurs - J1 à J4 (cabines collectives)]]) ; essai à deux vrais clients à faire (K-56). Voir [[Ascenseurs - Plan technique option C]] #zone/casino
 - [x] **Monogramme GC des cabines (D-77)** : fait dans les 20 cabines (version 493) #zone/casino
 - [x] **Mobilier M1, M2, M3, M4, M6 (D-74)** : installé et testé (versions 480 et 481) ; captures avant/après faites, essai à deux occupants simulé (version 483) ; reste un vrai essai à deux clients #zone/casino
 - [x] ~~**Remettre la fenêtre de Studio au premier plan** (K-47, revenu le 15/12/2026 sur le Mac) — propriétaire : puis statues en situation, avant/après du mobilier, mesures de rendu~~ ✅ rendu revenu, captures et mesures faites (version 483) #zone/casino
 - [x] **K-49** : panneau d'orientation écarté de l'axe d'entrée (B-75, version 483) #zone/casino
 - [x] ~~**Casino principal — hall, section 03 (D-69)** : **validation visuelle du propriétaire** (version 460, captures `Tests/Hall/Section 03/comparatifs/`). Voir [[Hall - Section 03 (hall et accès)]]~~ ✅ validée (D-70) #zone/casino
 - [ ] Casino principal : **essai à deux comptes** par le propriétaire (refus VIP des ascenseurs et barrières, circulation à plusieurs) ; procédure détaillée le 16/12/2026 : [[Ascenseurs - J1 à J4 (cabines collectives)]], § 7 #zone/casino
-- [ ] Double bandeau au refus d'accès (K-59) : **à décider** (interface commune des zones) #zone/casino
+- [x] ~~Double bandeau au refus d'accès (K-59) : **à décider** (interface commune des zones)~~ ✅ corrigé sans toucher aux zones (B-99, D-80, version 517) #zone/casino
 - [x] ~~**Casino principal — hall (D-68)** : avis du propriétaire sur le premier essai visuel S01~~ ✅ validé (D-69) #zone/casino
 - [ ] Casino principal : décisions de l'audit, à prendre par le propriétaire :
   - ~~faux plafond orange et carrés néon bleus du hall~~ traités dans la section 03 (D-69) ;
   - rangement des 50 scripts `GeneratedLayout` (K-43) : conservés pendant la section 03 ;
   - ~~ordre de généralisation (P1)~~ fait dans la section 03 pour le hall. #zone/casino
-- [ ] Casino principal : ~~sections 03 à 13 du dossier seulement après le retour du propriétaire~~ section 03 faite et validée ; section 03 bis en cours ; **table de bluff et sections 04 à 13 seulement après accord** (D-70 : « Ne commence pas les sections 04 à 13 ») #zone/casino
+- [ ] Casino principal : ~~sections 03 à 13 du dossier seulement après le retour du propriétaire~~ section 03 faite et validée ; ~~section 03 bis en cours~~ section 03 bis, mobilier, statues et ascenseurs J1 à J4 faits et validés ; **rénovation du hall clôturée (D-80, version 517)** ; **table de bluff : audit en lecture seule fait ([[Table de bluff - Audit préalable]]), programmation seulement après validation du propriétaire** ; sections 04 à 13 seulement après accord (D-70 : « Ne commence pas les sections 04 à 13 ») #zone/casino
 - [x] Hall : cabine d'ascenseur aux étages / garde-corps devant les portes (K-44), ~~**à décider**~~ cabines construites (J1), ~~retrait du garde-corps prévu en J2 (changement structurel)~~ ✅ garde-corps ouvert devant les portes après vérification (J2, B-82, version 493) ; étude des solutions présentée le 15/12/2026 (D-70) #zone/casino
 - [ ] **Aile Prestige en pause (D-68)** : reprise avec l'étape 9 d'Azure Network, sur accord. Voir [[Azure Network - Point de reprise]] #zone/salon-saphir
 
@@ -60,7 +60,7 @@ kanban-plugin: basic
 
 ## 🧪 Tests à faire
 
-- [ ] Ascenseurs J3 et J4 : vraie manette, vrai toucher (vrai téléphone), écoute des sons (carillon, moteur, clic) et essai à deux clients sur le même tableau, visibilité des avatars (S13), indépendance des interfaces (S14) (K-56, K-57, propriétaire ; procédure : [[Ascenseurs - J1 à J4 (cabines collectives)]], § 7)
+- [ ] Ascenseurs J3 et J4 (liste détaillée : [[Checklist avant publication]] § A, même destination et destinations différentes séparées) : vraie manette, vrai toucher (vrai téléphone), écoute des sons (carillon, moteur, clic) et essai à deux clients sur le même tableau, visibilité des avatars (S13), indépendance des interfaces (S14) (K-56, K-57, propriétaire ; procédure : [[Ascenseurs - J1 à J4 (cabines collectives)]], § 7)
 - [ ] Azure Network étape 8 : tutoriel sur vrai téléphone, tablette et manette ; écoute du son de la finale (propriétaire)
 
 - [ ] Abandon d'arcade en vraie partie (réparer TestArcade)
@@ -115,6 +115,7 @@ kanban-plugin: basic
 - [x] Azure Network : J2 tranchées (D-52) ; étape 6 (table holographique, Observatoire, faisceaux statiques, textures et matériaux originaux, maquette), version 402 (13/12/2026)
 - [x] Azure Network : finition visuelle de l'étape 6 (or, cristaux, murs Art déco, failles, caméra), version 404 (14/12/2026, D-53)
 - [x] Roblox Studio redémarré (K-16, signalé par le propriétaire le 09/12/2026)
+- [x] Casino principal : rénovation du hall clôturée (sections 01 à 03 bis, mobilier, statues, panneaux, ascenseurs J1 à J4 ; K-59, K-60 ; version 517, 16/12/2026, D-80)
 
 
 

@@ -174,6 +174,22 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
 
+### Dernière intervention sur le hall : K-59, K-60, K-47, ancien menu (16/12/2026, D-80, version 517)
+
+Sur le PC. Play solo, `ModeTestStudio` actif **pendant les essais seulement** ; isolation vérifiée avant chaque série (`ModeTestStudioEtat` : seule la clé `J_12009691821`, `marque = true`) ; désactivé avant la sauvegarde, `AzureNetworkTest` absent. Détail : [[Ascenseurs - J1 à J4 (cabines collectives)]], § 10.
+
+**Réalisés ✅**
+- **K-59 (B-99)**, refus d'accès forcé par `TestAscenseurs.refuser`, compteur posé côté client sur `ZonesAnnonce` : refus au choix (Diamond Club), au départ (High Roller Lounge, « vous restez ici »), à l'arrivée (VIP Lounge, retour au hall) → **0** bandeau 🔒, **1** message d'ascenseur par cas, `TextFits` vrai (16 à 19 px ; anciennes formulations : 18 à 26 px). Capture du bandeau unique.
+- **K-60 (B-98)** : Edit, `retirer()` → attribut « teleport », scripts du bon système actifs ; Play en mode d'origine → « teleport » ; `appliquer()` → « cabines » ; Play → « cabines ».
+- **Ancien menu** après `retirer()` (Edit, puis Play) : invite affichée chez le joueur (`PromptShown`) ; menu ouvert, 5 étages ; voyage hall → étage 2 par `Aller` (y 4,0 → 44,2). Retour : `appliquer()`, 1 176 descendants dans le dossier des cabines, voyage hall → étage 1 en 5,7 s ; console sans erreur.
+- **K-47** : fenêtre de Studio réduite (`IsIconic` vrai) → capture blanche ; restaurée sans focus → scène dessinée en Edit et en Play (4 captures dans `Tests/Hall/K-47 K-59 (16-12-2026)/`). `RenderGPUFrameTime = 0` dans les deux états.
+
+**Non vérifiés ⚠️**
+- Appui réel sur l'ancienne invite : `InputHoldBegin` et touche E simulée sans effet (fenêtre réduite à ce moment) ; le menu a été ouvert par l'échange `Ouvrir`, avec la liste construite comme dans le serveur d'origine.
+- Défaut trouvé, non corrigé : **K-63** (ancien menu, souris verrouillée au centre en première personne).
+- Bandeau 🔒 des barrières de zone : code inchangé, pas réessayé.
+- Plusieurs clients réels, vrai téléphone, vraie manette, écoute : toujours à faire (K-56, K-57) ; voir [[Checklist avant publication]].
+
 ### Ascenseurs J4 : interface et validation multijoueur (16/12/2026, D-79, version 515)
 
 Play solo dans Studio avec `ModeTestStudio` **réactivé le temps des essais**, désactivé avant la sauvegarde 515. Isolation vérifiée avant les séries (`ModeTestStudioEtat:Invoke("etat")` : clé unique `J_12009691821`, `marque = true`). Passagers supplémentaires **simulés** côté serveur par `TestAscenseurs`. Détail et tableau des 15 scénarios : [[Ascenseurs - J1 à J4 (cabines collectives)]].

@@ -1,7 +1,7 @@
 ---
 type: idee
 statut: propose
-maj: 2026-12-15
+maj: 2026-12-16
 source: NOTES_IdeesFutures, EconomieConfig (propositions), comptes rendus
 tags: [grand-casino, idee, statut/propose]
 ---
@@ -46,6 +46,8 @@ Retour : [[Accueil]].
   - (o) départs et arrivées d'escalier (pilastres d'about, jonctions avec les balcons), après contrôle visuel.
 
   Voir [[Hall - Section 03 bis (finitions et identité)]].
+
+- **Casino principal : table de bluff multijoueur** (16/12/2026, D-80 : **audit en lecture seule, rien de programmé, non validé**) : moteur commun `TablesCroupier` distinct de `CartesMulti` (recommandé), emplacement au 2e étage, table sans ordinateur, paquet de 32 cartes, scores publics différés, traitement du 0–0, des ex æquo et des séries, délais et coups automatiques, panneau « Tables ouvertes », croupier animé ; choix C1 à C14 et lots B0 à B7. Voir [[Table de bluff - Audit préalable]].
 
 - **Azure Network, Sapphire Control, Cœur de Saphir** : configurations prêtes, mais **ne pas commencer** sans demande (D-21). Voir [[Salon Saphir]].
 - **Progression obligatoire des difficultés dans tous les jeux de l'Aile** (14/12/2026) : règle validée pour Azure Network seulement (D-58), programmée le 14/12/2026 (D-59) avec un module réutilisable (`ProgressionDifficultes` : il suffira d'ajouter `CONFIG.PROGRESSION` à un jeu) ; sa généralisation (Ruby Pulse, Ruby Prism, Crimson Code, Sapphire Tactics, puis Sapphire Control) est **à étudier**. Points ouverts : définition d'une « victoire » propre à chaque jeu, préservation des acquis par lecture des records existants, protection du Salon Rubis. Voir [[Azure Network]], section 7 bis.

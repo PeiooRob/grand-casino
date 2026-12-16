@@ -21,7 +21,7 @@ Retour : [[Feuille de route]] · Décision : [[Décisions validées]] (D-70) · 
 > - ~~**Version 474 (D-72, dernière)**~~ Version 474 (D-72) : K-48 corrigé (§ 4 ter), B-72 et B-73, totem à 23, **B-68 vérifié à l'image**, captures finales (`Tests/Hall/Section 03 bis/final_v474/`, page `comparatif-v474.html`). Balustres : **O1 validée** (rien ne change). ~~Validation définitive de la section 03 bis attendue.~~ ✅ Validée (D-73).
 > - **Finitions réalisées** et sauvegardées : version **471** (compléments du Mac), version **466**, version **464** (intermédiaire). Base : version **460** (section 03 validée).
 > - Version 471 (D-71) : **cage d'ascenseur habillée sur ses 4 faces** (§ 5 bis), **pilastres de départ et d'arrivée** des escaliers et **filets des paliers** (§ 4), calibrage des plafonniers (§ 3), correctifs B-70 (socle de cage) et B-71 (texte du totem).
-> - **Propositions en attente** de l'accord du propriétaire, rien d'installé : statues (§ 7), plan du mobilier (§ 8), cabines d'ascenseur fonctionnelles (note séparée). ~~optimisation des balustres (§ 9)~~ O1 validée (D-72).
+> - ~~**Propositions en attente** de l'accord du propriétaire, rien d'installé : statues (§ 7), plan du mobilier (§ 8), cabines d'ascenseur fonctionnelles (note séparée).~~ *(périmé : statues, mobilier et cabines installés et validés, D-74 à D-80)* ~~optimisation des balustres (§ 9)~~ O1 validée (D-72).
 > - ~~⚠️ **Aucune capture n'a pu être faite** : la vue 3D de Studio ne s'affiche plus (image blanche en Edit comme en Play, `RenderGPUFrameTime = 0`). Elle reprendra quand la fenêtre de Studio sera au premier plan. Les captures avant/après, les gros plans, les essais sur simulateur d'appareils et la calibration visuelle des teintes restent donc **à faire** (§ 11).~~ ✅ Le rendu fonctionne sur le Mac : **captures avant/après faites** (10 vues), gros plans et simulateur d'appareils (Galaxy A06, iPad) dans `Tests/Hall/Section 03 bis/` (§ 10 bis). Restent : statues en situation, mesures par la carte graphique (§ 11).
 > - Retour en arrière : `ServerStorage.HallS03bis_Bascule` (§ 2), **avant** `HallS03_Bascule` puis `HallEssai_S01_Bascule`.
 > - Non modifiés : économie, profils, jeux, règles d'accès, Aile Prestige intérieure, Arena Royale, `Lighting`, fonctionnement des ascenseurs. Aucun script du jeu modifié (seul ajout : le module de bascule ; aucun script touché en version 471).
@@ -420,7 +420,7 @@ Depuis, +15 cylindres de collision invisibles ont été ajoutés : bilan net ≈
 8. ~~Rejouer `HallS03bis_Bascule.retirer()` puis `appliquer()` après la version 474, et une marche au pied des escaliers après B-73.~~ ✅ Fait (D-74, [[Registre des tests]]).
 9. **Mobilier** : ~~captures avant/après avec `HallMobilier_Bascule` ; gros plans d'un salon, d'une banquette, d'une console et d'un vase~~ ✅ fait (§ 10 quater) ; essai à deux joueurs sur un même canapé : ✅ simulé avec un personnage non joueur, ⚠️ **vrai essai à deux clients à faire**.
 
-## 12. Décisions attendues du propriétaire
+## 12. Décisions attendues du propriétaire *(historique : toutes prises, D-72 à D-80 ; hall clôturé le 16/12/2026)*
 
 - ~~Statues : A, B, C, un mélange (un personnage par emplacement) ou autre ?~~ ✅ 2 A et 2 C (D-74) ; ~~**validation visuelle en situation attendue**~~ validées et installées (D-77).
 - ~~Mobilier : propositions M1 à M6 retenues ? Teinte du velours (bordeaux, bleu nuit, vert bouteille) ?~~ ✅ M1, M2, M3, M4, M6, velours bordeaux (D-74), installés.

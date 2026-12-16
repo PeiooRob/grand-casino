@@ -5,6 +5,8 @@
 --   "origine" : AscenseursTeleport actif, AscenseursCabines + ClientAscenseursCabines desactives.
 -- retirer() remet aussi la collision des vantaux, leur position fermee (J3) et le garde-corps K-44 d'origine.
 -- Le decor J3 (tableau, boutons, indicateurs des paliers) est dans le dossier des cabines : il part et revient avec lui.
+-- K-60 (16/12/2026) : systeme() regle aussi l'attribut informatif ServerScriptService.AscenseursSysteme
+--   ("cabines" ou "teleport"), pour qu'il reste juste apres une bascule faite hors du mode Play.
 local SS = game:GetService("ServerStorage")
 local SSS = game:GetService("ServerScriptService")
 local SPS = game:GetService("StarterPlayer").StarterPlayerScripts
@@ -43,6 +45,7 @@ local function systeme(cabines)
 	end
 	if c then c.Enabled = cabines end
 	if v then v.Enabled = cabines end
+	SSS:SetAttribute("AscenseursSysteme", cabines and "cabines" or "teleport") -- K-60
 end
 local function dossier(nom)
 	local d = SS:FindFirstChild(nom) or Instance.new("Folder")

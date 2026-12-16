@@ -1147,7 +1147,7 @@
    "path": "ServerStorage.AzureNetworkDev.ModelesAzureNetwork",
    "cls": "ModuleScript",
    "fichier": "Scripts/ServerStorage/AzureNetworkDev/ModelesAzureNetwork.luau",
-   "lignes": 116,
+   "lignes": 115,
    "octets": 5078,
    "fnv": "aa82dcf7",
    "statut": "Outil Studio etape 6 : construit les gabarits CSG (Modeles) ; jamais execute en jeu"
@@ -1156,7 +1156,7 @@
    "path": "ServerStorage.AzureNetworkDev.MaquetteAzureNetwork",
    "cls": "ModuleScript",
    "fichier": "Scripts/ServerStorage/AzureNetworkDev/MaquetteAzureNetwork.luau",
-   "lignes": 85,
+   "lignes": 84,
    "octets": 3468,
    "fnv": "5f40e434",
    "statut": "Outil Studio etape 6 : maquette de validation visuelle ; jamais execute en jeu"
@@ -1212,7 +1212,7 @@
    "path": "ServerStorage.HallS03_Bascule",
    "cls": "ModuleScript",
    "fichier": "Scripts/ServerStorage/HallS03_Bascule.luau",
-   "lignes": 211,
+   "lignes": 210,
    "octets": 7438,
    "fnv": "d0405253",
    "maj": "2026-12-15 v460 (nouveau : retour arriere de la section 03 du hall, D-69)"
@@ -1266,19 +1266,19 @@
    "path": "ServerStorage.AscenseursCabines_Bascule",
    "cls": "ModuleScript",
    "fichier": "Scripts/ServerStorage/AscenseursCabines_Bascule.luau",
-   "lignes": 136,
-   "octets": 4727,
-   "fnv": "52257f25",
-   "maj": "2026-12-16 v508 (J3 D-78 : range aussi le decor J3, remet les vantaux fermes ; archive AscenseursCabines_Bascule_AvantJ3)"
+   "lignes": 139,
+   "octets": 5014,
+   "fnv": "e4a84053",
+   "maj": "2026-12-16 v517 (K-60 D-80 : systeme() regle l'attribut AscenseursSysteme ; archive AscenseursCabines_Bascule_AvantK60 ; precedente : v508 J3 D-78, 136 lignes, 4727 octets, 52257f25)"
   },
   {
    "path": "ServerScriptService.AscenseursCabines",
    "cls": "Script",
    "fichier": "Scripts/ServerScriptService/AscenseursCabines/init.server.luau",
-   "lignes": 935,
-   "octets": 36530,
-   "fnv": "0b333413",
-   "maj": "2026-12-16 v515 (J4 D-79 : formulations des messages d'acces, retour au hall ; archive AscenseursCabines_AvantJ4 ; precedente : v508 J3 D-78, 926 lignes, 35989 octets, f68e80c1)"
+   "lignes": 941,
+   "octets": 37009,
+   "fnv": "b187d07b",
+   "maj": "2026-12-16 v517 (K-59 D-80 : un seul bandeau de refus, niveau requis dans le message de l'ascenseur ; archive AscenseursCabines_AvantK59 ; precedente : v515 J4 D-79, 935 lignes, 36530 octets, 0b333413)"
   },
   {
    "path": "ServerScriptService.AscenseursCabines.Ordonnanceur",
@@ -1326,5 +1326,5 @@
    "maj": "2026-12-16 v508 (J3 D-78 : essais T17 a T19, chevauchement des departs ; archive AscenseursCabines_Essais_AvantJ3)"
   }
  ],
- "derniere_mise_a_jour": "2026-12-16 v515 (D-79 : ascenseurs J4, AscenseursCabines et ClientAscenseursCabines reexportes ; precedente : 2026-12-16 v508, D-78 : ascenseurs J3)"
+ "derniere_mise_a_jour": "2026-12-16 v517 (D-80 : K-59 et K-60, AscenseursCabines et AscenseursCabines_Bascule reexportes ; precedente : 2026-12-16 v515, D-79 : ascenseurs J4)"
 }

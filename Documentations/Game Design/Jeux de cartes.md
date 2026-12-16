@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: verifie
-maj: 2026-12-09
+maj: 2026-12-16
 source: En-têtes JeuxCartes, CartesRegles, CartesMulti et modules de jeux ; EconomieConfig.PARTIES ; NOTES_IdeesFutures
 tags: [grand-casino, game-design, systeme/cartes, zone/casino, statut/verifie]
 ---
@@ -49,3 +49,6 @@ Script `CartesMulti`, ajouté le 23/11/2026.
 Captures de travail du 23/11/2026 (non copiées dans le dépôt) : salle d'attente, huit américain à 10 joueurs, choix de couleur, rami (combinaisons), belote (enchères, pli), salon privé, gains.
 
 Voir aussi : [[Jeux d'arcade et mode Défi]].
+
+> [!note] Table de bluff (proposition 💡, 16/12/2026)
+> Audit en lecture seule de la future table de bluff du 2e étage (dossier du propriétaire, section 05) : [[Table de bluff - Audit préalable]]. Il relève les écarts entre `CartesMulti` et les règles prévues (ordinateur, départ, récompense au vainqueur seul, séries). **Rien n'est programmé ni validé.**
