@@ -119,16 +119,15 @@ Retour : [[Accueil]] · Problèmes ouverts : [[Problèmes connus]] · Tests : [[
 | B-92 | Seulement 4 cabines sur 10 animées ni carillonnées | Cabines `Persistent` arrivées après le démarrage du script, sans écouteurs | `Jumelles.ChildAdded` et `ChildRemoved` | ✅ Play : 10 cabines sur 10 |
 | B-93 | Tableau « En route » vers une destination refusée pendant le trajet (K-52) | `etatEtage` suivait la destination demandée | Destination réelle (ou retour au départ) seule en route ; l'étage refusé passe en verrou | ✅ Captures J3-09, J3-10 |
 
-## Casino principal : ascenseurs J4 (16/12/2026, D-78)
+## Casino principal : ascenseurs J4 (16/12/2026, D-79)
 
-> ⚠️ Les bugs trouvés pendant J1-J3 (conversation Claude Desktop) n'ont pas été reportés ici. Si cette conversation a déjà utilisé les numéros B-70 et suivants, renuméroter ceux-ci.
-
+> Ces quatre bugs avaient d'abord reçu les numéros B-70 à B-73, déjà utilisés par le Mac pour la section 03 bis ; ils ont été renumérotés B-94 à B-97 lors de la résolution du conflit Git du 16/12/2026.
 | N° | Problème | Cause | Correction | Test |
 |---|---|---|---|---|
-| B-70 | Joueur tactile : boutons d'étage muraux difficiles à toucher ; double appui possible (K-58) | Boutons de 0,25 stud et tolérance de visée de 0,19 stud ; l'invite « Choisir l'étage » restait active sous le panneau ouvert | Tolérance au toucher 0,3 stud (le plus proche gagne) ; invite effacée pendant le panneau ; pastille de rappel de destination qui rouvre le panneau. `ClientAscenseursCabines`, version 515 | ✅ simulateur d'appareils, vraies entrées tactiles simulées (appel, ouverture, choix, rappel). ⚠️ Vrai téléphone non essayé ; toucher précis impossible par MCP (K-61) |
-| B-71 | PC : le panneau d'étages se commandait mal à la souris | La vue est verrouillée à la première personne (`ClientPremierePersonne`) : la souris restait bloquée au centre | Bouton Fermer en `Modal` : la souris est libérée tant que le panneau est ouvert | ✅ Play solo : clic sur l'étage 2 accepté |
-| B-72 | Étage choisi peu lisible (J3-14, J3-17) ; fond du disque resté brun après une annulation | Contraste insuffisant entre le chiffre et le fond de l'état « choisi » ; fond du disque non remis dans les autres états | Fond champagne clair, chiffre sombre (contraste supérieur à 12:1) ; fond remis à chaque état | ✅ capture de l'interface en Play |
-| B-73 | Message « retour à Hall » (signalé par le propriétaire) et autres messages d'accès | Nom d'étage inséré sans article ni préposition adaptée | Fonction `lieu()` (« au hall », « à l'Arcade », « au Diamond Club ») côté serveur et client | ✅ messages lus en Play (refus, retour en vol, arrivée) |
+| B-94 | Joueur tactile : boutons d'étage muraux difficiles à toucher ; double appui possible (K-58) | Boutons de 0,25 stud et tolérance de visée de 0,19 stud ; l'invite « Choisir l'étage » restait active sous le panneau ouvert | Tolérance au toucher 0,3 stud (le plus proche gagne) ; invite effacée pendant le panneau ; pastille de rappel de destination qui rouvre le panneau. `ClientAscenseursCabines`, version 515 | ✅ simulateur d'appareils, vraies entrées tactiles simulées (appel, ouverture, choix, rappel). ⚠️ Vrai téléphone non essayé ; toucher précis impossible par MCP (voir K-58) |
+| B-95 | PC : le panneau d'étages se commandait mal à la souris | La vue est verrouillée à la première personne (`ClientPremierePersonne`) : la souris restait bloquée au centre | Bouton Fermer en `Modal` : la souris est libérée tant que le panneau est ouvert | ✅ Play solo : clic sur l'étage 2 accepté |
+| B-96 | Étage choisi peu lisible (J3-14, J3-17) ; fond du disque resté brun après une annulation | Contraste insuffisant entre le chiffre et le fond de l'état « choisi » ; fond du disque non remis dans les autres états | Fond champagne clair, chiffre sombre (contraste supérieur à 12:1) ; fond remis à chaque état | ✅ capture de l'interface en Play |
+| B-97 | Message « retour à Hall » (signalé par le propriétaire) et autres messages d'accès | Nom d'étage inséré sans article ni préposition adaptée | Fonction `lieu()` (« au hall », « à l'Arcade », « au Diamond Club ») côté serveur et client | ✅ messages lus en Play (refus, retour en vol, arrivée) |
 
 ## Économie V2 (01/12/2026)
 

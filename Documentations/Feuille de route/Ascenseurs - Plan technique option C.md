@@ -341,7 +341,7 @@ Voir [[Bugs - Index]] (B-83 à B-93) : passager bloquant la fermeture, dossier d
 ### 17.6 Essais
 Voir [[Registre des tests]] (« Ascenseurs J3 »). Captures : `Tests/Hall/J3-ascenseurs/` et `~/Desktop/Hall-v508-J3.zip`.
 
-### 17.7 Restant (J4 sur accord)
+### 17.7 Restant (~~J4 sur accord~~ J4 fait le 16/12/2026, D-79, version 515 : voir [[Ascenseurs - J1 à J4 (cabines collectives)]])
 - ⚠️ À faire par le propriétaire : **vraie manette**, **vrai écran tactile**, **écoute des sons** (volume par rapport à la musique), **essai à deux vrais clients** (K-56).
 - ⚠️ La bulle de l'invite de proximité n'apparaît pas dans les captures du simulateur de téléphone (l'invite est pourtant active) : à regarder sur un vrai téléphone.
-- **Ne pas commencer J4** sans accord du propriétaire.
+- ~~**Ne pas commencer J4** sans accord du propriétaire.~~ J4 autorisé (D-79) et fait (version 515) : contraste de l'étage choisi, téléphone, rappel de destination, interfaces rangées, souris, formulations, K-58 (B-94 à B-97). Restent les essais du propriétaire (K-56, K-57).

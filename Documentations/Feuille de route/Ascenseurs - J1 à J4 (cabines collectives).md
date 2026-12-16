@@ -2,22 +2,22 @@
 type: feuille-de-route
 statut: en-attente-validation
 maj: 2026-12-16
-source: Studio (versions 508 et 515, lecture des scripts et essais en Play du 16/12/2026), scripts exportés le 16/12/2026, message du propriétaire du 16/12/2026 (D-78)
+source: Studio (versions 508 et 515, lecture des scripts et essais en Play du 16/12/2026), scripts exportés le 16/12/2026, message du propriétaire du 16/12/2026 (D-79) ; J1 à J3 : [[Ascenseurs - Plan technique option C]] (Mac)
 tags: [grand-casino, zone/casino, zone/hall, ascenseurs, multijoueur, statut/en-attente]
 ---
 
 # Ascenseurs : cabines collectives (J1 à J4) et bilan de clôture du hall
 
-Retour : [[Feuille de route]] · Décision : [[Décisions validées]] (D-78) · Étude d'origine : [[Ascenseurs - Étude cabines fonctionnelles]] · Hall : [[Hall - Section 03 bis (finitions et identité)]], [[Hall - Section 03 (hall et accès)]] · Tests : [[Registre des tests]] · Problèmes : [[Problèmes connus]] · Outils : [[Tests et passerelles Studio]].
+Retour : [[Feuille de route]] · Décision : [[Décisions validées]] (D-79) · J1 à J3 : [[Ascenseurs - Plan technique option C]] (§ 13 à 17) · Étude d'origine : [[Ascenseurs - Étude cabines fonctionnelles]] · Hall : [[Hall - Section 03 bis (finitions et identité)]], [[Hall - Section 03 (hall et accès)]] · Tests : [[Registre des tests]] · Problèmes : [[Problèmes connus]] · Outils : [[Tests et passerelles Studio]].
 
 > [!important] Point de reprise au 16/12/2026
-> - **J4 fait**, place sauvegardée en **version 515** ; **point de retour : version 508** (fin de J3, validée par le propriétaire). Points plus anciens conservés : 466, 460, 451, 448.
+> - **J4 fait**, place sauvegardée en **version 515** ; **point de retour : version 508** (fin de J3, validée par le propriétaire). Points plus anciens conservés : 493, 485, 483, 474, 466, 460, 451, 448.
 > - **En attente de la validation définitive du propriétaire.** Ne pas commencer la table de bluff, les sections 04 à 13 ni l'Aile Prestige.
-> - Esthétique **définitive** (D-78) : plus aucune modification architecturale ou décorative sans nécessité fonctionnelle.
+> - Esthétique **définitive** (D-79) : plus aucune modification architecturale ou décorative sans nécessité fonctionnelle.
 > - Les vérifications qui demandent le propriétaire (plusieurs clients réels, vrai téléphone, écoute, rendu 3D) sont décrites au § 7.
 
-> [!warning] Documentation reconstituée
-> Les étapes J1 à J3 ont été faites dans une autre conversation (Claude Desktop) et **n'avaient pas été documentées** dans ce dépôt. Les § 1 et 2 sont reconstitués le 16/12/2026 à partir de Studio et des commentaires du code. Les décisions D-71 à D-77, citées dans le code (D-74 : mobilier ; D-76 : J1 et paramètres validés ; D-77 : J2, statues définitives et panneaux option B), et les problèmes K-48 à K-57 **ne sont pas retrouvés** dans le dépôt. Leur formulation exacte reste à reprendre de cette conversation.
+> [!note] Origine de cette note
+> J4 a été fait sur le PC sans les 7 commits du Mac, qui documentaient J1 à J3. ~~Les étapes J1 à J3 [...] n'avaient pas été documentées dans ce dépôt ; D-71 à D-77 et K-48 à K-57 non retrouvés.~~ Ils l'étaient : D-71 à D-78 dans [[Décisions validées]], K-48 à K-58 dans [[Problèmes connus]], B-70 à B-93 dans [[Bugs - Index]], détail technique dans [[Ascenseurs - Plan technique option C]]. Après la résolution du conflit Git du 16/12/2026, les numéros de J4 sont : décision **D-79**, bugs **B-94 à B-97** ; ~~K-61~~ fusionné dans K-58, ~~K-62~~ fusionné dans K-56 et K-57. Les § 1 et 2 ci-dessous sont un résumé ; la référence pour J1 à J3 reste le plan technique.
 
 ## 1. Système en place (option C) ✅ vérifié dans Studio
 
@@ -37,12 +37,12 @@ Ancien système conservé : `AscenseursTeleport` (désactivé) et `ClientAscense
 
 ## 2. Étapes
 
-| Étape | Contenu (reconstitué) | Version |
+| Étape | Contenu (résumé ; détail dans le plan technique) | Version |
 |---|---|---|
-| J1 (D-76) | Cabines jumelles par étage, visibilité par étage | inconnue |
-| J2 (D-77) | Ordonnanceur, cabines de transit, client, bandeau de messages, tests unitaires | inconnue |
-| J3 | Tableau mural en laiton, états des boutons, indicateurs de palier, sons, vibration, K-52 à K-55, tests T17 à T19, finitions (statues, panneaux option B, mobilier, cabines, monogramme GC, portes, tableau mural) | jusqu'à **508** |
-| **J4** (D-78) | Correctifs d'interface et validation multijoueur, ci-dessous | **515** |
+| J1 (D-76) | Cabines jumelles par étage, cabines de transit, visibilité par étage | 485 |
+| J2 (D-77) | Serveur `AscenseursCabines` et `Ordonnanceur`, `AscenseursConfig`, client, `AscenseursTeleport` désactivé, garde-corps K-44 ouvert ; hall définitif (statues, panneaux option B, monogramme des cabines) | 493 |
+| J3 (D-78) | Tableau mural et panneau propres à chaque joueur, portes animées, indicateurs, sons, vibration, K-52 à K-55, tests T17 à T19 | **508** |
+| **J4** (D-79) | Correctifs d'interface et validation multijoueur, ci-dessous | **515** |
 
 ## 3. J4 : correctifs (16/12/2026) ✅
 
@@ -62,7 +62,7 @@ Fichiers modifiés : `AscenseursCabines` (messages d'accès seulement) et `Clien
 
 ## 4. K-58 : le joueur tactile peut-il appeler et choisir ? ✅ (simulateur) · ⚠️ (vrai téléphone non essayé)
 
-K-58 n'est défini nulle part dans le dépôt ni dans Studio : il est traité d'après la demande du propriétaire (« Vérifie que le joueur tactile peut réellement appeler l'ascenseur et choisir sa destination »).
+K-58 (défini sur le Mac en J3 : la bulle de l'invite n'apparaît pas dans les captures du simulateur de téléphone) ~~n'est défini nulle part dans le dépôt ni dans Studio~~ ; il est traité d'après la demande du propriétaire (« Analyse et corrige K-58. Vérifie que le joueur tactile peut réellement appeler l'ascenseur et choisir sa destination »). Correction : B-94.
 
 Causes trouvées et corrigées :
 1. Les boutons muraux font 0,25 stud : trop petits pour un doigt. La tolérance de visée au toucher passe de 0,19 à 0,3 stud (le bouton le plus proche l'emporte).
@@ -166,16 +166,15 @@ Réglages de Studio remis à leur état de départ après les essais (simulateur
 
 | Réf. | Défaut | Gravité |
 |---|---|---|
-| K-62 | Aucun essai avec **plusieurs clients réels** (S13, S14) | **Bloquant avant publication** (à faire par le propriétaire, § 7 A) |
-| K-62 | Aucun essai sur **vrai téléphone** | **Bloquant avant publication** (§ 7 B) |
-| K-61 | Toucher précis impossible par MCP dans le simulateur | Outil de test |
-| K-47 | Vue 3D de Studio blanche : pas de captures 3D récentes | Outil ; bloque la vérification visuelle par Claude |
-| K-08 (élargi) | Sons des ascenseurs non écoutés | À valider (§ 7 C) |
+| K-56 | Aucun essai avec **plusieurs clients réels** (S13, S14) | **Bloquant avant publication** (à faire par le propriétaire, § 7 A) |
+| K-57 | Aucun essai sur **vrai téléphone** ni vraie manette | **Bloquant avant publication** (§ 7 B) |
+| K-58 | Bulle de l'invite absente des captures ; toucher précis impossible par MCP dans le simulateur | Outil de test ; à confirmer sur vrai téléphone |
+| K-47 | Vue 3D de Studio blanche **sur le PC** (le rendu fonctionne sur le Mac) : pas de captures 3D de J4 | Outil ; bloque la vérification visuelle par Claude sur le PC |
+| K-57 | Sons des ascenseurs non écoutés | À valider (§ 7 C) |
 | K-59 | Refus d'accès : deux bandeaux en même temps (bandeau 🔒 des zones et message d'ascenseur) | Faible, antérieur à J4 |
 | K-60 | Bascule : l'attribut `AscenseursSysteme` reste « cabines » en mode d'origine ; le menu de l'ancien système n'a pas été essayé après la bascule | Faible (outil de retour arrière) |
 | K-43 | 50 scripts `GeneratedLayout` désactivés conservés | Technique, décision du propriétaire |
 | K-11, K-18, K-25 | Accès propriétaire, passerelles Studio (`TestAscenseurs` comprise, Studio seulement) | À retirer ou vérifier avant publication |
-| K-56, K-57 | Non retrouvés dans le dépôt ni dans Studio | À reprendre de la conversation Claude Desktop |
 
 Aucun défaut bloquant n'est connu dans le **fonctionnement** des ascenseurs : tous les scénarios exécutés ont réussi.
 

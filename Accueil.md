@@ -12,7 +12,7 @@ Les règles de travail se trouvent dans [[CLAUDE]].
 
 > [!info] État au 15/12/2026
 > - Dernière sauvegarde de la place : **version 460**, le 15/12/2026. Rien n’est publié.
-> - Chantier en cours : **casino principal, hall** (D-68, D-69, D-70). ~~Section 03 (hall et accès) réalisée, **validation visuelle du propriétaire attendue**.~~ Section 03 validée ; ~~**section 03 bis** (finitions et identité) : finitions faites (version 466), propositions en attente de choix, captures à faire.~~ section 03 bis, mobilier et ascenseurs J1 à J3 validés (version 508, D-78) ; **ascenseurs J4 faits (version 515), validation définitive attendue**. Voir [[Ascenseurs - J1 à J4 (cabines collectives)]].
+> - Chantier en cours : **casino principal, hall** (D-68, D-69, D-70). ~~Section 03 (hall et accès) réalisée, **validation visuelle du propriétaire attendue**.~~ Section 03 validée ; ~~**section 03 bis** (finitions et identité) : finitions faites (version 466), propositions en attente de choix, captures à faire.~~ section 03 bis, mobilier et ascenseurs J1 à J3 validés (version 508, D-71 à D-79) ; **ascenseurs J4 faits (version 515), validation définitive attendue**. Voir [[Ascenseurs - J1 à J4 (cabines collectives)]].
 > - **Aile Prestige en pause** : Azure Network reprendra à l'étape 9, sur accord. Voir [[Azure Network - Point de reprise]].
 > - ~~Chantier en cours : **Azure Network**. Les étapes 0 à 5 sont faites : le jeu est branché sur le moteur de l'Aile, mais reste invisible. **Reprise :** décisions J2-1 à J2-5, puis l'étape 6.~~ (état du 09/12/2026, dépassé)
 > - Chantier précédent : **Sapphire Tactics**, finitions faites le 09/12/2026. Voir [[Sapphire Tactics - Point de reprise]].
@@ -60,7 +60,7 @@ Les règles de travail se trouvent dans [[CLAUDE]].
 ### 🗺️ Feuille de route
 - [[Feuille de route]] : terminé, en cours, à venir, par priorité.
 - [[Tableau Kanban]]
-- [[Ascenseurs - J1 à J4 (cabines collectives)]] (chantier en cours, bilan de clôture) · [[Hall - Section 03 bis (finitions et identité)]] · [[Ascenseurs - Étude cabines fonctionnelles]] · [[Hall - Section 03 (hall et accès)]] · [[Hall - Essai visuel S01 et audit]]
+- [[Ascenseurs - J1 à J4 (cabines collectives)]] (chantier en cours, bilan de clôture) · [[Ascenseurs - Plan technique option C]] (J1 à J3) · [[Hall - Section 03 bis (finitions et identité)]] · [[Ascenseurs - Étude cabines fonctionnelles]] · [[Hall - Section 03 (hall et accès)]] · [[Hall - Essai visuel S01 et audit]]
 - [[Azure Network - Point de reprise]] (en pause)
 - [[Sapphire Tactics - Point de reprise]]
 - [[Checklist avant publication]]
