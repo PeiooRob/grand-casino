@@ -21,6 +21,14 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 16/12/2026 — Ascenseurs collectifs J3 (D-78), version 508
+- Le propriétaire valide le bilan de J2, fait de la **493** le nouveau point de retour technique et autorise J3 (corrections K-52 à K-55, tableau mural Art déco, animations, sons, essais, ZIP de captures).
+- **Archives `_AvantJ3`** des 6 scripts touchés. Serveur : un passager devant le tableau ne bloque plus les portes, PNJ replacé (K-55), annonce d'arrivée retirée si le trajet est interrompu, plus de nom de destination avant l'arrivée (K-52), tableau ouvert par l'invite de la cabine (K-53), `previsions()` de l'Ordonnanceur (K-54).
+- **Client** `ClientAscenseursCabines` réécrit : tableau mural et panneau à l'écran propres à chaque joueur (états, conditions de déblocage, Annuler, compte à rebours, occupation sur 9), portes animées, indicateurs, sons, vibration désactivable. `GestionLumieres` : lumière `Prioritaire`.
+- **Défauts trouvés et corrigés** pendant les essais : B-83 à B-93 (dont les vantaux visibles dans la poche vitrée, l'ordre `PortesT`/`PortesOuvertes` et les cabines arrivées tard sans écouteurs).
+- **Essais** en Play (un joueur, profil isolé) : 10 cabines, portes, K-52 à K-55, annulation, morts, 20 trajets, bascule, ordinateur et téléphone simulé ; voir [[Registre des tests]]. Non faits : vraie manette, vrai toucher, écoute des sons, deux clients.
+- **Livrables** : captures `Tests/Hall/J3-ascenseurs/` (16 captures et 3 comparatifs) ; `Hall-v508-J3.zip` sur le bureau ; exports `Scripts/` (7 fichiers). Arrêt avant J4.
+
 ### 16/12/2026 — Hall définitif, monogramme des cabines et ascenseurs collectifs J2 (D-77), version 493
 - Le propriétaire valide le hall (mobilier, 55 places, statues, panneaux en option B, cages, seuils, panneaux fumés), garde la **485** comme point de retour, demande un marbre moins lumineux et un monogramme GC dans les cabines, valide **J1** et autorise **J2**, ainsi que la modification de `ClientLumiereCasino` pour les trajets.
 - **Statues installées** (`GrandCasino.HallStatues`, originales dans `HallStatues_Originales`) ; marbre clair × 0,84 (vert × 0,985, bleu × 0,92 : reste ivoire), éclairage global inchangé ; panneaux en (±23 ; −40) ; module `HallFinitions_Bascule`. 14 trajets de circulation : aucun blocage.

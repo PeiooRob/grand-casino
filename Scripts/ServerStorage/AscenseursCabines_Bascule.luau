@@ -1,9 +1,10 @@
--- AscenseursCabines_Bascule (J1 D-76, J2 D-77) : retour en arriere des ascenseurs collectifs.
+-- AscenseursCabines_Bascule (J1 D-76, J2 D-77, J3) : retour en arriere des ascenseurs collectifs.
 -- etat() -> "cabines" | "origine" ; retirer() ; appliquer(). A retirer AVANT HallFinitions_Bascule.
 -- Un seul systeme d'ascenseur a la fois :
 --   "cabines" : AscenseursCabines + ClientAscenseursCabines actifs, AscenseursTeleport desactive ;
 --   "origine" : AscenseursTeleport actif, AscenseursCabines + ClientAscenseursCabines desactives.
--- retirer() remet aussi la collision des vantaux et le garde-corps K-44 d'origine devant les portes.
+-- retirer() remet aussi la collision des vantaux, leur position fermee (J3) et le garde-corps K-44 d'origine.
+-- Le decor J3 (tableau, boutons, indicateurs des paliers) est dans le dossier des cabines : il part et revient avec lui.
 local SS = game:GetService("ServerStorage")
 local SSS = game:GetService("ServerScriptService")
 local SPS = game:GetService("StarterPlayer").StarterPlayerScripts
@@ -101,6 +102,8 @@ function M.retirer()
 	vantaux(function(v)
 		local a = v:GetAttribute("J2_CanCollideAvant")
 		if a ~= nil then v.CanCollide = a end
+		local z = v:GetAttribute("ZFerme") -- J3 : portes refermees (le systeme d'origine part de portes fermees)
+		if z then v.Position = Vector3.new(v.Position.X, v.Position.Y, z) end
 	end)
 	k44(false)
 	return "origine"

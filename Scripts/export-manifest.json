@@ -655,9 +655,10 @@
    "path": "StarterPlayer.StarterPlayerScripts.GestionLumieres",
    "cls": "LocalScript",
    "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/GestionLumieres.client.luau",
-   "lignes": 48,
-   "octets": 2025,
-   "fnv": "72fd3a0c"
+   "lignes": 49,
+   "octets": 2179,
+   "fnv": "fff902ba",
+   "maj": "2026-12-16 v508 (J3 D-78, K-54 : une lumiere marquee Prioritaire passe en tete ; archive GestionLumieres_AvantJ3)"
   },
   {
    "path": "StarterPlayer.StarterPlayerScripts.ClientArcade",
@@ -1265,46 +1266,46 @@
    "path": "ServerStorage.AscenseursCabines_Bascule",
    "cls": "ModuleScript",
    "fichier": "Scripts/ServerStorage/AscenseursCabines_Bascule.luau",
-   "lignes": 133,
-   "octets": 4412,
-   "fnv": "66d68bbc",
-   "maj": "2026-12-16 v493 (J2 D-77 : un seul systeme a la fois, collision des vantaux, garde-corps K-44 ; archive AscenseursCabines_Bascule_AvantJ2)"
+   "lignes": 136,
+   "octets": 4727,
+   "fnv": "52257f25",
+   "maj": "2026-12-16 v508 (J3 D-78 : range aussi le decor J3, remet les vantaux fermes ; archive AscenseursCabines_Bascule_AvantJ3)"
   },
   {
    "path": "ServerScriptService.AscenseursCabines",
    "cls": "Script",
    "fichier": "Scripts/ServerScriptService/AscenseursCabines/init.server.luau",
-   "lignes": 756,
-   "octets": 28671,
-   "fnv": "3ae1fc56",
-   "maj": "2026-12-16 v493 (nouveau : ascenseurs collectifs J2, adaptateur serveur (portes, placements, filet, passerelle Studio TestAscenseurs), D-77)"
+   "lignes": 926,
+   "octets": 35989,
+   "fnv": "f68e80c1",
+   "maj": "2026-12-16 v508 (J3 D-78 : portes animees par PortesT, K-55 joueurs et PNJ, passagers au-dela de x 3,1, annulation de l'annonce d'arrivee ; archive AscenseursCabines_AvantJ3)"
   },
   {
    "path": "ServerScriptService.AscenseursCabines.Ordonnanceur",
    "cls": "ModuleScript",
    "fichier": "Scripts/ServerScriptService/AscenseursCabines/Ordonnanceur.luau",
-   "lignes": 617,
-   "octets": 19107,
-   "fnv": "e1e898c3",
-   "maj": "2026-12-16 v493 (nouveau : logique pure des cabines, trajets et reserve de transits, D-77)"
+   "lignes": 684,
+   "octets": 21510,
+   "fnv": "fc894895",
+   "maj": "2026-12-16 v508 (J3 D-78 : previsions de transit K-54, annulation d'arrivee si le trajet s'interrompt ; archive dans AscenseursCabines_AvantJ3)"
   },
   {
    "path": "ReplicatedStorage.AscenseursConfig",
    "cls": "ModuleScript",
    "fichier": "Scripts/ReplicatedStorage/AscenseursConfig.luau",
-   "lignes": 36,
-   "octets": 1838,
-   "fnv": "408062a8",
-   "maj": "2026-12-16 v493 (nouveau : parametres valides des ascenseurs (D-76), D-77)"
+   "lignes": 45,
+   "octets": 2529,
+   "fnv": "4c46a96d",
+   "maj": "2026-12-16 v508 (J3 D-78 : sons sous licence Roblox, anti-blocage, distance du tableau, fleche d'arrivee ; parametres D-76 inchanges ; archive AscenseursConfig_AvantJ3)"
   },
   {
    "path": "StarterPlayer.StarterPlayerScripts.ClientAscenseursCabines",
    "cls": "LocalScript",
    "fichier": "Scripts/StarterPlayer/StarterPlayerScripts/ClientAscenseursCabines.client.luau",
-   "lignes": 68,
-   "octets": 2488,
-   "fnv": "ec3cc944",
-   "maj": "2026-12-16 v493 (nouveau : messages des ascenseurs, fermeture du menu au depart, D-77)"
+   "lignes": 952,
+   "octets": 43914,
+   "fnv": "0e1fa478",
+   "maj": "2026-12-16 v508 (J3 D-78 : tableau mural du joueur, panneau a l'ecran, portes animees chez chaque client, indicateurs, sons, vibration ; K-52 a K-54 ; correctifs portes : ordre des attributs, cabines arrivees apres le demarrage, estompage dans la poche ; archive ClientAscenseursCabines_AvantJ3)"
   },
   {
    "path": "ServerStorage.HallFinitions_Bascule",
@@ -1319,11 +1320,11 @@
    "path": "ServerStorage.AscenseursCabines_Essais",
    "cls": "ModuleScript",
    "fichier": "Scripts/ServerStorage/AscenseursCabines_Essais.luau",
-   "lignes": 482,
-   "octets": 20216,
-   "fnv": "cdde4ba0",
-   "maj": "2026-12-16 v493 (nouveau : essais de l'Ordonnanceur et simulation d'affluence (Studio seulement), D-77)"
+   "lignes": 594,
+   "octets": 24952,
+   "fnv": "4aebc46a",
+   "maj": "2026-12-16 v508 (J3 D-78 : essais T17 a T19, chevauchement des departs ; archive AscenseursCabines_Essais_AvantJ3)"
   }
  ],
- "derniere_mise_a_jour": "2026-12-16 v493 (D-77 : 6 nouveaux scripts des ascenseurs J2 et du hall ; ClientLumiereCasino et AscenseursCabines_Bascule modifies ; AscenseursTeleport desactive, source inchangee)"
+ "derniere_mise_a_jour": "2026-12-16 v508 (D-78 : ascenseurs J3, 7 scripts reexportes ; ClientLumiereCasino et AscenseursCabinesVisibilite inchanges)"
 }

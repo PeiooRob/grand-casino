@@ -1,5 +1,8 @@
--- AscenseursCabines (J2, D-77) : ascenseurs collectifs, option C (cabines jumelles + cabines de transit).
+-- AscenseursCabines (J2 D-77, J3) : ascenseurs collectifs, option C (cabines jumelles + cabines de transit).
 -- Le serveur decide de tout : passagers, acces (au choix, au depart et a l'arrivee), positions, portes.
+-- J3 : les portes sont animees chez chaque client (le serveur publie PortesOuvertes et PortesT, pose la position
+-- finale et rend le rideau solide a la fin de la fermeture) ; l'etat utile au tableau mural est publie en attributs
+-- (joueur : AscCabine, AscChoix, AscAcces, AscTransit ; cabine : Occupants, Depart, Destinations, ArriveeA, ArriveeSens).
 -- La logique (etats, trajets, reserve de transits) est dans le module pur Ordonnanceur (teste seul).
 -- Un seul systeme a la fois : si l'ancien AscenseursTeleport est actif, ce script ne demarre pas ;
 -- si ce script echoue au demarrage, il reactive l'ancien systeme.
@@ -8,7 +11,6 @@ local RS = game:GetService("ReplicatedStorage")
 local SS = game:GetService("ServerStorage")
 local SSS = game:GetService("ServerScriptService")
 local RunService = game:GetService("RunService")
-local TweenService = game:GetService("TweenService")
 
 local ancien = SSS:FindFirstChild("AscenseursTeleport")
 if ancien and ancien.Enabled then
@@ -63,10 +65,13 @@ local function demarrer()
 	local RE_Choisir = remote("RemoteEvent", "Choisir")
 	local RE_Retour = remote("RemoteEvent", "Retour")
 	local RE_Trajet = remote("RemoteEvent", "Trajet")
+	local RE_Tableau = remote("RemoteEvent", "Tableau") -- J3 : ouvre le tableau des etages du joueur (K-53)
 
 	-- ===== acces (Zones inchange ; refus d'essai possible dans Studio seulement) =====
 	local refusEssai = {} -- [userId] = { [etage] = true }
+	local fantomes = {} -- Studio seulement : [cle] = { ids negatifs } (passagers simules, essai K-55)
 	local function peutAller(id, etage)
+		if id < 0 then return true end -- passager simule (Studio)
 		local p = Players:GetPlayerByUserId(id)
 		if not p then return false end
 		if refusEssai[id] and refusEssai[id][etage] then return false end
@@ -93,24 +98,34 @@ local function demarrer()
 	end
 	local function cabineDe(asc, niveau) return cabines[Ordonnanceur.cle(asc, niveau)] end
 
-	local INFO_PORTES = TweenInfo.new(CFG.PORTES_ANIM, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+	-- J3 : chaque client anime les vantaux (acceleration et deceleration) a partir de PortesT (temps serveur) ;
+	-- le serveur pose seulement la position finale, a la fin du mouvement (meme duree PORTES_ANIM).
+	-- Le rideau (protection physique) n'est solide qu'une fois les portes fermees (action verrou).
+	local jetonPortes = {}
 	local function portes(cab, ouvrir)
+		cab.rideau.CanCollide = false -- les vantaux n'ont pas de collision : rien ne pousse ni n'ecrase un avatar
+		cab.modele:SetAttribute("PortesT", workspace:GetServerTimeNow())
+		cab.modele:SetAttribute("PortesOuvertes", ouvrir)
 		local g, d = cab.g, cab.d
 		if not (g and d) then return end
 		local gz, dz = g:GetAttribute("ZFerme"), d:GetAttribute("ZFerme")
 		if not (gz and dz) then return end
-		local off = ouvrir and 2.8 or 0
-		local s = (gz < dz) and 1 or -1
-		cab.rideau.CanCollide = false -- les vantaux n'ont pas de collision : rien ne pousse ni n'ecrase un avatar
-		TweenService:Create(g, INFO_PORTES, { Position = Vector3.new(g.Position.X, g.Position.Y, gz - off * s) }):Play()
-		TweenService:Create(d, INFO_PORTES, { Position = Vector3.new(d.Position.X, d.Position.Y, dz + off * s) }):Play()
-		cab.modele:SetAttribute("PortesOuvertes", ouvrir)
+		local jeton = (jetonPortes[cab.cle] or 0) + 1
+		jetonPortes[cab.cle] = jeton
+		task.delay(CFG.PORTES_ANIM, function()
+			if jetonPortes[cab.cle] ~= jeton then return end -- mouvement interrompu par un autre
+			local off = ouvrir and 2.8 or 0
+			local s = (gz < dz) and 1 or -1
+			g.Position = Vector3.new(g.Position.X, g.Position.Y, gz - off * s)
+			d.Position = Vector3.new(d.Position.X, d.Position.Y, dz + off * s)
+		end)
 	end
 
 	-- ===== reperes =====
 	-- repere d'une cabine : +X vers la porte, dessus du plancher a y = 0 ; plan des portes en x = 4
 	local INT_X0, INT_X1, INT_Z = -3.5, 3.6, 3.45
 	local SEUIL_X1, SEUIL_Z = 6.2, 3.2
+	local PASSAGER_X = 3.1 -- J3 : un passager dont la racine est en deca ne bloque jamais les portes
 	local BALAYAGE_CF, BALAYAGE_T = CFrame.new(4, 3.8, 0), Vector3.new(1.2, 7.4, 6.0)
 	local PLACES = {}
 	for _, x in ipairs({ -2.2, 0, 2.2 }) do
@@ -294,7 +309,7 @@ local function demarrer()
 		cab.rideau.CanCollide = true
 	end
 	function executer.annonce(a)
-		cabines[a.cle].modele:SetAttribute("Depart", workspace:GetServerTimeNow() + (a.departA - os.clock()))
+		-- l'attribut Depart est tenu a jour par publier() (reouvertures, annulations)
 	end
 	function executer.saturation(a)
 		for _, id in ipairs(a.ids) do message(joueurDe(id), "saturation", "Départ imminent…") end
@@ -341,12 +356,69 @@ local function demarrer()
 			end
 		end
 	end
+	-- K-55 : avatar non joueur dans le passage apres 2 reouvertures : replace sur le palier s'il est mobile,
+	-- ignore pendant ANTI_BLOCAGE s'il est fixe (ancre) ; jamais de fermeture sur un avatar qui bouge encore
+	local pnjIgnores = {} -- [modele] = instant (os.clock) jusqu'auquel il ne bloque plus les portes
+	local paramsBalayage = OverlapParams.new()
+	paramsBalayage.FilterType = Enum.RaycastFilterType.Exclude
+	paramsBalayage.FilterDescendantsInstances = { CAB, ASC }
+	local function pnjDans(cab)
+		local l = {}
+		for _, part in ipairs(workspace:GetPartBoundsInBox(cab.pivot * BALAYAGE_CF, BALAYAGE_T, paramsBalayage)) do
+			local m = persoDe(part)
+			if m and not Players:GetPlayerFromCharacter(m) and not table.find(l, m) then table.insert(l, m) end
+		end
+		return l
+	end
+	function executer.repousserPNJ(a)
+		local cab = cabines[a.cle]
+		local now = os.clock()
+		for _, m in ipairs(pnjDans(cab)) do
+			local racine = m.PrimaryPart or m:FindFirstChild("HumanoidRootPart")
+			local place = false
+			if racine and not racine.Anchored then
+				for _, l in ipairs(PALIER) do
+					local w = cab.pivot * CFrame.new(l)
+					local y = solSous(w.Position, cab.niveau * H)
+					if y then
+						local pos = Vector3.new(w.X, y, w.Z)
+						local cf = CFrame.lookAt(pos, pos + cab.pivot.RightVector)
+						if libre(cf, m) then
+							local h = m:FindFirstChildOfClass("Humanoid")
+							racine.AssemblyLinearVelocity = Vector3.zero
+							m:PivotTo(cf * CFrame.new(0, (h and hauteurRacine(h, racine) or 3) + 0.05, 0))
+							place = true
+							break
+						end
+					end
+				end
+			end
+			if not place then pnjIgnores[m] = now + CFG.ANTI_BLOCAGE end
+			CAB:SetAttribute(place and "PNJReplaces" or "PNJIgnores", (CAB:GetAttribute(place and "PNJReplaces" or "PNJIgnores") or 0) + 1)
+		end
+	end
+	local arriveeDe = {} -- [modele de cabine] = trajet dont l'arrivee est annoncee au palier (J3)
+	function executer.annulerArrivee(a) -- J3 : trajet interrompu : ni fleche ni carillon pour une cabine qui n'arrivera pas
+		local destCab = cabineDe(a.asc, a.niveau)
+		if destCab and arriveeDe[destCab.modele] == a.trajet then
+			arriveeDe[destCab.modele] = nil
+			destCab.modele:SetAttribute("ArriveeA", nil)
+			destCab.modele:SetAttribute("ArriveeSens", nil)
+		end
+	end
 	function executer.embarquer(a)
 		local cab = cabines[a.cle]
+		local destCab = cabineDe(a.asc, a.dest)
 		local tm = transits[a.asc][a.transit]
 		if tm then tm:SetAttribute("Libre", false) end
 		local tPivot = tm and tm:GetPivot() or pivotTransit(a.asc, a.transit)
 		local tServeur = workspace:GetServerTimeNow()
+		if destCab then
+			-- indicateurs et carillon d'arrivee (clients)
+			destCab.modele:SetAttribute("ArriveeA", tServeur + a.duree)
+			destCab.modele:SetAttribute("ArriveeSens", a.dest > a.depart and 1 or -1)
+			arriveeDe[destCab.modele] = a.trajet
+		end
 		for _, id in ipairs(a.ids) do
 			local p = joueurDe(id)
 			local hrp, _, ch = racineDe(p or {})
@@ -355,12 +427,9 @@ local function demarrer()
 				hrp.AssemblyLinearVelocity = Vector3.zero
 				ch:PivotTo(tPivot * rel)
 				enTrajet[id] = { trajet = a.trajet, asc = a.asc, depart = a.depart, dest = a.dest, transit = a.transit }
-				RE_Trajet:FireClient(p, { etape = "depart", tDepart = tServeur, duree = a.duree, dest = a.dest, depart = a.depart, nom = nomEtage(a.dest) })
-				local destCab = cabineDe(a.asc, a.dest)
+				RE_Trajet:FireClient(p, { etape = "depart", tDepart = tServeur, duree = a.duree, dest = a.dest, depart = a.depart, asc = a.asc, transit = a.transit })
 				task.spawn(function() pcall(function() p:RequestStreamAroundAsync(destCab.pivot.Position, 3) end) end)
-				task.delay(math.max(0, a.duree - 0.55), function()
-					if enTrajet[id] and enTrajet[id].trajet == a.trajet then RE_Fondu:FireClient(p, nomEtage(a.dest)) end
-				end)
+				-- K-52 : plus de fondu portant le nom de la destination ; le nom n'est affiche qu'a l'arrivee reelle
 			else
 				O:retirerJoueur(id, os.clock())
 			end
@@ -420,8 +489,8 @@ local function demarrer()
 				Zones.Refus(p, a.etage)
 				local cab = cabineDe(a.asc, a.niveau)
 				if not (cab and dansCabine(p, cab, nil)) then secours(p, a.asc, a.niveau) end
-				message(p, "retour", ("Accès refusé à l'arrivée (%s) : retour au départ."):format(nomEtage(a.etage)))
-				RE_Trajet:FireClient(p, { etape = "fin" })
+				message(p, "retour", ("Accès à %s retiré pendant le trajet : retour à %s."):format(nomEtage(a.etage), nomEtage(a.niveau)))
+				RE_Trajet:FireClient(p, { etape = "fin", retour = true, niveau = a.niveau, nom = nomEtage(a.niveau) })
 			end
 		end
 		O:confirmer(a.trajet)
@@ -454,12 +523,12 @@ local function demarrer()
 	end
 
 	-- ===== observation des cabines (positions des racines : aucun volume interroge sauf portes en fermeture) =====
-	local paramsBalayage = OverlapParams.new()
-	paramsBalayage.FilterType = Enum.RaycastFilterType.Exclude
-	paramsBalayage.FilterDescendantsInstances = { CAB, ASC }
 	local function observer(now)
 		local dedans, seuils = {}, {}
-		for cle in pairs(cabines) do dedans[cle] = {}; seuils[cle] = {} end
+		for cle in pairs(cabines) do
+			dedans[cle] = table.clone(fantomes[cle] or {})
+			seuils[cle] = {}
+		end
 		for _, p in ipairs(Players:GetPlayers()) do
 			local hrp = racineDe(p)
 			if hrp and not enTrajet[p.UserId] then
@@ -488,9 +557,21 @@ local function demarrer()
 				-- passage des portes : tout avatar (joueur ou non) qui le touche
 				for _, part in ipairs(workspace:GetPartBoundsInBox(cab.pivot * BALAYAGE_CF, BALAYAGE_T, paramsBalayage)) do
 					local m = persoDe(part)
-					if m then
+					if m and pnjIgnores[m] then
+						if pnjIgnores[m] > now and m.Parent then m = nil else pnjIgnores[m] = nil end
+					end
+					local q = m and Players:GetPlayerFromCharacter(m)
+					if q and table.find(dedans[cle], q.UserId) then
+						-- J3 (K-55) : passager bien dans la cabine (devant le tableau, un bras dans le passage) :
+						-- il ne bloque pas les portes ; trop pres du plan des portes, il est traite comme un seuil
+						-- (un pas vers l'interieur), sinon la fermeture bouclait sans fin
+						local hrp = racineDe(q)
+						if hrp and cab.pivot:PointToObjectSpace(hrp.Position).X > PASSAGER_X then
+							occupe = true
+							if not table.find(seuils[cle], q.UserId) then table.insert(seuils[cle], q.UserId) end
+						end
+					elseif m then
 						occupe = true
-						local q = Players:GetPlayerFromCharacter(m)
 						if q and not table.find(seuils[cle], q.UserId) then table.insert(seuils[cle], q.UserId) end
 					end
 				end
@@ -594,8 +675,10 @@ local function demarrer()
 			if ok then message(p, "annule", "Destination annulée.") end
 		end
 	end)
+	-- J3 (K-53) : le tableau des etages du joueur (ClientAscenseursCabines) remplace l'ancien menu dans les cabines.
+	-- L'ancien menu (RE_Ouvrir, RF_Aller) reste branche pour le retour en arriere.
 	local function ouvrirMenu(p, cab)
-		RE_Ouvrir:FireClient(p, cab.ascModele.Name, cab.niveau, liste(p))
+		RE_Tableau:FireClient(p, cab.cle)
 	end
 	for _, cab in pairs(cabines) do
 		local pp = cab.bouton and cab.bouton:FindFirstChildOfClass("ProximityPrompt")
@@ -605,7 +688,7 @@ local function demarrer()
 			relier(pp.Triggered, function(p)
 				if trop(p) then return end
 				local dans = cabineDuJoueur(p)
-				if dans then ouvrirMenu(p, dans) return end -- depuis la cabine : choix de l'etage
+				if dans then ouvrirMenu(p, dans) return end -- depuis la cabine (secours si l'invite du client n'est pas a jour)
 				local hrp = racineDe(p)
 				if hrp and (hrp.Position - cab.bouton.Position).Magnitude < 16 then O:appel(cab.asc, cab.niveau, os.clock()) end
 			end)
@@ -661,6 +744,71 @@ local function demarrer()
 		end
 	end
 
+	-- ===== publication de l'etat pour les clients (J3) : attributs modifies seulement quand ils changent =====
+	local cache = {}
+	local function poser(inst, nom, valeur)
+		local c = cache[inst]
+		if not c then
+			c = {}
+			cache[inst] = c
+		end
+		if c[nom] ~= valeur then
+			c[nom] = valeur
+			inst:SetAttribute(nom, valeur)
+		end
+	end
+	local departCache = {} -- [cle] = { departA (os.clock), temps serveur publie }
+	local function publier(avecAcces)
+		local prev = O:previsions()
+		for cle, cab in pairs(cabines) do
+			local c = O.cabines[cle]
+			local nCh = 0
+			for id in pairs(c.occupants) do
+				local j = O.joueurs[id]
+				if j and j.choix then nCh += 1 end
+			end
+			poser(cab.modele, "Occupants", c.nOcc)
+			poser(cab.modele, "Choisisseurs", nCh)
+			-- depart effectif : fin de la fermeture des portes (annonce, ou ouverture minimale apres une arrivee)
+			local dA = c.departA and math.max(c.departA, c.ouvertMin or 0) or nil
+			if c.etat == "fermeture" and c.versDepart then dA = c.t end
+			local dc = departCache[cle]
+			if dA == nil then
+				departCache[cle] = nil
+				poser(cab.modele, "Depart", nil)
+			elseif not dc or dc[1] ~= dA then
+				local ts = workspace:GetServerTimeNow() + (dA - os.clock()) + CFG.PORTES_ANIM
+				departCache[cle] = { dA, ts }
+				poser(cab.modele, "Depart", ts)
+			end
+			poser(cab.modele, "Destinations", table.concat(O:_destinations(c), ","))
+		end
+		for _, p in ipairs(Players:GetPlayers()) do
+			local id = p.UserId
+			local j = O.joueurs[id]
+			local et = enTrajet[id]
+			poser(p, "AscCabine", j and j.cabine or nil)
+			poser(p, "AscChoix", j and j.cabine and j.choix or nil)
+			local tr = nil
+			if et then
+				tr = et.asc .. "_" .. et.transit
+			elseif j and j.cabine and j.choix then
+				local pr = prev[j.cabine]
+				local i = pr and pr[j.choix]
+				if i then tr = cabines[j.cabine].asc .. "_" .. i end
+			end
+			poser(p, "AscTransit", tr)
+			if avecAcces then
+				local l = {}
+				for n = 0, CFG.NIVEAU_MAX do
+					if peutAller(id, n) then table.insert(l, tostring(n)) end
+				end
+				poser(p, "AscAcces", table.concat(l, ","))
+			end
+		end
+	end
+	relier(Players.PlayerRemoving, function(p) cache[p] = nil end)
+
 	-- ===== boucle (10 Hz) et filet (2 Hz) =====
 	local acc, accFilet, cout, n = 0, 0, 0, 0
 	relier(RunService.Heartbeat, function(dt)
@@ -673,11 +821,13 @@ local function demarrer()
 		local ok, err = pcall(function()
 			observer(now)
 			traiter(O:tick(now))
-			if accFilet >= CFG.FILET_PERIODE then
+			local filetPas = accFilet >= CFG.FILET_PERIODE
+			if filetPas then
 				accFilet = 0
 				filet(now)
 				synchroTransits()
 			end
+			publier(filetPas)
 		end)
 		if not ok then
 			warn("[AscenseursCabines] pas : " .. tostring(err))
@@ -721,6 +871,26 @@ local function demarrer()
 			elseif action == "decaler" then -- vieillit l'entree en cabine (essai de l'inactivite)
 				local j = O.joueurs[a1]
 				if j and j.entree then j.entree -= a2 end
+				return true
+			elseif action == "fantome" then -- a1 = cle, a2 = id negatif, a3 = etage (nil : retire le passager simule)
+				fantomes[a1] = fantomes[a1] or {}
+				local l = fantomes[a1]
+				local k = table.find(l, a2)
+				if a3 == nil then
+					if k then table.remove(l, k) end
+					O:retirerJoueur(a2, os.clock())
+					return true
+				end
+				if not k then table.insert(l, a2) end
+				task.wait(0.25) -- le passager est observe dans la cabine avant de choisir
+				return { O:choisir(a2, a3, os.clock()) }
+			elseif action == "previsions" then
+				return O:previsions()
+			elseif action == "fantomesVider" then
+				for cle, l in pairs(fantomes) do
+					for _, id in ipairs(l) do O:retirerJoueur(id, os.clock()) end
+					fantomes[cle] = nil
+				end
 				return true
 			end
 		end

@@ -249,3 +249,13 @@ Retour arrière du **décor** uniquement. Aucun script du jeu n'est concerné.
 - `HallFinitions_Bascule` (`3af44b09`) : `etat()` (`finitions`, `origine`, `inconnu`), `retirer()`, `appliquer()`.
 - À utiliser **en mode Edit** : couper le serveur des cabines en pleine partie laisserait les joueurs en transit sans filet.
 
+## Ascenseurs J3 (16/12/2026, D-78, version 508) ✅
+
+| Élément | Contenu |
+|---|---|
+| `ServerStorage.AncienneVersionScripts` | `AscenseursCabines_AvantJ3` (avec son `Ordonnanceur`), `AscenseursConfig_AvantJ3`, `ClientAscenseursCabines_AvantJ3`, `GestionLumieres_AvantJ3`, `AscenseursCabines_Bascule_AvantJ3`, `AscenseursCabines_Essais_AvantJ3` |
+| `Workspace.GrandCasino.AscenseursCabines` | Décor J3 (tableau et boutons en laiton, 20 indicateurs de palier dans `IndicateursPaliers`) : 128 pièces sans collision, requête ni contact ; part et revient avec le dossier des cabines |
+| Vantaux | attribut `ZFerme` (position fermée), utilisé par la bascule |
+
+**Bascule :** `AscenseursCabines_Bascule` (`52257f25`) : comme en J2, et `retirer()` remet aussi les vantaux en position fermée (le système d'origine part de portes fermées). Essayée dans les deux sens, trajet réussi ensuite. **Point de retour technique : version 493 (D-78)**.
+

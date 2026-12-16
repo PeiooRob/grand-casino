@@ -174,6 +174,36 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
 
+### Ascenseurs J3 : tableau, portes animées, sons, K-52 à K-55 (16/12/2026, D-78, version 508)
+
+Sessions Play réelles avec `ModeTestStudio` **réactivé le temps des essais**, puis désactivé avant la sauvegarde 508. Isolation vérifiée avant chaque Play (`cles = ["J_12009691821"]`, `Hydraa111111` marqué, niveau 60, `actifs = 1`). Un seul vrai joueur. Les refus d'accès passent par la passerelle Studio `TestAscenseurs` (`refuser`), car le profil d'essai a accès à tout.
+
+**Observés en Play ✅**
+- **K-53** : sur le palier, seule l'invite « Appeler l'ascenseur » ; dans la cabine, seule « Choisir l'étage », qui ouvre le tableau du joueur (vraie touche E, caméra vers le tableau).
+- **K-54** : lumière du transit allumée et prioritaire du choix jusqu'à l'arrivée ; suit un changement de destination, s'éteint à l'annulation (comparatif `J3-C2`).
+- **K-55** : joueur qui reste dans le seuil : 2 réouvertures, replacement à x 7,5 sur le palier, départ en 6,9 s. PNJ mobile replacé ; PNJ ancré ignoré (les portes n'ont pas de collision).
+- **Dix cabines** : trajets 0 → 4 → 2 → 1 → 3 → 0 des deux côtés : arrivées, indicateurs et portes corrects. Portes : 20 images intermédiaires par mouvement sur les 10 cabines, transparence en fin de course 1, cadre décoratif revenu sur son vantail (après B-91 et B-92).
+- **Palier** : flèche d'arrivée « ▼ 0 ▼ » des deux côtés (`J3-02`) ; portes fermées, ouvertes, en mouvement (`J3-03` à `J3-05`).
+- **Tableau mural** : en-tête « 2 ▼ 0 », « Départ dans 2 s », verrous « Niveau 50 requis » et « Niveau 35 requis », destination éclairée, « Vous êtes ici », Annuler, occupation 1/9 (`J3-06`, `J3-07`).
+- **Trajet** : « ▲ 1 ▲ » en progression, tableau « Vers VIP Lounge » (`J3-08`).
+- **K-52** : accès retiré en vol : tableau « Retour : Hall », Hall « en route », VIP verrouillé (`J3-09`) ; à l'arrivée, message « Accès à VIP Lounge retiré pendant le trajet : retour à Hall. » pendant 3 s (`J3-10`).
+- **Modifier, annuler** : choix 3 puis annulation 1,8 s plus tard (bouton Annuler cliqué) : aucun départ, joueur resté au niveau 1.
+- **Panneau à l'écran sur ordinateur** : ouvert par E ; choix « 2 » à la souris ; compte à rebours (`J3-13`, `J3-14`).
+- **Mort pendant l'annonce et pendant le trajet** : annonce d'arrivée retirée en moins de 0,5 s, portes d'arrivée fermées, palier 4 sans flèche (`J3-12`) ; après la réapparition : 0 son d'ascenseur, panneau et message fermés, choix effacé, 37 surfaces, caméra `Custom`.
+- **Durée** : 20 trajets successifs sans dégradation (aucune surface, son ni écouteur en trop).
+- **Bascule** : `AscenseursCabines_Bascule.retirer()` puis `appliquer()` complets (vantaux refermés, collision et K-44 rendus puis rouverts) ; trajet réussi ensuite.
+- **Avant la sauvegarde (Edit)** : `ModeTestStudio` désactivé ; `AzureNetworkTest`, `ToutesDifficultes` et `MannequinEssaiJ2` absents ; décor J3 : 128 pièces, aucune avec collision, requête ou contact ; 10 indicateurs par côté ; aucun vantail hors position fermée ; `AscenseursTeleport` inactif.
+
+**Téléphone simulé (iPhone 17 Pro, paysage) ⚠️ partiel**
+- Tableau mural lisible (`J3-15`). Panneau ouvert **par le secours serveur** (le clic de l'outil ne produit pas de vrai toucher) ; boutons d'environ 76 px ; verrous et compte à rebours visibles (`J3-16`, `J3-17`).
+- L'invite de proximité est active mais sa bulle n'apparaît pas dans la capture (K-58).
+
+**Essais de l'Ordonnanceur (temps simulé) 🧪** : 19 / 19 réussis. **Chevauchement des départs d'un même étage** : cas « étage » 7 transits sur 24 au plus ; cas extrême « colonne » 24 atteints, 4 départs différés portes ouvertes, 0 secours.
+
+**Non testés ⚠️** (intervention du propriétaire : K-56, K-57) : vraie manette (la manette simulée n'est pas reconnue), vrai toucher, **écoute des sons**, essai à deux vrais clients (deux joueurs sur le même tableau).
+
+**Captures** : `Tests/Hall/J3-ascenseurs/` (J3-02 à J3-17, comparatifs J3-C1 à J3-C3) ; ZIP `Hall-v508-J3.zip` sur le bureau.
+
 ### Hall définitif et ascenseurs J2 (16/12/2026, D-77, version 493)
 
 Quatre sessions Play réelles, avec `ModeTestStudio` **réactivé le temps des essais**, puis désactivé avant la sauvegarde 493. Isolation vérifiée avant **chaque** Play : clé unique `J_12009691821`, profil `Hydraa111111` marqué (50 000 Crédits de test, niveau 60, prestige 2), un seul joueur. Captures : `Tests/Hall/D-77 finitions/`. Détail : [[Ascenseurs - Plan technique option C]] § 16.

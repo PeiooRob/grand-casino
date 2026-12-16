@@ -10,7 +10,7 @@ kanban-plugin: basic
 - [x] **Statues A et C (D-74)** : ✅ **installées (D-77, version 493)**, marbre atténué ×0,84 ; essai de pose en Play fait ; ~~captures en situation à faire (K-47)~~ captures faites (version 483, `Tests/Hall/D-74 statues et mobilier/statues/`) ; **validation visuelle du propriétaire** attendue avant installation ; ~~(et choix : Stratèges face à l'entrée ou face à la scène)~~ choix fait : Gardiens face à l'entrée, Stratèges face à la scène (D-76) ; captures dans `Hall-v483.zip` #zone/casino
 - [x] **Panneaux devant les Gardiens (D-76)** : étude faite (options A et B, `Tests/Hall/D-76 statues velours panneaux/panneaux/`), **option B recommandée**, ~~choix du propriétaire attendu~~ ✅ option B validée et appliquée (D-77, version 493) #zone/casino
 - [x] **Velours bordeaux profond (D-76)** : fait (version 485) #zone/casino
-- [ ] **Ascenseurs option C (D-74, D-76)** : ~~plan technique rédigé et transmis en entier au propriétaire (15/12/2026), **accord attendu** (7 questions, § 12) avant toute modification des scripts~~ principe et paramètres validés (D-76) ; **J1 fait** (version 485) et validé ; plan complété (§ 13 à 15) ; ~~**examen des captures de J1 et du plan attendu avant J2**~~ **J2 fait** (D-77, version 493, § 16) ; **J3 sur accord du propriétaire** ; essai à deux vrais clients à faire (K-56). Voir [[Ascenseurs - Plan technique option C]] #zone/casino
+- [ ] **Ascenseurs option C (D-74, D-76)** : ~~plan technique rédigé et transmis en entier au propriétaire (15/12/2026), **accord attendu** (7 questions, § 12) avant toute modification des scripts~~ principe et paramètres validés (D-76) ; **J1 fait** (version 485) et validé ; plan complété (§ 13 à 15) ; ~~**examen des captures de J1 et du plan attendu avant J2**~~ **J2 fait** (D-77, version 493, § 16) ; ~~**J3 sur accord du propriétaire**~~ **J3 fait** (D-78, version 508, § 17 ; captures dans `Hall-v508-J3.zip`) ; **J4 sur accord du propriétaire** ; essai à deux vrais clients à faire (K-56). Voir [[Ascenseurs - Plan technique option C]] #zone/casino
 - [x] **Monogramme GC des cabines (D-77)** : fait dans les 20 cabines (version 493) #zone/casino
 - [x] **Mobilier M1, M2, M3, M4, M6 (D-74)** : installé et testé (versions 480 et 481) ; captures avant/après faites, essai à deux occupants simulé (version 483) ; reste un vrai essai à deux clients #zone/casino
 - [x] ~~**Remettre la fenêtre de Studio au premier plan** (K-47, revenu le 15/12/2026 sur le Mac) — propriétaire : puis statues en situation, avant/après du mobilier, mesures de rendu~~ ✅ rendu revenu, captures et mesures faites (version 483) #zone/casino
@@ -59,6 +59,7 @@ kanban-plugin: basic
 
 ## 🧪 Tests à faire
 
+- [ ] Ascenseurs J3 : vraie manette, vrai toucher, écoute des sons (carillon, moteur, clic) et essai à deux clients sur le même tableau (K-56, K-57, propriétaire)
 - [ ] Azure Network étape 8 : tutoriel sur vrai téléphone, tablette et manette ; écoute du son de la finale (propriétaire)
 
 - [ ] Abandon d'arcade en vraie partie (réparer TestArcade)

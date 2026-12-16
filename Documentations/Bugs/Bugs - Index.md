@@ -103,6 +103,22 @@ Retour : [[Accueil]] · Problèmes ouverts : [[Problèmes connus]] · Tests : [[
 | B-81 | K-50 : cabine de transit très sombre | `ClientLumiereCasino` appliquait l'éclairage extérieur de nuit sous le casino ; lumière de la cabine trop faible | Zone des transits ajoutée aux volumes « intérieur » (archive `ClientLumiereCasino_AvantJ2`) ; lumière du transit 1,1 → 2,4, portée 11 → 14 (attribut `J2_LumiereAvant`) | ✅ Play : Ambient 178 constant pendant le trajet ; captures `J2-ascenseurs/J2` et `J3` |
 | B-82 | K-44 : garde-corps devant les portes des niveaux 1 à 4 | Aucune cabine aux étages avant l'option C | Ouverture de z −28,3 à −21,7 : 24 pièces d'origine rangées (`AscenseursCabines_K44Originaux`), 32 segments et 16 poteaux d'extrémité ; rideaux solides portes fermées ; filet du puits | ✅ Play : aucun vide dans le plan des portes (8 paliers), sauts, filet en 0,5 s ; bascule dans les deux sens |
 
+## Casino principal : ascenseurs collectifs J3 (16/12/2026, D-78)
+
+| N° | Symptôme | Cause | Correction | Test |
+|---|---|---|---|---|
+| B-83 | Un passager debout devant le tableau, un bras dans le passage, rouvrait les portes sans fin | Le seuil comptait tout avatar dont une pièce touchait le passage | Passager dont la racine est à moins de 3,1 studs du plan des portes ignoré (`PASSAGER_X`) ; joueur dans le seuil : 2 réouvertures puis replacement doux et 10 s sans réouverture (K-55) | ✅ Play : départ en 6,9 s après 2 réouvertures |
+| B-84 | Après une réapparition, le tableau mural et les indicateurs ne s'affichaient plus | Les SurfaceGui étaient rangées dans un dossier de `PlayerGui`, détruit à chaque réapparition (un dossier n'a pas `ResetOnSpawn`) | SurfaceGui posées directement dans `PlayerGui`, avec `ResetOnSpawn = false` | ✅ Play : 37 surfaces après réapparition (27 + 10 indicateurs jumeaux) |
+| B-85 | Message de la cabine resté à l'écran après une mort en cabine | Aucun effacement à la mort | `effacerMessage()` à la mort et à la réapparition | ✅ Play : panneau et message fermés |
+| B-86 | Indicateurs de palier masqués | Posés contre le linteau, cachés par son décor | Une paire d'indicateurs de part et d'autre de l'éventail du linteau | ✅ Captures J3-02, J3-03 |
+| B-87 | Panneaux décoratifs (`CadreVantail`) immobiles pendant l'ouverture des portes | Unions de la section 03 bis non suivies par l'animation | Cadres déplacés avec leur vantail (écart relevé : au centième) | ✅ Play, 10 cabines |
+| B-88 | Flèche d'arrivée et carillon restés sur un palier après un trajet interrompu | L'annonce d'arrivée n'était jamais retirée | `executer.annulerArrivee` (serveur) et retrait par l'`Ordonnanceur` à l'interruption | ✅ Play : mort en vol, palier 4 sans flèche (J3-12) |
+| B-89 | En-tête du tableau ambigu (étage actuel et destination confondus) | Un seul chiffre | En-tête « actuel ▲/▼ destination » | ✅ Captures J3-06, J3-07 |
+| B-90 | Vantaux dorés visibles au-delà de la façade, portes ouvertes | Visibles à travers les côtés vitrés du puits (depuis J1) | Estompage local en fin de course (`LocalTransparencyModifier`) | ✅ Comparatif J3-C3 |
+| B-91 | Vantaux sans animation côté client (saut de 0 à 2,8) | Le serveur écrit `PortesT` avant `PortesOuvertes` : le client lisait une valeur périmée | Écoute des deux attributs ; horodatage périmé remplacé | ✅ Play : 20 images intermédiaires par mouvement |
+| B-92 | Seulement 4 cabines sur 10 animées ni carillonnées | Cabines `Persistent` arrivées après le démarrage du script, sans écouteurs | `Jumelles.ChildAdded` et `ChildRemoved` | ✅ Play : 10 cabines sur 10 |
+| B-93 | Tableau « En route » vers une destination refusée pendant le trajet (K-52) | `etatEtage` suivait la destination demandée | Destination réelle (ou retour au départ) seule en route ; l'étage refusé passe en verrou | ✅ Captures J3-09, J3-10 |
+
 ## Économie V2 (01/12/2026)
 
 | N° | Symptôme | Cause | Correction | Test |

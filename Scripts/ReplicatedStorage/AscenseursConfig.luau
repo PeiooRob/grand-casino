@@ -1,5 +1,5 @@
--- AscenseursConfig (J2, D-77) : parametres des ascenseurs collectifs (option C), valides par le proprietaire (D-76).
--- Partage par le serveur (AscenseursCabines et son Ordonnanceur) et les clients (affichage, J3).
+-- AscenseursConfig (J2 D-77, J3) : parametres des ascenseurs collectifs (option C), valides par le proprietaire (D-76).
+-- Partage par le serveur (AscenseursCabines et son Ordonnanceur) et les clients (ClientAscenseursCabines, J3).
 return {
 	-- valeurs validees (D-76)
 	ANNONCE = 2.5, -- annonce du depart apres le premier choix (jamais relancee)
@@ -28,6 +28,15 @@ return {
 	-- demandes
 	DEMANDE_MIN = 0.3, -- entre deux demandes d'un joueur
 	CHANGEMENTS_MAX = 10, -- changements de destination par entree en cabine
+
+	-- client (J3) : sons des bibliotheques sous licence de Roblox (APM Music, Pro Sound Effects), volumes sous la musique
+	SONS = {
+		carillon = { id = "rbxassetid://1840084286", volume = 0.32, distance = 45 }, -- APM « Musical Doorbell (d) »
+		moteur = { id = "rbxassetid://9125446543", volume = 0.10, vitesse = 0.75 }, -- PSE « Command Room Tone… Hum 1 »
+		choix = { id = "rbxassetid://9114213189", volume = 0.22, debut = 0, duree = 0.18 }, -- PSE « Dvd Player Button 2 »
+	},
+	TABLEAU_DISTANCE = 12, -- le tableau mural n'est dessine qu'a moins de 12 studs
+	ARRIVEE_FLECHE = { avant = 2.5, apres = 3.5 }, -- fleche d'arrivee du palier autour de l'instant d'arrivee
 
 	NIVEAU_MAX = 4,
 	HAUTEUR = 20,

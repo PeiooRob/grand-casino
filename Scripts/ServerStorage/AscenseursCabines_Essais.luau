@@ -1,5 +1,5 @@
--- AscenseursCabines_Essais (J2, D-77) : essais de l'Ordonnanceur en temps simule (aucun joueur, aucun profil).
--- unitaires() : 16 situations ; affluence(scenario, tirages, graine) : forte affluence sur le VRAI Ordonnanceur.
+-- AscenseursCabines_Essais (J2, D-77 ; J3) : essais de l'Ordonnanceur en temps simule (aucun joueur, aucun profil).
+-- unitaires() : 19 situations (T17-T19 en J3) ; chevauchement(mode, duree) : departs successifs (J3) ; affluence(scenario, tirages, graine) : forte affluence sur le VRAI Ordonnanceur.
 -- Outil de developpement (ServerStorage) : jamais utilise par le jeu.
 local SSS = game:GetService("ServerScriptService")
 local RS = game:GetService("ReplicatedStorage")
@@ -361,7 +361,119 @@ function M.unitaires()
 		attendu(w.o.cabines.Est_4.etat == "ouverture", "cabine fermee sur un joueur")
 		return "une cabine au repos s'ouvre des qu'un joueur s'y trouve"
 	end)
+	-- J3
+	test("T17 previsions = transits reellement pris (K-54)", function()
+		local reel = {}
+		local w = Monde({ surAction = function(w, a)
+			if a.type == "embarquer" then reel[a.cle .. ">" .. a.dest] = a.transit end
+		end })
+		w.dans.Est_0[1] = true; w.dans.Est_0[2] = true; w.dans.Est_2[3] = true; w.dans.Est_3[4] = true
+		w.pas(10)
+		w.o:choisir(1, 3, w.t); w.o:choisir(2, 1, w.t); w.pas(3)
+		w.o:choisir(3, 4, w.t); w.pas(3); w.o:choisir(4, 0, w.t); w.pas(1)
+		local prev = w.o:previsions()
+		local attendus = { { "Est_0", 3 }, { "Est_0", 1 }, { "Est_2", 4 }, { "Est_3", 0 } }
+		w.jusqua(w.t + 8)
+		local d = {}
+		for _, e in ipairs(attendus) do
+			local p = prev[e[1]] and prev[e[1]][e[2]]
+			local r = reel[e[1] .. ">" .. e[2]]
+			attendu(p ~= nil and p == r, ("%s>%d prevu %s, pris %s"):format(e[1], e[2], tostring(p), tostring(r)))
+			table.insert(d, ("%s>%d:%d"):format(e[1], e[2], r))
+		end
+		fin(w)
+		return "4 departs, prevision exacte : " .. table.concat(d, " ")
+	end)
+	test("T18 avatar non joueur immobile : replace apres 2 reouvertures (K-55)", function()
+		local nPNJ = 0
+		local w = Monde({ surAction = function(w, a)
+			if a.type == "repousserPNJ" then nPNJ += 1; w.npc[a.cle] = false end
+		end })
+		w.dans.Est_1[1] = true; w.pas(10); w.o:choisir(1, 4, w.t)
+		local t0 = w.t
+		w.npc.Est_1 = true
+		w.jusqua(w.t + 15)
+		attendu(nPNJ == 1, "repousserPNJ x" .. nPNJ)
+		attendu(w.embarques[1], "pas parti apres le replacement")
+		fin(w)
+		return ("%d reouvertures, avatar replace une fois, depart %.1f s apres le choix"):format(w.o.stats.reouvertures, w.embarques[1].t - t0)
+	end)
+	test("T19 trajet interrompu : annonce d'arrivee retiree (fleche, carillon)", function()
+		local annul = {}
+		local w = Monde({ surAction = function(w, a)
+			if a.type == "annulerArrivee" then table.insert(annul, a) end
+		end })
+		w.dans.Est_0[1] = true; w.dans.Est_0[2] = true; w.pas(10)
+		w.o:choisir(1, 3, w.t); w.o:choisir(2, 2, w.t)
+		w.jusqua(w.t + 3.6)
+		attendu(w.embarques[1] and w.embarques[2], "pas partis")
+		w.o:retirerJoueur(1, w.t) -- mort pendant le vol
+		w.pas(1)
+		attendu(#annul == 1 and annul[1].niveau == 3 and annul[1].asc == "Est", "annonce non retiree (" .. #annul .. ")")
+		w.jusqua(w.t + 8)
+		attendu(#annul == 1 and w.arr[2], "l'autre trajet doit arriver sans annulation")
+		fin(w)
+		return "annonce du palier 3 retiree a la mort ; le trajet vers 2 arrive normalement"
+	end)
 	return table.concat(R, "\n")
+end
+
+-- ===== departs successifs qui se chevauchent (J3) : le plafond TRANSIT_MAX suffit-il ? =====
+-- mode "etage" : la cabine Est_0 est remplie sans arret (9 places, 4 destinations a chaque voyage) ;
+-- mode "colonne" : les 5 cabines Est le sont en meme temps (pire cas d'un ascenseur). Duree en secondes simulees.
+function M.chevauchement(mode, duree)
+	duree = duree or 180
+	local cles = mode == "colonne" and { "Est_0", "Est_1", "Est_2", "Est_3", "Est_4" } or { "Est_0" }
+	local id, sorties, prochain = 0, {}, {}
+	local arrives, embarques = 0, 0
+	local w = M.Monde({ avant = function(w)
+		local t = w.t
+		for i = #sorties, 1, -1 do
+			local s = sorties[i]
+			if t >= s.t then w.dans[s.cle][s.id] = nil; table.remove(sorties, i) end
+		end
+		if t > duree then return end
+		for _, cle in ipairs(cles) do
+			local c = w.o.cabines[cle]
+			local n = 0
+			for _ in pairs(w.dans[cle]) do n += 1 end
+			if c.etat == "repos" then w.o:appel(c.asc, c.niveau, t) end
+			if (c.etat == "ouverte" or c.etat == "ouverture") and n < 9 and t >= (prochain[cle] or 0) then
+				id += 1
+				w.dans[cle][id] = true
+				prochain[cle] = t + 0.3
+				local dest = (c.niveau + 1 + (id % 4)) % 5 -- les 4 autres etages a tour de role
+				w.choixDiffere = w.choixDiffere or {}
+				table.insert(w.choixDiffere, { t = t + 0.2, id = id, dest = dest })
+			end
+		end
+		if w.choixDiffere then
+			for i = #w.choixDiffere, 1, -1 do
+				local d = w.choixDiffere[i]
+				if t >= d.t then w.o:choisir(d.id, d.dest, t); table.remove(w.choixDiffere, i) end
+			end
+		end
+	end, surAction = function(w, a)
+		if a.type == "arriver" then
+			arrives += #a.ids
+			for _, j in ipairs(a.ids) do table.insert(sorties, { t = w.t + 1.5, cle = a.cle, id = j }) end
+		elseif a.type == "embarquer" then
+			embarques += #a.ids
+		end
+	end })
+	local k = 0
+	while w.t < duree + 30 do
+		w.pas(1)
+		k += 1
+		if k % 600 == 0 then task.wait() end
+	end
+	local p, d = w.propre()
+	return {
+		mode = mode, duree = duree, joueurs = id, embarques = embarques, arrives = arrives,
+		transitsMax = w.o.stats.transitsMax.Est or 0, plafond = w.o.cfg.TRANSIT_MAX, crees = w.o.stats.crees,
+		saturations = #w.saturations, departs = w.o.stats.departs, secours = w.o.stats.secours, paliers = w.o.stats.paliers,
+		propre = p, detail = d,
+	}
 end
 
 -- ===== forte affluence (simulation, VRAI Ordonnanceur ; joueurs simules) =====

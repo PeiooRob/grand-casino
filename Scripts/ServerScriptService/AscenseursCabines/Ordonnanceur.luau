@@ -1,5 +1,7 @@
 --!nocheck
--- Ordonnanceur (ascenseurs option C, J2, D-77) : logique PURE des cabines, des trajets et des cabines de transit.
+-- Ordonnanceur (ascenseurs option C, J2 D-77, J3) : logique PURE des cabines, des trajets et des cabines de transit.
+-- J3 : previsions() (transit que prendra chaque depart annonce, pour l'eclairage anticipe K-54) ;
+--      avatar non joueur dans le passage : reouvertures limitees puis action repousserPNJ (K-55).
 -- Aucun appel a Roblox : le temps (now), les acces (peutAller) et les occupants (observer) sont fournis par
 -- l'adaptateur AscenseursCabines. L'ordonnanceur renvoie des actions que l'adaptateur execute.
 -- Il est teste seul dans Studio, en temps simule (essais unitaires et forte affluence).
@@ -58,7 +60,7 @@ function O:ajouterCabine(asc, niveau)
 		cle = O.cle(asc, niveau), asc = asc, niveau = niveau, etat = "repos", t = 0,
 		occupants = {}, nOcc = 0, seuil = false, seuilIds = {}, arrivants = 0,
 		departA = nil, reouv = 0, appel = false, reserves = {}, ouvertMin = 0, ouverteDepuis = 0,
-		versDepart = false, saturee = false,
+		versDepart = false, saturee = false, reouvPNJ = 0,
 	}
 	self.cabines[c.cle] = c
 	self.transits[asc] = self.transits[asc] or {}
@@ -276,17 +278,64 @@ function O:retirerJoueur(id, now)
 end
 
 -- ===== depart =====
-function O:_reserverPour(c, choisisseurs, now)
-	local dest, nd = {}, 0
-	for _, id in ipairs(choisisseurs) do
+-- destinations choisies dans une cabine, sans doublon, par ordre croissant (ordre stable des reservations)
+function O:_destinations(c)
+	local l = {}
+	for _, id in ipairs(self:_choisisseurs(c)) do
 		local d = self.joueurs[id].choix
-		if not dest[d] then dest[d] = true; nd += 1 end
+		if not table.find(l, d) then table.insert(l, d) end
 	end
+	table.sort(l)
+	return l
+end
+
+function O:_reserverPour(c, choisisseurs, now)
+	local dests = self:_destinations(c)
 	local total, libres = self:_compteTransits(c.asc)
-	if libres + (self.cfg.TRANSIT_MAX - total) < nd then return false end
+	if libres + (self.cfg.TRANSIT_MAX - total) < #dests then return false end
 	c.reserves = {}
-	for d in pairs(dest) do c.reserves[d] = self:_prendreTransit(c.asc, now) end
+	for _, d in ipairs(dests) do c.reserves[d] = self:_prendreTransit(c.asc, now) end
 	return true
+end
+
+-- previsions (K-54) : transit que prendrait chaque destination annoncee, sans rien reserver.
+-- Les cabines deja reservees donnent leurs reserves ; les autres sont servies dans l'ordre de leur depart.
+-- Resultat : [cle] = { [destination] = index }. Une prevision peut changer (choix, annulation, autre cabine).
+function O:previsions()
+	local res = {}
+	for asc, pool in pairs(self.transits) do
+		local pris, cabs = {}, {}
+		for _, c in pairs(self.cabines) do
+			if c.asc == asc then
+				if next(c.reserves) then
+					res[c.cle] = copie(c.reserves)
+				elseif c.departA and #self:_choisisseurs(c) > 0 then
+					table.insert(cabs, c)
+				end
+			end
+		end
+		table.sort(cabs, function(a, b)
+			if a.departA ~= b.departA then return a.departA < b.departA end
+			return a.cle < b.cle
+		end)
+		for _, c in ipairs(cabs) do
+			local r = {}
+			for _, d in ipairs(self:_destinations(c)) do
+				local m
+				for i, t in pairs(pool) do
+					if t.libre and not pris[i] and (not m or i < m) then m = i end
+				end
+				if not m then
+					m = 1
+					while pool[m] or pris[m] do m += 1 end
+				end
+				pris[m] = true
+				r[d] = m
+			end
+			res[c.cle] = r
+		end
+	end
+	return res
 end
 
 function O:_depart(c, now)
@@ -347,6 +396,7 @@ function O:_depart(c, now)
 	c.nOcc = n
 	c.departA = nil
 	c.reouv = 0
+	c.reouvPNJ = 0
 	if #self:_choisisseurs(c) > 0 then c.departA = now + cfg.PORTES_ANIM + cfg.DELAI_REFERMETURE end
 	if restes or c.appel or c.nOcc > 0 then
 		self:_ouvrir(c, now)
@@ -359,6 +409,10 @@ end
 -- ===== arrivee =====
 function O:_finTrajet(tj, now)
 	if tj.etat == "fini" then return end
+	if tj.etat == "vol" or tj.etat == "attente" then
+		-- J3 : trajet interrompu avant l'arrivee (passagers morts, partis ou secourus) : l'annonce du palier est retiree
+		self:_act({ type = "annulerArrivee", trajet = tj.id, asc = tj.asc, niveau = tj.dest })
+	end
 	tj.etat = "fini"
 	-- places attendues jamais confirmees (erreur, chien de garde) : rendues a la cabine
 	if tj.attendus then
@@ -507,6 +561,18 @@ function O:_tickCabine(c, now)
 		end
 	elseif c.etat == "fermeture" then
 		if c.seuil then
+			if #c.seuilIds == 0 then
+				-- avatar non joueur (PNJ) dans le passage : jamais de fermeture sur lui ; apres 2 reouvertures,
+				-- l'adaptateur le replace hors du passage (ou l'ignore s'il est fixe) et la fermeture reprend (K-55)
+				c.reouvPNJ += 1
+				if c.reouvPNJ > cfg.REOUVERTURES_MAX then
+					c.reouvPNJ = 0
+					self.stats.pnj = (self.stats.pnj or 0) + 1
+					self:_act({ type = "repousserPNJ", cle = c.cle })
+					c.t = now - A -- le passage est reverifie au pas suivant
+					return
+				end
+			end
 			local bloqueurs = {}
 			for _, id in ipairs(c.seuilIds) do
 				local j = self.joueurs[id]
@@ -540,6 +606,7 @@ function O:_tickCabine(c, now)
 				c.etat = "repos"
 				c.t = now
 				c.reouv = 0
+				c.reouvPNJ = 0
 			end
 		end
 	end

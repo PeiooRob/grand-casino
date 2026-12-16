@@ -61,9 +61,9 @@ Retour : [[Architecture - Vue d'ensemble]].
 
 | Script | Lignes | Rôle |
 |---|---|---|
-| `GestionLumieres` | 49 | Allume seulement les lumières les plus proches (limite d'environ 64). |
+| `GestionLumieres` | 49 | Allume seulement les lumières les plus proches (limite d'environ 64). Depuis J3 (D-78), une lumière marquée `Prioritaire` passe avant les autres. |
 | `ClientLumiereCasino` | 42 | Éclairage d'ambiance intérieur. Depuis D-77 (16/12/2026) : la zone des cabines de transit des ascenseurs compte comme intérieur (local, suit la caméra). |
-| `ClientAscenseursCabines` | 68 | Ascenseurs J2 (D-77) : bandeau des messages et fermeture du menu d'étages au départ. |
+| `ClientAscenseursCabines` | 952 | Ascenseurs ~~J2 (D-77) : bandeau des messages et fermeture du menu d'étages au départ~~ J3 (D-78) : tableau mural et panneau à l'écran propres au joueur, portes animées, indicateurs, sons, vibration désactivable, éclairage anticipé du transit, une seule invite selon la position. |
 | `ClientNeons` | 18 | Néons allumés la nuit seulement (attribut `MatJour`). |
 | `ClientVegas` | 46 | Chenillards des arches, projecteurs, fontaines. |
 | `ClientFeux` | 40 | Feux tricolores (cycle de 54 s). |

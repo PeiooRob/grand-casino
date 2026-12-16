@@ -1,6 +1,6 @@
 ---
 type: feuille-de-route
-statut: valide-J2-fait
+statut: valide-J3-fait
 maj: 2026-12-16
 source: Studio (version 481, lecture seule ; J1 en version 485), scripts AscenseursTeleport (eb58b3b3) et ClientAscenseurs (e0a01934), module Zones ; message du propriétaire (D-74)
 tags: [grand-casino, zone/casino, zone/hall, ascenseurs, multijoueur, statut/valide]
@@ -303,9 +303,45 @@ En J2 :
 ### 16.4 Essais et mesures
 Voir [[Registre des tests]] (« Hall définitif et ascenseurs J2 ») : séparés entre **observé en Play**, **temps simulé** (19 essais de l'Ordonnanceur) et **simulation d'affluence** (modèle).
 
-### 16.5 Restant pour J3 et décisions à prendre
+### 16.5 Restant pour J3 et décisions à prendre (✅ fait en J3, voir § 17)
 - Tableau mural interactif (choix entre les deux invites, K-53), indicateurs lumineux, portes animées côté client, son d'arrivée, vibration désactivable (préférence de réduction des mouvements), annonce visible du départ.
 - Allumer la lumière du transit dès l'annonce (K-54) ; fondu sans nom de destination en cas de refus à l'arrivée (K-52).
 - **Essai à deux vrais clients** (K-56) : intervention du propriétaire.
 - Avatar non joueur dans le passage (K-55) : à garder tel quel tant qu'aucun personnage non joueur ne circule près des ascenseurs.
 
+## 17. J3 réalisé (16/12/2026, version 508, D-78) ✅
+
+### 17.1 Archives et fichiers
+- **Archives `_AvantJ3`** dans `ServerStorage.AncienneVersionScripts` : `AscenseursCabines` (avec son `Ordonnanceur`), `AscenseursConfig`, `ClientAscenseursCabines`, `GestionLumieres`, `AscenseursCabines_Bascule`, `AscenseursCabines_Essais`.
+- **Modifiés** : serveur `AscenseursCabines` (926 lignes) et `Ordonnanceur` (684) ; `AscenseursConfig` (sons, vibration, distance du tableau, flèche d'arrivée) ; client `ClientAscenseursCabines` (952 lignes, réécrit pour J3) ; `GestionLumieres` (une ligne : une lumière marquée `Prioritaire` passe avant les autres) ; bascule et module d'essais.
+- **Inchangés** : `ClientLumiereCasino`, `AscenseursCabinesVisibilite`, `Zones`, profils, économie, `AscenseursTeleport` (toujours désactivé).
+- **Décor J3** (128 pièces, toutes sans collision, requête ni contact) : relief en laiton du tableau mural (`TableauEtages`, dessiné par le client dans la cabine jumelle ou le transit du joueur) et indicateurs lumineux ; 20 indicateurs de palier (10 par côté) dans `AscenseursCabines.IndicateursPaliers`, de part et d'autre de l'éventail du linteau.
+
+### 17.2 Corrections prioritaires
+- **K-52** : plus aucun nom de destination avant l'arrivée réelle. Si l'accès est retiré pendant le trajet, le tableau affiche « Retour : Hall » (ou l'étage de départ), la destination refusée passe en verrou, puis à l'arrivée : « Accès à VIP Lounge retiré pendant le trajet : retour à Hall. »
+- **K-53** : une seule invite selon la position. Sur le palier, « Appeler l'ascenseur » ; dans la cabine, « Choisir l'étage ». Le serveur ouvre le tableau du joueur par `AscenseurRemotes.Tableau` ; l'ancien menu n'est plus ouvert dans les cabines.
+- **K-54** : l'`Ordonnanceur` publie `previsions()` (transit que prendra chaque départ annoncé, sans rien réserver). Le client allume la lumière de ce transit dès le choix ; elle est marquée `Prioritaire` pour `GestionLumieres`. Changement de destination, annulation et transits créés en cours de route vérifiés.
+- **K-55** : un passager dont la racine est à moins de 3,1 studs du plan des portes (devant le tableau, un bras dans le passage) ne rouvre plus les portes. Un joueur qui reste dans le seuil : 2 réouvertures, puis replacement doux sur le palier et 10 s sans réouverture. **PNJ** : un avatar non joueur mobile est replacé de la même façon ; un avatar ancré est ignoré (les portes n'ont pas de collision et ne peuvent pas l'écraser). Recommandation pour les futurs PNJ : un `PathfindingModifier` (passage interdit) sur les seuils des cabines.
+- **Chevauchement des départs** : départs successifs depuis un même étage simulés ; 7 transits sur 24 au plus (cas « étage ») ; cas extrême « colonne » : 24 atteints, 4 départs différés portes ouvertes, aucun secours, aucune destination perdue.
+
+### 17.3 Tableau mural et panneau
+- **Tableau mural** (SurfaceGui dessiné à moins de 12 studs, propre à chaque joueur) : fond noir, cadre et boutons en laiton brossé en relief, numéro et nom des 5 niveaux, en-tête « étage actuel ▲/▼ destination ». États : « Vous êtes ici », destination choisie (éclairage ambré discret), accessible, verrouillé avec sa condition (« Niveau 35 requis », « Niveau 50 requis »…), « En route », « Retour ». Bouton Annuler, compte à rebours « Départ dans 2 s », occupation sur 9 places (points).
+- **Panneau à l'écran** (`AscenseurTableau`, compact en bas de l'écran, mis à l'échelle sur téléphone) : mêmes états, boutons de 64 × 100 px (environ 76 px sur l'iPhone simulé), Annuler, Fermer, bouton de vibration. Souris, toucher et manette (`Activated`, objets sélectionnables, B pour fermer).
+- Chaque joueur voit **ses** accès et **sa** destination : les accès sont calculés pour lui, le choix des autres n'est pas affiché.
+
+### 17.4 Portes, indicateurs, sons et caméra
+- **Portes** : le serveur publie `PortesOuvertes` et `PortesT` (temps serveur) ; chaque client anime les vantaux (sinusoïde, 0,8 s) et leur cadre décoratif. En fin de course, les vantaux s'estompent localement dans la poche vitrée (ils restaient visibles à travers les côtés vitrés depuis J1). Les protections du serveur (rideaux invisibles) suivent les mêmes instants.
+- **Indicateurs** : chiffre de l'étage et flèches de direction dans la cabine et sur les paliers (« ▲ 1 ▲ » pendant le trajet, progression étage par étage) ; flèche d'arrivée « ▼ 0 ▼ » sur le palier de 2,5 s avant à 3,5 s après l'arrivée ; retirée si le trajet est interrompu (mort, départ, secours).
+- **Sons** (bibliothèques sous licence de Roblox, utilisables dans toute expérience) : carillon APM « Musical Doorbell (d) » (volume 0,32, atténué au-delà de 45 studs), moteur PSE « Command Room Tone… Hum 1 » (0,10, ralenti à 0,75), clic PSE « Dvd Player Button 2 » (0,22, 0,18 s). Groupe `SoundService.AscenseursSons`, sous la musique du casino. **Non écoutés** dans Studio.
+- **Vibration** : amplitude 0,03 pendant 0,4 s, désactivable sur le panneau et coupée si la réduction des mouvements est active.
+
+### 17.5 Défauts trouvés et corrigés pendant J3
+Voir [[Bugs - Index]] (B-83 à B-93) : passager bloquant la fermeture, dossier des surfaces détruit à la réapparition, message resté après la mort, indicateurs cachés dans le linteau, panneaux des vantaux immobiles, annonce d'arrivée non retirée, en-tête ambigu, vantaux visibles dans la poche vitrée, ordre `PortesT`/`PortesOuvertes`, cabines arrivées tard sans écouteurs, « En route » sur une destination refusée.
+
+### 17.6 Essais
+Voir [[Registre des tests]] (« Ascenseurs J3 »). Captures : `Tests/Hall/J3-ascenseurs/` et `~/Desktop/Hall-v508-J3.zip`.
+
+### 17.7 Restant (J4 sur accord)
+- ⚠️ À faire par le propriétaire : **vraie manette**, **vrai écran tactile**, **écoute des sons** (volume par rapport à la musique), **essai à deux vrais clients** (K-56).
+- ⚠️ La bulle de l'invite de proximité n'apparaît pas dans les captures du simulateur de téléphone (l'invite est pourtant active) : à regarder sur un vrai téléphone.
+- **Ne pas commencer J4** sans accord du propriétaire.
