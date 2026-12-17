@@ -51,4 +51,4 @@ Captures de travail du 23/11/2026 (non copiées dans le dépôt) : salle d'atten
 Voir aussi : [[Jeux d'arcade et mode Défi]].
 
 > [!note] Table de bluff (proposition 💡, 16/12/2026)
-> Audit en lecture seule de la future table de bluff du 2e étage (dossier du propriétaire, section 05) : [[Table de bluff - Audit préalable]]. Il relève les écarts entre `CartesMulti` et les règles prévues (ordinateur, départ, récompense au vainqueur seul, séries). **Rien n'est programmé ni validé.**
+> Audit en lecture seule de la future table de bluff du 2e étage (dossier du propriétaire, section 05) : [[Table de bluff - Audit préalable]]. Lot B0 (D-81) : [[Table de bluff - B0 (dossier de conception)]] ; nouveau moteur indépendant, **`CartesMulti` et les jeux du 3e étage ne changent pas**. Il relève les écarts entre `CartesMulti` et les règles prévues (ordinateur, départ, récompense au vainqueur seul, séries). **Rien n'est programmé ni validé.**

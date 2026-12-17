@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: verifie
-maj: 2026-12-09
+maj: 2026-12-16
 source: CasinoConfig (NIVEAU_MAX, XpPourPasser, RANGS, XP_BONUS, ZONES), en-têtes Progression / Zones
 tags: [grand-casino, game-design, systeme/progression, statut/verifie]
 ---
@@ -57,11 +57,11 @@ Configuration : `CasinoConfig.ZONES`, module `Zones`.
 | Zone | Étage | Condition |
 |---|---|---|
 | Main Hall | 0 | niveau 1 |
-| Arcade | 1 | niveau 2 |
-| High Roller Lounge | 2 | niveau 10 |
+| Arcade | 1 | niveau 2 — 💡 D-81 : libre (conception validée, scripts inchangés) |
+| High Roller Lounge | 2 | niveau 10 — 💡 D-81 : libre (conception validée, scripts inchangés) |
 | Neon District | aile | niveau 20 |
 | The Vault | aile (souterrain) | niveau 25 |
-| Diamond Club | 3 | niveau 35 (⚠️ « à décider » d'après les notes du 22/11 : voir [[Questions ouvertes]]) |
+| Diamond Club | 3 | niveau 35 (⚠️ « à décider » d'après les notes du 22/11 : voir [[Questions ouvertes]]) — 💡 D-81 : libre dès la première connexion (conception validée, scripts inchangés) |
 | VIP Lounge | 4 | niveau 50 (le texte mentionne aussi « accès avec le statut VIP (bientôt) » : voir [[Questions ouvertes]]) |
 | Grand Palace | toit | Prestige 1 |
 | Aile Prestige, Salon Rubis | — | niveau 15 ou Prestige 1 |

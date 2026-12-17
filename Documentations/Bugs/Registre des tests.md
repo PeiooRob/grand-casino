@@ -174,6 +174,19 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
 
+## Table de bluff, lot B0 (16/12/2026, D-81) — simulations hors du jeu
+
+> [!caution] Nature
+> **Aucun test dans Roblox Studio.** Ce sont des **simulations Python** (profils programmés, durées modélisées) et des rendus de pages HTML. Rien n'est présenté comme une partie réelle.
+
+### Réalisés ✅ (hors jeu)
+- `Tests/Table de bluff/B0/simulation_bluff.py` : 9 profils, 10 variantes de règles, 6 000 parties par cas (graine fixe), duels, joueur seul contre d'autres profils, durées modélisées, calcul exact des équilibres.
+- `simulation_economie.py` : 400 sessions par case (15 min, 30 min, 1 h, 2 h ; 3 options de récompense ; 3 profils) avec le rendement décroissant de l'Économie V2 ; ententes entre amis ; affluence de 1 à 80 joueurs (8 h simulées par case).
+- Maquettes `Assets/UI/Table de bluff/maquettes-B0/index.html` : 20 situations × 3 formats (ordinateur, téléphone, tablette) affichées sans erreur dans Chrome sans interface ; contrôle visuel de 12 captures.
+- ZIP `Grand-Casino-Bluff-B0.zip` : extrait dans un dossier temporaire, chaque lien relatif (`href`, `src`) vérifié.
+
+### Non testés ⚠️
+- Aucune vraie partie, aucun client Roblox, aucune durée chronométrée ; rendu des maquettes non vérifié dans Roblox.
 ### Dernière intervention sur le hall : K-59, K-60, K-47, ancien menu (16/12/2026, D-80, version 517)
 
 Sur le PC. Play solo, `ModeTestStudio` actif **pendant les essais seulement** ; isolation vérifiée avant chaque série (`ModeTestStudioEtat` : seule la clé `J_12009691821`, `marque = true`) ; désactivé avant la sauvegarde, `AzureNetworkTest` absent. Détail : [[Ascenseurs - J1 à J4 (cabines collectives)]], § 10.

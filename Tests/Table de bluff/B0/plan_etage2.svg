@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10">
+  <title>2e étage (High Roller Lounge) — schéma approximatif des propositions d'implantation (B0)</title>
+  <rect x="0" y="0" width="640" height="470" fill="#0c0b0f"/>
+  <!-- sol de l'étage : x -120..120, z -100..100 ; 2 px par stud ; nord (z+) en haut -->
+  <rect x="20" y="20" width="480" height="400" fill="#2a1418" stroke="#b89452" stroke-width="1.5"/>
+  <!-- atrium -->
+  <rect x="170" y="130" width="180" height="180" fill="#0c0b0f" stroke="#6b5a3a" stroke-dasharray="4 3"/>
+  <text x="260" y="228" fill="#80788a" text-anchor="middle">vide de l'atrium</text>
+  <!-- escaliers -->
+  <rect x="188" y="130" width="72" height="26" fill="#3a3540" stroke="#b89452"/>
+  <text x="224" y="147" fill="#f2deb0" text-anchor="middle">Escalier 1 N</text>
+  <rect x="188" y="284" width="72" height="26" fill="#3a3540" stroke="#b89452"/>
+  <text x="224" y="301" fill="#f2deb0" text-anchor="middle">Escalier 1 S</text>
+  <rect x="326" y="148" width="24" height="72" fill="#3a3540" stroke="#b89452"/>
+  <text x="338" y="188" fill="#f2deb0" text-anchor="middle" transform="rotate(-90 338 188)">Esc. 2 E</text>
+  <rect x="170" y="148" width="24" height="72" fill="#3a3540" stroke="#b89452"/>
+  <text x="182" y="188" fill="#f2deb0" text-anchor="middle" transform="rotate(-90 182 188)">Esc. 2 O</text>
+  <!-- ascenseurs -->
+  <rect x="172" y="264" width="12" height="12" fill="#e2ba5c"/>
+  <rect x="336" y="264" width="12" height="12" fill="#e2ba5c"/>
+  <text x="178" y="292" fill="#e2ba5c" text-anchor="middle">Asc. O</text>
+  <text x="342" y="292" fill="#e2ba5c" text-anchor="middle">Asc. E</text>
+  <!-- salon des cartes -->
+  <rect x="192" y="24" width="136" height="86" fill="#3a1a20" stroke="#e2ba5c"/>
+  <text x="260" y="36" fill="#e2ba5c" text-anchor="middle" font-weight="bold">Salon des cartes</text>
+  <circle cx="208" cy="64" r="7" fill="#1f4a2e"/><circle cx="312" cy="64" r="7" fill="#1f4a2e"/>
+  <circle cx="208" cy="100" r="7" fill="#1f4a2e"/><circle cx="312" cy="100" r="7" fill="#1f4a2e"/>
+  <!-- P1 -->
+  <circle cx="260" cy="66" r="30" fill="none" stroke="#f2deb0" stroke-dasharray="3 3"/>
+  <circle cx="260" cy="66" r="18" fill="#300912" stroke="#e2ba5c" stroke-width="2"/>
+  <text x="260" y="70" fill="#f2deb0" text-anchor="middle" font-weight="bold">P1</text>
+  <!-- bar -->
+  <rect x="144" y="334" width="232" height="82" fill="#33201a" stroke="#6b5a3a"/>
+  <text x="260" y="380" fill="#c9b89a" text-anchor="middle">Bar du Grand Casino (P5, non retenu)</text>
+  <!-- poker room ailes -->
+  <rect x="42" y="154" width="92" height="132" fill="#2f2228" stroke="#6b5a3a"/>
+  <rect x="386" y="154" width="92" height="132" fill="#2f2228" stroke="#6b5a3a"/>
+  <text x="88" y="168" fill="#c9b89a" text-anchor="middle">Poker Room O</text>
+  <text x="432" y="168" fill="#c9b89a" text-anchor="middle">Poker Room E</text>
+  <!-- P2 -->
+  <rect x="42" y="200" width="92" height="40" fill="#300912" stroke="#e2ba5c" stroke-width="2"/>
+  <text x="88" y="224" fill="#f2deb0" text-anchor="middle" font-weight="bold">P2 (2 à 3 tables)</text>
+  <rect x="386" y="200" width="92" height="40" fill="none" stroke="#e2ba5c" stroke-dasharray="4 3"/>
+  <text x="432" y="224" fill="#e2ba5c" text-anchor="middle">P2 bis</text>
+  <!-- groupes nord -->
+  <rect x="62" y="26" width="92" height="64" fill="#2f2228" stroke="#6b5a3a"/>
+  <rect x="366" y="26" width="92" height="64" fill="#2f2228" stroke="#6b5a3a"/>
+  <text x="108" y="60" fill="#c9b89a" text-anchor="middle">tables solo (nord-ouest)</text>
+  <text x="412" y="60" fill="#c9b89a" text-anchor="middle">tables solo (nord-est)</text>
+  <!-- salons champions -->
+  <rect x="64" y="113" width="56" height="30" fill="#2a2530" stroke="#6b5a3a"/>
+  <rect x="400" y="113" width="56" height="30" fill="#2a2530" stroke="#6b5a3a"/>
+  <rect x="64" y="297" width="56" height="30" fill="#2a2530" stroke="#6b5a3a"/>
+  <rect x="400" y="297" width="56" height="30" fill="#2a2530" stroke="#6b5a3a"/>
+  <text x="92" y="131" fill="#80788a" text-anchor="middle">Salon Ch. (P4)</text>
+  <text x="428" y="131" fill="#80788a" text-anchor="middle">Salon Ch. (P4)</text>
+  <!-- circulation principale -->
+  <path d="M224 130 L224 112" stroke="#f2deb0" stroke-width="2" marker-end="url(#f)"/>
+  <path d="M178 264 L120 222" stroke="#f2deb0" stroke-width="2" marker-end="url(#f)"/>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f2deb0"/></marker></defs>
+  <!-- légende -->
+  <g transform="translate(512 30)">
+    <text x="0" y="0" fill="#e2ba5c" font-weight="bold">Légende</text>
+    <rect x="0" y="10" width="12" height="10" fill="#300912" stroke="#e2ba5c"/><text x="18" y="19" fill="#f2deb0">table proposée</text>
+    <circle cx="6" cy="36" r="6" fill="none" stroke="#f2deb0" stroke-dasharray="3 3"/><text x="18" y="40" fill="#f2deb0">spectateurs</text>
+    <rect x="0" y="50" width="12" height="10" fill="#e2ba5c"/><text x="18" y="59" fill="#f2deb0">ascenseur</text>
+    <path d="M0 74 L12 74" stroke="#f2deb0" stroke-width="2"/><text x="18" y="78" fill="#f2deb0">parcours d'arrivée</text>
+    <text x="0" y="104" fill="#80788a">Nord en haut.</text>
+    <text x="0" y="118" fill="#80788a">2 px = 1 stud.</text>
+    <text x="0" y="132" fill="#80788a">Schéma approximatif</text>
+    <text x="0" y="146" fill="#80788a">(relevé Studio v517,</text>
+    <text x="0" y="160" fill="#80788a">lecture seule).</text>
+  </g>
+  <text x="20" y="440" fill="#f2deb0" font-size="12">2e étage · High Roller Lounge — propositions d'implantation de la table de bluff (B0, rien d'installé)</text>
+  <text x="20" y="456" fill="#80788a">P1 : centre du Salon des cartes (statue et tapis rond rangés dans ServerStorage) · P2 : rang central de l'aile ouest (2 tables solo rangées)</text>
+</svg>

@@ -11,7 +11,7 @@ tags: [grand-casino, game-design, systeme/cartes, zone/casino, statut/propose]
 Retour : [[Feuille de route]] · [[Jeux de cartes]] · [[Décisions validées]].
 
 > [!caution] Statut 💡 — proposition, rien n'est programmé
-> Audit **en lecture seule** demandé le 16/12/2026 (D-80). Aucun script, aucun objet, aucun profil n'a été modifié pour l'écrire.
+> Audit **en lecture seule** demandé le 16/12/2026 (D-80). **Conclusions générales validées le 16/12/2026 (D-81)** ; suite : [[Table de bluff - B0 (dossier de conception)]]. Aucun script, aucun objet, aucun profil n'a été modifié pour l'écrire.
 > **Rien de ce qui suit n'est validé.** Les recommandations sont signalées comme telles et attendent l'accord du propriétaire, une décision à la fois (dossier, section 13).
 
 ## 1. Sources relues
@@ -28,7 +28,7 @@ Retour : [[Feuille de route]] · [[Jeux de cartes]] · [[Décisions validées]].
 
 ### 2.1 Le jeu (section 05)
 
-- **Lieu :** première table du **2e étage** (High Roller Lounge, niveau 10 requis). Le Contrat secret viendra à côté.
+- **Lieu :** première table du **2e étage** (High Roller Lounge, ~~niveau 10 requis~~ **libre dès la première connexion selon D-81**, scripts inchangés jusqu'à l'accord du propriétaire). Le Contrat secret viendra à côté.
 - **Joueurs :** 2 à 4, chacun pour soi.
 - **Distribution :** le croupier donne **5 cartes privées** à chacun.
 - **Déroulé :** **3 tours de table complets**. Chaque joueur joue une carte par tour, donc 3 cartes sur 5.
@@ -143,7 +143,7 @@ Retour : [[Feuille de route]] · [[Jeux de cartes]] · [[Décisions validées]].
 | Égalité et série | Série remise à 0 | Série conservée |
 | Journal public (`noter`) | Texte envoyé à tous | Interdit pour un bluff accepté : il le révélerait |
 | Croupier, animations | Aucun | Croupier nommé, carte qui suit sa main |
-| Étage | 3e (Diamond Club, niveau 35) | 2e (niveau 10) |
+| Étage | 3e (Diamond Club, niveau 35 ; libre selon D-81) | 2e (~~niveau 10~~ libre selon D-81) |
 
 > [!important] Conséquence
 > Adapter `CartesMulti` changerait les règles des jeux du 3e étage, sauf à ajouter des options par jeu. Or ses mécaniques **ne doivent pas changer** (CLAUDE.md, § 12 bis).
@@ -170,7 +170,7 @@ Dans les deux cas, le module de règles serait **pur** (sans Roblox) et testable
 7. **Délais** : tout délai vérifie l'identifiant de la partie et la phase avant d'agir (décompte, fin, retour en salle).
 8. **XP sans crédits** : impossible par `Recompenses.Donner` (§ 4). Il faut un autre chemin pour l'XP des non-vainqueurs (`DonnerDistinct` ou `Progression.AjouterXp`), qui échappe au rendement décroissant : à décider (C5).
 9. **Séries** : garder le compteur d'un ex æquo demande un troisième résultat dans `Statistiques.FinPartie`, qui est un module commun, ou de ne pas l'appeler pour les ex æquo (la partie ne serait alors pas comptée). Choix C7.
-10. **Accès** : le 2e étage demande le niveau 10. S'asseoir depuis le panneau du hall déplacerait l'avatar sans passer par les ascenseurs. Il faudrait alors vérifier l'accès (`Zones`) et mettre à jour l'éclairage d'étage du client (`ClientLumiereCasino` gère aujourd'hui les transits d'ascenseur). Choix C10.
+10. **Accès** : ~~le 2e étage demande le niveau 10.~~ D-81 rend le 2e étage libre (plan : [[B0-02 Accès aux étages]]) ; la suite reste vraie pour un éventuel déplacement depuis le hall. S'asseoir depuis le panneau du hall déplacerait l'avatar sans passer par les ascenseurs. Il faudrait alors vérifier l'accès (`Zones`) et mettre à jour l'éclairage d'étage du client (`ClientLumiereCasino` gère aujourd'hui les transits d'ascenseur). Choix C10.
 11. **Lumières** : toute nouvelle lumière reçoit l'étiquette `LumiereCasino`.
 12. **Décor** :
     - hall figé (D-79) ;
@@ -237,7 +237,7 @@ Dans les deux cas, le module de règles serait **pur** (sans Roblox) et testable
 | **Série gonflée** pour le classement « Meilleure série » : un ami perd exprès à chaque partie | Moyenne | Plafond, ou série limitée aux parties contre des joueurs différents ; à décider (C7), rien sans accord (section 13) |
 | **0–0 et égalités** : partie nulle partagée sans effort | Moyenne | Choix C6 |
 | **Joueur absent** : si le coup automatique est « croire », l'adversaire bluffe sans risque | Moyenne | Choix C9 |
-| **Tables vides** : niveau 10 requis, pas d'ordinateur, serveurs peu peuplés | Moyenne | Panneau « Tables ouvertes », invitation, choix C3 |
+| **Tables vides** : ~~niveau 10 requis~~ (levé par D-81), pas d'ordinateur, serveurs peu peuplés | Moyenne | Panneau « Tables ouvertes », invitation, choix C3 |
 | **Régression du 3e étage** si `CartesMulti` est modifié | Haute | Option B (§ 6) |
 | **Double versement** (animation interrompue, départs simultanés, ancien délai) | Haute | Référence unique et gardes (§ 7) ; clics répétés à tester |
 | **Déplacement depuis le panneau** qui contourne les ascenseurs ou l'éclairage d'étage | Faible | Choix C10 |

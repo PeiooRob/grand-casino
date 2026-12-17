@@ -1,0 +1,7348 @@
+{
+ "N": 6000,
+ "graine": 20261216,
+ "profils": {
+  "debutant": "Débutant",
+  "aleatoire": "Joueur aléatoire",
+  "prudent": "Joueur prudent",
+  "agressif": "Joueur agressif",
+  "bluffeur": "Bluffeur régulier",
+  "observateur": "Observateur adaptatif",
+  "optimal": "Stratégie théorique (1/3, 1/3)",
+  "expert": "Expert (équilibre + comptage)",
+  "optimal_n": "Équilibre ajusté au nombre de joueurs"
+ },
+ "temps": {
+  "presentation": 4.0,
+  "distribution_carte": 0.25,
+  "pose": 1.2,
+  "croire": 1.5,
+  "defi": 3.0,
+  "fin_tour": 2.0,
+  "resultat": 8.0,
+  "annonce_moy": 7.0,
+  "annonce_max": 20.0,
+  "decision_moy": 5.0,
+  "decision_max": 15.0
+ },
+ "theorie": {
+  "deux_joueurs": [
+   {
+    "p": 0.333,
+    "q": 0.333,
+    "ecart_moyen_auteur": 0.3333
+   },
+   {
+    "p": 0.5,
+    "q": 0.5,
+    "ecart_moyen_auteur": 0.25
+   },
+   {
+    "p": 0.15,
+    "q": 0.2,
+    "ecart_moyen_auteur": 0.26
+   },
+   {
+    "p": 0.7,
+    "q": 0.3,
+    "ecart_moyen_auteur": 0.37
+   },
+   {
+    "p": 0.333,
+    "q": 0.5,
+    "ecart_moyen_auteur": 0.3333
+   },
+   {
+    "p": 0.5,
+    "q": 0.333,
+    "ecart_moyen_auteur": 0.3333
+   }
+  ],
+  "equilibres": [
+   {
+    "joueurs": 2,
+    "risque": 0,
+    "bluff": 0.333,
+    "defi": 0.333
+   },
+   {
+    "joueurs": 2,
+    "risque": 1,
+    "bluff": 0.4,
+    "defi": 0.2
+   },
+   {
+    "joueurs": 3,
+    "risque": 0,
+    "bluff": 0.25,
+    "defi": 0.4
+   },
+   {
+    "joueurs": 3,
+    "risque": 1,
+    "bluff": 0.429,
+    "defi": 0.25
+   },
+   {
+    "joueurs": 4,
+    "risque": 0,
+    "bluff": 0.2,
+    "defi": 0.429
+   },
+   {
+    "joueurs": 4,
+    "risque": 1,
+    "bluff": 0.444,
+    "defi": 0.273
+   }
+  ]
+ },
+ "variantes": {
+  "V0_dossier_32": {
+   "duels": {
+    "debutant|debutant": {
+     "victoire": 0.4945833333333333,
+     "egalites": 0.32083333333333336,
+     "nuls": 0.09333333333333334
+    },
+    "debutant|aleatoire": {
+     "victoire": 0.5075,
+     "egalites": 0.245,
+     "nuls": 0.005833333333333334
+    },
+    "debutant|prudent": {
+     "victoire": 0.38333333333333336,
+     "egalites": 0.36666666666666664,
+     "nuls": 0.19416666666666665
+    },
+    "debutant|agressif": {
+     "victoire": 0.625,
+     "egalites": 0.225,
+     "nuls": 0.0033333333333333335
+    },
+    "debutant|bluffeur": {
+     "victoire": 0.35208333333333336,
+     "egalites": 0.2225,
+     "nuls": 0.0033333333333333335
+    },
+    "debutant|observateur": {
+     "victoire": 0.43375,
+     "egalites": 0.2325,
+     "nuls": 0.0025
+    },
+    "debutant|optimal": {
+     "victoire": 0.49166666666666664,
+     "egalites": 0.27,
+     "nuls": 0.019166666666666665
+    },
+    "debutant|expert": {
+     "victoire": 0.5254166666666666,
+     "egalites": 0.26416666666666666,
+     "nuls": 0.015833333333333335
+    },
+    "debutant|optimal_n": {
+     "victoire": 0.5170833333333333,
+     "egalites": 0.2808333333333333,
+     "nuls": 0.029166666666666667
+    },
+    "aleatoire|debutant": {
+     "victoire": 0.49333333333333335,
+     "egalites": 0.23,
+     "nuls": 0.004166666666666667
+    },
+    "aleatoire|aleatoire": {
+     "victoire": 0.5033333333333333,
+     "egalites": 0.19833333333333333,
+     "nuls": 0.0
+    },
+    "aleatoire|prudent": {
+     "victoire": 0.5375,
+     "egalites": 0.25666666666666665,
+     "nuls": 0.006666666666666667
+    },
+    "aleatoire|agressif": {
+     "victoire": 0.42125,
+     "egalites": 0.2175,
+     "nuls": 0.0
+    },
+    "aleatoire|bluffeur": {
+     "victoire": 0.6125,
+     "egalites": 0.19166666666666668,
+     "nuls": 0.0
+    },
+    "aleatoire|observateur": {
+     "victoire": 0.4041666666666667,
+     "egalites": 0.18333333333333332,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal": {
+     "victoire": 0.49083333333333334,
+     "egalites": 0.22,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|expert": {
+     "victoire": 0.4845833333333333,
+     "egalites": 0.2125,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal_n": {
+     "victoire": 0.5033333333333333,
+     "egalites": 0.21666666666666667,
+     "nuls": 0.0025
+    },
+    "prudent|debutant": {
+     "victoire": 0.63125,
+     "egalites": 0.3375,
+     "nuls": 0.1825
+    },
+    "prudent|aleatoire": {
+     "victoire": 0.4533333333333333,
+     "egalites": 0.275,
+     "nuls": 0.0125
+    },
+    "prudent|prudent": {
+     "victoire": 0.48833333333333334,
+     "egalites": 0.4816666666666667,
+     "nuls": 0.38083333333333336
+    },
+    "prudent|agressif": {
+     "victoire": 0.6166666666666667,
+     "egalites": 0.25333333333333335,
+     "nuls": 0.011666666666666667
+    },
+    "prudent|bluffeur": {
+     "victoire": 0.20791666666666667,
+     "egalites": 0.20583333333333334,
+     "nuls": 0.005833333333333334
+    },
+    "prudent|observateur": {
+     "victoire": 0.2525,
+     "egalites": 0.21833333333333332,
+     "nuls": 0.006666666666666667
+    },
+    "prudent|optimal": {
+     "victoire": 0.5154166666666666,
+     "egalites": 0.2825,
+     "nuls": 0.059166666666666666
+    },
+    "prudent|expert": {
+     "victoire": 0.515,
+     "egalites": 0.2966666666666667,
+     "nuls": 0.056666666666666664
+    },
+    "prudent|optimal_n": {
+     "victoire": 0.505,
+     "egalites": 0.30833333333333335,
+     "nuls": 0.049166666666666664
+    },
+    "agressif|debutant": {
+     "victoire": 0.4075,
+     "egalites": 0.235,
+     "nuls": 0.008333333333333333
+    },
+    "agressif|aleatoire": {
+     "victoire": 0.56625,
+     "egalites": 0.1975,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|prudent": {
+     "victoire": 0.37333333333333335,
+     "egalites": 0.23333333333333334,
+     "nuls": 0.010833333333333334
+    },
+    "agressif|agressif": {
+     "victoire": 0.5075,
+     "egalites": 0.185,
+     "nuls": 0.0
+    },
+    "agressif|bluffeur": {
+     "victoire": 0.6925,
+     "egalites": 0.175,
+     "nuls": 0.0
+    },
+    "agressif|observateur": {
+     "victoire": 0.49125,
+     "egalites": 0.1825,
+     "nuls": 0.0
+    },
+    "agressif|optimal": {
+     "victoire": 0.49583333333333335,
+     "egalites": 0.21833333333333332,
+     "nuls": 0.0033333333333333335
+    },
+    "agressif|expert": {
+     "victoire": 0.48,
+     "egalites": 0.21666666666666667,
+     "nuls": 0.0016666666666666668
+    },
+    "agressif|optimal_n": {
+     "victoire": 0.50375,
+     "egalites": 0.2075,
+     "nuls": 0.0016666666666666668
+    },
+    "bluffeur|debutant": {
+     "victoire": 0.62875,
+     "egalites": 0.21416666666666667,
+     "nuls": 0.0033333333333333335
+    },
+    "bluffeur|aleatoire": {
+     "victoire": 0.375,
+     "egalites": 0.16833333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|prudent": {
+     "victoire": 0.8141666666666667,
+     "egalites": 0.195,
+     "nuls": 0.01
+    },
+    "bluffeur|agressif": {
+     "victoire": 0.32708333333333334,
+     "egalites": 0.1675,
+     "nuls": 0.0016666666666666668
+    },
+    "bluffeur|bluffeur": {
+     "victoire": 0.5016666666666667,
+     "egalites": 0.21333333333333335,
+     "nuls": 0.0
+    },
+    "bluffeur|observateur": {
+     "victoire": 0.24625,
+     "egalites": 0.12916666666666668,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal": {
+     "victoire": 0.5070833333333333,
+     "egalites": 0.20916666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|expert": {
+     "victoire": 0.44375,
+     "egalites": 0.19083333333333333,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal_n": {
+     "victoire": 0.5275,
+     "egalites": 0.21666666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|debutant": {
+     "victoire": 0.57,
+     "egalites": 0.20833333333333334,
+     "nuls": 0.0
+    },
+    "observateur|aleatoire": {
+     "victoire": 0.5983333333333334,
+     "egalites": 0.17333333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|prudent": {
+     "victoire": 0.7329166666666667,
+     "egalites": 0.22916666666666666,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|agressif": {
+     "victoire": 0.52875,
+     "egalites": 0.21583333333333332,
+     "nuls": 0.0
+    },
+    "observateur|bluffeur": {
+     "victoire": 0.7429166666666667,
+     "egalites": 0.15083333333333335,
+     "nuls": 0.0
+    },
+    "observateur|observateur": {
+     "victoire": 0.5091666666666667,
+     "egalites": 0.2683333333333333,
+     "nuls": 0.0
+    },
+    "observateur|optimal": {
+     "victoire": 0.5341666666666667,
+     "egalites": 0.21166666666666667,
+     "nuls": 0.0016666666666666668
+    },
+    "observateur|expert": {
+     "victoire": 0.5133333333333333,
+     "egalites": 0.18833333333333332,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|optimal_n": {
+     "victoire": 0.51875,
+     "egalites": 0.20416666666666666,
+     "nuls": 0.0
+    },
+    "optimal|debutant": {
+     "victoire": 0.5066666666666667,
+     "egalites": 0.25666666666666665,
+     "nuls": 0.023333333333333334
+    },
+    "optimal|aleatoire": {
+     "victoire": 0.51125,
+     "egalites": 0.1975,
+     "nuls": 0.0025
+    },
+    "optimal|prudent": {
+     "victoire": 0.48291666666666666,
+     "egalites": 0.2825,
+     "nuls": 0.0425
+    },
+    "optimal|agressif": {
+     "victoire": 0.5166666666666667,
+     "egalites": 0.23,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|bluffeur": {
+     "victoire": 0.49041666666666667,
+     "egalites": 0.20916666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|observateur": {
+     "victoire": 0.4554166666666667,
+     "egalites": 0.20083333333333334,
+     "nuls": 0.0
+    },
+    "optimal|optimal": {
+     "victoire": 0.495,
+     "egalites": 0.24333333333333335,
+     "nuls": 0.011666666666666667
+    },
+    "optimal|expert": {
+     "victoire": 0.46375,
+     "egalites": 0.23916666666666667,
+     "nuls": 0.0033333333333333335
+    },
+    "optimal|optimal_n": {
+     "victoire": 0.4945833333333333,
+     "egalites": 0.25416666666666665,
+     "nuls": 0.005833333333333334
+    },
+    "expert|debutant": {
+     "victoire": 0.49041666666666667,
+     "egalites": 0.2841666666666667,
+     "nuls": 0.0275
+    },
+    "expert|aleatoire": {
+     "victoire": 0.49291666666666667,
+     "egalites": 0.21416666666666667,
+     "nuls": 0.0025
+    },
+    "expert|prudent": {
+     "victoire": 0.47,
+     "egalites": 0.3233333333333333,
+     "nuls": 0.058333333333333334
+    },
+    "expert|agressif": {
+     "victoire": 0.4970833333333333,
+     "egalites": 0.19916666666666666,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|bluffeur": {
+     "victoire": 0.48541666666666666,
+     "egalites": 0.2175,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|observateur": {
+     "victoire": 0.4925,
+     "egalites": 0.20333333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|optimal": {
+     "victoire": 0.5070833333333333,
+     "egalites": 0.2475,
+     "nuls": 0.009166666666666667
+    },
+    "expert|expert": {
+     "victoire": 0.5129166666666667,
+     "egalites": 0.2475,
+     "nuls": 0.008333333333333333
+    },
+    "expert|optimal_n": {
+     "victoire": 0.5066666666666667,
+     "egalites": 0.23333333333333334,
+     "nuls": 0.005833333333333334
+    },
+    "optimal_n|debutant": {
+     "victoire": 0.49541666666666667,
+     "egalites": 0.25083333333333335,
+     "nuls": 0.02
+    },
+    "optimal_n|aleatoire": {
+     "victoire": 0.47541666666666665,
+     "egalites": 0.20583333333333334,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal_n|prudent": {
+     "victoire": 0.4970833333333333,
+     "egalites": 0.30583333333333335,
+     "nuls": 0.04833333333333333
+    },
+    "optimal_n|agressif": {
+     "victoire": 0.5075,
+     "egalites": 0.21333333333333335,
+     "nuls": 0.0025
+    },
+    "optimal_n|bluffeur": {
+     "victoire": 0.5091666666666667,
+     "egalites": 0.22666666666666666,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal_n|observateur": {
+     "victoire": 0.4970833333333333,
+     "egalites": 0.2025,
+     "nuls": 0.0
+    },
+    "optimal_n|optimal": {
+     "victoire": 0.49083333333333334,
+     "egalites": 0.24333333333333335,
+     "nuls": 0.005833333333333334
+    },
+    "optimal_n|expert": {
+     "victoire": 0.49166666666666664,
+     "egalites": 0.25666666666666665,
+     "nuls": 0.0033333333333333335
+    },
+    "optimal_n|optimal_n": {
+     "victoire": 0.5016666666666667,
+     "egalites": 0.23166666666666666,
+     "nuls": 0.005
+    }
+   },
+   "tables_2": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.5044215180545321,
+      "victoire_seul": 0.36182756079587325,
+      "score_moyen": 1.421518054532056,
+      "parties": 1357
+     },
+     "aleatoire": {
+      "victoire": 0.4929472902746845,
+      "victoire_seul": 0.3890126206384558,
+      "score_moyen": 2.0207869339272455,
+      "parties": 1347
+     },
+     "prudent": {
+      "victoire": 0.46781609195402296,
+      "victoire_seul": 0.32413793103448274,
+      "score_moyen": 1.181609195402299,
+      "parties": 1305
+     },
+     "agressif": {
+      "victoire": 0.49660889223813115,
+      "victoire_seul": 0.3835719668425019,
+      "score_moyen": 1.991710625470987,
+      "parties": 1327
+     },
+     "bluffeur": {
+      "victoire": 0.4786836200448766,
+      "victoire_seul": 0.38219895287958117,
+      "score_moyen": 1.9416604338070307,
+      "parties": 1337
+     },
+     "observateur": {
+      "victoire": 0.5878176382660688,
+      "victoire_seul": 0.48654708520179374,
+      "score_moyen": 2.2503736920777277,
+      "parties": 1338
+     },
+     "optimal": {
+      "victoire": 0.4737037037037037,
+      "victoire_seul": 0.35703703703703704,
+      "score_moyen": 1.7044444444444444,
+      "parties": 1350
+     },
+     "expert": {
+      "victoire": 0.5071146245059288,
+      "victoire_seul": 0.383399209486166,
+      "score_moyen": 1.7375494071146245,
+      "parties": 1265
+     },
+     "optimal_n": {
+      "victoire": 0.4909024745269287,
+      "victoire_seul": 0.36899563318777295,
+      "score_moyen": 1.715429403202329,
+      "parties": 1374
+     }
+    },
+    "places": [
+     0.4995833333333333,
+     0.5004166666666666
+    ],
+    "egalites": 0.23616666666666666,
+    "nuls": 0.02033333333333333,
+    "duree": {
+     "moyenne": 110.6785331760014,
+     "p10": 95.00150715053172,
+     "p90": 127.44342109347073
+    },
+    "score_gagnant_moyen": 2.4465
+   },
+   "tables_3": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.28092138207310935,
+      "victoire_seul": 0.18027040560841262,
+      "score_moyen": 1.4611917876815224,
+      "parties": 1997
+     },
+     "aleatoire": {
+      "victoire": 0.35654761904761917,
+      "victoire_seul": 0.2545918367346939,
+      "score_moyen": 2.0510204081632653,
+      "parties": 1960
+     },
+     "prudent": {
+      "victoire": 0.24645732689210895,
+      "victoire_seul": 0.1468599033816425,
+      "score_moyen": 1.2956521739130435,
+      "parties": 2070
+     },
+     "agressif": {
+      "victoire": 0.37159168370824847,
+      "victoire_seul": 0.27044989775051126,
+      "score_moyen": 2.0950920245398774,
+      "parties": 1956
+     },
+     "bluffeur": {
+      "victoire": 0.34027081243731216,
+      "victoire_seul": 0.2477432296890672,
+      "score_moyen": 1.9272818455366099,
+      "parties": 1994
+     },
+     "observateur": {
+      "victoire": 0.42392947103274636,
+      "victoire_seul": 0.327455919395466,
+      "score_moyen": 2.6423173803526447,
+      "parties": 1985
+     },
+     "optimal": {
+      "victoire": 0.3190805734058328,
+      "victoire_seul": 0.2125556104794859,
+      "score_moyen": 1.7998022738507167,
+      "parties": 2023
+     },
+     "expert": {
+      "victoire": 0.33921763633349944,
+      "victoire_seul": 0.23421183490800596,
+      "score_moyen": 1.8299353555445053,
+      "parties": 2011
+     },
+     "optimal_n": {
+      "victoire": 0.3270958083832338,
+      "victoire_seul": 0.22854291417165667,
+      "score_moyen": 1.8033932135728543,
+      "parties": 2004
+     }
+    },
+    "places": [
+     0.3461944444444428,
+     0.3326944444444426,
+     0.3211111111111094
+    ],
+    "egalites": 0.30083333333333334,
+    "nuls": 0.004166666666666667,
+    "duree": {
+     "moyenne": 158.09400211330708,
+     "p10": 138.5093244905858,
+     "p90": 178.2202949353293
+    },
+    "score_gagnant_moyen": 2.8886666666666665
+   },
+   "tables_4": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.19006849315068455,
+      "victoire_seul": 0.11035007610350075,
+      "score_moyen": 1.5449010654490107,
+      "parties": 2628
+     },
+     "aleatoire": {
+      "victoire": 0.2711162850860176,
+      "victoire_seul": 0.17617384555684906,
+      "score_moyen": 2.055102832751261,
+      "parties": 2577
+     },
+     "prudent": {
+      "victoire": 0.15313852813852785,
+      "victoire_seul": 0.07372039724980901,
+      "score_moyen": 1.3521772345301757,
+      "parties": 2618
+     },
+     "agressif": {
+      "victoire": 0.27838966957842776,
+      "victoire_seul": 0.1868590960881124,
+      "score_moyen": 2.0706418533991644,
+      "parties": 2633
+     },
+     "bluffeur": {
+      "victoire": 0.23649478207489272,
+      "victoire_seul": 0.14953959484346224,
+      "score_moyen": 1.9009208103130755,
+      "parties": 2715
+     },
+     "observateur": {
+      "victoire": 0.37606349206349293,
+      "victoire_seul": 0.2895238095238095,
+      "score_moyen": 2.7462857142857144,
+      "parties": 2625
+     },
+     "optimal": {
+      "victoire": 0.2339416058394163,
+      "victoire_seul": 0.14416058394160583,
+      "score_moyen": 1.7864963503649636,
+      "parties": 2740
+     },
+     "expert": {
+      "victoire": 0.2594511086877503,
+      "victoire_seul": 0.16939294801890223,
+      "score_moyen": 1.866957470010905,
+      "parties": 2751
+     },
+     "optimal_n": {
+      "victoire": 0.2520887086865711,
+      "victoire_seul": 0.1537043862882418,
+      "score_moyen": 1.8381865093991892,
+      "parties": 2713
+     }
+    },
+    "places": [
+     0.2549999999999991,
+     0.24308333333333265,
+     0.24566666666666614,
+     0.25624999999999915
+    ],
+    "egalites": 0.3545,
+    "nuls": 0.0003333333333333333,
+    "duree": {
+     "moyenne": 204.88498637544092,
+     "p10": 182.15019752821215,
+     "p90": 228.6112108931752
+    },
+    "score_gagnant_moyen": 3.1458333333333335
+   },
+   "contre_aleatoires": {
+    "aleatoire": {
+     "2": 0.47833333333333333,
+     "3": 0.3239999999999995,
+     "4": 0.25744444444444425
+    },
+    "optimal": {
+     "2": 0.495,
+     "3": 0.26622222222222197,
+     "4": 0.20083333333333336
+    },
+    "optimal_n": {
+     "2": 0.49133333333333334,
+     "3": 0.3253333333333329,
+     "4": 0.24477777777777757
+    },
+    "expert": {
+     "2": 0.5253333333333333,
+     "3": 0.36522222222222195,
+     "4": 0.2664999999999998
+    },
+    "observateur": {
+     "2": 0.584,
+     "3": 0.4546666666666667,
+     "4": 0.3871111111111107
+    },
+    "prudent": {
+     "2": 0.4653333333333333,
+     "3": 0.18277777777777807,
+     "4": 0.08544444444444434
+    },
+    "debutant": {
+     "2": 0.5013333333333333,
+     "3": 0.2647777777777775,
+     "4": 0.17561111111111125
+    },
+    "bluffeur": {
+     "2": 0.39,
+     "3": 0.23144444444444437,
+     "4": 0.18044444444444457
+    },
+    "agressif": {
+     "2": 0.589,
+     "3": 0.40611111111111087,
+     "4": 0.27933333333333293
+    }
+   },
+   "contre_experts": {
+    "aleatoire": {
+     "2": 0.495,
+     "4": 0.21433333333333338
+    },
+    "observateur": {
+     "2": 0.5106666666666667,
+     "4": 0.23299999999999996
+    },
+    "optimal": {
+     "2": 0.49566666666666664,
+     "4": 0.23749999999999982
+    },
+    "optimal_n": {
+     "2": 0.499,
+     "4": 0.24044444444444424
+    }
+   }
+  },
+  "V0b_paquet_52": {
+   "duels": {
+    "debutant|debutant": {
+     "victoire": 0.5070833333333333,
+     "egalites": 0.32416666666666666,
+     "nuls": 0.10166666666666667
+    },
+    "debutant|aleatoire": {
+     "victoire": 0.53,
+     "egalites": 0.25166666666666665,
+     "nuls": 0.0025
+    },
+    "debutant|prudent": {
+     "victoire": 0.39708333333333334,
+     "egalites": 0.3541666666666667,
+     "nuls": 0.19083333333333333
+    },
+    "debutant|agressif": {
+     "victoire": 0.6179166666666667,
+     "egalites": 0.23583333333333334,
+     "nuls": 0.0033333333333333335
+    },
+    "debutant|bluffeur": {
+     "victoire": 0.3720833333333333,
+     "egalites": 0.21083333333333334,
+     "nuls": 0.0033333333333333335
+    },
+    "debutant|observateur": {
+     "victoire": 0.40291666666666665,
+     "egalites": 0.2225,
+     "nuls": 0.004166666666666667
+    },
+    "debutant|optimal": {
+     "victoire": 0.5016666666666667,
+     "egalites": 0.2966666666666667,
+     "nuls": 0.023333333333333334
+    },
+    "debutant|expert": {
+     "victoire": 0.5075,
+     "egalites": 0.27166666666666667,
+     "nuls": 0.02666666666666667
+    },
+    "debutant|optimal_n": {
+     "victoire": 0.48125,
+     "egalites": 0.25083333333333335,
+     "nuls": 0.03
+    },
+    "aleatoire|debutant": {
+     "victoire": 0.47833333333333333,
+     "egalites": 0.26,
+     "nuls": 0.004166666666666667
+    },
+    "aleatoire|aleatoire": {
+     "victoire": 0.4945833333333333,
+     "egalites": 0.1925,
+     "nuls": 0.0
+    },
+    "aleatoire|prudent": {
+     "victoire": 0.5404166666666667,
+     "egalites": 0.2925,
+     "nuls": 0.015833333333333335
+    },
+    "aleatoire|agressif": {
+     "victoire": 0.3975,
+     "egalites": 0.18833333333333332,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|bluffeur": {
+     "victoire": 0.615,
+     "egalites": 0.18333333333333332,
+     "nuls": 0.0
+    },
+    "aleatoire|observateur": {
+     "victoire": 0.4504166666666667,
+     "egalites": 0.1925,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|optimal": {
+     "victoire": 0.5054166666666666,
+     "egalites": 0.19416666666666665,
+     "nuls": 0.0025
+    },
+    "aleatoire|expert": {
+     "victoire": 0.49916666666666665,
+     "egalites": 0.22,
+     "nuls": 0.0016666666666666668
+    },
+    "aleatoire|optimal_n": {
+     "victoire": 0.4979166666666667,
+     "egalites": 0.21083333333333334,
+     "nuls": 0.0016666666666666668
+    },
+    "prudent|debutant": {
+     "victoire": 0.6025,
+     "egalites": 0.355,
+     "nuls": 0.175
+    },
+    "prudent|aleatoire": {
+     "victoire": 0.46041666666666664,
+     "egalites": 0.2758333333333333,
+     "nuls": 0.010833333333333334
+    },
+    "prudent|prudent": {
+     "victoire": 0.49166666666666664,
+     "egalites": 0.4666666666666667,
+     "nuls": 0.355
+    },
+    "prudent|agressif": {
+     "victoire": 0.6295833333333334,
+     "egalites": 0.2525,
+     "nuls": 0.010833333333333334
+    },
+    "prudent|bluffeur": {
+     "victoire": 0.19833333333333333,
+     "egalites": 0.21833333333333332,
+     "nuls": 0.005833333333333334
+    },
+    "prudent|observateur": {
+     "victoire": 0.20791666666666667,
+     "egalites": 0.18916666666666668,
+     "nuls": 0.009166666666666667
+    },
+    "prudent|optimal": {
+     "victoire": 0.5041666666666667,
+     "egalites": 0.32,
+     "nuls": 0.060833333333333336
+    },
+    "prudent|expert": {
+     "victoire": 0.49583333333333335,
+     "egalites": 0.275,
+     "nuls": 0.04666666666666667
+    },
+    "prudent|optimal_n": {
+     "victoire": 0.49,
+     "egalites": 0.31833333333333336,
+     "nuls": 0.049166666666666664
+    },
+    "agressif|debutant": {
+     "victoire": 0.38083333333333336,
+     "egalites": 0.23,
+     "nuls": 0.006666666666666667
+    },
+    "agressif|aleatoire": {
+     "victoire": 0.54625,
+     "egalites": 0.2075,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|prudent": {
+     "victoire": 0.3854166666666667,
+     "egalites": 0.23916666666666667,
+     "nuls": 0.013333333333333334
+    },
+    "agressif|agressif": {
+     "victoire": 0.5083333333333333,
+     "egalites": 0.195,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|bluffeur": {
+     "victoire": 0.6858333333333333,
+     "egalites": 0.20166666666666666,
+     "nuls": 0.0
+    },
+    "agressif|observateur": {
+     "victoire": 0.49041666666666667,
+     "egalites": 0.19916666666666666,
+     "nuls": 0.0
+    },
+    "agressif|optimal": {
+     "victoire": 0.49416666666666664,
+     "egalites": 0.23166666666666666,
+     "nuls": 0.0
+    },
+    "agressif|expert": {
+     "victoire": 0.4841666666666667,
+     "egalites": 0.22666666666666666,
+     "nuls": 0.0
+    },
+    "agressif|optimal_n": {
+     "victoire": 0.49666666666666665,
+     "egalites": 0.23666666666666666,
+     "nuls": 0.0025
+    },
+    "bluffeur|debutant": {
+     "victoire": 0.6466666666666666,
+     "egalites": 0.215,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|aleatoire": {
+     "victoire": 0.405,
+     "egalites": 0.21,
+     "nuls": 0.0
+    },
+    "bluffeur|prudent": {
+     "victoire": 0.7995833333333333,
+     "egalites": 0.20916666666666667,
+     "nuls": 0.005
+    },
+    "bluffeur|agressif": {
+     "victoire": 0.3358333333333333,
+     "egalites": 0.20166666666666666,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|bluffeur": {
+     "victoire": 0.50125,
+     "egalites": 0.20916666666666667,
+     "nuls": 0.0
+    },
+    "bluffeur|observateur": {
+     "victoire": 0.27958333333333335,
+     "egalites": 0.14416666666666667,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal": {
+     "victoire": 0.5158333333333334,
+     "egalites": 0.22333333333333333,
+     "nuls": 0.0
+    },
+    "bluffeur|expert": {
+     "victoire": 0.47291666666666665,
+     "egalites": 0.2075,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|optimal_n": {
+     "victoire": 0.5066666666666667,
+     "egalites": 0.19833333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|debutant": {
+     "victoire": 0.5870833333333333,
+     "egalites": 0.1975,
+     "nuls": 0.004166666666666667
+    },
+    "observateur|aleatoire": {
+     "victoire": 0.5741666666666667,
+     "egalites": 0.18833333333333332,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|prudent": {
+     "victoire": 0.7904166666666667,
+     "egalites": 0.17916666666666667,
+     "nuls": 0.008333333333333333
+    },
+    "observateur|agressif": {
+     "victoire": 0.5025,
+     "egalites": 0.21333333333333335,
+     "nuls": 0.0
+    },
+    "observateur|bluffeur": {
+     "victoire": 0.7158333333333333,
+     "egalites": 0.15833333333333333,
+     "nuls": 0.0
+    },
+    "observateur|observateur": {
+     "victoire": 0.48833333333333334,
+     "egalites": 0.2866666666666667,
+     "nuls": 0.0
+    },
+    "observateur|optimal": {
+     "victoire": 0.5191666666666667,
+     "egalites": 0.19,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|expert": {
+     "victoire": 0.5070833333333333,
+     "egalites": 0.20583333333333334,
+     "nuls": 0.0016666666666666668
+    },
+    "observateur|optimal_n": {
+     "victoire": 0.5270833333333333,
+     "egalites": 0.19916666666666666,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|debutant": {
+     "victoire": 0.485,
+     "egalites": 0.27,
+     "nuls": 0.028333333333333332
+    },
+    "optimal|aleatoire": {
+     "victoire": 0.49166666666666664,
+     "egalites": 0.24,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal|prudent": {
+     "victoire": 0.4791666666666667,
+     "egalites": 0.2833333333333333,
+     "nuls": 0.056666666666666664
+    },
+    "optimal|agressif": {
+     "victoire": 0.5179166666666667,
+     "egalites": 0.2175,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal|bluffeur": {
+     "victoire": 0.5054166666666666,
+     "egalites": 0.21916666666666668,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|observateur": {
+     "victoire": 0.48875,
+     "egalites": 0.19583333333333333,
+     "nuls": 0.0
+    },
+    "optimal|optimal": {
+     "victoire": 0.50125,
+     "egalites": 0.22416666666666665,
+     "nuls": 0.004166666666666667
+    },
+    "optimal|expert": {
+     "victoire": 0.4820833333333333,
+     "egalites": 0.2275,
+     "nuls": 0.0033333333333333335
+    },
+    "optimal|optimal_n": {
+     "victoire": 0.5029166666666667,
+     "egalites": 0.24083333333333334,
+     "nuls": 0.009166666666666667
+    },
+    "expert|debutant": {
+     "victoire": 0.48875,
+     "egalites": 0.2975,
+     "nuls": 0.02666666666666667
+    },
+    "expert|aleatoire": {
+     "victoire": 0.49625,
+     "egalites": 0.22083333333333333,
+     "nuls": 0.0033333333333333335
+    },
+    "expert|prudent": {
+     "victoire": 0.4825,
+     "egalites": 0.31333333333333335,
+     "nuls": 0.0475
+    },
+    "expert|agressif": {
+     "victoire": 0.54625,
+     "egalites": 0.22916666666666666,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|bluffeur": {
+     "victoire": 0.49833333333333335,
+     "egalites": 0.225,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|observateur": {
+     "victoire": 0.49416666666666664,
+     "egalites": 0.19833333333333333,
+     "nuls": 0.0
+    },
+    "expert|optimal": {
+     "victoire": 0.4979166666666667,
+     "egalites": 0.23083333333333333,
+     "nuls": 0.006666666666666667
+    },
+    "expert|expert": {
+     "victoire": 0.5104166666666666,
+     "egalites": 0.2275,
+     "nuls": 0.0075
+    },
+    "expert|optimal_n": {
+     "victoire": 0.5095833333333334,
+     "egalites": 0.2608333333333333,
+     "nuls": 0.006666666666666667
+    },
+    "optimal_n|debutant": {
+     "victoire": 0.5091666666666667,
+     "egalites": 0.25833333333333336,
+     "nuls": 0.03166666666666667
+    },
+    "optimal_n|aleatoire": {
+     "victoire": 0.5016666666666667,
+     "egalites": 0.20833333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal_n|prudent": {
+     "victoire": 0.48833333333333334,
+     "egalites": 0.29333333333333333,
+     "nuls": 0.04416666666666667
+    },
+    "optimal_n|agressif": {
+     "victoire": 0.5320833333333334,
+     "egalites": 0.21583333333333332,
+     "nuls": 0.0025
+    },
+    "optimal_n|bluffeur": {
+     "victoire": 0.49416666666666664,
+     "egalites": 0.21166666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal_n|observateur": {
+     "victoire": 0.46708333333333335,
+     "egalites": 0.2075,
+     "nuls": 0.0
+    },
+    "optimal_n|optimal": {
+     "victoire": 0.5154166666666666,
+     "egalites": 0.23916666666666667,
+     "nuls": 0.008333333333333333
+    },
+    "optimal_n|expert": {
+     "victoire": 0.49583333333333335,
+     "egalites": 0.23833333333333334,
+     "nuls": 0.004166666666666667
+    },
+    "optimal_n|optimal_n": {
+     "victoire": 0.4995833333333333,
+     "egalites": 0.23583333333333334,
+     "nuls": 0.006666666666666667
+    }
+   },
+   "tables_2": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.4854182655410591,
+      "victoire_seul": 0.35149654643131234,
+      "score_moyen": 1.3683806600153492,
+      "parties": 1303
+     },
+     "aleatoire": {
+      "victoire": 0.4904361132364193,
+      "victoire_seul": 0.39403213465952563,
+      "score_moyen": 1.9938791124713084,
+      "parties": 1307
+     },
+     "prudent": {
+      "victoire": 0.4575018477457502,
+      "victoire_seul": 0.30598669623059865,
+      "score_moyen": 1.1204730229120472,
+      "parties": 1353
+     },
+     "agressif": {
+      "victoire": 0.4887509697439876,
+      "victoire_seul": 0.3840186190845617,
+      "score_moyen": 1.9697439875872769,
+      "parties": 1289
+     },
+     "bluffeur": {
+      "victoire": 0.4996376811594203,
+      "victoire_seul": 0.3963768115942029,
+      "score_moyen": 2.005072463768116,
+      "parties": 1380
+     },
+     "observateur": {
+      "victoire": 0.5720789074355084,
+      "victoire_seul": 0.4787556904400607,
+      "score_moyen": 2.160091047040971,
+      "parties": 1318
+     },
+     "optimal": {
+      "victoire": 0.5021489971346705,
+      "victoire_seul": 0.3825214899713467,
+      "score_moyen": 1.7636103151862463,
+      "parties": 1396
+     },
+     "expert": {
+      "victoire": 0.503041825095057,
+      "victoire_seul": 0.38479087452471483,
+      "score_moyen": 1.6965779467680608,
+      "parties": 1315
+     },
+     "optimal_n": {
+      "victoire": 0.5014936519790889,
+      "victoire_seul": 0.3771471247199403,
+      "score_moyen": 1.7453323375653473,
+      "parties": 1339
+     }
+    },
+    "places": [
+     0.5019166666666667,
+     0.4980833333333333
+    ],
+    "egalites": 0.2325,
+    "nuls": 0.020833333333333332,
+    "duree": {
+     "moyenne": 110.87179841748353,
+     "p10": 95.28508099754585,
+     "p90": 127.68587658733303
+    },
+    "score_gagnant_moyen": 2.4155
+   },
+   "tables_3": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.26578816509199343,
+      "victoire_seul": 0.16409746394828442,
+      "score_moyen": 1.4430631526603679,
+      "parties": 2011
+     },
+     "aleatoire": {
+      "victoire": 0.3614232209737832,
+      "victoire_seul": 0.25638406537282943,
+      "score_moyen": 2.029111338100102,
+      "parties": 1958
+     },
+     "prudent": {
+      "victoire": 0.25837965302341204,
+      "victoire_seul": 0.15866599292572006,
+      "score_moyen": 1.2860030318342597,
+      "parties": 1979
+     },
+     "agressif": {
+      "victoire": 0.37112910909957186,
+      "victoire_seul": 0.2710814673654121,
+      "score_moyen": 2.0724154359218674,
+      "parties": 2099
+     },
+     "bluffeur": {
+      "victoire": 0.33091787439613546,
+      "victoire_seul": 0.23395445134575568,
+      "score_moyen": 1.925983436853002,
+      "parties": 1932
+     },
+     "observateur": {
+      "victoire": 0.4440476190476197,
+      "victoire_seul": 0.34591836734693876,
+      "score_moyen": 2.6729591836734694,
+      "parties": 1960
+     },
+     "optimal": {
+      "victoire": 0.30616382806163844,
+      "victoire_seul": 0.19708029197080293,
+      "score_moyen": 1.7518248175182483,
+      "parties": 2055
+     },
+     "expert": {
+      "victoire": 0.34801687763713113,
+      "victoire_seul": 0.24,
+      "score_moyen": 1.8420253164556961,
+      "parties": 1975
+     },
+     "optimal_n": {
+      "victoire": 0.31577219760380787,
+      "victoire_seul": 0.20531757754800592,
+      "score_moyen": 1.7533234859675038,
+      "parties": 2031
+     }
+    },
+    "places": [
+     0.3292222222222204,
+     0.33472222222222026,
+     0.33605555555555366
+    ],
+    "egalites": 0.30983333333333335,
+    "nuls": 0.003,
+    "duree": {
+     "moyenne": 158.41644449923882,
+     "p10": 139.2505680588572,
+     "p90": 179.02052732016273
+    },
+    "score_gagnant_moyen": 2.8681666666666668
+   },
+   "tables_4": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.2024078963912987,
+      "victoire_seul": 0.12146359864202187,
+      "score_moyen": 1.5643153526970954,
+      "parties": 2651
+     },
+     "aleatoire": {
+      "victoire": 0.27084879980202986,
+      "victoire_seul": 0.18002969561989607,
+      "score_moyen": 2.0330363771343727,
+      "parties": 2694
+     },
+     "prudent": {
+      "victoire": 0.14485775427995945,
+      "victoire_seul": 0.07137462235649547,
+      "score_moyen": 1.315332326283988,
+      "parties": 2648
+     },
+     "agressif": {
+      "victoire": 0.27990825688073434,
+      "victoire_seul": 0.19045871559633026,
+      "score_moyen": 2.069724770642202,
+      "parties": 2725
+     },
+     "bluffeur": {
+      "victoire": 0.2570861678004539,
+      "victoire_seul": 0.17233560090702948,
+      "score_moyen": 1.9421768707482994,
+      "parties": 2646
+     },
+     "observateur": {
+      "victoire": 0.35712962962963035,
+      "victoire_seul": 0.267037037037037,
+      "score_moyen": 2.6951851851851854,
+      "parties": 2700
+     },
+     "optimal": {
+      "victoire": 0.2316950220541904,
+      "victoire_seul": 0.14517958412098297,
+      "score_moyen": 1.810586011342155,
+      "parties": 2645
+     },
+     "expert": {
+      "victoire": 0.2575985933182619,
+      "victoire_seul": 0.16541070082893744,
+      "score_moyen": 1.8782969103240392,
+      "parties": 2654
+     },
+     "optimal_n": {
+      "victoire": 0.24513335861458735,
+      "victoire_seul": 0.15813424345847554,
+      "score_moyen": 1.826317785362154,
+      "parties": 2637
+     }
+    },
+    "places": [
+     0.24812499999999918,
+     0.24859722222222133,
+     0.25373611111111016,
+     0.2495416666666658
+    ],
+    "egalites": 0.3446666666666667,
+    "nuls": 0.00016666666666666666,
+    "duree": {
+     "moyenne": 205.05231195957722,
+     "p10": 182.98024174244932,
+     "p90": 228.2144546210354
+    },
+    "score_gagnant_moyen": 3.156
+   },
+   "contre_aleatoires": {
+    "aleatoire": {
+     "2": 0.519,
+     "3": 0.31522222222222196,
+     "4": 0.24655555555555525
+    },
+    "optimal": {
+     "2": 0.4846666666666667,
+     "3": 0.2889999999999998,
+     "4": 0.20722222222222228
+    },
+    "optimal_n": {
+     "2": 0.49733333333333335,
+     "3": 0.33666666666666634,
+     "4": 0.24066666666666647
+    },
+    "expert": {
+     "2": 0.5036666666666667,
+     "3": 0.3515555555555553,
+     "4": 0.26016666666666644
+    },
+    "observateur": {
+     "2": 0.5556666666666666,
+     "3": 0.4702222222222224,
+     "4": 0.38599999999999945
+    },
+    "prudent": {
+     "2": 0.446,
+     "3": 0.19688888888888895,
+     "4": 0.10016666666666668
+    },
+    "debutant": {
+     "2": 0.5136666666666667,
+     "3": 0.28244444444444405,
+     "4": 0.16238888888888905
+    },
+    "bluffeur": {
+     "2": 0.394,
+     "3": 0.23388888888888884,
+     "4": 0.1635555555555557
+    },
+    "agressif": {
+     "2": 0.5776666666666667,
+     "3": 0.3999999999999999,
+     "4": 0.2961111111111109
+    }
+   },
+   "contre_experts": {
+    "aleatoire": {
+     "2": 0.497,
+     "4": 0.23416666666666655
+    },
+    "observateur": {
+     "2": 0.49766666666666665,
+     "4": 0.2608888888888886
+    },
+    "optimal": {
+     "2": 0.491,
+     "4": 0.21694444444444438
+    },
+    "optimal_n": {
+     "2": 0.5136666666666667,
+     "4": 0.24127777777777765
+    }
+   }
+  },
+  "V1_scores_fin": {
+   "duels": {
+    "debutant|debutant": {
+     "victoire": 0.50125,
+     "egalites": 0.2941666666666667,
+     "nuls": 0.10333333333333333
+    },
+    "debutant|aleatoire": {
+     "victoire": 0.5025,
+     "egalites": 0.26666666666666666,
+     "nuls": 0.004166666666666667
+    },
+    "debutant|prudent": {
+     "victoire": 0.38458333333333333,
+     "egalites": 0.3458333333333333,
+     "nuls": 0.18666666666666668
+    },
+    "debutant|agressif": {
+     "victoire": 0.6145833333333334,
+     "egalites": 0.23416666666666666,
+     "nuls": 0.004166666666666667
+    },
+    "debutant|bluffeur": {
+     "victoire": 0.3804166666666667,
+     "egalites": 0.2275,
+     "nuls": 0.0033333333333333335
+    },
+    "debutant|observateur": {
+     "victoire": 0.4320833333333333,
+     "egalites": 0.21583333333333332,
+     "nuls": 0.0008333333333333334
+    },
+    "debutant|optimal": {
+     "victoire": 0.48833333333333334,
+     "egalites": 0.28,
+     "nuls": 0.035833333333333335
+    },
+    "debutant|expert": {
+     "victoire": 0.4975,
+     "egalites": 0.26166666666666666,
+     "nuls": 0.0225
+    },
+    "debutant|optimal_n": {
+     "victoire": 0.515,
+     "egalites": 0.27666666666666667,
+     "nuls": 0.025833333333333333
+    },
+    "aleatoire|debutant": {
+     "victoire": 0.4775,
+     "egalites": 0.23333333333333334,
+     "nuls": 0.005
+    },
+    "aleatoire|aleatoire": {
+     "victoire": 0.51,
+     "egalites": 0.17833333333333334,
+     "nuls": 0.0
+    },
+    "aleatoire|prudent": {
+     "victoire": 0.5545833333333333,
+     "egalites": 0.2791666666666667,
+     "nuls": 0.008333333333333333
+    },
+    "aleatoire|agressif": {
+     "victoire": 0.4379166666666667,
+     "egalites": 0.17583333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|bluffeur": {
+     "victoire": 0.6279166666666667,
+     "egalites": 0.18583333333333332,
+     "nuls": 0.0
+    },
+    "aleatoire|observateur": {
+     "victoire": 0.47375,
+     "egalites": 0.18583333333333332,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal": {
+     "victoire": 0.49291666666666667,
+     "egalites": 0.21583333333333332,
+     "nuls": 0.0025
+    },
+    "aleatoire|expert": {
+     "victoire": 0.46708333333333335,
+     "egalites": 0.2075,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|optimal_n": {
+     "victoire": 0.5229166666666667,
+     "egalites": 0.23083333333333333,
+     "nuls": 0.0016666666666666668
+    },
+    "prudent|debutant": {
+     "victoire": 0.6304166666666666,
+     "egalites": 0.3675,
+     "nuls": 0.19916666666666666
+    },
+    "prudent|aleatoire": {
+     "victoire": 0.4575,
+     "egalites": 0.3,
+     "nuls": 0.011666666666666667
+    },
+    "prudent|prudent": {
+     "victoire": 0.5033333333333333,
+     "egalites": 0.5016666666666667,
+     "nuls": 0.3983333333333333
+    },
+    "prudent|agressif": {
+     "victoire": 0.59125,
+     "egalites": 0.2658333333333333,
+     "nuls": 0.013333333333333334
+    },
+    "prudent|bluffeur": {
+     "victoire": 0.20625,
+     "egalites": 0.20916666666666667,
+     "nuls": 0.009166666666666667
+    },
+    "prudent|observateur": {
+     "victoire": 0.23625,
+     "egalites": 0.25083333333333335,
+     "nuls": 0.0
+    },
+    "prudent|optimal": {
+     "victoire": 0.49875,
+     "egalites": 0.32416666666666666,
+     "nuls": 0.0525
+    },
+    "prudent|expert": {
+     "victoire": 0.53,
+     "egalites": 0.285,
+     "nuls": 0.03666666666666667
+    },
+    "prudent|optimal_n": {
+     "victoire": 0.51375,
+     "egalites": 0.3258333333333333,
+     "nuls": 0.06666666666666667
+    },
+    "agressif|debutant": {
+     "victoire": 0.38958333333333334,
+     "egalites": 0.23916666666666667,
+     "nuls": 0.0025
+    },
+    "agressif|aleatoire": {
+     "victoire": 0.5804166666666667,
+     "egalites": 0.17916666666666667,
+     "nuls": 0.0
+    },
+    "agressif|prudent": {
+     "victoire": 0.36041666666666666,
+     "egalites": 0.2475,
+     "nuls": 0.0125
+    },
+    "agressif|agressif": {
+     "victoire": 0.5104166666666666,
+     "egalites": 0.20583333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|bluffeur": {
+     "victoire": 0.6741666666666667,
+     "egalites": 0.16833333333333333,
+     "nuls": 0.0
+    },
+    "agressif|observateur": {
+     "victoire": 0.4995833333333333,
+     "egalites": 0.20083333333333334,
+     "nuls": 0.0
+    },
+    "agressif|optimal": {
+     "victoire": 0.47625,
+     "egalites": 0.21083333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|expert": {
+     "victoire": 0.46166666666666667,
+     "egalites": 0.22333333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|optimal_n": {
+     "victoire": 0.46875,
+     "egalites": 0.2325,
+     "nuls": 0.0016666666666666668
+    },
+    "bluffeur|debutant": {
+     "victoire": 0.6366666666666667,
+     "egalites": 0.19833333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|aleatoire": {
+     "victoire": 0.3929166666666667,
+     "egalites": 0.1775,
+     "nuls": 0.0
+    },
+    "bluffeur|prudent": {
+     "victoire": 0.7829166666666667,
+     "egalites": 0.2175,
+     "nuls": 0.0075
+    },
+    "bluffeur|agressif": {
+     "victoire": 0.33625,
+     "egalites": 0.18416666666666667,
+     "nuls": 0.0
+    },
+    "bluffeur|bluffeur": {
+     "victoire": 0.5075,
+     "egalites": 0.20166666666666666,
+     "nuls": 0.0
+    },
+    "bluffeur|observateur": {
+     "victoire": 0.31708333333333333,
+     "egalites": 0.12583333333333332,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|optimal": {
+     "victoire": 0.5158333333333334,
+     "egalites": 0.20333333333333334,
+     "nuls": 0.0
+    },
+    "bluffeur|expert": {
+     "victoire": 0.48833333333333334,
+     "egalites": 0.20333333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|optimal_n": {
+     "victoire": 0.5433333333333333,
+     "egalites": 0.19833333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|debutant": {
+     "victoire": 0.5833333333333334,
+     "egalites": 0.22166666666666668,
+     "nuls": 0.0016666666666666668
+    },
+    "observateur|aleatoire": {
+     "victoire": 0.5441666666666667,
+     "egalites": 0.19,
+     "nuls": 0.0
+    },
+    "observateur|prudent": {
+     "victoire": 0.74625,
+     "egalites": 0.25583333333333336,
+     "nuls": 0.006666666666666667
+    },
+    "observateur|agressif": {
+     "victoire": 0.5016666666666667,
+     "egalites": 0.205,
+     "nuls": 0.0
+    },
+    "observateur|bluffeur": {
+     "victoire": 0.67625,
+     "egalites": 0.13083333333333333,
+     "nuls": 0.0
+    },
+    "observateur|observateur": {
+     "victoire": 0.5116666666666667,
+     "egalites": 0.26666666666666666,
+     "nuls": 0.0
+    },
+    "observateur|optimal": {
+     "victoire": 0.52375,
+     "egalites": 0.1975,
+     "nuls": 0.0
+    },
+    "observateur|expert": {
+     "victoire": 0.5125,
+     "egalites": 0.20833333333333334,
+     "nuls": 0.0
+    },
+    "observateur|optimal_n": {
+     "victoire": 0.5166666666666667,
+     "egalites": 0.21333333333333335,
+     "nuls": 0.0
+    },
+    "optimal|debutant": {
+     "victoire": 0.5058333333333334,
+     "egalites": 0.2783333333333333,
+     "nuls": 0.024166666666666666
+    },
+    "optimal|aleatoire": {
+     "victoire": 0.49083333333333334,
+     "egalites": 0.20666666666666667,
+     "nuls": 0.0033333333333333335
+    },
+    "optimal|prudent": {
+     "victoire": 0.48041666666666666,
+     "egalites": 0.2941666666666667,
+     "nuls": 0.0475
+    },
+    "optimal|agressif": {
+     "victoire": 0.5229166666666667,
+     "egalites": 0.21083333333333334,
+     "nuls": 0.0025
+    },
+    "optimal|bluffeur": {
+     "victoire": 0.4845833333333333,
+     "egalites": 0.2075,
+     "nuls": 0.0025
+    },
+    "optimal|observateur": {
+     "victoire": 0.4741666666666667,
+     "egalites": 0.21,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|optimal": {
+     "victoire": 0.5158333333333334,
+     "egalites": 0.25166666666666665,
+     "nuls": 0.004166666666666667
+    },
+    "optimal|expert": {
+     "victoire": 0.4816666666666667,
+     "egalites": 0.23,
+     "nuls": 0.008333333333333333
+    },
+    "optimal|optimal_n": {
+     "victoire": 0.49583333333333335,
+     "egalites": 0.235,
+     "nuls": 0.0075
+    },
+    "expert|debutant": {
+     "victoire": 0.48833333333333334,
+     "egalites": 0.28,
+     "nuls": 0.02666666666666667
+    },
+    "expert|aleatoire": {
+     "victoire": 0.505,
+     "egalites": 0.21666666666666667,
+     "nuls": 0.0
+    },
+    "expert|prudent": {
+     "victoire": 0.47333333333333333,
+     "egalites": 0.295,
+     "nuls": 0.049166666666666664
+    },
+    "expert|agressif": {
+     "victoire": 0.5266666666666666,
+     "egalites": 0.21166666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|bluffeur": {
+     "victoire": 0.5345833333333333,
+     "egalites": 0.19416666666666665,
+     "nuls": 0.0
+    },
+    "expert|observateur": {
+     "victoire": 0.46791666666666665,
+     "egalites": 0.2275,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|optimal": {
+     "victoire": 0.49833333333333335,
+     "egalites": 0.24166666666666667,
+     "nuls": 0.0075
+    },
+    "expert|expert": {
+     "victoire": 0.4920833333333333,
+     "egalites": 0.2225,
+     "nuls": 0.004166666666666667
+    },
+    "expert|optimal_n": {
+     "victoire": 0.4841666666666667,
+     "egalites": 0.24833333333333332,
+     "nuls": 0.0075
+    },
+    "optimal_n|debutant": {
+     "victoire": 0.49166666666666664,
+     "egalites": 0.2916666666666667,
+     "nuls": 0.021666666666666667
+    },
+    "optimal_n|aleatoire": {
+     "victoire": 0.5170833333333333,
+     "egalites": 0.2025,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal_n|prudent": {
+     "victoire": 0.4891666666666667,
+     "egalites": 0.31833333333333336,
+     "nuls": 0.0525
+    },
+    "optimal_n|agressif": {
+     "victoire": 0.5320833333333334,
+     "egalites": 0.19916666666666666,
+     "nuls": 0.004166666666666667
+    },
+    "optimal_n|bluffeur": {
+     "victoire": 0.48791666666666667,
+     "egalites": 0.19416666666666665,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal_n|observateur": {
+     "victoire": 0.45875,
+     "egalites": 0.2075,
+     "nuls": 0.0
+    },
+    "optimal_n|optimal": {
+     "victoire": 0.49875,
+     "egalites": 0.23583333333333334,
+     "nuls": 0.010833333333333334
+    },
+    "optimal_n|expert": {
+     "victoire": 0.4841666666666667,
+     "egalites": 0.245,
+     "nuls": 0.005
+    },
+    "optimal_n|optimal_n": {
+     "victoire": 0.5075,
+     "egalites": 0.265,
+     "nuls": 0.006666666666666667
+    }
+   },
+   "tables_2": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.4860797592174567,
+      "victoire_seul": 0.35214446952595935,
+      "score_moyen": 1.3739653875094056,
+      "parties": 1329
+     },
+     "aleatoire": {
+      "victoire": 0.48072646404744257,
+      "victoire_seul": 0.37361008154188285,
+      "score_moyen": 2.003706449221646,
+      "parties": 1349
+     },
+     "prudent": {
+      "victoire": 0.4713967310549777,
+      "victoire_seul": 0.3135215453194651,
+      "score_moyen": 1.1634472511144132,
+      "parties": 1346
+     },
+     "agressif": {
+      "victoire": 0.5210052513128282,
+      "victoire_seul": 0.4186046511627907,
+      "score_moyen": 2.0525131282820706,
+      "parties": 1333
+     },
+     "bluffeur": {
+      "victoire": 0.4881769641495042,
+      "victoire_seul": 0.39740655987795576,
+      "score_moyen": 1.9740655987795577,
+      "parties": 1311
+     },
+     "observateur": {
+      "victoire": 0.5672579453067258,
+      "victoire_seul": 0.4604582409460458,
+      "score_moyen": 2.173688100517369,
+      "parties": 1353
+     },
+     "optimal": {
+      "victoire": 0.4786995515695067,
+      "victoire_seul": 0.3572496263079223,
+      "score_moyen": 1.655455904334828,
+      "parties": 1338
+     },
+     "expert": {
+      "victoire": 0.5022371364653244,
+      "victoire_seul": 0.38404175988068606,
+      "score_moyen": 1.7628635346756152,
+      "parties": 1341
+     },
+     "optimal_n": {
+      "victoire": 0.5038461538461538,
+      "victoire_seul": 0.3769230769230769,
+      "score_moyen": 1.7084615384615385,
+      "parties": 1300
+     }
+    },
+    "places": [
+     0.5090833333333333,
+     0.49091666666666667
+    ],
+    "egalites": 0.23683333333333334,
+    "nuls": 0.019666666666666666,
+    "duree": {
+     "moyenne": 110.66933739521934,
+     "p10": 94.78385260612008,
+     "p90": 127.35448377877972
+    },
+    "score_gagnant_moyen": 2.422833333333333
+   },
+   "tables_3": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.2774188204108674,
+      "victoire_seul": 0.1679920477137177,
+      "score_moyen": 1.4855864811133201,
+      "parties": 2012
+     },
+     "aleatoire": {
+      "victoire": 0.35157384987893475,
+      "victoire_seul": 0.2440677966101695,
+      "score_moyen": 2.031961259079903,
+      "parties": 2065
+     },
+     "prudent": {
+      "victoire": 0.23783424680285623,
+      "victoire_seul": 0.13801694070752366,
+      "score_moyen": 1.3024414549078227,
+      "parties": 2007
+     },
+     "agressif": {
+      "victoire": 0.36041560211207674,
+      "victoire_seul": 0.2616249361267246,
+      "score_moyen": 2.086356668369954,
+      "parties": 1957
+     },
+     "bluffeur": {
+      "victoire": 0.34675723758693217,
+      "victoire_seul": 0.2527899078117419,
+      "score_moyen": 1.9645803008248424,
+      "parties": 2061
+     },
+     "observateur": {
+      "victoire": 0.43745739604635403,
+      "victoire_seul": 0.331799591002045,
+      "score_moyen": 2.705521472392638,
+      "parties": 1956
+     },
+     "optimal": {
+      "victoire": 0.32288969445882976,
+      "victoire_seul": 0.21336095287415846,
+      "score_moyen": 1.7571206628689797,
+      "parties": 1931
+     },
+     "expert": {
+      "victoire": 0.33905188131941005,
+      "victoire_seul": 0.2262555942317255,
+      "score_moyen": 1.8443560417702636,
+      "parties": 2011
+     },
+     "optimal_n": {
+      "victoire": 0.3287500000000002,
+      "victoire_seul": 0.221,
+      "score_moyen": 1.8135,
+      "parties": 2000
+     }
+    },
+    "places": [
+     0.33122222222222025,
+     0.34288888888888663,
+     0.32588888888888684
+    ],
+    "egalites": 0.315,
+    "nuls": 0.0023333333333333335,
+    "duree": {
+     "moyenne": 158.02003215696556,
+     "p10": 138.58809616742727,
+     "p90": 178.46565572987927
+    },
+    "score_gagnant_moyen": 2.8928333333333334
+   },
+   "tables_4": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.1958964646464643,
+      "victoire_seul": 0.1178030303030303,
+      "score_moyen": 1.5473484848484849,
+      "parties": 2640
+     },
+     "aleatoire": {
+      "victoire": 0.2550246492226017,
+      "victoire_seul": 0.16913158892681077,
+      "score_moyen": 2.011755783086841,
+      "parties": 2637
+     },
+     "prudent": {
+      "victoire": 0.1530451742796023,
+      "victoire_seul": 0.07776519441298603,
+      "score_moyen": 1.3514533786334466,
+      "parties": 2649
+     },
+     "agressif": {
+      "victoire": 0.27754585705249885,
+      "victoire_seul": 0.1825426944971537,
+      "score_moyen": 2.06034155597723,
+      "parties": 2635
+     },
+     "bluffeur": {
+      "victoire": 0.25212895377128963,
+      "victoire_seul": 0.16532846715328467,
+      "score_moyen": 1.9215328467153285,
+      "parties": 2740
+     },
+     "observateur": {
+      "victoire": 0.3755065856129694,
+      "victoire_seul": 0.28799392097264437,
+      "score_moyen": 2.729483282674772,
+      "parties": 2632
+     },
+     "optimal": {
+      "victoire": 0.22850455777285042,
+      "victoire_seul": 0.13747228381374724,
+      "score_moyen": 1.8152254249815225,
+      "parties": 2706
+     },
+     "expert": {
+      "victoire": 0.27151946107784475,
+      "victoire_seul": 0.17664670658682635,
+      "score_moyen": 1.9247754491017963,
+      "parties": 2672
+     },
+     "optimal_n": {
+      "victoire": 0.24194248171563168,
+      "victoire_seul": 0.15879509111193751,
+      "score_moyen": 1.8188917813313499,
+      "parties": 2689
+     }
+    },
+    "places": [
+     0.25276388888888807,
+     0.2553194444444437,
+     0.2470694444444437,
+     0.24484722222222152
+    ],
+    "egalites": 0.3456666666666667,
+    "nuls": 0.0006666666666666666,
+    "duree": {
+     "moyenne": 204.99145406164163,
+     "p10": 182.4831522500575,
+     "p90": 229.02240455930462
+    },
+    "score_gagnant_moyen": 3.167333333333333
+   },
+   "contre_aleatoires": {
+    "aleatoire": {
+     "2": 0.501,
+     "3": 0.32822222222222197,
+     "4": 0.24416666666666656
+    },
+    "optimal": {
+     "2": 0.5073333333333333,
+     "3": 0.27155555555555533,
+     "4": 0.20161111111111116
+    },
+    "optimal_n": {
+     "2": 0.5113333333333333,
+     "3": 0.31111111111111067,
+     "4": 0.2382777777777776
+    },
+    "expert": {
+     "2": 0.5133333333333333,
+     "3": 0.36644444444444413,
+     "4": 0.28811111111111076
+    },
+    "observateur": {
+     "2": 0.563,
+     "3": 0.4665555555555557,
+     "4": 0.39566666666666667
+    },
+    "prudent": {
+     "2": 0.47433333333333333,
+     "3": 0.1888888888888889,
+     "4": 0.0969444444444444
+    },
+    "debutant": {
+     "2": 0.5313333333333333,
+     "3": 0.26888888888888873,
+     "4": 0.16688888888888911
+    },
+    "bluffeur": {
+     "2": 0.37166666666666665,
+     "3": 0.2322222222222221,
+     "4": 0.16838888888888903
+    },
+    "agressif": {
+     "2": 0.5586666666666666,
+     "3": 0.37733333333333313,
+     "4": 0.3042222222222217
+    }
+   },
+   "contre_experts": {
+    "aleatoire": {
+     "2": 0.488,
+     "4": 0.22188888888888877
+    },
+    "observateur": {
+     "2": 0.49366666666666664,
+     "4": 0.23577777777777761
+    },
+    "optimal": {
+     "2": 0.49433333333333335,
+     "4": 0.2211666666666666
+    },
+    "optimal_n": {
+     "2": 0.524,
+     "4": 0.24788888888888877
+    }
+   }
+  },
+  "V2_valeur_imposee": {
+   "duels": {
+    "debutant|debutant": {
+     "victoire": 0.48083333333333333,
+     "egalites": 0.25833333333333336,
+     "nuls": 0.0025
+    },
+    "debutant|aleatoire": {
+     "victoire": 0.3620833333333333,
+     "egalites": 0.20916666666666667,
+     "nuls": 0.0
+    },
+    "debutant|prudent": {
+     "victoire": 0.31083333333333335,
+     "egalites": 0.18333333333333332,
+     "nuls": 0.0
+    },
+    "debutant|agressif": {
+     "victoire": 0.34625,
+     "egalites": 0.19583333333333333,
+     "nuls": 0.0
+    },
+    "debutant|bluffeur": {
+     "victoire": 0.4175,
+     "egalites": 0.23,
+     "nuls": 0.0025
+    },
+    "debutant|observateur": {
+     "victoire": 0.23875,
+     "egalites": 0.13916666666666666,
+     "nuls": 0.0
+    },
+    "debutant|optimal": {
+     "victoire": 0.43291666666666667,
+     "egalites": 0.21416666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "debutant|expert": {
+     "victoire": 0.30291666666666667,
+     "egalites": 0.16916666666666666,
+     "nuls": 0.0
+    },
+    "debutant|optimal_n": {
+     "victoire": 0.42875,
+     "egalites": 0.23083333333333333,
+     "nuls": 0.0
+    },
+    "aleatoire|debutant": {
+     "victoire": 0.635,
+     "egalites": 0.17,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|aleatoire": {
+     "victoire": 0.48375,
+     "egalites": 0.19916666666666666,
+     "nuls": 0.0
+    },
+    "aleatoire|prudent": {
+     "victoire": 0.405,
+     "egalites": 0.20166666666666666,
+     "nuls": 0.0
+    },
+    "aleatoire|agressif": {
+     "victoire": 0.43583333333333335,
+     "egalites": 0.165,
+     "nuls": 0.0
+    },
+    "aleatoire|bluffeur": {
+     "victoire": 0.62625,
+     "egalites": 0.2175,
+     "nuls": 0.0
+    },
+    "aleatoire|observateur": {
+     "victoire": 0.2775,
+     "egalites": 0.17333333333333334,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal": {
+     "victoire": 0.5816666666666667,
+     "egalites": 0.19666666666666666,
+     "nuls": 0.0
+    },
+    "aleatoire|expert": {
+     "victoire": 0.4195833333333333,
+     "egalites": 0.16083333333333333,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal_n": {
+     "victoire": 0.5579166666666666,
+     "egalites": 0.1925,
+     "nuls": 0.0
+    },
+    "prudent|debutant": {
+     "victoire": 0.705,
+     "egalites": 0.17,
+     "nuls": 0.0
+    },
+    "prudent|aleatoire": {
+     "victoire": 0.5904166666666667,
+     "egalites": 0.2125,
+     "nuls": 0.0
+    },
+    "prudent|prudent": {
+     "victoire": 0.49,
+     "egalites": 0.21166666666666667,
+     "nuls": 0.0
+    },
+    "prudent|agressif": {
+     "victoire": 0.5525,
+     "egalites": 0.18333333333333332,
+     "nuls": 0.0
+    },
+    "prudent|bluffeur": {
+     "victoire": 0.6820833333333334,
+     "egalites": 0.1775,
+     "nuls": 0.0
+    },
+    "prudent|observateur": {
+     "victoire": 0.3858333333333333,
+     "egalites": 0.19166666666666668,
+     "nuls": 0.0
+    },
+    "prudent|optimal": {
+     "victoire": 0.64625,
+     "egalites": 0.1775,
+     "nuls": 0.0
+    },
+    "prudent|expert": {
+     "victoire": 0.5266666666666666,
+     "egalites": 0.18,
+     "nuls": 0.0
+    },
+    "prudent|optimal_n": {
+     "victoire": 0.65,
+     "egalites": 0.19166666666666668,
+     "nuls": 0.0
+    },
+    "agressif|debutant": {
+     "victoire": 0.6645833333333333,
+     "egalites": 0.19083333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|aleatoire": {
+     "victoire": 0.5316666666666666,
+     "egalites": 0.20666666666666667,
+     "nuls": 0.0
+    },
+    "agressif|prudent": {
+     "victoire": 0.4429166666666667,
+     "egalites": 0.2075,
+     "nuls": 0.0
+    },
+    "agressif|agressif": {
+     "victoire": 0.48541666666666666,
+     "egalites": 0.18416666666666667,
+     "nuls": 0.0
+    },
+    "agressif|bluffeur": {
+     "victoire": 0.6554166666666666,
+     "egalites": 0.17916666666666667,
+     "nuls": 0.0016666666666666668
+    },
+    "agressif|observateur": {
+     "victoire": 0.37,
+     "egalites": 0.19,
+     "nuls": 0.0
+    },
+    "agressif|optimal": {
+     "victoire": 0.5991666666666666,
+     "egalites": 0.17833333333333334,
+     "nuls": 0.0
+    },
+    "agressif|expert": {
+     "victoire": 0.47875,
+     "egalites": 0.17916666666666667,
+     "nuls": 0.0
+    },
+    "agressif|optimal_n": {
+     "victoire": 0.6183333333333333,
+     "egalites": 0.18833333333333332,
+     "nuls": 0.0
+    },
+    "bluffeur|debutant": {
+     "victoire": 0.5825,
+     "egalites": 0.22166666666666668,
+     "nuls": 0.0016666666666666668
+    },
+    "bluffeur|aleatoire": {
+     "victoire": 0.39666666666666667,
+     "egalites": 0.17,
+     "nuls": 0.0
+    },
+    "bluffeur|prudent": {
+     "victoire": 0.32416666666666666,
+     "egalites": 0.17333333333333334,
+     "nuls": 0.0
+    },
+    "bluffeur|agressif": {
+     "victoire": 0.3575,
+     "egalites": 0.175,
+     "nuls": 0.0
+    },
+    "bluffeur|bluffeur": {
+     "victoire": 0.5133333333333333,
+     "egalites": 0.205,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|observateur": {
+     "victoire": 0.2,
+     "egalites": 0.12666666666666668,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal": {
+     "victoire": 0.49,
+     "egalites": 0.195,
+     "nuls": 0.0
+    },
+    "bluffeur|expert": {
+     "victoire": 0.3408333333333333,
+     "egalites": 0.16166666666666665,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal_n": {
+     "victoire": 0.4558333333333333,
+     "egalites": 0.22166666666666668,
+     "nuls": 0.0016666666666666668
+    },
+    "observateur|debutant": {
+     "victoire": 0.77375,
+     "egalites": 0.1175,
+     "nuls": 0.0
+    },
+    "observateur|aleatoire": {
+     "victoire": 0.7070833333333333,
+     "egalites": 0.1575,
+     "nuls": 0.0
+    },
+    "observateur|prudent": {
+     "victoire": 0.5829166666666666,
+     "egalites": 0.1925,
+     "nuls": 0.0
+    },
+    "observateur|agressif": {
+     "victoire": 0.6445833333333333,
+     "egalites": 0.1725,
+     "nuls": 0.0
+    },
+    "observateur|bluffeur": {
+     "victoire": 0.8004166666666667,
+     "egalites": 0.11916666666666667,
+     "nuls": 0.0
+    },
+    "observateur|observateur": {
+     "victoire": 0.5241666666666667,
+     "egalites": 0.30666666666666664,
+     "nuls": 0.0
+    },
+    "observateur|optimal": {
+     "victoire": 0.7491666666666666,
+     "egalites": 0.13666666666666666,
+     "nuls": 0.0
+    },
+    "observateur|expert": {
+     "victoire": 0.6395833333333333,
+     "egalites": 0.18583333333333332,
+     "nuls": 0.0
+    },
+    "observateur|optimal_n": {
+     "victoire": 0.7470833333333333,
+     "egalites": 0.15416666666666667,
+     "nuls": 0.0
+    },
+    "optimal|debutant": {
+     "victoire": 0.5825,
+     "egalites": 0.22333333333333333,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal|aleatoire": {
+     "victoire": 0.415,
+     "egalites": 0.19333333333333333,
+     "nuls": 0.0
+    },
+    "optimal|prudent": {
+     "victoire": 0.3541666666666667,
+     "egalites": 0.17833333333333334,
+     "nuls": 0.0
+    },
+    "optimal|agressif": {
+     "victoire": 0.3858333333333333,
+     "egalites": 0.18,
+     "nuls": 0.0
+    },
+    "optimal|bluffeur": {
+     "victoire": 0.5125,
+     "egalites": 0.22,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|observateur": {
+     "victoire": 0.2604166666666667,
+     "egalites": 0.14583333333333334,
+     "nuls": 0.0
+    },
+    "optimal|optimal": {
+     "victoire": 0.5066666666666667,
+     "egalites": 0.20166666666666666,
+     "nuls": 0.0
+    },
+    "optimal|expert": {
+     "victoire": 0.37958333333333333,
+     "egalites": 0.19583333333333333,
+     "nuls": 0.0
+    },
+    "optimal|optimal_n": {
+     "victoire": 0.5070833333333333,
+     "egalites": 0.1825,
+     "nuls": 0.0
+    },
+    "expert|debutant": {
+     "victoire": 0.6595833333333333,
+     "egalites": 0.17916666666666667,
+     "nuls": 0.0
+    },
+    "expert|aleatoire": {
+     "victoire": 0.5545833333333333,
+     "egalites": 0.1475,
+     "nuls": 0.0
+    },
+    "expert|prudent": {
+     "victoire": 0.47541666666666665,
+     "egalites": 0.1925,
+     "nuls": 0.0
+    },
+    "expert|agressif": {
+     "victoire": 0.50875,
+     "egalites": 0.19583333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|bluffeur": {
+     "victoire": 0.6670833333333334,
+     "egalites": 0.1575,
+     "nuls": 0.0
+    },
+    "expert|observateur": {
+     "victoire": 0.3720833333333333,
+     "egalites": 0.2025,
+     "nuls": 0.0
+    },
+    "expert|optimal": {
+     "victoire": 0.6204166666666666,
+     "egalites": 0.18416666666666667,
+     "nuls": 0.0
+    },
+    "expert|expert": {
+     "victoire": 0.5183333333333333,
+     "egalites": 0.20166666666666666,
+     "nuls": 0.0
+    },
+    "expert|optimal_n": {
+     "victoire": 0.6241666666666666,
+     "egalites": 0.16833333333333333,
+     "nuls": 0.0
+    },
+    "optimal_n|debutant": {
+     "victoire": 0.5395833333333333,
+     "egalites": 0.20416666666666666,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal_n|aleatoire": {
+     "victoire": 0.4475,
+     "egalites": 0.19333333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal_n|prudent": {
+     "victoire": 0.3770833333333333,
+     "egalites": 0.19916666666666666,
+     "nuls": 0.0
+    },
+    "optimal_n|agressif": {
+     "victoire": 0.36625,
+     "egalites": 0.1725,
+     "nuls": 0.0
+    },
+    "optimal_n|bluffeur": {
+     "victoire": 0.5220833333333333,
+     "egalites": 0.1925,
+     "nuls": 0.0
+    },
+    "optimal_n|observateur": {
+     "victoire": 0.24791666666666667,
+     "egalites": 0.1475,
+     "nuls": 0.0
+    },
+    "optimal_n|optimal": {
+     "victoire": 0.5020833333333333,
+     "egalites": 0.2025,
+     "nuls": 0.0
+    },
+    "optimal_n|expert": {
+     "victoire": 0.36625,
+     "egalites": 0.1675,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal_n|optimal_n": {
+     "victoire": 0.5083333333333333,
+     "egalites": 0.21166666666666667,
+     "nuls": 0.0025
+    }
+   },
+   "tables_2": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.35232558139534886,
+      "victoire_seul": 0.2651162790697674,
+      "score_moyen": 1.7426356589147287,
+      "parties": 1290
+     },
+     "aleatoire": {
+      "victoire": 0.4992248062015504,
+      "victoire_seul": 0.4077519379844961,
+      "score_moyen": 2.368217054263566,
+      "parties": 1290
+     },
+     "prudent": {
+      "victoire": 0.5886126704089816,
+      "victoire_seul": 0.49478748997594224,
+      "score_moyen": 2.520449077786688,
+      "parties": 1247
+     },
+     "agressif": {
+      "victoire": 0.5456259426847662,
+      "victoire_seul": 0.45324283559577677,
+      "score_moyen": 2.5520361990950224,
+      "parties": 1326
+     },
+     "bluffeur": {
+      "victoire": 0.4042402826855124,
+      "victoire_seul": 0.31095406360424027,
+      "score_moyen": 2.051590106007067,
+      "parties": 1415
+     },
+     "observateur": {
+      "victoire": 0.6808118081180812,
+      "victoire_seul": 0.603690036900369,
+      "score_moyen": 3.2236162361623615,
+      "parties": 1355
+     },
+     "optimal": {
+      "victoire": 0.4308550185873606,
+      "victoire_seul": 0.3315985130111524,
+      "score_moyen": 2.095167286245353,
+      "parties": 1345
+     },
+     "expert": {
+      "victoire": 0.5712198685171658,
+      "victoire_seul": 0.4850255661066472,
+      "score_moyen": 2.6325785244704165,
+      "parties": 1369
+     },
+     "optimal_n": {
+      "victoire": 0.4314013206162876,
+      "victoire_seul": 0.3404255319148936,
+      "score_moyen": 2.103448275862069,
+      "parties": 1363
+     }
+    },
+    "places": [
+     0.49333333333333335,
+     0.5066666666666667
+    ],
+    "egalites": 0.18033333333333335,
+    "nuls": 0.0,
+    "duree": {
+     "moyenne": 112.20673904996679,
+     "p10": 96.52238168852543,
+     "p90": 128.63862105868168
+    },
+    "score_gagnant_moyen": 3.2435
+   },
+   "tables_3": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.20210437710437684,
+      "victoire_seul": 0.13131313131313133,
+      "score_moyen": 1.8156565656565657,
+      "parties": 1980
+     },
+     "aleatoire": {
+      "victoire": 0.30961759396028227,
+      "victoire_seul": 0.22698178237321517,
+      "score_moyen": 2.3210241260462827,
+      "parties": 2031
+     },
+     "prudent": {
+      "victoire": 0.38109552438209787,
+      "victoire_seul": 0.28306613226452904,
+      "score_moyen": 2.5245490981963927,
+      "parties": 1996
+     },
+     "agressif": {
+      "victoire": 0.35232992368891075,
+      "victoire_seul": 0.25718460789089137,
+      "score_moyen": 2.5056015586945932,
+      "parties": 2053
+     },
+     "bluffeur": {
+      "victoire": 0.2210630899155487,
+      "victoire_seul": 0.14207650273224043,
+      "score_moyen": 1.9756582215598608,
+      "parties": 2013
+     },
+     "observateur": {
+      "victoire": 0.5038798920377876,
+      "victoire_seul": 0.41194331983805665,
+      "score_moyen": 3.147267206477733,
+      "parties": 1976
+     },
+     "optimal": {
+      "victoire": 0.2515939185875425,
+      "victoire_seul": 0.16380578715056401,
+      "score_moyen": 2.0510053948013733,
+      "parties": 2039
+     },
+     "expert": {
+      "victoire": 0.5225366876310279,
+      "victoire_seul": 0.4219077568134172,
+      "score_moyen": 3.1457023060796647,
+      "parties": 1908
+     },
+     "optimal_n": {
+      "victoire": 0.26763140385894846,
+      "victoire_seul": 0.18413173652694612,
+      "score_moyen": 2.147704590818363,
+      "parties": 2004
+     }
+    },
+    "places": [
+     0.3317499999999986,
+     0.3263333333333319,
+     0.34191666666666515
+    ],
+    "egalites": 0.263,
+    "nuls": 0.0,
+    "duree": {
+     "moyenne": 159.66955442374658,
+     "p10": 140.32955257164124,
+     "p90": 180.50886566928824
+    },
+    "score_gagnant_moyen": 3.591833333333333
+   },
+   "tables_4": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.10189009888596828,
+      "victoire_seul": 0.05632745024408562,
+      "score_moyen": 1.8509200150206535,
+      "parties": 2663
+     },
+     "aleatoire": {
+      "victoire": 0.21603192559074907,
+      "victoire_seul": 0.1414027149321267,
+      "score_moyen": 2.415158371040724,
+      "parties": 2652
+     },
+     "prudent": {
+      "victoire": 0.28404717566728777,
+      "victoire_seul": 0.1962756052141527,
+      "score_moyen": 2.6945996275605215,
+      "parties": 2685
+     },
+     "agressif": {
+      "victoire": 0.2684151785714292,
+      "victoire_seul": 0.18229166666666666,
+      "score_moyen": 2.6529017857142856,
+      "parties": 2688
+     },
+     "bluffeur": {
+      "victoire": 0.1267178910544727,
+      "victoire_seul": 0.07196401799100449,
+      "score_moyen": 1.98688155922039,
+      "parties": 2668
+     },
+     "observateur": {
+      "victoire": 0.4527120130276837,
+      "victoire_seul": 0.35776024051108607,
+      "score_moyen": 3.397970687711387,
+      "parties": 2661
+     },
+     "optimal": {
+      "victoire": 0.158836261777438,
+      "victoire_seul": 0.10045836516424751,
+      "score_moyen": 2.0840336134453783,
+      "parties": 2618
+     },
+     "expert": {
+      "victoire": 0.45917396269508953,
+      "victoire_seul": 0.3627712219261515,
+      "score_moyen": 3.4370003806623526,
+      "parties": 2627
+     },
+     "optimal_n": {
+      "victoire": 0.18508035062089073,
+      "victoire_seul": 0.11650840029218408,
+      "score_moyen": 2.2896274653031408,
+      "parties": 2738
+     }
+    },
+    "places": [
+     0.25230555555555473,
+     0.25119444444444355,
+     0.24397222222222126,
+     0.2525277777777768
+    ],
+    "egalites": 0.2965,
+    "nuls": 0.0,
+    "duree": {
+     "moyenne": 207.05254109710063,
+     "p10": 184.99113750846854,
+     "p90": 230.18998092311978
+    },
+    "score_gagnant_moyen": 4.018833333333333
+   },
+   "contre_aleatoires": {
+    "aleatoire": {
+     "2": 0.515,
+     "3": 0.3424444444444443,
+     "4": 0.24311111111111078
+    },
+    "optimal": {
+     "2": 0.435,
+     "3": 0.25088888888888866,
+     "4": 0.16605555555555576
+    },
+    "optimal_n": {
+     "2": 0.43533333333333335,
+     "3": 0.2865555555555552,
+     "4": 0.2211666666666666
+    },
+    "expert": {
+     "2": 0.5706666666666667,
+     "3": 0.5471111111111114,
+     "4": 0.5230555555555562
+    },
+    "observateur": {
+     "2": 0.7126666666666667,
+     "3": 0.5504444444444447,
+     "4": 0.4982222222222227
+    },
+    "prudent": {
+     "2": 0.5903333333333334,
+     "3": 0.39622222222222203,
+     "4": 0.3288888888888884
+    },
+    "debutant": {
+     "2": 0.379,
+     "3": 0.19855555555555562,
+     "4": 0.11205555555555557
+    },
+    "bluffeur": {
+     "2": 0.38466666666666666,
+     "3": 0.23544444444444435,
+     "4": 0.15516666666666687
+    },
+    "agressif": {
+     "2": 0.551,
+     "3": 0.3822222222222221,
+     "4": 0.30866666666666626
+    }
+   },
+   "contre_experts": {
+    "aleatoire": {
+     "2": 0.4176666666666667,
+     "4": 0.08661111111111104
+    },
+    "observateur": {
+     "2": 0.626,
+     "4": 0.24116666666666667
+    },
+    "optimal": {
+     "2": 0.38,
+     "4": 0.04672222222222222
+    },
+    "optimal_n": {
+     "2": 0.37866666666666665,
+     "4": 0.065
+    }
+   }
+  },
+  "V3_departage": {
+   "duels": {
+    "debutant|debutant": {
+     "victoire": 0.5058333333333334,
+     "egalites": 0.30333333333333334,
+     "nuls": 0.09583333333333334
+    },
+    "debutant|aleatoire": {
+     "victoire": 0.515,
+     "egalites": 0.2,
+     "nuls": 0.0033333333333333335
+    },
+    "debutant|prudent": {
+     "victoire": 0.41,
+     "egalites": 0.31833333333333336,
+     "nuls": 0.19666666666666666
+    },
+    "debutant|agressif": {
+     "victoire": 0.58,
+     "egalites": 0.18666666666666668,
+     "nuls": 0.006666666666666667
+    },
+    "debutant|bluffeur": {
+     "victoire": 0.42625,
+     "egalites": 0.13916666666666666,
+     "nuls": 0.0033333333333333335
+    },
+    "debutant|observateur": {
+     "victoire": 0.45375,
+     "egalites": 0.15416666666666667,
+     "nuls": 0.0016666666666666668
+    },
+    "debutant|optimal": {
+     "victoire": 0.49166666666666664,
+     "egalites": 0.23166666666666666,
+     "nuls": 0.0275
+    },
+    "debutant|expert": {
+     "victoire": 0.52875,
+     "egalites": 0.24416666666666667,
+     "nuls": 0.030833333333333334
+    },
+    "debutant|optimal_n": {
+     "victoire": 0.5070833333333333,
+     "egalites": 0.21583333333333332,
+     "nuls": 0.030833333333333334
+    },
+    "aleatoire|debutant": {
+     "victoire": 0.44208333333333333,
+     "egalites": 0.21583333333333332,
+     "nuls": 0.004166666666666667
+    },
+    "aleatoire|aleatoire": {
+     "victoire": 0.5095833333333334,
+     "egalites": 0.14583333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|prudent": {
+     "victoire": 0.5679166666666666,
+     "egalites": 0.2575,
+     "nuls": 0.01
+    },
+    "aleatoire|agressif": {
+     "victoire": 0.3983333333333333,
+     "egalites": 0.15,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|bluffeur": {
+     "victoire": 0.6383333333333333,
+     "egalites": 0.10166666666666667,
+     "nuls": 0.0
+    },
+    "aleatoire|observateur": {
+     "victoire": 0.4275,
+     "egalites": 0.11,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal": {
+     "victoire": 0.48541666666666666,
+     "egalites": 0.16416666666666666,
+     "nuls": 0.0
+    },
+    "aleatoire|expert": {
+     "victoire": 0.49583333333333335,
+     "egalites": 0.13333333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|optimal_n": {
+     "victoire": 0.47875,
+     "egalites": 0.14583333333333334,
+     "nuls": 0.0
+    },
+    "prudent|debutant": {
+     "victoire": 0.625,
+     "egalites": 0.33166666666666667,
+     "nuls": 0.20583333333333334
+    },
+    "prudent|aleatoire": {
+     "victoire": 0.4354166666666667,
+     "egalites": 0.2825,
+     "nuls": 0.010833333333333334
+    },
+    "prudent|prudent": {
+     "victoire": 0.49875,
+     "egalites": 0.5058333333333334,
+     "nuls": 0.3858333333333333
+    },
+    "prudent|agressif": {
+     "victoire": 0.57625,
+     "egalites": 0.16583333333333333,
+     "nuls": 0.006666666666666667
+    },
+    "prudent|bluffeur": {
+     "victoire": 0.19583333333333333,
+     "egalites": 0.19833333333333333,
+     "nuls": 0.006666666666666667
+    },
+    "prudent|observateur": {
+     "victoire": 0.24041666666666667,
+     "egalites": 0.2075,
+     "nuls": 0.0025
+    },
+    "prudent|optimal": {
+     "victoire": 0.4741666666666667,
+     "egalites": 0.2833333333333333,
+     "nuls": 0.0575
+    },
+    "prudent|expert": {
+     "victoire": 0.48625,
+     "egalites": 0.2708333333333333,
+     "nuls": 0.05416666666666667
+    },
+    "prudent|optimal_n": {
+     "victoire": 0.4891666666666667,
+     "egalites": 0.27666666666666667,
+     "nuls": 0.059166666666666666
+    },
+    "agressif|debutant": {
+     "victoire": 0.415,
+     "egalites": 0.18333333333333332,
+     "nuls": 0.0033333333333333335
+    },
+    "agressif|aleatoire": {
+     "victoire": 0.5879166666666666,
+     "egalites": 0.13416666666666666,
+     "nuls": 0.0016666666666666668
+    },
+    "agressif|prudent": {
+     "victoire": 0.4075,
+     "egalites": 0.20166666666666666,
+     "nuls": 0.015833333333333335
+    },
+    "agressif|agressif": {
+     "victoire": 0.49333333333333335,
+     "egalites": 0.145,
+     "nuls": 0.0
+    },
+    "agressif|bluffeur": {
+     "victoire": 0.7133333333333334,
+     "egalites": 0.08666666666666667,
+     "nuls": 0.0
+    },
+    "agressif|observateur": {
+     "victoire": 0.5045833333333334,
+     "egalites": 0.12916666666666668,
+     "nuls": 0.0
+    },
+    "agressif|optimal": {
+     "victoire": 0.51625,
+     "egalites": 0.12916666666666668,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|expert": {
+     "victoire": 0.5225,
+     "egalites": 0.17333333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|optimal_n": {
+     "victoire": 0.5170833333333333,
+     "egalites": 0.14583333333333334,
+     "nuls": 0.0016666666666666668
+    },
+    "bluffeur|debutant": {
+     "victoire": 0.5933333333333334,
+     "egalites": 0.12833333333333333,
+     "nuls": 0.005
+    },
+    "bluffeur|aleatoire": {
+     "victoire": 0.37166666666666665,
+     "egalites": 0.11166666666666666,
+     "nuls": 0.0
+    },
+    "bluffeur|prudent": {
+     "victoire": 0.8075,
+     "egalites": 0.18666666666666668,
+     "nuls": 0.006666666666666667
+    },
+    "bluffeur|agressif": {
+     "victoire": 0.26875,
+     "egalites": 0.0725,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|bluffeur": {
+     "victoire": 0.5041666666666667,
+     "egalites": 0.15,
+     "nuls": 0.0
+    },
+    "bluffeur|observateur": {
+     "victoire": 0.22125,
+     "egalites": 0.06416666666666666,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal": {
+     "victoire": 0.48541666666666666,
+     "egalites": 0.1275,
+     "nuls": 0.0025
+    },
+    "bluffeur|expert": {
+     "victoire": 0.45208333333333334,
+     "egalites": 0.10916666666666666,
+     "nuls": 0.0016666666666666668
+    },
+    "bluffeur|optimal_n": {
+     "victoire": 0.46958333333333335,
+     "egalites": 0.12916666666666668,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|debutant": {
+     "victoire": 0.5779166666666666,
+     "egalites": 0.13583333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|aleatoire": {
+     "victoire": 0.54375,
+     "egalites": 0.1075,
+     "nuls": 0.0
+    },
+    "observateur|prudent": {
+     "victoire": 0.7629166666666667,
+     "egalites": 0.1875,
+     "nuls": 0.0033333333333333335
+    },
+    "observateur|agressif": {
+     "victoire": 0.4920833333333333,
+     "egalites": 0.11583333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|bluffeur": {
+     "victoire": 0.7716666666666666,
+     "egalites": 0.065,
+     "nuls": 0.0
+    },
+    "observateur|observateur": {
+     "victoire": 0.52,
+     "egalites": 0.22166666666666668,
+     "nuls": 0.0
+    },
+    "observateur|optimal": {
+     "victoire": 0.5104166666666666,
+     "egalites": 0.14583333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|expert": {
+     "victoire": 0.4970833333333333,
+     "egalites": 0.12916666666666668,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|optimal_n": {
+     "victoire": 0.5425,
+     "egalites": 0.11666666666666667,
+     "nuls": 0.0
+    },
+    "optimal|debutant": {
+     "victoire": 0.48791666666666667,
+     "egalites": 0.24083333333333334,
+     "nuls": 0.029166666666666667
+    },
+    "optimal|aleatoire": {
+     "victoire": 0.5079166666666667,
+     "egalites": 0.1675,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal|prudent": {
+     "victoire": 0.5191666666666667,
+     "egalites": 0.27,
+     "nuls": 0.05
+    },
+    "optimal|agressif": {
+     "victoire": 0.49041666666666667,
+     "egalites": 0.14083333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|bluffeur": {
+     "victoire": 0.50375,
+     "egalites": 0.12083333333333333,
+     "nuls": 0.0
+    },
+    "optimal|observateur": {
+     "victoire": 0.4666666666666667,
+     "egalites": 0.13,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|optimal": {
+     "victoire": 0.49875,
+     "egalites": 0.1825,
+     "nuls": 0.0125
+    },
+    "optimal|expert": {
+     "victoire": 0.475,
+     "egalites": 0.2,
+     "nuls": 0.009166666666666667
+    },
+    "optimal|optimal_n": {
+     "victoire": 0.5045833333333334,
+     "egalites": 0.1975,
+     "nuls": 0.01
+    },
+    "expert|debutant": {
+     "victoire": 0.48875,
+     "egalites": 0.23583333333333334,
+     "nuls": 0.023333333333333334
+    },
+    "expert|aleatoire": {
+     "victoire": 0.5120833333333333,
+     "egalites": 0.14416666666666667,
+     "nuls": 0.0
+    },
+    "expert|prudent": {
+     "victoire": 0.51125,
+     "egalites": 0.2708333333333333,
+     "nuls": 0.043333333333333335
+    },
+    "expert|agressif": {
+     "victoire": 0.49,
+     "egalites": 0.14333333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|bluffeur": {
+     "victoire": 0.5558333333333333,
+     "egalites": 0.10166666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|observateur": {
+     "victoire": 0.5129166666666667,
+     "egalites": 0.12916666666666668,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|optimal": {
+     "victoire": 0.50125,
+     "egalites": 0.16583333333333333,
+     "nuls": 0.004166666666666667
+    },
+    "expert|expert": {
+     "victoire": 0.5325,
+     "egalites": 0.16333333333333333,
+     "nuls": 0.008333333333333333
+    },
+    "expert|optimal_n": {
+     "victoire": 0.5333333333333333,
+     "egalites": 0.20833333333333334,
+     "nuls": 0.01
+    },
+    "optimal_n|debutant": {
+     "victoire": 0.49541666666666667,
+     "egalites": 0.22416666666666665,
+     "nuls": 0.0325
+    },
+    "optimal_n|aleatoire": {
+     "victoire": 0.49375,
+     "egalites": 0.1525,
+     "nuls": 0.0025
+    },
+    "optimal_n|prudent": {
+     "victoire": 0.5216666666666666,
+     "egalites": 0.26666666666666666,
+     "nuls": 0.05416666666666667
+    },
+    "optimal_n|agressif": {
+     "victoire": 0.46625,
+     "egalites": 0.15916666666666668,
+     "nuls": 0.0
+    },
+    "optimal_n|bluffeur": {
+     "victoire": 0.5233333333333333,
+     "egalites": 0.11833333333333333,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal_n|observateur": {
+     "victoire": 0.45708333333333334,
+     "egalites": 0.12583333333333332,
+     "nuls": 0.0
+    },
+    "optimal_n|optimal": {
+     "victoire": 0.5008333333333334,
+     "egalites": 0.17666666666666667,
+     "nuls": 0.006666666666666667
+    },
+    "optimal_n|expert": {
+     "victoire": 0.49625,
+     "egalites": 0.17416666666666666,
+     "nuls": 0.006666666666666667
+    },
+    "optimal_n|optimal_n": {
+     "victoire": 0.5083333333333333,
+     "egalites": 0.20166666666666666,
+     "nuls": 0.0075
+    }
+   },
+   "tables_2": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.4824233358264772,
+      "victoire_seul": 0.37322363500373973,
+      "score_moyen": 1.3754674644727,
+      "parties": 1337
+     },
+     "aleatoire": {
+      "victoire": 0.5186539868324799,
+      "victoire_seul": 0.4389173372348208,
+      "score_moyen": 2.0804681784930503,
+      "parties": 1367
+     },
+     "prudent": {
+      "victoire": 0.4360153256704981,
+      "victoire_seul": 0.30344827586206896,
+      "score_moyen": 1.1302681992337165,
+      "parties": 1305
+     },
+     "agressif": {
+      "victoire": 0.5414563806777217,
+      "victoire_seul": 0.4708002883922134,
+      "score_moyen": 2.0648882480173034,
+      "parties": 1387
+     },
+     "bluffeur": {
+      "victoire": 0.4711191335740072,
+      "victoire_seul": 0.41371841155234657,
+      "score_moyen": 2.0180505415162453,
+      "parties": 1385
+     },
+     "observateur": {
+      "victoire": 0.5845337376800607,
+      "victoire_seul": 0.5140257771038665,
+      "score_moyen": 2.2494313874147083,
+      "parties": 1319
+     },
+     "optimal": {
+      "victoire": 0.48358092259577795,
+      "victoire_seul": 0.3964034401876466,
+      "score_moyen": 1.6903831118060986,
+      "parties": 1279
+     },
+     "expert": {
+      "victoire": 0.5034802784222738,
+      "victoire_seul": 0.4215003866976025,
+      "score_moyen": 1.716937354988399,
+      "parties": 1293
+     },
+     "optimal_n": {
+      "victoire": 0.4766566265060241,
+      "victoire_seul": 0.38478915662650603,
+      "score_moyen": 1.6867469879518073,
+      "parties": 1328
+     }
+    },
+    "places": [
+     0.49783333333333335,
+     0.5021666666666667
+    ],
+    "egalites": 0.173,
+    "nuls": 0.020666666666666667,
+    "duree": {
+     "moyenne": 111.08412527856453,
+     "p10": 95.77798767293112,
+     "p90": 127.93714319993455
+    },
+    "score_gagnant_moyen": 2.4568333333333334
+   },
+   "tables_3": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.29268292682926816,
+      "victoire_seul": 0.2389248382279741,
+      "score_moyen": 1.5445495271279244,
+      "parties": 2009
+     },
+     "aleatoire": {
+      "victoire": 0.3665992925720064,
+      "victoire_seul": 0.32693279434057604,
+      "score_moyen": 2.056088933804952,
+      "parties": 1979
+     },
+     "prudent": {
+      "victoire": 0.21586594023443917,
+      "victoire_seul": 0.1490837048043586,
+      "score_moyen": 1.3011391778107975,
+      "parties": 2019
+     },
+     "agressif": {
+      "victoire": 0.37981574539363505,
+      "victoire_seul": 0.3442211055276382,
+      "score_moyen": 2.0919597989949748,
+      "parties": 1990
+     },
+     "bluffeur": {
+      "victoire": 0.30909394851220323,
+      "victoire_seul": 0.2708124373119358,
+      "score_moyen": 1.9207622868605818,
+      "parties": 1994
+     },
+     "observateur": {
+      "victoire": 0.45429452833252193,
+      "victoire_seul": 0.4179249878226985,
+      "score_moyen": 2.730638090599123,
+      "parties": 2053
+     },
+     "optimal": {
+      "victoire": 0.2958437240232752,
+      "victoire_seul": 0.24937655860349128,
+      "score_moyen": 1.7311720698254365,
+      "parties": 2005
+     },
+     "expert": {
+      "victoire": 0.35139530902242777,
+      "victoire_seul": 0.3071391884951207,
+      "score_moyen": 1.8243451463790448,
+      "parties": 1947
+     },
+     "optimal_n": {
+      "victoire": 0.3335828343313374,
+      "victoire_seul": 0.2934131736526946,
+      "score_moyen": 1.7714570858283434,
+      "parties": 2004
+     }
+    },
+    "places": [
+     0.33752777777777676,
+     0.32986111111111016,
+     0.3326111111111101
+    ],
+    "egalites": 0.13383333333333333,
+    "nuls": 0.0023333333333333335,
+    "duree": {
+     "moyenne": 158.493347015708,
+     "p10": 138.9748300928095,
+     "p90": 179.22446006930286
+    },
+    "score_gagnant_moyen": 2.8985
+   },
+   "tables_4": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.190032561505065,
+      "victoire_seul": 0.15050651230101303,
+      "score_moyen": 1.5470332850940667,
+      "parties": 2764
+     },
+     "aleatoire": {
+      "victoire": 0.2694106066199092,
+      "victoire_seul": 0.23883351790328536,
+      "score_moyen": 2.0605389442598745,
+      "parties": 2709
+     },
+     "prudent": {
+      "victoire": 0.13749999999999993,
+      "victoire_seul": 0.09333333333333334,
+      "score_moyen": 1.3288888888888888,
+      "parties": 2700
+     },
+     "agressif": {
+      "victoire": 0.29311663479923533,
+      "victoire_seul": 0.2665391969407266,
+      "score_moyen": 2.0305927342256216,
+      "parties": 2615
+     },
+     "bluffeur": {
+      "victoire": 0.2030410276576221,
+      "victoire_seul": 0.17145104207628786,
+      "score_moyen": 1.8906802988596145,
+      "parties": 2543
+     },
+     "observateur": {
+      "victoire": 0.3925455729166669,
+      "victoire_seul": 0.35703125,
+      "score_moyen": 2.72890625,
+      "parties": 2560
+     },
+     "optimal": {
+      "victoire": 0.21873414510400804,
+      "victoire_seul": 0.1875951293759513,
+      "score_moyen": 1.7891933028919331,
+      "parties": 2628
+     },
+     "expert": {
+      "victoire": 0.2900940515451328,
+      "victoire_seul": 0.2598021253206303,
+      "score_moyen": 1.9032612678636864,
+      "parties": 2729
+     },
+     "optimal_n": {
+      "victoire": 0.2614159399224808,
+      "victoire_seul": 0.23037790697674418,
+      "score_moyen": 1.8194040697674418,
+      "parties": 2752
+     }
+    },
+    "places": [
+     0.2441805555555552,
+     0.2505694444444441,
+     0.25212499999999965,
+     0.2531249999999997
+    ],
+    "egalites": 0.13366666666666666,
+    "nuls": 0.00016666666666666666,
+    "duree": {
+     "moyenne": 205.146670151143,
+     "p10": 182.9333282091597,
+     "p90": 228.9454929773273
+    },
+    "score_gagnant_moyen": 3.1281666666666665
+   },
+   "contre_aleatoires": {
+    "aleatoire": {
+     "2": 0.5083333333333333,
+     "3": 0.31233333333333313,
+     "4": 0.23799999999999996
+    },
+    "optimal": {
+     "2": 0.5133333333333333,
+     "3": 0.28788888888888875,
+     "4": 0.19033333333333333
+    },
+    "optimal_n": {
+     "2": 0.49966666666666665,
+     "3": 0.35166666666666646,
+     "4": 0.25788888888888883
+    },
+    "expert": {
+     "2": 0.5186666666666667,
+     "3": 0.38766666666666666,
+     "4": 0.322111111111111
+    },
+    "observateur": {
+     "2": 0.6046666666666667,
+     "3": 0.49777777777777804,
+     "4": 0.42005555555555574
+    },
+    "prudent": {
+     "2": 0.459,
+     "3": 0.1471111111111113,
+     "4": 0.07333333333333332
+    },
+    "debutant": {
+     "2": 0.5196666666666667,
+     "3": 0.2632222222222221,
+     "4": 0.17944444444444446
+    },
+    "bluffeur": {
+     "2": 0.353,
+     "3": 0.2236666666666666,
+     "4": 0.13244444444444445
+    },
+    "agressif": {
+     "2": 0.5943333333333334,
+     "3": 0.41911111111111116,
+     "4": 0.30999999999999994
+    }
+   },
+   "contre_experts": {
+    "aleatoire": {
+     "2": 0.49833333333333335,
+     "4": 0.20511111111111116
+    },
+    "observateur": {
+     "2": 0.5046666666666667,
+     "4": 0.22616666666666665
+    },
+    "optimal": {
+     "2": 0.47833333333333333,
+     "4": 0.20305555555555552
+    },
+    "optimal_n": {
+     "2": 0.5026666666666667,
+     "4": 0.2258888888888888
+    }
+   }
+  },
+  "V4_paquet_24": {
+   "duels": {
+    "debutant|debutant": {
+     "victoire": 0.51375,
+     "egalites": 0.3375,
+     "nuls": 0.10416666666666667
+    },
+    "debutant|aleatoire": {
+     "victoire": 0.5191666666666667,
+     "egalites": 0.24833333333333332,
+     "nuls": 0.008333333333333333
+    },
+    "debutant|prudent": {
+     "victoire": 0.38958333333333334,
+     "egalites": 0.3458333333333333,
+     "nuls": 0.18416666666666667
+    },
+    "debutant|agressif": {
+     "victoire": 0.6141666666666666,
+     "egalites": 0.24666666666666667,
+     "nuls": 0.004166666666666667
+    },
+    "debutant|bluffeur": {
+     "victoire": 0.39208333333333334,
+     "egalites": 0.2125,
+     "nuls": 0.005
+    },
+    "debutant|observateur": {
+     "victoire": 0.44,
+     "egalites": 0.225,
+     "nuls": 0.0008333333333333334
+    },
+    "debutant|optimal": {
+     "victoire": 0.5029166666666667,
+     "egalites": 0.23583333333333334,
+     "nuls": 0.025833333333333333
+    },
+    "debutant|expert": {
+     "victoire": 0.5045833333333334,
+     "egalites": 0.24416666666666667,
+     "nuls": 0.020833333333333332
+    },
+    "debutant|optimal_n": {
+     "victoire": 0.5125,
+     "egalites": 0.2783333333333333,
+     "nuls": 0.020833333333333332
+    },
+    "aleatoire|debutant": {
+     "victoire": 0.47833333333333333,
+     "egalites": 0.23166666666666666,
+     "nuls": 0.0016666666666666668
+    },
+    "aleatoire|aleatoire": {
+     "victoire": 0.47833333333333333,
+     "egalites": 0.19166666666666668,
+     "nuls": 0.0
+    },
+    "aleatoire|prudent": {
+     "victoire": 0.5370833333333334,
+     "egalites": 0.26416666666666666,
+     "nuls": 0.006666666666666667
+    },
+    "aleatoire|agressif": {
+     "victoire": 0.4166666666666667,
+     "egalites": 0.18333333333333332,
+     "nuls": 0.0
+    },
+    "aleatoire|bluffeur": {
+     "victoire": 0.6141666666666666,
+     "egalites": 0.17833333333333334,
+     "nuls": 0.0
+    },
+    "aleatoire|observateur": {
+     "victoire": 0.39666666666666667,
+     "egalites": 0.18333333333333332,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal": {
+     "victoire": 0.5070833333333333,
+     "egalites": 0.21416666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|expert": {
+     "victoire": 0.47541666666666665,
+     "egalites": 0.2325,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|optimal_n": {
+     "victoire": 0.5041666666666667,
+     "egalites": 0.22166666666666668,
+     "nuls": 0.004166666666666667
+    },
+    "prudent|debutant": {
+     "victoire": 0.6179166666666667,
+     "egalites": 0.3541666666666667,
+     "nuls": 0.2025
+    },
+    "prudent|aleatoire": {
+     "victoire": 0.46208333333333335,
+     "egalites": 0.2808333333333333,
+     "nuls": 0.005833333333333334
+    },
+    "prudent|prudent": {
+     "victoire": 0.4970833333333333,
+     "egalites": 0.48083333333333333,
+     "nuls": 0.3675
+    },
+    "prudent|agressif": {
+     "victoire": 0.62,
+     "egalites": 0.23833333333333334,
+     "nuls": 0.009166666666666667
+    },
+    "prudent|bluffeur": {
+     "victoire": 0.2275,
+     "egalites": 0.22333333333333333,
+     "nuls": 0.008333333333333333
+    },
+    "prudent|observateur": {
+     "victoire": 0.28625,
+     "egalites": 0.24416666666666667,
+     "nuls": 0.0025
+    },
+    "prudent|optimal": {
+     "victoire": 0.5195833333333333,
+     "egalites": 0.32916666666666666,
+     "nuls": 0.059166666666666666
+    },
+    "prudent|expert": {
+     "victoire": 0.52,
+     "egalites": 0.29333333333333333,
+     "nuls": 0.041666666666666664
+    },
+    "prudent|optimal_n": {
+     "victoire": 0.5166666666666667,
+     "egalites": 0.29,
+     "nuls": 0.056666666666666664
+    },
+    "agressif|debutant": {
+     "victoire": 0.36875,
+     "egalites": 0.21916666666666668,
+     "nuls": 0.005
+    },
+    "agressif|aleatoire": {
+     "victoire": 0.5766666666666667,
+     "egalites": 0.195,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|prudent": {
+     "victoire": 0.3591666666666667,
+     "egalites": 0.23833333333333334,
+     "nuls": 0.01
+    },
+    "agressif|agressif": {
+     "victoire": 0.5120833333333333,
+     "egalites": 0.18416666666666667,
+     "nuls": 0.0
+    },
+    "agressif|bluffeur": {
+     "victoire": 0.6445833333333333,
+     "egalites": 0.17416666666666666,
+     "nuls": 0.0
+    },
+    "agressif|observateur": {
+     "victoire": 0.4675,
+     "egalites": 0.19333333333333333,
+     "nuls": 0.0
+    },
+    "agressif|optimal": {
+     "victoire": 0.5033333333333333,
+     "egalites": 0.20666666666666667,
+     "nuls": 0.0
+    },
+    "agressif|expert": {
+     "victoire": 0.49291666666666667,
+     "egalites": 0.22083333333333333,
+     "nuls": 0.004166666666666667
+    },
+    "agressif|optimal_n": {
+     "victoire": 0.49166666666666664,
+     "egalites": 0.22,
+     "nuls": 0.0016666666666666668
+    },
+    "bluffeur|debutant": {
+     "victoire": 0.6420833333333333,
+     "egalites": 0.2075,
+     "nuls": 0.0025
+    },
+    "bluffeur|aleatoire": {
+     "victoire": 0.39958333333333335,
+     "egalites": 0.17583333333333334,
+     "nuls": 0.0
+    },
+    "bluffeur|prudent": {
+     "victoire": 0.77125,
+     "egalites": 0.2175,
+     "nuls": 0.005
+    },
+    "bluffeur|agressif": {
+     "victoire": 0.31958333333333333,
+     "egalites": 0.16583333333333333,
+     "nuls": 0.0
+    },
+    "bluffeur|bluffeur": {
+     "victoire": 0.5058333333333334,
+     "egalites": 0.20666666666666667,
+     "nuls": 0.0
+    },
+    "bluffeur|observateur": {
+     "victoire": 0.21583333333333332,
+     "egalites": 0.11333333333333333,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal": {
+     "victoire": 0.5145833333333333,
+     "egalites": 0.1775,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|expert": {
+     "victoire": 0.45375,
+     "egalites": 0.21083333333333334,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal_n": {
+     "victoire": 0.48625,
+     "egalites": 0.21083333333333334,
+     "nuls": 0.0016666666666666668
+    },
+    "observateur|debutant": {
+     "victoire": 0.5366666666666666,
+     "egalites": 0.24,
+     "nuls": 0.0
+    },
+    "observateur|aleatoire": {
+     "victoire": 0.5979166666666667,
+     "egalites": 0.1975,
+     "nuls": 0.0
+    },
+    "observateur|prudent": {
+     "victoire": 0.7095833333333333,
+     "egalites": 0.22916666666666666,
+     "nuls": 0.005833333333333334
+    },
+    "observateur|agressif": {
+     "victoire": 0.54375,
+     "egalites": 0.19583333333333333,
+     "nuls": 0.0
+    },
+    "observateur|bluffeur": {
+     "victoire": 0.7775,
+     "egalites": 0.12166666666666667,
+     "nuls": 0.0
+    },
+    "observateur|observateur": {
+     "victoire": 0.49083333333333334,
+     "egalites": 0.31,
+     "nuls": 0.0
+    },
+    "observateur|optimal": {
+     "victoire": 0.53625,
+     "egalites": 0.21416666666666667,
+     "nuls": 0.0016666666666666668
+    },
+    "observateur|expert": {
+     "victoire": 0.5266666666666666,
+     "egalites": 0.21,
+     "nuls": 0.0008333333333333334
+    },
+    "observateur|optimal_n": {
+     "victoire": 0.5266666666666666,
+     "egalites": 0.20333333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|debutant": {
+     "victoire": 0.4866666666666667,
+     "egalites": 0.255,
+     "nuls": 0.028333333333333332
+    },
+    "optimal|aleatoire": {
+     "victoire": 0.49666666666666665,
+     "egalites": 0.21333333333333335,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|prudent": {
+     "victoire": 0.45916666666666667,
+     "egalites": 0.28,
+     "nuls": 0.04583333333333333
+    },
+    "optimal|agressif": {
+     "victoire": 0.48833333333333334,
+     "egalites": 0.23,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|bluffeur": {
+     "victoire": 0.48333333333333334,
+     "egalites": 0.22333333333333333,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal|observateur": {
+     "victoire": 0.4766666666666667,
+     "egalites": 0.19666666666666666,
+     "nuls": 0.0
+    },
+    "optimal|optimal": {
+     "victoire": 0.5095833333333334,
+     "egalites": 0.2325,
+     "nuls": 0.006666666666666667
+    },
+    "optimal|expert": {
+     "victoire": 0.48,
+     "egalites": 0.24833333333333332,
+     "nuls": 0.009166666666666667
+    },
+    "optimal|optimal_n": {
+     "victoire": 0.5045833333333334,
+     "egalites": 0.23583333333333334,
+     "nuls": 0.005
+    },
+    "expert|debutant": {
+     "victoire": 0.4891666666666667,
+     "egalites": 0.2633333333333333,
+     "nuls": 0.0225
+    },
+    "expert|aleatoire": {
+     "victoire": 0.5358333333333334,
+     "egalites": 0.21833333333333332,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|prudent": {
+     "victoire": 0.46625,
+     "egalites": 0.3075,
+     "nuls": 0.04416666666666667
+    },
+    "expert|agressif": {
+     "victoire": 0.5283333333333333,
+     "egalites": 0.21,
+     "nuls": 0.0
+    },
+    "expert|bluffeur": {
+     "victoire": 0.53,
+     "egalites": 0.20666666666666667,
+     "nuls": 0.0
+    },
+    "expert|observateur": {
+     "victoire": 0.4816666666666667,
+     "egalites": 0.20666666666666667,
+     "nuls": 0.0016666666666666668
+    },
+    "expert|optimal": {
+     "victoire": 0.4970833333333333,
+     "egalites": 0.21416666666666667,
+     "nuls": 0.006666666666666667
+    },
+    "expert|expert": {
+     "victoire": 0.4895833333333333,
+     "egalites": 0.2375,
+     "nuls": 0.0033333333333333335
+    },
+    "expert|optimal_n": {
+     "victoire": 0.5116666666666667,
+     "egalites": 0.26666666666666666,
+     "nuls": 0.0075
+    },
+    "optimal_n|debutant": {
+     "victoire": 0.5045833333333334,
+     "egalites": 0.28583333333333333,
+     "nuls": 0.02
+    },
+    "optimal_n|aleatoire": {
+     "victoire": 0.5108333333333334,
+     "egalites": 0.20666666666666667,
+     "nuls": 0.0033333333333333335
+    },
+    "optimal_n|prudent": {
+     "victoire": 0.4775,
+     "egalites": 0.3,
+     "nuls": 0.05583333333333333
+    },
+    "optimal_n|agressif": {
+     "victoire": 0.5054166666666666,
+     "egalites": 0.20916666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal_n|bluffeur": {
+     "victoire": 0.4658333333333333,
+     "egalites": 0.20166666666666666,
+     "nuls": 0.0
+    },
+    "optimal_n|observateur": {
+     "victoire": 0.4795833333333333,
+     "egalites": 0.21416666666666667,
+     "nuls": 0.0
+    },
+    "optimal_n|optimal": {
+     "victoire": 0.5158333333333334,
+     "egalites": 0.235,
+     "nuls": 0.0075
+    },
+    "optimal_n|expert": {
+     "victoire": 0.4775,
+     "egalites": 0.23833333333333334,
+     "nuls": 0.008333333333333333
+    },
+    "optimal_n|optimal_n": {
+     "victoire": 0.48875,
+     "egalites": 0.26916666666666667,
+     "nuls": 0.015
+    }
+   },
+   "tables_2": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.4744582043343653,
+      "victoire_seul": 0.3428792569659443,
+      "score_moyen": 1.4078947368421053,
+      "parties": 1292
+     },
+     "aleatoire": {
+      "victoire": 0.4953524399690163,
+      "victoire_seul": 0.38574748257164987,
+      "score_moyen": 2.0604182804027884,
+      "parties": 1291
+     },
+     "prudent": {
+      "victoire": 0.4657142857142857,
+      "victoire_seul": 0.3292857142857143,
+      "score_moyen": 1.2128571428571429,
+      "parties": 1400
+     },
+     "agressif": {
+      "victoire": 0.49740932642487046,
+      "victoire_seul": 0.38786084381939306,
+      "score_moyen": 2.009622501850481,
+      "parties": 1351
+     },
+     "bluffeur": {
+      "victoire": 0.48142532221379836,
+      "victoire_seul": 0.38968915845337376,
+      "score_moyen": 1.9673995451099318,
+      "parties": 1319
+     },
+     "observateur": {
+      "victoire": 0.5812917594654788,
+      "victoire_seul": 0.47884187082405344,
+      "score_moyen": 2.3244246473645136,
+      "parties": 1347
+     },
+     "optimal": {
+      "victoire": 0.5114068441064639,
+      "victoire_seul": 0.3855513307984791,
+      "score_moyen": 1.752851711026616,
+      "parties": 1315
+     },
+     "expert": {
+      "victoire": 0.5026158445440957,
+      "victoire_seul": 0.398355754857997,
+      "score_moyen": 1.8101644245142003,
+      "parties": 1338
+     },
+     "optimal_n": {
+      "victoire": 0.4903489235337788,
+      "victoire_seul": 0.3711952487008166,
+      "score_moyen": 1.6562731997030438,
+      "parties": 1347
+     }
+    },
+    "places": [
+     0.5084166666666666,
+     0.4915833333333333
+    ],
+    "egalites": 0.22916666666666666,
+    "nuls": 0.017833333333333333,
+    "duree": {
+     "moyenne": 111.05498810117685,
+     "p10": 95.37011549862353,
+     "p90": 127.3992427025062
+    },
+    "score_gagnant_moyen": 2.462833333333333
+   },
+   "tables_3": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.2949521322889466,
+      "victoire_seul": 0.1864229765013055,
+      "score_moyen": 1.5545691906005221,
+      "parties": 1915
+     },
+     "aleatoire": {
+      "victoire": 0.35332011892963344,
+      "victoire_seul": 0.2522299306243806,
+      "score_moyen": 2.0599603567889,
+      "parties": 2018
+     },
+     "prudent": {
+      "victoire": 0.2717426446815385,
+      "victoire_seul": 0.16634335596508246,
+      "score_moyen": 1.38360814742968,
+      "parties": 2062
+     },
+     "agressif": {
+      "victoire": 0.34935086831900186,
+      "victoire_seul": 0.257460799190693,
+      "score_moyen": 2.0440060698027316,
+      "parties": 1977
+     },
+     "bluffeur": {
+      "victoire": 0.3170326014637392,
+      "victoire_seul": 0.22854291417165667,
+      "score_moyen": 1.9036926147704591,
+      "parties": 2004
+     },
+     "observateur": {
+      "victoire": 0.42950629555997405,
+      "victoire_seul": 0.3374751491053678,
+      "score_moyen": 2.690854870775348,
+      "parties": 2012
+     },
+     "optimal": {
+      "victoire": 0.30894710825506705,
+      "victoire_seul": 0.20612951062778054,
+      "score_moyen": 1.7429560059317846,
+      "parties": 2023
+     },
+     "expert": {
+      "victoire": 0.35686572199730127,
+      "victoire_seul": 0.25050607287449395,
+      "score_moyen": 1.930668016194332,
+      "parties": 1976
+     },
+     "optimal_n": {
+      "victoire": 0.31867858917039255,
+      "victoire_seul": 0.21311475409836064,
+      "score_moyen": 1.7908594138102334,
+      "parties": 2013
+     }
+    },
+    "places": [
+     0.3311944444444424,
+     0.3412777777777757,
+     0.3275277777777758
+    ],
+    "egalites": 0.3006666666666667,
+    "nuls": 0.0026666666666666666,
+    "duree": {
+     "moyenne": 158.0678033009538,
+     "p10": 138.66717037688989,
+     "p90": 178.31362531335225
+    },
+    "score_gagnant_moyen": 2.9238333333333335
+   },
+   "tables_4": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.19820503096953573,
+      "victoire_seul": 0.11831626848691695,
+      "score_moyen": 1.5202882062950323,
+      "parties": 2637
+     },
+     "aleatoire": {
+      "victoire": 0.2684773204795455,
+      "victoire_seul": 0.1757508342602892,
+      "score_moyen": 2.056729699666296,
+      "parties": 2697
+     },
+     "prudent": {
+      "victoire": 0.16214615288689327,
+      "victoire_seul": 0.09277964833520388,
+      "score_moyen": 1.3602693602693603,
+      "parties": 2673
+     },
+     "agressif": {
+      "victoire": 0.28728947049557785,
+      "victoire_seul": 0.2024718284260269,
+      "score_moyen": 2.1123227917121046,
+      "parties": 2751
+     },
+     "bluffeur": {
+      "victoire": 0.23188684075780852,
+      "victoire_seul": 0.14746543778801843,
+      "score_moyen": 1.8936251920122888,
+      "parties": 2604
+     },
+     "observateur": {
+      "victoire": 0.37148973680896696,
+      "victoire_seul": 0.2795617680392898,
+      "score_moyen": 2.690970910464677,
+      "parties": 2647
+     },
+     "optimal": {
+      "victoire": 0.22146977677451726,
+      "victoire_seul": 0.14070729872084273,
+      "score_moyen": 1.7520692249811889,
+      "parties": 2658
+     },
+     "expert": {
+      "victoire": 0.2723782771535585,
+      "victoire_seul": 0.1760299625468165,
+      "score_moyen": 1.9310861423220973,
+      "parties": 2670
+     },
+     "optimal_n": {
+      "victoire": 0.2352296908248843,
+      "victoire_seul": 0.14344723995493805,
+      "score_moyen": 1.817123544874202,
+      "parties": 2663
+     }
+    },
+    "places": [
+     0.24897222222222115,
+     0.2580555555555544,
+     0.24283333333333265,
+     0.250138888888888
+    ],
+    "egalites": 0.3431666666666667,
+    "nuls": 0.00016666666666666666,
+    "duree": {
+     "moyenne": 205.27700874554762,
+     "p10": 182.8373106808635,
+     "p90": 228.73629567983505
+    },
+    "score_gagnant_moyen": 3.161
+   },
+   "contre_aleatoires": {
+    "aleatoire": {
+     "2": 0.507,
+     "3": 0.34233333333333293,
+     "4": 0.24083333333333307
+    },
+    "optimal": {
+     "2": 0.5076666666666667,
+     "3": 0.29799999999999965,
+     "4": 0.20816666666666664
+    },
+    "optimal_n": {
+     "2": 0.5126666666666667,
+     "3": 0.32033333333333297,
+     "4": 0.24533333333333315
+    },
+    "expert": {
+     "2": 0.5256666666666666,
+     "3": 0.38533333333333325,
+     "4": 0.28616666666666635
+    },
+    "observateur": {
+     "2": 0.5986666666666667,
+     "3": 0.4764444444444448,
+     "4": 0.41133333333333333
+    },
+    "prudent": {
+     "2": 0.4736666666666667,
+     "3": 0.18155555555555572,
+     "4": 0.09983333333333333
+    },
+    "debutant": {
+     "2": 0.521,
+     "3": 0.27399999999999963,
+     "4": 0.17583333333333348
+    },
+    "bluffeur": {
+     "2": 0.3913333333333333,
+     "3": 0.23111111111111116,
+     "4": 0.16900000000000012
+    },
+    "agressif": {
+     "2": 0.56,
+     "3": 0.3895555555555555,
+     "4": 0.28111111111111065
+    }
+   },
+   "contre_experts": {
+    "aleatoire": {
+     "2": 0.489,
+     "4": 0.19872222222222236
+    },
+    "observateur": {
+     "2": 0.48833333333333334,
+     "4": 0.20694444444444438
+    },
+    "optimal": {
+     "2": 0.48833333333333334,
+     "4": 0.2227777777777776
+    },
+    "optimal_n": {
+     "2": 0.502,
+     "4": 0.2311111111111109
+    }
+   }
+  },
+  "V6_risque": {
+   "duels": {
+    "debutant|debutant": {
+     "victoire": 0.49291666666666667,
+     "egalites": 0.2425,
+     "nuls": 0.10166666666666667
+    },
+    "debutant|aleatoire": {
+     "victoire": 0.6445833333333333,
+     "egalites": 0.19583333333333333,
+     "nuls": 0.005833333333333334
+    },
+    "debutant|prudent": {
+     "victoire": 0.3458333333333333,
+     "egalites": 0.325,
+     "nuls": 0.2075
+    },
+    "debutant|agressif": {
+     "victoire": 0.6895833333333333,
+     "egalites": 0.15416666666666667,
+     "nuls": 0.005833333333333334
+    },
+    "debutant|bluffeur": {
+     "victoire": 0.4820833333333333,
+     "egalites": 0.1875,
+     "nuls": 0.004166666666666667
+    },
+    "debutant|observateur": {
+     "victoire": 0.42833333333333334,
+     "egalites": 0.24,
+     "nuls": 0.12
+    },
+    "debutant|optimal": {
+     "victoire": 0.53625,
+     "egalites": 0.21416666666666667,
+     "nuls": 0.0225
+    },
+    "debutant|expert": {
+     "victoire": 0.46541666666666665,
+     "egalites": 0.2325,
+     "nuls": 0.034166666666666665
+    },
+    "debutant|optimal_n": {
+     "victoire": 0.44458333333333333,
+     "egalites": 0.21416666666666667,
+     "nuls": 0.029166666666666667
+    },
+    "aleatoire|debutant": {
+     "victoire": 0.36333333333333334,
+     "egalites": 0.18666666666666668,
+     "nuls": 0.005833333333333334
+    },
+    "aleatoire|aleatoire": {
+     "victoire": 0.49583333333333335,
+     "egalites": 0.14666666666666667,
+     "nuls": 0.0
+    },
+    "aleatoire|prudent": {
+     "victoire": 0.3929166666666667,
+     "egalites": 0.20583333333333334,
+     "nuls": 0.0125
+    },
+    "aleatoire|agressif": {
+     "victoire": 0.42125,
+     "egalites": 0.16583333333333333,
+     "nuls": 0.0
+    },
+    "aleatoire|bluffeur": {
+     "victoire": 0.6241666666666666,
+     "egalites": 0.15333333333333332,
+     "nuls": 0.0
+    },
+    "aleatoire|observateur": {
+     "victoire": 0.35583333333333333,
+     "egalites": 0.16833333333333333,
+     "nuls": 0.004166666666666667
+    },
+    "aleatoire|optimal": {
+     "victoire": 0.45958333333333334,
+     "egalites": 0.1625,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|expert": {
+     "victoire": 0.46958333333333335,
+     "egalites": 0.17416666666666666,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|optimal_n": {
+     "victoire": 0.5120833333333333,
+     "egalites": 0.15416666666666667,
+     "nuls": 0.004166666666666667
+    },
+    "prudent|debutant": {
+     "victoire": 0.62125,
+     "egalites": 0.30416666666666664,
+     "nuls": 0.18583333333333332
+    },
+    "prudent|aleatoire": {
+     "victoire": 0.6304166666666666,
+     "egalites": 0.19083333333333333,
+     "nuls": 0.0125
+    },
+    "prudent|prudent": {
+     "victoire": 0.4945833333333333,
+     "egalites": 0.4775,
+     "nuls": 0.3858333333333333
+    },
+    "prudent|agressif": {
+     "victoire": 0.7016666666666667,
+     "egalites": 0.15666666666666668,
+     "nuls": 0.0125
+    },
+    "prudent|bluffeur": {
+     "victoire": 0.37416666666666665,
+     "egalites": 0.20833333333333334,
+     "nuls": 0.010833333333333334
+    },
+    "prudent|observateur": {
+     "victoire": 0.48625,
+     "egalites": 0.35083333333333333,
+     "nuls": 0.22333333333333333
+    },
+    "prudent|optimal": {
+     "victoire": 0.5979166666666667,
+     "egalites": 0.23916666666666667,
+     "nuls": 0.04833333333333333
+    },
+    "prudent|expert": {
+     "victoire": 0.4683333333333333,
+     "egalites": 0.26166666666666666,
+     "nuls": 0.065
+    },
+    "prudent|optimal_n": {
+     "victoire": 0.45208333333333334,
+     "egalites": 0.2575,
+     "nuls": 0.0675
+    },
+    "agressif|debutant": {
+     "victoire": 0.33541666666666664,
+     "egalites": 0.1675,
+     "nuls": 0.006666666666666667
+    },
+    "agressif|aleatoire": {
+     "victoire": 0.57375,
+     "egalites": 0.1475,
+     "nuls": 0.0
+    },
+    "agressif|prudent": {
+     "victoire": 0.28125,
+     "egalites": 0.1675,
+     "nuls": 0.011666666666666667
+    },
+    "agressif|agressif": {
+     "victoire": 0.49416666666666664,
+     "egalites": 0.15,
+     "nuls": 0.0
+    },
+    "agressif|bluffeur": {
+     "victoire": 0.68875,
+     "egalites": 0.1275,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|observateur": {
+     "victoire": 0.3275,
+     "egalites": 0.16333333333333333,
+     "nuls": 0.0025
+    },
+    "agressif|optimal": {
+     "victoire": 0.44333333333333336,
+     "egalites": 0.18833333333333332,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|expert": {
+     "victoire": 0.51,
+     "egalites": 0.2,
+     "nuls": 0.0016666666666666668
+    },
+    "agressif|optimal_n": {
+     "victoire": 0.47833333333333333,
+     "egalites": 0.16666666666666666,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|debutant": {
+     "victoire": 0.5191666666666667,
+     "egalites": 0.19333333333333333,
+     "nuls": 0.0025
+    },
+    "bluffeur|aleatoire": {
+     "victoire": 0.3775,
+     "egalites": 0.12166666666666667,
+     "nuls": 0.0
+    },
+    "bluffeur|prudent": {
+     "victoire": 0.6466666666666666,
+     "egalites": 0.18666666666666668,
+     "nuls": 0.0033333333333333335
+    },
+    "bluffeur|agressif": {
+     "victoire": 0.32916666666666666,
+     "egalites": 0.14833333333333334,
+     "nuls": 0.0
+    },
+    "bluffeur|bluffeur": {
+     "victoire": 0.4741666666666667,
+     "egalites": 0.13833333333333334,
+     "nuls": 0.0
+    },
+    "bluffeur|observateur": {
+     "victoire": 0.31625,
+     "egalites": 0.16416666666666666,
+     "nuls": 0.0016666666666666668
+    },
+    "bluffeur|optimal": {
+     "victoire": 0.4425,
+     "egalites": 0.18166666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|expert": {
+     "victoire": 0.5279166666666667,
+     "egalites": 0.17916666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|optimal_n": {
+     "victoire": 0.52875,
+     "egalites": 0.17583333333333334,
+     "nuls": 0.0025
+    },
+    "observateur|debutant": {
+     "victoire": 0.5670833333333334,
+     "egalites": 0.24583333333333332,
+     "nuls": 0.12166666666666667
+    },
+    "observateur|aleatoire": {
+     "victoire": 0.6420833333333333,
+     "egalites": 0.1875,
+     "nuls": 0.005833333333333334
+    },
+    "observateur|prudent": {
+     "victoire": 0.50375,
+     "egalites": 0.32916666666666666,
+     "nuls": 0.21166666666666667
+    },
+    "observateur|agressif": {
+     "victoire": 0.6754166666666667,
+     "egalites": 0.17083333333333334,
+     "nuls": 0.005833333333333334
+    },
+    "observateur|bluffeur": {
+     "victoire": 0.6675,
+     "egalites": 0.16833333333333333,
+     "nuls": 0.005
+    },
+    "observateur|observateur": {
+     "victoire": 0.51,
+     "egalites": 0.31,
+     "nuls": 0.125
+    },
+    "observateur|optimal": {
+     "victoire": 0.5654166666666667,
+     "egalites": 0.20416666666666666,
+     "nuls": 0.03
+    },
+    "observateur|expert": {
+     "victoire": 0.5045833333333334,
+     "egalites": 0.22583333333333333,
+     "nuls": 0.04
+    },
+    "observateur|optimal_n": {
+     "victoire": 0.5091666666666667,
+     "egalites": 0.21666666666666667,
+     "nuls": 0.03166666666666667
+    },
+    "optimal|debutant": {
+     "victoire": 0.4554166666666667,
+     "egalites": 0.22416666666666665,
+     "nuls": 0.03333333333333333
+    },
+    "optimal|aleatoire": {
+     "victoire": 0.5579166666666666,
+     "egalites": 0.15916666666666668,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|prudent": {
+     "victoire": 0.4091666666666667,
+     "egalites": 0.24666666666666667,
+     "nuls": 0.0625
+    },
+    "optimal|agressif": {
+     "victoire": 0.53375,
+     "egalites": 0.15583333333333332,
+     "nuls": 0.0
+    },
+    "optimal|bluffeur": {
+     "victoire": 0.5654166666666667,
+     "egalites": 0.15916666666666668,
+     "nuls": 0.0
+    },
+    "optimal|observateur": {
+     "victoire": 0.43375,
+     "egalites": 0.1875,
+     "nuls": 0.030833333333333334
+    },
+    "optimal|optimal": {
+     "victoire": 0.5104166666666666,
+     "egalites": 0.18416666666666667,
+     "nuls": 0.005833333333333334
+    },
+    "optimal|expert": {
+     "victoire": 0.5075,
+     "egalites": 0.2,
+     "nuls": 0.013333333333333334
+    },
+    "optimal|optimal_n": {
+     "victoire": 0.5208333333333334,
+     "egalites": 0.185,
+     "nuls": 0.010833333333333334
+    },
+    "expert|debutant": {
+     "victoire": 0.5429166666666667,
+     "egalites": 0.21583333333333332,
+     "nuls": 0.0325
+    },
+    "expert|aleatoire": {
+     "victoire": 0.5020833333333333,
+     "egalites": 0.1625,
+     "nuls": 0.0016666666666666668
+    },
+    "expert|prudent": {
+     "victoire": 0.555,
+     "egalites": 0.25333333333333335,
+     "nuls": 0.0625
+    },
+    "expert|agressif": {
+     "victoire": 0.49583333333333335,
+     "egalites": 0.16333333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|bluffeur": {
+     "victoire": 0.47458333333333336,
+     "egalites": 0.18583333333333332,
+     "nuls": 0.0
+    },
+    "expert|observateur": {
+     "victoire": 0.4970833333333333,
+     "egalites": 0.25583333333333336,
+     "nuls": 0.04
+    },
+    "expert|optimal": {
+     "victoire": 0.5191666666666667,
+     "egalites": 0.2,
+     "nuls": 0.008333333333333333
+    },
+    "expert|expert": {
+     "victoire": 0.5041666666666667,
+     "egalites": 0.19166666666666668,
+     "nuls": 0.011666666666666667
+    },
+    "expert|optimal_n": {
+     "victoire": 0.5154166666666666,
+     "egalites": 0.1825,
+     "nuls": 0.011666666666666667
+    },
+    "optimal_n|debutant": {
+     "victoire": 0.5429166666666667,
+     "egalites": 0.22083333333333333,
+     "nuls": 0.0375
+    },
+    "optimal_n|aleatoire": {
+     "victoire": 0.49916666666666665,
+     "egalites": 0.17,
+     "nuls": 0.0
+    },
+    "optimal_n|prudent": {
+     "victoire": 0.53375,
+     "egalites": 0.2625,
+     "nuls": 0.065
+    },
+    "optimal_n|agressif": {
+     "victoire": 0.5041666666666667,
+     "egalites": 0.18166666666666667,
+     "nuls": 0.004166666666666667
+    },
+    "optimal_n|bluffeur": {
+     "victoire": 0.47208333333333335,
+     "egalites": 0.1925,
+     "nuls": 0.0
+    },
+    "optimal_n|observateur": {
+     "victoire": 0.4845833333333333,
+     "egalites": 0.23916666666666667,
+     "nuls": 0.0375
+    },
+    "optimal_n|optimal": {
+     "victoire": 0.5079166666666667,
+     "egalites": 0.19083333333333333,
+     "nuls": 0.006666666666666667
+    },
+    "optimal_n|expert": {
+     "victoire": 0.50375,
+     "egalites": 0.2175,
+     "nuls": 0.0175
+    },
+    "optimal_n|optimal_n": {
+     "victoire": 0.4891666666666667,
+     "egalites": 0.19666666666666666,
+     "nuls": 0.008333333333333333
+    }
+   },
+   "tables_2": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.5049205147615443,
+      "victoire_seul": 0.3936411809235428,
+      "score_moyen": 1.0378501135503406,
+      "parties": 1321
+     },
+     "aleatoire": {
+      "victoire": 0.46701649175412296,
+      "victoire_seul": 0.3823088455772114,
+      "score_moyen": 1.3493253373313343,
+      "parties": 1334
+     },
+     "prudent": {
+      "victoire": 0.5367316341829086,
+      "victoire_seul": 0.3980509745127436,
+      "score_moyen": 0.9527736131934033,
+      "parties": 1334
+     },
+     "agressif": {
+      "victoire": 0.45375284306292646,
+      "victoire_seul": 0.3775587566338135,
+      "score_moyen": 1.2259287338893101,
+      "parties": 1319
+     },
+     "bluffeur": {
+      "victoire": 0.44617784711388453,
+      "victoire_seul": 0.3627145085803432,
+      "score_moyen": 1.3845553822152885,
+      "parties": 1282
+     },
+     "observateur": {
+      "victoire": 0.5739299610894941,
+      "victoire_seul": 0.45058365758754865,
+      "score_moyen": 1.1564202334630351,
+      "parties": 1285
+     },
+     "optimal": {
+      "victoire": 0.49963689179375453,
+      "victoire_seul": 0.4103122730573711,
+      "score_moyen": 1.2454611474219317,
+      "parties": 1377
+     },
+     "expert": {
+      "victoire": 0.5130246020260492,
+      "victoire_seul": 0.42257597684515197,
+      "score_moyen": 1.2387843704775687,
+      "parties": 1382
+     },
+     "optimal_n": {
+      "victoire": 0.5043923865300146,
+      "victoire_seul": 0.4062957540263543,
+      "score_moyen": 1.225475841874085,
+      "parties": 1366
+     }
+    },
+    "places": [
+     0.47808333333333336,
+     0.5219166666666667
+    ],
+    "egalites": 0.19883333333333333,
+    "nuls": 0.035666666666666666,
+    "duree": {
+     "moyenne": 110.57269355116777,
+     "p10": 95.06839073843447,
+     "p90": 127.04500891783965
+    },
+    "score_gagnant_moyen": 1.9551666666666667
+   },
+   "tables_3": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.3101010101010101,
+      "victoire_seul": 0.21161616161616162,
+      "score_moyen": 1.0712121212121213,
+      "parties": 1980
+     },
+     "aleatoire": {
+      "victoire": 0.34645336041984104,
+      "victoire_seul": 0.2610462163534789,
+      "score_moyen": 1.4494667343829355,
+      "parties": 1969
+     },
+     "prudent": {
+      "victoire": 0.2903977367282409,
+      "victoire_seul": 0.18522216674987518,
+      "score_moyen": 1.0059910134797803,
+      "parties": 2003
+     },
+     "agressif": {
+      "victoire": 0.336220725056144,
+      "victoire_seul": 0.2531280076997113,
+      "score_moyen": 1.3118383060635226,
+      "parties": 2078
+     },
+     "bluffeur": {
+      "victoire": 0.3380159556018036,
+      "victoire_seul": 0.2559833506763788,
+      "score_moyen": 1.4625390218522372,
+      "parties": 1922
+     },
+     "observateur": {
+      "victoire": 0.38435716683450843,
+      "victoire_seul": 0.27744209466263847,
+      "score_moyen": 1.3041289023162135,
+      "parties": 1986
+     },
+     "optimal": {
+      "victoire": 0.32966226138032323,
+      "victoire_seul": 0.24131179637787567,
+      "score_moyen": 1.2295643661282427,
+      "parties": 2043
+     },
+     "expert": {
+      "victoire": 0.332760032760033,
+      "victoire_seul": 0.23636363636363636,
+      "score_moyen": 1.2943488943488943,
+      "parties": 2035
+     },
+     "optimal_n": {
+      "victoire": 0.3325772849462365,
+      "victoire_seul": 0.23487903225806453,
+      "score_moyen": 1.2827620967741935,
+      "parties": 1984
+     }
+    },
+    "places": [
+     0.3121944444444429,
+     0.3328611111111093,
+     0.35494444444444323
+    ],
+    "egalites": 0.2811666666666667,
+    "nuls": 0.004333333333333333,
+    "duree": {
+     "moyenne": 156.4392893529201,
+     "p10": 137.0734916375801,
+     "p90": 176.88753508999352
+    },
+    "score_gagnant_moyen": 2.3386666666666667
+   },
+   "tables_4": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.2175756466569056,
+      "victoire_seul": 0.13945827232796487,
+      "score_moyen": 1.085285505124451,
+      "parties": 2732
+     },
+     "aleatoire": {
+      "victoire": 0.28261949099937955,
+      "victoire_seul": 0.21340782122905028,
+      "score_moyen": 1.439851024208566,
+      "parties": 2685
+     },
+     "prudent": {
+      "victoire": 0.18238570879754087,
+      "victoire_seul": 0.09757971571263926,
+      "score_moyen": 1.0019208605455243,
+      "parties": 2603
+     },
+     "agressif": {
+      "victoire": 0.2676852893388328,
+      "victoire_seul": 0.1994750656167979,
+      "score_moyen": 1.3603299587551556,
+      "parties": 2667
+     },
+     "bluffeur": {
+      "victoire": 0.27997810407006746,
+      "victoire_seul": 0.2044049459041731,
+      "score_moyen": 1.5,
+      "parties": 2588
+     },
+     "observateur": {
+      "victoire": 0.2733907414193235,
+      "victoire_seul": 0.1835837303041407,
+      "score_moyen": 1.3180652253572738,
+      "parties": 2729
+     },
+     "optimal": {
+      "victoire": 0.2431915160642571,
+      "victoire_seul": 0.16415662650602408,
+      "score_moyen": 1.2405873493975903,
+      "parties": 2656
+     },
+     "expert": {
+      "victoire": 0.2549876084262704,
+      "victoire_seul": 0.17174721189591077,
+      "score_moyen": 1.3278810408921933,
+      "parties": 2690
+     },
+     "optimal_n": {
+      "victoire": 0.24738993710691842,
+      "victoire_seul": 0.1630188679245283,
+      "score_moyen": 1.2992452830188679,
+      "parties": 2650
+     }
+    },
+    "places": [
+     0.22816666666666624,
+     0.25261111111111034,
+     0.26288888888888795,
+     0.2563333333333327
+    ],
+    "egalites": 0.31666666666666665,
+    "nuls": 0.0011666666666666668,
+    "duree": {
+     "moyenne": 202.76710175713666,
+     "p10": 180.59256498306632,
+     "p90": 226.19091529083755
+    },
+    "score_gagnant_moyen": 2.5723333333333334
+   },
+   "contre_aleatoires": {
+    "aleatoire": {
+     "2": 0.5143333333333333,
+     "3": 0.32099999999999973,
+     "4": 0.24672222222222212
+    },
+    "optimal": {
+     "2": 0.5493333333333333,
+     "3": 0.35677777777777747,
+     "4": 0.25094444444444436
+    },
+    "optimal_n": {
+     "2": 0.48833333333333334,
+     "3": 0.3009999999999997,
+     "4": 0.21105555555555555
+    },
+    "expert": {
+     "2": 0.49733333333333335,
+     "3": 0.3146666666666664,
+     "4": 0.23655555555555544
+    },
+    "observateur": {
+     "2": 0.6523333333333333,
+     "3": 0.3827777777777778,
+     "4": 0.27077777777777756
+    },
+    "prudent": {
+     "2": 0.618,
+     "3": 0.312333333333333,
+     "4": 0.18744444444444458
+    },
+    "debutant": {
+     "2": 0.641,
+     "3": 0.37166666666666653,
+     "4": 0.24033333333333315
+    },
+    "bluffeur": {
+     "2": 0.373,
+     "3": 0.22366666666666662,
+     "4": 0.1727777777777779
+    },
+    "agressif": {
+     "2": 0.59,
+     "3": 0.3985555555555556,
+     "4": 0.30088888888888865
+    }
+   },
+   "contre_experts": {
+    "aleatoire": {
+     "2": 0.5063333333333333,
+     "4": 0.2692222222222219
+    },
+    "observateur": {
+     "2": 0.5073333333333333,
+     "4": 0.2251111111111111
+    },
+    "optimal": {
+     "2": 0.486,
+     "4": 0.26133333333333314
+    },
+    "optimal_n": {
+     "2": 0.498,
+     "4": 0.25655555555555537
+    }
+   }
+  },
+  "V7_imposee_risque": {
+   "duels": {
+    "debutant|debutant": {
+     "victoire": 0.49583333333333335,
+     "egalites": 0.19833333333333333,
+     "nuls": 0.0016666666666666668
+    },
+    "debutant|aleatoire": {
+     "victoire": 0.41083333333333333,
+     "egalites": 0.15833333333333333,
+     "nuls": 0.0
+    },
+    "debutant|prudent": {
+     "victoire": 0.34375,
+     "egalites": 0.11916666666666667,
+     "nuls": 0.0
+    },
+    "debutant|agressif": {
+     "victoire": 0.3570833333333333,
+     "egalites": 0.1325,
+     "nuls": 0.0
+    },
+    "debutant|bluffeur": {
+     "victoire": 0.4716666666666667,
+     "egalites": 0.17333333333333334,
+     "nuls": 0.0016666666666666668
+    },
+    "debutant|observateur": {
+     "victoire": 0.28541666666666665,
+     "egalites": 0.10416666666666667,
+     "nuls": 0.0
+    },
+    "debutant|optimal": {
+     "victoire": 0.4691666666666667,
+     "egalites": 0.165,
+     "nuls": 0.0
+    },
+    "debutant|expert": {
+     "victoire": 0.44375,
+     "egalites": 0.17583333333333334,
+     "nuls": 0.0016666666666666668
+    },
+    "debutant|optimal_n": {
+     "victoire": 0.47375,
+     "egalites": 0.1925,
+     "nuls": 0.0
+    },
+    "aleatoire|debutant": {
+     "victoire": 0.5941666666666666,
+     "egalites": 0.15166666666666667,
+     "nuls": 0.0016666666666666668
+    },
+    "aleatoire|aleatoire": {
+     "victoire": 0.49416666666666664,
+     "egalites": 0.15666666666666668,
+     "nuls": 0.0
+    },
+    "aleatoire|prudent": {
+     "victoire": 0.39916666666666667,
+     "egalites": 0.14833333333333334,
+     "nuls": 0.0
+    },
+    "aleatoire|agressif": {
+     "victoire": 0.4579166666666667,
+     "egalites": 0.12916666666666668,
+     "nuls": 0.0
+    },
+    "aleatoire|bluffeur": {
+     "victoire": 0.6120833333333333,
+     "egalites": 0.13416666666666666,
+     "nuls": 0.0
+    },
+    "aleatoire|observateur": {
+     "victoire": 0.3283333333333333,
+     "egalites": 0.105,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal": {
+     "victoire": 0.5458333333333333,
+     "egalites": 0.15666666666666668,
+     "nuls": 0.0
+    },
+    "aleatoire|expert": {
+     "victoire": 0.5558333333333333,
+     "egalites": 0.13166666666666665,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|optimal_n": {
+     "victoire": 0.61,
+     "egalites": 0.14333333333333334,
+     "nuls": 0.0
+    },
+    "prudent|debutant": {
+     "victoire": 0.65,
+     "egalites": 0.115,
+     "nuls": 0.0
+    },
+    "prudent|aleatoire": {
+     "victoire": 0.6233333333333333,
+     "egalites": 0.13833333333333334,
+     "nuls": 0.0
+    },
+    "prudent|prudent": {
+     "victoire": 0.50125,
+     "egalites": 0.1525,
+     "nuls": 0.0
+    },
+    "prudent|agressif": {
+     "victoire": 0.55125,
+     "egalites": 0.14583333333333334,
+     "nuls": 0.0
+    },
+    "prudent|bluffeur": {
+     "victoire": 0.7066666666666667,
+     "egalites": 0.11,
+     "nuls": 0.0
+    },
+    "prudent|observateur": {
+     "victoire": 0.46541666666666665,
+     "egalites": 0.13583333333333333,
+     "nuls": 0.0
+    },
+    "prudent|optimal": {
+     "victoire": 0.63625,
+     "egalites": 0.1525,
+     "nuls": 0.0
+    },
+    "prudent|expert": {
+     "victoire": 0.64625,
+     "egalites": 0.11916666666666667,
+     "nuls": 0.0
+    },
+    "prudent|optimal_n": {
+     "victoire": 0.6858333333333333,
+     "egalites": 0.11833333333333333,
+     "nuls": 0.0
+    },
+    "agressif|debutant": {
+     "victoire": 0.6458333333333334,
+     "egalites": 0.135,
+     "nuls": 0.0
+    },
+    "agressif|aleatoire": {
+     "victoire": 0.5625,
+     "egalites": 0.14166666666666666,
+     "nuls": 0.0
+    },
+    "agressif|prudent": {
+     "victoire": 0.4345833333333333,
+     "egalites": 0.1325,
+     "nuls": 0.0
+    },
+    "agressif|agressif": {
+     "victoire": 0.48375,
+     "egalites": 0.13416666666666666,
+     "nuls": 0.0
+    },
+    "agressif|bluffeur": {
+     "victoire": 0.61875,
+     "egalites": 0.14583333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|observateur": {
+     "victoire": 0.36291666666666667,
+     "egalites": 0.13416666666666666,
+     "nuls": 0.0
+    },
+    "agressif|optimal": {
+     "victoire": 0.6,
+     "egalites": 0.13666666666666666,
+     "nuls": 0.0
+    },
+    "agressif|expert": {
+     "victoire": 0.5770833333333333,
+     "egalites": 0.13083333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|optimal_n": {
+     "victoire": 0.6483333333333333,
+     "egalites": 0.14666666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|debutant": {
+     "victoire": 0.5304166666666666,
+     "egalites": 0.17916666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|aleatoire": {
+     "victoire": 0.3929166666666667,
+     "egalites": 0.14583333333333334,
+     "nuls": 0.0
+    },
+    "bluffeur|prudent": {
+     "victoire": 0.30333333333333334,
+     "egalites": 0.12,
+     "nuls": 0.0
+    },
+    "bluffeur|agressif": {
+     "victoire": 0.36291666666666667,
+     "egalites": 0.1325,
+     "nuls": 0.0
+    },
+    "bluffeur|bluffeur": {
+     "victoire": 0.4975,
+     "egalites": 0.16,
+     "nuls": 0.0
+    },
+    "bluffeur|observateur": {
+     "victoire": 0.23375,
+     "egalites": 0.1175,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal": {
+     "victoire": 0.485,
+     "egalites": 0.14833333333333334,
+     "nuls": 0.0
+    },
+    "bluffeur|expert": {
+     "victoire": 0.4725,
+     "egalites": 0.175,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|optimal_n": {
+     "victoire": 0.5508333333333333,
+     "egalites": 0.16666666666666666,
+     "nuls": 0.0016666666666666668
+    },
+    "observateur|debutant": {
+     "victoire": 0.7133333333333334,
+     "egalites": 0.12166666666666667,
+     "nuls": 0.0
+    },
+    "observateur|aleatoire": {
+     "victoire": 0.6720833333333334,
+     "egalites": 0.12083333333333333,
+     "nuls": 0.0
+    },
+    "observateur|prudent": {
+     "victoire": 0.55625,
+     "egalites": 0.13416666666666666,
+     "nuls": 0.0
+    },
+    "observateur|agressif": {
+     "victoire": 0.605,
+     "egalites": 0.11833333333333333,
+     "nuls": 0.0
+    },
+    "observateur|bluffeur": {
+     "victoire": 0.7608333333333334,
+     "egalites": 0.11666666666666667,
+     "nuls": 0.0
+    },
+    "observateur|observateur": {
+     "victoire": 0.4970833333333333,
+     "egalites": 0.12416666666666666,
+     "nuls": 0.0
+    },
+    "observateur|optimal": {
+     "victoire": 0.6654166666666667,
+     "egalites": 0.11416666666666667,
+     "nuls": 0.0
+    },
+    "observateur|expert": {
+     "victoire": 0.71375,
+     "egalites": 0.12916666666666668,
+     "nuls": 0.0
+    },
+    "observateur|optimal_n": {
+     "victoire": 0.7570833333333333,
+     "egalites": 0.10083333333333333,
+     "nuls": 0.0
+    },
+    "optimal|debutant": {
+     "victoire": 0.5754166666666667,
+     "egalites": 0.1675,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal|aleatoire": {
+     "victoire": 0.445,
+     "egalites": 0.125,
+     "nuls": 0.0
+    },
+    "optimal|prudent": {
+     "victoire": 0.3825,
+     "egalites": 0.125,
+     "nuls": 0.0
+    },
+    "optimal|agressif": {
+     "victoire": 0.4041666666666667,
+     "egalites": 0.12666666666666668,
+     "nuls": 0.0
+    },
+    "optimal|bluffeur": {
+     "victoire": 0.5033333333333333,
+     "egalites": 0.13833333333333334,
+     "nuls": 0.0
+    },
+    "optimal|observateur": {
+     "victoire": 0.2991666666666667,
+     "egalites": 0.12,
+     "nuls": 0.0
+    },
+    "optimal|optimal": {
+     "victoire": 0.5125,
+     "egalites": 0.17,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|expert": {
+     "victoire": 0.4791666666666667,
+     "egalites": 0.17,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|optimal_n": {
+     "victoire": 0.5225,
+     "egalites": 0.15666666666666668,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|debutant": {
+     "victoire": 0.5275,
+     "egalites": 0.15833333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|aleatoire": {
+     "victoire": 0.43875,
+     "egalites": 0.12916666666666668,
+     "nuls": 0.0
+    },
+    "expert|prudent": {
+     "victoire": 0.35208333333333336,
+     "egalites": 0.13916666666666666,
+     "nuls": 0.0
+    },
+    "expert|agressif": {
+     "victoire": 0.4354166666666667,
+     "egalites": 0.12916666666666668,
+     "nuls": 0.0
+    },
+    "expert|bluffeur": {
+     "victoire": 0.5333333333333333,
+     "egalites": 0.145,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|observateur": {
+     "victoire": 0.28875,
+     "egalites": 0.1325,
+     "nuls": 0.0
+    },
+    "expert|optimal": {
+     "victoire": 0.5075,
+     "egalites": 0.13,
+     "nuls": 0.0
+    },
+    "expert|expert": {
+     "victoire": 0.51375,
+     "egalites": 0.1725,
+     "nuls": 0.0
+    },
+    "expert|optimal_n": {
+     "victoire": 0.555,
+     "egalites": 0.17333333333333334,
+     "nuls": 0.0
+    },
+    "optimal_n|debutant": {
+     "victoire": 0.51625,
+     "egalites": 0.20083333333333334,
+     "nuls": 0.0025
+    },
+    "optimal_n|aleatoire": {
+     "victoire": 0.3829166666666667,
+     "egalites": 0.1475,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal_n|prudent": {
+     "victoire": 0.30916666666666665,
+     "egalites": 0.11833333333333333,
+     "nuls": 0.0
+    },
+    "optimal_n|agressif": {
+     "victoire": 0.36333333333333334,
+     "egalites": 0.11333333333333333,
+     "nuls": 0.0
+    },
+    "optimal_n|bluffeur": {
+     "victoire": 0.47791666666666666,
+     "egalites": 0.17083333333333334,
+     "nuls": 0.0
+    },
+    "optimal_n|observateur": {
+     "victoire": 0.2575,
+     "egalites": 0.105,
+     "nuls": 0.0
+    },
+    "optimal_n|optimal": {
+     "victoire": 0.4345833333333333,
+     "egalites": 0.1575,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal_n|expert": {
+     "victoire": 0.455,
+     "egalites": 0.15833333333333333,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal_n|optimal_n": {
+     "victoire": 0.5079166666666667,
+     "egalites": 0.18416666666666667,
+     "nuls": 0.0016666666666666668
+    }
+   },
+   "tables_2": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.4128205128205128,
+      "victoire_seul": 0.3274725274725275,
+      "score_moyen": 1.402197802197802,
+      "parties": 1365
+     },
+     "aleatoire": {
+      "victoire": 0.5225225225225225,
+      "victoire_seul": 0.4519519519519519,
+      "score_moyen": 1.7102102102102101,
+      "parties": 1332
+     },
+     "prudent": {
+      "victoire": 0.6148396718866518,
+      "victoire_seul": 0.5540641312453393,
+      "score_moyen": 1.8434004474272931,
+      "parties": 1341
+     },
+     "agressif": {
+      "victoire": 0.5352941176470588,
+      "victoire_seul": 0.46838235294117647,
+      "score_moyen": 1.7404411764705883,
+      "parties": 1360
+     },
+     "bluffeur": {
+      "victoire": 0.41185410334346506,
+      "victoire_seul": 0.3404255319148936,
+      "score_moyen": 1.4688449848024316,
+      "parties": 1316
+     },
+     "observateur": {
+      "victoire": 0.6732824427480916,
+      "victoire_seul": 0.6129770992366412,
+      "score_moyen": 2.2297709923664124,
+      "parties": 1310
+     },
+     "optimal": {
+      "victoire": 0.4525660964230171,
+      "victoire_seul": 0.3864696734059098,
+      "score_moyen": 1.505443234836703,
+      "parties": 1286
+     },
+     "expert": {
+      "victoire": 0.45795107033639143,
+      "victoire_seul": 0.3876146788990826,
+      "score_moyen": 1.52217125382263,
+      "parties": 1308
+     },
+     "optimal_n": {
+      "victoire": 0.42185238784370477,
+      "victoire_seul": 0.34442836468885674,
+      "score_moyen": 1.4283646888567294,
+      "parties": 1382
+     }
+    },
+    "places": [
+     0.49183333333333334,
+     0.5081666666666667
+    ],
+    "egalites": 0.14,
+    "nuls": 0.0003333333333333333,
+    "duree": {
+     "moyenne": 111.84288090641357,
+     "p10": 96.22452617312919,
+     "p90": 128.5768354235336
+    },
+    "score_gagnant_moyen": 2.6683333333333334
+   },
+   "tables_3": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.2530357448264064,
+      "victoire_seul": 0.1836839404822986,
+      "score_moyen": 1.3735248845561827,
+      "parties": 1949
+     },
+     "aleatoire": {
+      "victoire": 0.3358522250209908,
+      "victoire_seul": 0.2700251889168766,
+      "score_moyen": 1.6523929471032746,
+      "parties": 1985
+     },
+     "prudent": {
+      "victoire": 0.43280474131026775,
+      "victoire_seul": 0.36184526669870254,
+      "score_moyen": 1.8346948582412301,
+      "parties": 2081
+     },
+     "agressif": {
+      "victoire": 0.3869469374901592,
+      "victoire_seul": 0.31695795937647614,
+      "score_moyen": 1.803023145961266,
+      "parties": 2117
+     },
+     "bluffeur": {
+      "victoire": 0.2733050847457626,
+      "victoire_seul": 0.2108050847457627,
+      "score_moyen": 1.4676906779661016,
+      "parties": 1888
+     },
+     "observateur": {
+      "victoire": 0.45679921453117345,
+      "victoire_seul": 0.3951890034364261,
+      "score_moyen": 2.0888561610211096,
+      "parties": 2037
+     },
+     "optimal": {
+      "victoire": 0.29796971209851886,
+      "victoire_seul": 0.22466300549176235,
+      "score_moyen": 1.505242136794808,
+      "parties": 2003
+     },
+     "expert": {
+      "victoire": 0.299404761904762,
+      "victoire_seul": 0.22857142857142856,
+      "score_moyen": 1.530612244897959,
+      "parties": 1960
+     },
+     "optimal_n": {
+      "victoire": 0.24755892255892242,
+      "victoire_seul": 0.1782828282828283,
+      "score_moyen": 1.394949494949495,
+      "parties": 1980
+     }
+    },
+    "places": [
+     0.32949999999999935,
+     0.3353333333333327,
+     0.33516666666666606
+    ],
+    "egalites": 0.20466666666666666,
+    "nuls": 0.0,
+    "duree": {
+     "moyenne": 158.89140325612368,
+     "p10": 139.562140134584,
+     "p90": 179.44501491480057
+    },
+    "score_gagnant_moyen": 3.0468333333333333
+   },
+   "tables_4": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.15337722506705656,
+      "victoire_seul": 0.10241404535479151,
+      "score_moyen": 1.3899049012435991,
+      "parties": 2734
+     },
+     "aleatoire": {
+      "victoire": 0.2506036345151861,
+      "victoire_seul": 0.18337781166603126,
+      "score_moyen": 1.7518109035455585,
+      "parties": 2623
+     },
+     "prudent": {
+      "victoire": 0.33948397678526415,
+      "victoire_seul": 0.2604087812263437,
+      "score_moyen": 2.0022710068130203,
+      "parties": 2642
+     },
+     "agressif": {
+      "victoire": 0.2959970620639003,
+      "victoire_seul": 0.22291590157914065,
+      "score_moyen": 1.9221446933529196,
+      "parties": 2723
+     },
+     "bluffeur": {
+      "victoire": 0.18404735062006738,
+      "victoire_seul": 0.12175873731679819,
+      "score_moyen": 1.516347237880496,
+      "parties": 2661
+     },
+     "observateur": {
+      "victoire": 0.41522610547413297,
+      "victoire_seul": 0.3385945133408493,
+      "score_moyen": 2.3915821119879745,
+      "parties": 2661
+     },
+     "optimal": {
+      "victoire": 0.20663136661623788,
+      "victoire_seul": 0.14863842662632376,
+      "score_moyen": 1.5487897125567323,
+      "parties": 2644
+     },
+     "expert": {
+      "victoire": 0.2240133232780291,
+      "victoire_seul": 0.15761689291101055,
+      "score_moyen": 1.6474358974358974,
+      "parties": 2652
+     },
+     "optimal_n": {
+      "victoire": 0.18245614035087696,
+      "victoire_seul": 0.12706766917293233,
+      "score_moyen": 1.518796992481203,
+      "parties": 2660
+     }
+    },
+    "places": [
+     0.2463333333333329,
+     0.25236111111111065,
+     0.24933333333333288,
+     0.2519722222222219
+    ],
+    "egalites": 0.26166666666666666,
+    "nuls": 0.0,
+    "duree": {
+     "moyenne": 205.35594328281726,
+     "p10": 182.6954596753957,
+     "p90": 228.87950351490176
+    },
+    "score_gagnant_moyen": 3.4443333333333332
+   },
+   "contre_aleatoires": {
+    "aleatoire": {
+     "2": 0.488,
+     "3": 0.33966666666666634,
+     "4": 0.2573333333333332
+    },
+    "optimal": {
+     "2": 0.468,
+     "3": 0.28777777777777774,
+     "4": 0.18455555555555558
+    },
+    "optimal_n": {
+     "2": 0.3913333333333333,
+     "3": 0.236,
+     "4": 0.17055555555555574
+    },
+    "expert": {
+     "2": 0.44966666666666666,
+     "3": 0.3145555555555553,
+     "4": 0.21094444444444438
+    },
+    "observateur": {
+     "2": 0.674,
+     "3": 0.4811111111111113,
+     "4": 0.40999999999999986
+    },
+    "prudent": {
+     "2": 0.619,
+     "3": 0.4202222222222223,
+     "4": 0.31344444444444414
+    },
+    "debutant": {
+     "2": 0.393,
+     "3": 0.2227777777777778,
+     "4": 0.12544444444444453
+    },
+    "bluffeur": {
+     "2": 0.417,
+     "3": 0.25744444444444425,
+     "4": 0.1780555555555557
+    },
+    "agressif": {
+     "2": 0.5343333333333333,
+     "3": 0.35288888888888875,
+     "4": 0.2939999999999999
+    }
+   },
+   "contre_experts": {
+    "aleatoire": {
+     "2": 0.5683333333333334,
+     "4": 0.282111111111111
+    },
+    "observateur": {
+     "2": 0.6926666666666667,
+     "4": 0.44544444444444437
+    },
+    "optimal": {
+     "2": 0.5026666666666667,
+     "4": 0.24033333333333315
+    },
+    "optimal_n": {
+     "2": 0.43866666666666665,
+     "4": 0.2004444444444445
+    }
+   }
+  },
+  "V2b_deux_valeurs": {
+   "duels": {
+    "debutant|debutant": {
+     "victoire": 0.5004166666666666,
+     "egalites": 0.2808333333333333,
+     "nuls": 0.029166666666666667
+    },
+    "debutant|aleatoire": {
+     "victoire": 0.47291666666666665,
+     "egalites": 0.2175,
+     "nuls": 0.0033333333333333335
+    },
+    "debutant|prudent": {
+     "victoire": 0.49875,
+     "egalites": 0.23083333333333333,
+     "nuls": 0.0
+    },
+    "debutant|agressif": {
+     "victoire": 0.48541666666666666,
+     "egalites": 0.23583333333333334,
+     "nuls": 0.0033333333333333335
+    },
+    "debutant|bluffeur": {
+     "victoire": 0.43416666666666665,
+     "egalites": 0.235,
+     "nuls": 0.004166666666666667
+    },
+    "debutant|observateur": {
+     "victoire": 0.5133333333333333,
+     "egalites": 0.20166666666666666,
+     "nuls": 0.0
+    },
+    "debutant|optimal": {
+     "victoire": 0.47291666666666665,
+     "egalites": 0.23916666666666667,
+     "nuls": 0.004166666666666667
+    },
+    "debutant|expert": {
+     "victoire": 0.5095833333333334,
+     "egalites": 0.2375,
+     "nuls": 0.0025
+    },
+    "debutant|optimal_n": {
+     "victoire": 0.4845833333333333,
+     "egalites": 0.2675,
+     "nuls": 0.015
+    },
+    "aleatoire|debutant": {
+     "victoire": 0.54125,
+     "egalites": 0.22416666666666665,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|aleatoire": {
+     "victoire": 0.49291666666666667,
+     "egalites": 0.17916666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|prudent": {
+     "victoire": 0.3958333333333333,
+     "egalites": 0.18666666666666668,
+     "nuls": 0.0
+    },
+    "aleatoire|agressif": {
+     "victoire": 0.4508333333333333,
+     "egalites": 0.175,
+     "nuls": 0.0
+    },
+    "aleatoire|bluffeur": {
+     "victoire": 0.5941666666666666,
+     "egalites": 0.19666666666666666,
+     "nuls": 0.0016666666666666668
+    },
+    "aleatoire|observateur": {
+     "victoire": 0.37833333333333335,
+     "egalites": 0.16833333333333333,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal": {
+     "victoire": 0.5341666666666667,
+     "egalites": 0.20666666666666667,
+     "nuls": 0.0016666666666666668
+    },
+    "aleatoire|expert": {
+     "victoire": 0.46166666666666667,
+     "egalites": 0.215,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal_n": {
+     "victoire": 0.51875,
+     "egalites": 0.20916666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "prudent|debutant": {
+     "victoire": 0.51875,
+     "egalites": 0.2325,
+     "nuls": 0.0
+    },
+    "prudent|aleatoire": {
+     "victoire": 0.60125,
+     "egalites": 0.2125,
+     "nuls": 0.0
+    },
+    "prudent|prudent": {
+     "victoire": 0.49291666666666667,
+     "egalites": 0.20416666666666666,
+     "nuls": 0.0
+    },
+    "prudent|agressif": {
+     "victoire": 0.5820833333333333,
+     "egalites": 0.18583333333333332,
+     "nuls": 0.0
+    },
+    "prudent|bluffeur": {
+     "victoire": 0.6491666666666667,
+     "egalites": 0.21833333333333332,
+     "nuls": 0.0
+    },
+    "prudent|observateur": {
+     "victoire": 0.5795833333333333,
+     "egalites": 0.15083333333333335,
+     "nuls": 0.0
+    },
+    "prudent|optimal": {
+     "victoire": 0.58375,
+     "egalites": 0.22916666666666666,
+     "nuls": 0.0
+    },
+    "prudent|expert": {
+     "victoire": 0.5708333333333333,
+     "egalites": 0.22166666666666668,
+     "nuls": 0.0
+    },
+    "prudent|optimal_n": {
+     "victoire": 0.5708333333333333,
+     "egalites": 0.22333333333333333,
+     "nuls": 0.0
+    },
+    "agressif|debutant": {
+     "victoire": 0.515,
+     "egalites": 0.21833333333333332,
+     "nuls": 0.0033333333333333335
+    },
+    "agressif|aleatoire": {
+     "victoire": 0.55625,
+     "egalites": 0.19416666666666665,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|prudent": {
+     "victoire": 0.41375,
+     "egalites": 0.1975,
+     "nuls": 0.0
+    },
+    "agressif|agressif": {
+     "victoire": 0.49416666666666664,
+     "egalites": 0.18333333333333332,
+     "nuls": 0.0
+    },
+    "agressif|bluffeur": {
+     "victoire": 0.6083333333333333,
+     "egalites": 0.19333333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|observateur": {
+     "victoire": 0.455,
+     "egalites": 0.185,
+     "nuls": 0.0
+    },
+    "agressif|optimal": {
+     "victoire": 0.5129166666666667,
+     "egalites": 0.1925,
+     "nuls": 0.0
+    },
+    "agressif|expert": {
+     "victoire": 0.47291666666666665,
+     "egalites": 0.18583333333333332,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|optimal_n": {
+     "victoire": 0.5229166666666667,
+     "egalites": 0.1925,
+     "nuls": 0.0
+    },
+    "bluffeur|debutant": {
+     "victoire": 0.5783333333333334,
+     "egalites": 0.22333333333333333,
+     "nuls": 0.004166666666666667
+    },
+    "bluffeur|aleatoire": {
+     "victoire": 0.4295833333333333,
+     "egalites": 0.1925,
+     "nuls": 0.0016666666666666668
+    },
+    "bluffeur|prudent": {
+     "victoire": 0.37958333333333333,
+     "egalites": 0.20416666666666666,
+     "nuls": 0.0
+    },
+    "bluffeur|agressif": {
+     "victoire": 0.38708333333333333,
+     "egalites": 0.1725,
+     "nuls": 0.0
+    },
+    "bluffeur|bluffeur": {
+     "victoire": 0.4891666666666667,
+     "egalites": 0.21833333333333332,
+     "nuls": 0.0
+    },
+    "bluffeur|observateur": {
+     "victoire": 0.2629166666666667,
+     "egalites": 0.14916666666666667,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal": {
+     "victoire": 0.49375,
+     "egalites": 0.22583333333333333,
+     "nuls": 0.0016666666666666668
+    },
+    "bluffeur|expert": {
+     "victoire": 0.35833333333333334,
+     "egalites": 0.18333333333333332,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal_n": {
+     "victoire": 0.4845833333333333,
+     "egalites": 0.2125,
+     "nuls": 0.0016666666666666668
+    },
+    "observateur|debutant": {
+     "victoire": 0.4675,
+     "egalites": 0.19833333333333333,
+     "nuls": 0.0
+    },
+    "observateur|aleatoire": {
+     "victoire": 0.6283333333333333,
+     "egalites": 0.17333333333333334,
+     "nuls": 0.0
+    },
+    "observateur|prudent": {
+     "victoire": 0.42041666666666666,
+     "egalites": 0.1625,
+     "nuls": 0.0
+    },
+    "observateur|agressif": {
+     "victoire": 0.5416666666666666,
+     "egalites": 0.18333333333333332,
+     "nuls": 0.0
+    },
+    "observateur|bluffeur": {
+     "victoire": 0.76625,
+     "egalites": 0.14416666666666667,
+     "nuls": 0.0
+    },
+    "observateur|observateur": {
+     "victoire": 0.49125,
+     "egalites": 0.2891666666666667,
+     "nuls": 0.0
+    },
+    "observateur|optimal": {
+     "victoire": 0.5491666666666667,
+     "egalites": 0.19,
+     "nuls": 0.0
+    },
+    "observateur|expert": {
+     "victoire": 0.5029166666666667,
+     "egalites": 0.18083333333333335,
+     "nuls": 0.0
+    },
+    "observateur|optimal_n": {
+     "victoire": 0.57875,
+     "egalites": 0.17416666666666666,
+     "nuls": 0.0
+    },
+    "optimal|debutant": {
+     "victoire": 0.5291666666666667,
+     "egalites": 0.24666666666666667,
+     "nuls": 0.0075
+    },
+    "optimal|aleatoire": {
+     "victoire": 0.47541666666666665,
+     "egalites": 0.20416666666666666,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal|prudent": {
+     "victoire": 0.44416666666666665,
+     "egalites": 0.225,
+     "nuls": 0.0
+    },
+    "optimal|agressif": {
+     "victoire": 0.46791666666666665,
+     "egalites": 0.1975,
+     "nuls": 0.0
+    },
+    "optimal|bluffeur": {
+     "victoire": 0.52375,
+     "egalites": 0.19916666666666666,
+     "nuls": 0.0025
+    },
+    "optimal|observateur": {
+     "victoire": 0.42541666666666667,
+     "egalites": 0.20416666666666666,
+     "nuls": 0.0
+    },
+    "optimal|optimal": {
+     "victoire": 0.5195833333333333,
+     "egalites": 0.2175,
+     "nuls": 0.005
+    },
+    "optimal|expert": {
+     "victoire": 0.46,
+     "egalites": 0.18166666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|optimal_n": {
+     "victoire": 0.49416666666666664,
+     "egalites": 0.22666666666666666,
+     "nuls": 0.0016666666666666668
+    },
+    "expert|debutant": {
+     "victoire": 0.4995833333333333,
+     "egalites": 0.22583333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|aleatoire": {
+     "victoire": 0.5675,
+     "egalites": 0.17833333333333334,
+     "nuls": 0.0
+    },
+    "expert|prudent": {
+     "victoire": 0.4320833333333333,
+     "egalites": 0.19916666666666666,
+     "nuls": 0.0
+    },
+    "expert|agressif": {
+     "victoire": 0.52625,
+     "egalites": 0.20416666666666666,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|bluffeur": {
+     "victoire": 0.64875,
+     "egalites": 0.1875,
+     "nuls": 0.0
+    },
+    "expert|observateur": {
+     "victoire": 0.45875,
+     "egalites": 0.18083333333333335,
+     "nuls": 0.0
+    },
+    "expert|optimal": {
+     "victoire": 0.5558333333333333,
+     "egalites": 0.185,
+     "nuls": 0.0016666666666666668
+    },
+    "expert|expert": {
+     "victoire": 0.5029166666666667,
+     "egalites": 0.20416666666666666,
+     "nuls": 0.0
+    },
+    "expert|optimal_n": {
+     "victoire": 0.5433333333333333,
+     "egalites": 0.21833333333333332,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal_n|debutant": {
+     "victoire": 0.5129166666666667,
+     "egalites": 0.2475,
+     "nuls": 0.01
+    },
+    "optimal_n|aleatoire": {
+     "victoire": 0.4945833333333333,
+     "egalites": 0.21083333333333334,
+     "nuls": 0.0025
+    },
+    "optimal_n|prudent": {
+     "victoire": 0.43833333333333335,
+     "egalites": 0.20833333333333334,
+     "nuls": 0.0
+    },
+    "optimal_n|agressif": {
+     "victoire": 0.4625,
+     "egalites": 0.19666666666666666,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal_n|bluffeur": {
+     "victoire": 0.4891666666666667,
+     "egalites": 0.22666666666666666,
+     "nuls": 0.004166666666666667
+    },
+    "optimal_n|observateur": {
+     "victoire": 0.43,
+     "egalites": 0.18833333333333332,
+     "nuls": 0.0
+    },
+    "optimal_n|optimal": {
+     "victoire": 0.49583333333333335,
+     "egalites": 0.20833333333333334,
+     "nuls": 0.0025
+    },
+    "optimal_n|expert": {
+     "victoire": 0.4504166666666667,
+     "egalites": 0.2175,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal_n|optimal_n": {
+     "victoire": 0.50125,
+     "egalites": 0.22583333333333333,
+     "nuls": 0.006666666666666667
+    }
+   },
+   "tables_2": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.4908883826879271,
+      "victoire_seul": 0.37281700835231585,
+      "score_moyen": 1.74791192103265,
+      "parties": 1317
+     },
+     "aleatoire": {
+      "victoire": 0.48539857932123126,
+      "victoire_seul": 0.3930544593528019,
+      "score_moyen": 2.1089187056037884,
+      "parties": 1267
+     },
+     "prudent": {
+      "victoire": 0.5525735294117647,
+      "victoire_seul": 0.4485294117647059,
+      "score_moyen": 2.1272058823529414,
+      "parties": 1360
+     },
+     "agressif": {
+      "victoire": 0.49370836417468544,
+      "victoire_seul": 0.3945225758697261,
+      "score_moyen": 2.221317542561066,
+      "parties": 1351
+     },
+     "bluffeur": {
+      "victoire": 0.4340175953079179,
+      "victoire_seul": 0.3357771260997067,
+      "score_moyen": 1.8731671554252198,
+      "parties": 1364
+     },
+     "observateur": {
+      "victoire": 0.5545522949586155,
+      "victoire_seul": 0.4635063957863055,
+      "score_moyen": 2.6741911211437173,
+      "parties": 1329
+     },
+     "optimal": {
+      "victoire": 0.46219135802469136,
+      "victoire_seul": 0.35648148148148145,
+      "score_moyen": 1.8688271604938271,
+      "parties": 1296
+     },
+     "expert": {
+      "victoire": 0.5368383404864091,
+      "victoire_seul": 0.43061516452074394,
+      "score_moyen": 2.2618025751072963,
+      "parties": 1398
+     },
+     "optimal_n": {
+      "victoire": 0.48672230652503795,
+      "victoire_seul": 0.37936267071320184,
+      "score_moyen": 1.8839150227617603,
+      "parties": 1318
+     }
+    },
+    "places": [
+     0.49916666666666665,
+     0.5008333333333334
+    ],
+    "egalites": 0.205,
+    "nuls": 0.002,
+    "duree": {
+     "moyenne": 112.24780524960475,
+     "p10": 96.87580790038692,
+     "p90": 128.570302493707
+    },
+    "score_gagnant_moyen": 2.844
+   },
+   "tables_3": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.27426160337552713,
+      "victoire_seul": 0.16962025316455695,
+      "score_moyen": 1.7620253164556963,
+      "parties": 1975
+     },
+     "aleatoire": {
+      "victoire": 0.31320847708230665,
+      "victoire_seul": 0.22276983735830458,
+      "score_moyen": 2.091177920157713,
+      "parties": 2029
+     },
+     "prudent": {
+      "victoire": 0.3867046042421112,
+      "victoire_seul": 0.280910501810657,
+      "score_moyen": 2.2446973616140715,
+      "parties": 1933
+     },
+     "agressif": {
+      "victoire": 0.35408197831978344,
+      "victoire_seul": 0.2606707317073171,
+      "score_moyen": 2.2383130081300813,
+      "parties": 1968
+     },
+     "bluffeur": {
+      "victoire": 0.22665369649805414,
+      "victoire_seul": 0.14299610894941633,
+      "score_moyen": 1.7821011673151752,
+      "parties": 2056
+     },
+     "observateur": {
+      "victoire": 0.42555116814741734,
+      "victoire_seul": 0.3361303060217177,
+      "score_moyen": 2.667324777887463,
+      "parties": 2026
+     },
+     "optimal": {
+      "victoire": 0.29338175948345435,
+      "victoire_seul": 0.19515738498789345,
+      "score_moyen": 1.913317191283293,
+      "parties": 2065
+     },
+     "expert": {
+      "victoire": 0.4261202731967355,
+      "victoire_seul": 0.3288355822088955,
+      "score_moyen": 2.687656171914043,
+      "parties": 2001
+     },
+     "optimal_n": {
+      "victoire": 0.30397192261599026,
+      "victoire_seul": 0.20441705187467898,
+      "score_moyen": 1.972778633795583,
+      "parties": 1947
+     }
+    },
+    "places": [
+     0.33430555555555413,
+     0.32972222222222075,
+     0.3359722222222208
+    ],
+    "egalites": 0.2871666666666667,
+    "nuls": 0.00016666666666666666,
+    "duree": {
+     "moyenne": 159.82848876678312,
+     "p10": 140.4656364830526,
+     "p90": 179.6826346111506
+    },
+    "score_gagnant_moyen": 3.2441666666666666
+   },
+   "tables_4": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.14178771661569795,
+      "victoire_seul": 0.07607033639143732,
+      "score_moyen": 1.754204892966361,
+      "parties": 2616
+     },
+     "aleatoire": {
+      "victoire": 0.21689711011459864,
+      "victoire_seul": 0.13490284005979072,
+      "score_moyen": 2.1752615844544096,
+      "parties": 2676
+     },
+     "prudent": {
+      "victoire": 0.2917138542846363,
+      "victoire_seul": 0.20234050585126462,
+      "score_moyen": 2.3733484333710835,
+      "parties": 2649
+     },
+     "agressif": {
+      "victoire": 0.26166226581164365,
+      "victoire_seul": 0.17465107506601282,
+      "score_moyen": 2.340248962655602,
+      "parties": 2651
+     },
+     "bluffeur": {
+      "victoire": 0.16249221183800588,
+      "victoire_seul": 0.09271028037383178,
+      "score_moyen": 1.8814953271028036,
+      "parties": 2675
+     },
+     "observateur": {
+      "victoire": 0.39100600025533094,
+      "victoire_seul": 0.289544235924933,
+      "score_moyen": 2.9061662198391423,
+      "parties": 2611
+     },
+     "optimal": {
+      "victoire": 0.18497521685253981,
+      "victoire_seul": 0.11301115241635688,
+      "score_moyen": 1.9825278810408922,
+      "parties": 2690
+     },
+     "expert": {
+      "victoire": 0.38762949421084775,
+      "victoire_seul": 0.2826325411334552,
+      "score_moyen": 2.9085923217550276,
+      "parties": 2735
+     },
+     "optimal_n": {
+      "victoire": 0.21094425905326888,
+      "victoire_seul": 0.13830181683351872,
+      "score_moyen": 2.085650723025584,
+      "parties": 2697
+     }
+    },
+    "places": [
+     0.25037499999999907,
+     0.2597083333333322,
+     0.2482083333333324,
+     0.24170833333333253
+    ],
+    "egalites": 0.33116666666666666,
+    "nuls": 0.0,
+    "duree": {
+     "moyenne": 207.2421755856901,
+     "p10": 184.6536552981341,
+     "p90": 231.14204315971023
+    },
+    "score_gagnant_moyen": 3.5781666666666667
+   },
+   "contre_aleatoires": {
+    "aleatoire": {
+     "2": 0.503,
+     "3": 0.3371111111111108,
+     "4": 0.245222222222222
+    },
+    "optimal": {
+     "2": 0.47433333333333333,
+     "3": 0.27533333333333315,
+     "4": 0.18883333333333338
+    },
+    "optimal_n": {
+     "2": 0.47633333333333333,
+     "3": 0.32355555555555515,
+     "4": 0.21827777777777768
+    },
+    "expert": {
+     "2": 0.5556666666666666,
+     "3": 0.4882222222222225,
+     "4": 0.4376666666666668
+    },
+    "observateur": {
+     "2": 0.6606666666666666,
+     "3": 0.49577777777777815,
+     "4": 0.43150000000000044
+    },
+    "prudent": {
+     "2": 0.615,
+     "3": 0.4111111111111109,
+     "4": 0.3258888888888885
+    },
+    "debutant": {
+     "2": 0.471,
+     "3": 0.24055555555555527,
+     "4": 0.14627777777777787
+    },
+    "bluffeur": {
+     "2": 0.4246666666666667,
+     "3": 0.2682222222222221,
+     "4": 0.16066666666666685
+    },
+    "agressif": {
+     "2": 0.543,
+     "3": 0.397111111111111,
+     "4": 0.28938888888888853
+    }
+   },
+   "contre_experts": {
+    "aleatoire": {
+     "2": 0.45166666666666666,
+     "4": 0.08605555555555548
+    },
+    "observateur": {
+     "2": 0.5423333333333333,
+     "4": 0.25211111111111106
+    },
+    "optimal": {
+     "2": 0.458,
+     "4": 0.08916666666666659
+    },
+    "optimal_n": {
+     "2": 0.4673333333333333,
+     "4": 0.12488888888888905
+    }
+   }
+  },
+  "V2b_deux_valeurs_departage": {
+   "duels": {
+    "debutant|debutant": {
+     "victoire": 0.48291666666666666,
+     "egalites": 0.2325,
+     "nuls": 0.03
+    },
+    "debutant|aleatoire": {
+     "victoire": 0.4554166666666667,
+     "egalites": 0.15416666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "debutant|prudent": {
+     "victoire": 0.4375,
+     "egalites": 0.15833333333333333,
+     "nuls": 0.0
+    },
+    "debutant|agressif": {
+     "victoire": 0.4691666666666667,
+     "egalites": 0.15333333333333332,
+     "nuls": 0.0016666666666666668
+    },
+    "debutant|bluffeur": {
+     "victoire": 0.45166666666666666,
+     "egalites": 0.16833333333333333,
+     "nuls": 0.005833333333333334
+    },
+    "debutant|observateur": {
+     "victoire": 0.4483333333333333,
+     "egalites": 0.06666666666666667,
+     "nuls": 0.0
+    },
+    "debutant|optimal": {
+     "victoire": 0.4925,
+     "egalites": 0.17166666666666666,
+     "nuls": 0.01
+    },
+    "debutant|expert": {
+     "victoire": 0.4529166666666667,
+     "egalites": 0.15416666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "debutant|optimal_n": {
+     "victoire": 0.49375,
+     "egalites": 0.2125,
+     "nuls": 0.018333333333333333
+    },
+    "aleatoire|debutant": {
+     "victoire": 0.51375,
+     "egalites": 0.15583333333333332,
+     "nuls": 0.0016666666666666668
+    },
+    "aleatoire|aleatoire": {
+     "victoire": 0.5141666666666667,
+     "egalites": 0.13666666666666666,
+     "nuls": 0.0
+    },
+    "aleatoire|prudent": {
+     "victoire": 0.37166666666666665,
+     "egalites": 0.155,
+     "nuls": 0.0
+    },
+    "aleatoire|agressif": {
+     "victoire": 0.4370833333333333,
+     "egalites": 0.13916666666666666,
+     "nuls": 0.0
+    },
+    "aleatoire|bluffeur": {
+     "victoire": 0.5866666666666667,
+     "egalites": 0.11833333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|observateur": {
+     "victoire": 0.3229166666666667,
+     "egalites": 0.11416666666666667,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal": {
+     "victoire": 0.5191666666666667,
+     "egalites": 0.15333333333333332,
+     "nuls": 0.0008333333333333334
+    },
+    "aleatoire|expert": {
+     "victoire": 0.43583333333333335,
+     "egalites": 0.13,
+     "nuls": 0.0
+    },
+    "aleatoire|optimal_n": {
+     "victoire": 0.5070833333333333,
+     "egalites": 0.14916666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "prudent|debutant": {
+     "victoire": 0.5704166666666667,
+     "egalites": 0.15416666666666667,
+     "nuls": 0.0
+    },
+    "prudent|aleatoire": {
+     "victoire": 0.62,
+     "egalites": 0.125,
+     "nuls": 0.0
+    },
+    "prudent|prudent": {
+     "victoire": 0.51375,
+     "egalites": 0.17583333333333334,
+     "nuls": 0.0
+    },
+    "prudent|agressif": {
+     "victoire": 0.5604166666666667,
+     "egalites": 0.16083333333333333,
+     "nuls": 0.0
+    },
+    "prudent|bluffeur": {
+     "victoire": 0.6716666666666666,
+     "egalites": 0.11166666666666666,
+     "nuls": 0.0
+    },
+    "prudent|observateur": {
+     "victoire": 0.5495833333333333,
+     "egalites": 0.12416666666666666,
+     "nuls": 0.0
+    },
+    "prudent|optimal": {
+     "victoire": 0.5970833333333333,
+     "egalites": 0.1425,
+     "nuls": 0.0
+    },
+    "prudent|expert": {
+     "victoire": 0.5575,
+     "egalites": 0.13666666666666666,
+     "nuls": 0.0
+    },
+    "prudent|optimal_n": {
+     "victoire": 0.5720833333333334,
+     "egalites": 0.1425,
+     "nuls": 0.0
+    },
+    "agressif|debutant": {
+     "victoire": 0.5125,
+     "egalites": 0.145,
+     "nuls": 0.0016666666666666668
+    },
+    "agressif|aleatoire": {
+     "victoire": 0.5625,
+     "egalites": 0.12833333333333333,
+     "nuls": 0.0
+    },
+    "agressif|prudent": {
+     "victoire": 0.41291666666666665,
+     "egalites": 0.1325,
+     "nuls": 0.0
+    },
+    "agressif|agressif": {
+     "victoire": 0.48791666666666667,
+     "egalites": 0.13583333333333333,
+     "nuls": 0.0008333333333333334
+    },
+    "agressif|bluffeur": {
+     "victoire": 0.6604166666666667,
+     "egalites": 0.09083333333333334,
+     "nuls": 0.0
+    },
+    "agressif|observateur": {
+     "victoire": 0.43166666666666664,
+     "egalites": 0.14,
+     "nuls": 0.0
+    },
+    "agressif|optimal": {
+     "victoire": 0.5654166666666667,
+     "egalites": 0.1475,
+     "nuls": 0.0025
+    },
+    "agressif|expert": {
+     "victoire": 0.51125,
+     "egalites": 0.1375,
+     "nuls": 0.0
+    },
+    "agressif|optimal_n": {
+     "victoire": 0.535,
+     "egalites": 0.12166666666666667,
+     "nuls": 0.0
+    },
+    "bluffeur|debutant": {
+     "victoire": 0.5570833333333334,
+     "egalites": 0.17583333333333334,
+     "nuls": 0.006666666666666667
+    },
+    "bluffeur|aleatoire": {
+     "victoire": 0.3616666666666667,
+     "egalites": 0.12333333333333334,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|prudent": {
+     "victoire": 0.33375,
+     "egalites": 0.0825,
+     "nuls": 0.0
+    },
+    "bluffeur|agressif": {
+     "victoire": 0.34041666666666665,
+     "egalites": 0.09916666666666667,
+     "nuls": 0.0
+    },
+    "bluffeur|bluffeur": {
+     "victoire": 0.49916666666666665,
+     "egalites": 0.16,
+     "nuls": 0.0
+    },
+    "bluffeur|observateur": {
+     "victoire": 0.21458333333333332,
+     "egalites": 0.050833333333333335,
+     "nuls": 0.0
+    },
+    "bluffeur|optimal": {
+     "victoire": 0.4825,
+     "egalites": 0.14666666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|expert": {
+     "victoire": 0.32916666666666666,
+     "egalites": 0.09666666666666666,
+     "nuls": 0.0008333333333333334
+    },
+    "bluffeur|optimal_n": {
+     "victoire": 0.46458333333333335,
+     "egalites": 0.12916666666666668,
+     "nuls": 0.0016666666666666668
+    },
+    "observateur|debutant": {
+     "victoire": 0.5466666666666666,
+     "egalites": 0.056666666666666664,
+     "nuls": 0.0
+    },
+    "observateur|aleatoire": {
+     "victoire": 0.6904166666666667,
+     "egalites": 0.08916666666666667,
+     "nuls": 0.0
+    },
+    "observateur|prudent": {
+     "victoire": 0.46958333333333335,
+     "egalites": 0.0975,
+     "nuls": 0.0
+    },
+    "observateur|agressif": {
+     "victoire": 0.5616666666666666,
+     "egalites": 0.16,
+     "nuls": 0.0
+    },
+    "observateur|bluffeur": {
+     "victoire": 0.7770833333333333,
+     "egalites": 0.03916666666666667,
+     "nuls": 0.0
+    },
+    "observateur|observateur": {
+     "victoire": 0.5016666666666667,
+     "egalites": 0.2833333333333333,
+     "nuls": 0.0
+    },
+    "observateur|optimal": {
+     "victoire": 0.6020833333333333,
+     "egalites": 0.0725,
+     "nuls": 0.0
+    },
+    "observateur|expert": {
+     "victoire": 0.5733333333333334,
+     "egalites": 0.13333333333333333,
+     "nuls": 0.0
+    },
+    "observateur|optimal_n": {
+     "victoire": 0.615,
+     "egalites": 0.07833333333333334,
+     "nuls": 0.0
+    },
+    "optimal|debutant": {
+     "victoire": 0.5179166666666667,
+     "egalites": 0.1925,
+     "nuls": 0.013333333333333334
+    },
+    "optimal|aleatoire": {
+     "victoire": 0.4870833333333333,
+     "egalites": 0.1575,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|prudent": {
+     "victoire": 0.40958333333333335,
+     "egalites": 0.14916666666666667,
+     "nuls": 0.0
+    },
+    "optimal|agressif": {
+     "victoire": 0.45,
+     "egalites": 0.12666666666666668,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal|bluffeur": {
+     "victoire": 0.5266666666666666,
+     "egalites": 0.13666666666666666,
+     "nuls": 0.0025
+    },
+    "optimal|observateur": {
+     "victoire": 0.3954166666666667,
+     "egalites": 0.07416666666666667,
+     "nuls": 0.0
+    },
+    "optimal|optimal": {
+     "victoire": 0.47291666666666665,
+     "egalites": 0.15583333333333332,
+     "nuls": 0.004166666666666667
+    },
+    "optimal|expert": {
+     "victoire": 0.44666666666666666,
+     "egalites": 0.13,
+     "nuls": 0.0033333333333333335
+    },
+    "optimal|optimal_n": {
+     "victoire": 0.48333333333333334,
+     "egalites": 0.17833333333333334,
+     "nuls": 0.004166666666666667
+    },
+    "expert|debutant": {
+     "victoire": 0.5079166666666667,
+     "egalites": 0.1375,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|aleatoire": {
+     "victoire": 0.5870833333333333,
+     "egalites": 0.15583333333333332,
+     "nuls": 0.0
+    },
+    "expert|prudent": {
+     "victoire": 0.44,
+     "egalites": 0.155,
+     "nuls": 0.0
+    },
+    "expert|agressif": {
+     "victoire": 0.5216666666666666,
+     "egalites": 0.14,
+     "nuls": 0.0
+    },
+    "expert|bluffeur": {
+     "victoire": 0.6783333333333333,
+     "egalites": 0.09666666666666666,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|observateur": {
+     "victoire": 0.44916666666666666,
+     "egalites": 0.13666666666666666,
+     "nuls": 0.0
+    },
+    "expert|optimal": {
+     "victoire": 0.55125,
+     "egalites": 0.1275,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|expert": {
+     "victoire": 0.48791666666666667,
+     "egalites": 0.14416666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "expert|optimal_n": {
+     "victoire": 0.54375,
+     "egalites": 0.14416666666666667,
+     "nuls": 0.0
+    },
+    "optimal_n|debutant": {
+     "victoire": 0.5175,
+     "egalites": 0.19,
+     "nuls": 0.005
+    },
+    "optimal_n|aleatoire": {
+     "victoire": 0.48875,
+     "egalites": 0.14916666666666667,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal_n|prudent": {
+     "victoire": 0.3929166666666667,
+     "egalites": 0.15583333333333332,
+     "nuls": 0.0
+    },
+    "optimal_n|agressif": {
+     "victoire": 0.44375,
+     "egalites": 0.12583333333333332,
+     "nuls": 0.0008333333333333334
+    },
+    "optimal_n|bluffeur": {
+     "victoire": 0.5316666666666666,
+     "egalites": 0.145,
+     "nuls": 0.0025
+    },
+    "optimal_n|observateur": {
+     "victoire": 0.37041666666666667,
+     "egalites": 0.07083333333333333,
+     "nuls": 0.0
+    },
+    "optimal_n|optimal": {
+     "victoire": 0.4925,
+     "egalites": 0.145,
+     "nuls": 0.0025
+    },
+    "optimal_n|expert": {
+     "victoire": 0.4225,
+     "egalites": 0.11833333333333333,
+     "nuls": 0.0016666666666666668
+    },
+    "optimal_n|optimal_n": {
+     "victoire": 0.5279166666666667,
+     "egalites": 0.17916666666666667,
+     "nuls": 0.004166666666666667
+    }
+   },
+   "tables_2": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.4806501547987616,
+      "victoire_seul": 0.40479876160990713,
+      "score_moyen": 1.7252321981424148,
+      "parties": 1292
+     },
+     "aleatoire": {
+      "victoire": 0.47557251908396947,
+      "victoire_seul": 0.40916030534351144,
+      "score_moyen": 2.0801526717557253,
+      "parties": 1310
+     },
+     "prudent": {
+      "victoire": 0.5633903133903134,
+      "victoire_seul": 0.4943019943019943,
+      "score_moyen": 2.213675213675214,
+      "parties": 1404
+     },
+     "agressif": {
+      "victoire": 0.5289589442815249,
+      "victoire_seul": 0.4670087976539589,
+      "score_moyen": 2.18841642228739,
+      "parties": 1364
+     },
+     "bluffeur": {
+      "victoire": 0.38082505729564553,
+      "victoire_seul": 0.3300229182582124,
+      "score_moyen": 1.8342245989304813,
+      "parties": 1309
+     },
+     "observateur": {
+      "victoire": 0.5822271386430679,
+      "victoire_seul": 0.5331858407079646,
+      "score_moyen": 2.6253687315634218,
+      "parties": 1356
+     },
+     "optimal": {
+      "victoire": 0.47000759301442674,
+      "victoire_seul": 0.39483675018982534,
+      "score_moyen": 1.8959757023538344,
+      "parties": 1317
+     },
+     "expert": {
+      "victoire": 0.5432098765432098,
+      "victoire_seul": 0.47453703703703703,
+      "score_moyen": 2.2878086419753085,
+      "parties": 1296
+     },
+     "optimal_n": {
+      "victoire": 0.46782544378698226,
+      "victoire_seul": 0.3979289940828402,
+      "score_moyen": 1.8979289940828403,
+      "parties": 1352
+     }
+    },
+    "places": [
+     0.496,
+     0.504
+    ],
+    "egalites": 0.13033333333333333,
+    "nuls": 0.0016666666666666668,
+    "duree": {
+     "moyenne": 112.14742771316303,
+     "p10": 96.55005283781158,
+     "p90": 128.74610281750853
+    },
+    "score_gagnant_moyen": 2.8598333333333334
+   },
+   "tables_3": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.2318914334181509,
+      "victoire_seul": 0.19796437659033078,
+      "score_moyen": 1.7134860050890586,
+      "parties": 1965
+     },
+     "aleatoire": {
+      "victoire": 0.29795677136102655,
+      "victoire_seul": 0.267983789260385,
+      "score_moyen": 2.113981762917933,
+      "parties": 1974
+     },
+     "prudent": {
+      "victoire": 0.40719020907700176,
+      "victoire_seul": 0.3788883222845487,
+      "score_moyen": 2.252932177460479,
+      "parties": 1961
+     },
+     "agressif": {
+      "victoire": 0.34563870751716047,
+      "victoire_seul": 0.3184329482672024,
+      "score_moyen": 2.222501255650427,
+      "parties": 1991
+     },
+     "bluffeur": {
+      "victoire": 0.2215168444218723,
+      "victoire_seul": 0.19349923819197562,
+      "score_moyen": 1.8232605383443372,
+      "parties": 1969
+     },
+     "observateur": {
+      "victoire": 0.46604196700304373,
+      "victoire_seul": 0.44497837578087457,
+      "score_moyen": 2.6857280153772223,
+      "parties": 2081
+     },
+     "optimal": {
+      "victoire": 0.2674907093229923,
+      "victoire_seul": 0.2350945225399903,
+      "score_moyen": 1.9374697043141056,
+      "parties": 2063
+     },
+     "expert": {
+      "victoire": 0.45530679933665047,
+      "victoire_seul": 0.43333333333333335,
+      "score_moyen": 2.6592039800995027,
+      "parties": 2010
+     },
+     "optimal_n": {
+      "victoire": 0.3003524672708961,
+      "victoire_seul": 0.2678751258811682,
+      "score_moyen": 2.002517623363545,
+      "parties": 1986
+     }
+    },
+    "places": [
+     0.3326111111111105,
+     0.33836111111111045,
+     0.32902777777777714
+    ],
+    "egalites": 0.085,
+    "nuls": 0.0,
+    "duree": {
+     "moyenne": 159.96591673906116,
+     "p10": 140.47001279413666,
+     "p90": 180.3986955342343
+    },
+    "score_gagnant_moyen": 3.2463333333333333
+   },
+   "tables_4": {
+    "profils": {
+     "debutant": {
+      "victoire": 0.12249070631970257,
+      "victoire_seul": 0.10297397769516729,
+      "score_moyen": 1.741635687732342,
+      "parties": 2690
+     },
+     "aleatoire": {
+      "victoire": 0.21088689586447432,
+      "victoire_seul": 0.19506726457399104,
+      "score_moyen": 2.146860986547085,
+      "parties": 2676
+     },
+     "prudent": {
+      "victoire": 0.2913181242078581,
+      "victoire_seul": 0.26996197718631176,
+      "score_moyen": 2.3920152091254754,
+      "parties": 2630
+     },
+     "agressif": {
+      "victoire": 0.2627658259149357,
+      "victoire_seul": 0.24369436201780414,
+      "score_moyen": 2.3008160237388724,
+      "parties": 2696
+     },
+     "bluffeur": {
+      "victoire": 0.14713639788997732,
+      "victoire_seul": 0.13112283345892992,
+      "score_moyen": 1.870384325546345,
+      "parties": 2654
+     },
+     "observateur": {
+      "victoire": 0.41997184477904276,
+      "victoire_seul": 0.39992655159750273,
+      "score_moyen": 2.9151670951156814,
+      "parties": 2723
+     },
+     "optimal": {
+      "victoire": 0.16985855551383144,
+      "victoire_seul": 0.15358618099887344,
+      "score_moyen": 1.9857303792714982,
+      "parties": 2663
+     },
+     "expert": {
+      "victoire": 0.43537480680061835,
+      "victoire_seul": 0.4180834621329212,
+      "score_moyen": 2.9509273570324575,
+      "parties": 2588
+     },
+     "optimal_n": {
+      "victoire": 0.1934390547263681,
+      "victoire_seul": 0.17388059701492536,
+      "score_moyen": 2.083955223880597,
+      "parties": 2680
+     }
+    },
+    "places": [
+     0.24311111111111108,
+     0.25097222222222215,
+     0.2542777777777777,
+     0.25163888888888886
+    ],
+    "egalites": 0.07333333333333333,
+    "nuls": 0.0,
+    "duree": {
+     "moyenne": 207.5800447731552,
+     "p10": 185.42731220944188,
+     "p90": 230.92057717499702
+    },
+    "score_gagnant_moyen": 3.6006666666666667
+   },
+   "contre_aleatoires": {
+    "aleatoire": {
+     "2": 0.495,
+     "3": 0.32088888888888867,
+     "4": 0.23544444444444437
+    },
+    "optimal": {
+     "2": 0.4646666666666667,
+     "3": 0.2741111111111109,
+     "4": 0.16866666666666666
+    },
+    "optimal_n": {
+     "2": 0.47333333333333333,
+     "3": 0.3212222222222221,
+     "4": 0.23161111111111107
+    },
+    "expert": {
+     "2": 0.6026666666666667,
+     "3": 0.5113333333333335,
+     "4": 0.4658333333333333
+    },
+    "observateur": {
+     "2": 0.652,
+     "3": 0.5384444444444445,
+     "4": 0.5122222222222225
+    },
+    "prudent": {
+     "2": 0.628,
+     "3": 0.44022222222222235,
+     "4": 0.3282777777777777
+    },
+    "debutant": {
+     "2": 0.4716666666666667,
+     "3": 0.23622222222222217,
+     "4": 0.13266666666666668
+    },
+    "bluffeur": {
+     "2": 0.41333333333333333,
+     "3": 0.2225555555555556,
+     "4": 0.1502777777777778
+    },
+    "agressif": {
+     "2": 0.5726666666666667,
+     "3": 0.4026666666666666,
+     "4": 0.3275555555555555
+    }
+   },
+   "contre_experts": {
+    "aleatoire": {
+     "2": 0.41733333333333333,
+     "4": 0.08277777777777771
+    },
+    "observateur": {
+     "2": 0.5476666666666666,
+     "4": 0.2431111111111111
+    },
+    "optimal": {
+     "2": 0.419,
+     "4": 0.06383333333333334
+    },
+    "optimal_n": {
+     "2": 0.434,
+     "4": 0.09744444444444447
+    }
+   }
+  }
+ },
+ "V5_quatre_tours_2j": {
+  "profils": {
+   "debutant": {
+    "victoire": 0.4870178041543027,
+    "victoire_seul": 0.3672106824925816,
+    "score_moyen": 1.9065281899109792,
+    "parties": 1348
+   },
+   "aleatoire": {
+    "victoire": 0.48956780923994037,
+    "victoire_seul": 0.39418777943368105,
+    "score_moyen": 2.6997019374068554,
+    "parties": 1342
+   },
+   "prudent": {
+    "victoire": 0.45848915482423336,
+    "victoire_seul": 0.32909498878085264,
+    "score_moyen": 1.5228122662677637,
+    "parties": 1337
+   },
+   "agressif": {
+    "victoire": 0.4899253731343284,
+    "victoire_seul": 0.40223880597014927,
+    "score_moyen": 2.6507462686567163,
+    "parties": 1340
+   },
+   "bluffeur": {
+    "victoire": 0.49583017437452614,
+    "victoire_seul": 0.40636846095526913,
+    "score_moyen": 2.6588324488248674,
+    "parties": 1319
+   },
+   "observateur": {
+    "victoire": 0.593996840442338,
+    "victoire_seul": 0.5055292259083728,
+    "score_moyen": 3.0102685624012637,
+    "parties": 1266
+   },
+   "optimal": {
+    "victoire": 0.4772727272727273,
+    "victoire_seul": 0.3678321678321678,
+    "score_moyen": 2.2433566433566434,
+    "parties": 1430
+   },
+   "expert": {
+    "victoire": 0.5042242703533026,
+    "victoire_seul": 0.39631336405529954,
+    "score_moyen": 2.313364055299539,
+    "parties": 1302
+   },
+   "optimal_n": {
+    "victoire": 0.5106382978723404,
+    "victoire_seul": 0.41109422492401215,
+    "score_moyen": 2.3259878419452886,
+    "parties": 1316
+   }
+  },
+  "places": [
+   0.495,
+   0.505
+  ],
+  "egalites": 0.20633333333333334,
+  "nuls": 0.008,
+  "duree": {
+   "moyenne": 142.61480526985585,
+   "p10": 124.45422366922722,
+   "p90": 161.55428722662813
+  },
+  "score_gagnant_moyen": 3.1378333333333335
+ },
+ "durees_rapides": {
+  "2": 59.229984218537176,
+  "3": 79.95194540515139,
+  "4": 100.46153922019566
+ },
+ "exemples": [
+  {
+   "joueurs": [
+    "Observateur adaptatif",
+    "Bluffeur régulier"
+   ],
+   "coups": [
+    {
+     "tour": 1,
+     "auteur": 0,
+     "suivant": 1,
+     "carte": "8",
+     "annonce": "8",
+     "bluff": false,
+     "defi": false
+    },
+    {
+     "tour": 1,
+     "auteur": 1,
+     "suivant": 0,
+     "carte": "Dame",
+     "annonce": "Dame",
+     "bluff": false,
+     "defi": false
+    },
+    {
+     "tour": 2,
+     "auteur": 0,
+     "suivant": 1,
+     "carte": "10",
+     "annonce": "Dame",
+     "bluff": true,
+     "defi": false
+    },
+    {
+     "tour": 2,
+     "auteur": 1,
+     "suivant": 0,
+     "carte": "As",
+     "annonce": "Dame",
+     "bluff": true,
+     "defi": false
+    },
+    {
+     "tour": 3,
+     "auteur": 0,
+     "suivant": 1,
+     "carte": "Roi",
+     "annonce": "10",
+     "bluff": true,
+     "defi": false
+    },
+    {
+     "tour": 3,
+     "auteur": 1,
+     "suivant": 0,
+     "carte": "7",
+     "annonce": "7",
+     "bluff": false,
+     "defi": true
+    }
+   ],
+   "scores": [
+    2,
+    2
+   ],
+   "gagnants": [
+    0,
+    1
+   ],
+   "duree": 103
+  },
+  {
+   "joueurs": [
+    "Joueur prudent",
+    "Joueur agressif",
+    "Observateur adaptatif"
+   ],
+   "coups": [
+    {
+     "tour": 1,
+     "auteur": 0,
+     "suivant": 1,
+     "carte": "9",
+     "annonce": "9",
+     "bluff": false,
+     "defi": true
+    },
+    {
+     "tour": 1,
+     "auteur": 1,
+     "suivant": 2,
+     "carte": "8",
+     "annonce": "8",
+     "bluff": false,
+     "defi": true
+    },
+    {
+     "tour": 1,
+     "auteur": 2,
+     "suivant": 0,
+     "carte": "As",
+     "annonce": "As",
+     "bluff": false,
+     "defi": false
+    },
+    {
+     "tour": 2,
+     "auteur": 0,
+     "suivant": 1,
+     "carte": "Valet",
+     "annonce": "Valet",
+     "bluff": false,
+     "defi": true
+    },
+    {
+     "tour": 2,
+     "auteur": 1,
+     "suivant": 2,
+     "carte": "7",
+     "annonce": "10",
+     "bluff": true,
+     "defi": true
+    },
+    {
+     "tour": 2,
+     "auteur": 2,
+     "suivant": 0,
+     "carte": "10",
+     "annonce": "As",
+     "bluff": true,
+     "defi": false
+    },
+    {
+     "tour": 3,
+     "auteur": 0,
+     "suivant": 1,
+     "carte": "Dame",
+     "annonce": "Dame",
+     "bluff": false,
+     "defi": true
+    },
+    {
+     "tour": 3,
+     "auteur": 1,
+     "suivant": 2,
+     "carte": "7",
+     "annonce": "7",
+     "bluff": false,
+     "defi": true
+    },
+    {
+     "tour": 3,
+     "auteur": 2,
+     "suivant": 0,
+     "carte": "10",
+     "annonce": "9",
+     "bluff": true,
+     "defi": false
+    }
+   ],
+   "scores": [
+    3,
+    2,
+    3
+   ],
+   "gagnants": [
+    0,
+    2
+   ],
+   "duree": 168
+  },
+  {
+   "joueurs": [
+    "Débutant",
+    "Bluffeur régulier",
+    "Observateur adaptatif",
+    "Expert (équilibre + comptage)"
+   ],
+   "coups": [
+    {
+     "tour": 1,
+     "auteur": 0,
+     "suivant": 1,
+     "carte": "Valet",
+     "annonce": "Valet",
+     "bluff": false,
+     "defi": false
+    },
+    {
+     "tour": 1,
+     "auteur": 1,
+     "suivant": 2,
+     "carte": "7",
+     "annonce": "7",
+     "bluff": false,
+     "defi": true
+    },
+    {
+     "tour": 1,
+     "auteur": 2,
+     "suivant": 3,
+     "carte": "7",
+     "annonce": "Dame",
+     "bluff": true,
+     "defi": true
+    },
+    {
+     "tour": 1,
+     "auteur": 3,
+     "suivant": 0,
+     "carte": "7",
+     "annonce": "7",
+     "bluff": false,
+     "defi": false
+    },
+    {
+     "tour": 2,
+     "auteur": 0,
+     "suivant": 1,
+     "carte": "9",
+     "annonce": "9",
+     "bluff": false,
+     "defi": false
+    },
+    {
+     "tour": 2,
+     "auteur": 1,
+     "suivant": 2,
+     "carte": "Valet",
+     "annonce": "Roi",
+     "bluff": true,
+     "defi": true
+    },
+    {
+     "tour": 2,
+     "auteur": 2,
+     "suivant": 3,
+     "carte": "Dame",
+     "annonce": "Dame",
+     "bluff": false,
+     "defi": false
+    },
+    {
+     "tour": 2,
+     "auteur": 3,
+     "suivant": 0,
+     "carte": "9",
+     "annonce": "9",
+     "bluff": false,
+     "defi": true
+    },
+    {
+     "tour": 3,
+     "auteur": 0,
+     "suivant": 1,
+     "carte": "As",
+     "annonce": "As",
+     "bluff": false,
+     "defi": true
+    },
+    {
+     "tour": 3,
+     "auteur": 1,
+     "suivant": 2,
+     "carte": "Dame",
+     "annonce": "Dame",
+     "bluff": false,
+     "defi": true
+    },
+    {
+     "tour": 3,
+     "auteur": 2,
+     "suivant": 3,
+     "carte": "Roi",
+     "annonce": "Dame",
+     "bluff": true,
+     "defi": true
+    },
+    {
+     "tour": 3,
+     "auteur": 3,
+     "suivant": 0,
+     "carte": "9",
+     "annonce": "10",
+     "bluff": true,
+     "defi": false
+    }
+   ],
+   "scores": [
+    1,
+    2,
+    1,
+    4
+   ],
+   "gagnants": [
+    3
+   ],
+   "duree": 215
+  }
+ ]
+}

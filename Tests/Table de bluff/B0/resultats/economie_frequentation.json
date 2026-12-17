@@ -1,0 +1,2885 @@
+{
+ "durees_partie": {
+  "2": 110.6785331760014,
+  "3": 158.09400211330708,
+  "4": 204.88498637544092
+ },
+ "attente_entre_parties": 20.0,
+ "options": {
+  "E1_fixe_300": {
+   "nom": "300 Crédits au vainqueur, quel que soit le nombre de joueurs",
+   "tableau": {
+    "moyen|2|15": {
+     "credits_moy": 898,
+     "credits_p10": 300,
+     "credits_p90": 1500,
+     "xp_moy": 454,
+     "niveau_depuis_1": 4,
+     "parties": 6
+    },
+    "moyen|2|30": {
+     "credits_moy": 1952,
+     "credits_p10": 1200,
+     "credits_p90": 2700,
+     "xp_moy": 920,
+     "niveau_depuis_1": 6,
+     "parties": 13
+    },
+    "moyen|2|60": {
+     "credits_moy": 4084,
+     "credits_p10": 3000,
+     "credits_p90": 5100,
+     "xp_moy": 1857,
+     "niveau_depuis_1": 10,
+     "parties": 27
+    },
+    "moyen|2|120": {
+     "credits_moy": 8218,
+     "credits_p10": 6900,
+     "credits_p90": 9600,
+     "xp_moy": 3704,
+     "niveau_depuis_1": 15,
+     "parties": 55
+    },
+    "moyen|3|15": {
+     "credits_moy": 501,
+     "credits_p10": 0,
+     "credits_p90": 900,
+     "xp_moy": 339,
+     "niveau_depuis_1": 3,
+     "parties": 5
+    },
+    "moyen|3|30": {
+     "credits_moy": 1030,
+     "credits_p10": 600,
+     "credits_p90": 1500,
+     "xp_moy": 645,
+     "niveau_depuis_1": 5,
+     "parties": 10
+    },
+    "moyen|3|60": {
+     "credits_moy": 2051,
+     "credits_p10": 1200,
+     "credits_p90": 2700,
+     "xp_moy": 1240,
+     "niveau_depuis_1": 8,
+     "parties": 20
+    },
+    "moyen|3|120": {
+     "credits_moy": 3949,
+     "credits_p10": 2700,
+     "credits_p90": 5100,
+     "xp_moy": 2400,
+     "niveau_depuis_1": 11,
+     "parties": 40
+    },
+    "moyen|4|15": {
+     "credits_moy": 305,
+     "credits_p10": 0,
+     "credits_p90": 600,
+     "xp_moy": 262,
+     "niveau_depuis_1": 3,
+     "parties": 4
+    },
+    "moyen|4|30": {
+     "credits_moy": 572,
+     "credits_p10": 0,
+     "credits_p90": 900,
+     "xp_moy": 489,
+     "niveau_depuis_1": 4,
+     "parties": 8
+    },
+    "moyen|4|60": {
+     "credits_moy": 1196,
+     "credits_p10": 600,
+     "credits_p90": 1800,
+     "xp_moy": 949,
+     "niveau_depuis_1": 6,
+     "parties": 16
+    },
+    "moyen|4|120": {
+     "credits_moy": 2327,
+     "credits_p10": 1200,
+     "credits_p90": 3300,
+     "xp_moy": 1835,
+     "niveau_depuis_1": 10,
+     "parties": 32
+    },
+    "fort (observateur)|2|15": {
+     "credits_moy": 1064,
+     "credits_p10": 600,
+     "credits_p90": 1500,
+     "xp_moy": 487,
+     "niveau_depuis_1": 4,
+     "parties": 6
+    },
+    "fort (observateur)|2|30": {
+     "credits_moy": 2293,
+     "credits_p10": 1500,
+     "credits_p90": 3000,
+     "xp_moy": 989,
+     "niveau_depuis_1": 7,
+     "parties": 13
+    },
+    "fort (observateur)|2|60": {
+     "credits_moy": 4770,
+     "credits_p10": 3600,
+     "credits_p90": 5700,
+     "xp_moy": 1994,
+     "niveau_depuis_1": 10,
+     "parties": 27
+    },
+    "fort (observateur)|2|120": {
+     "credits_moy": 9498,
+     "credits_p10": 8100,
+     "credits_p90": 10800,
+     "xp_moy": 3960,
+     "niveau_depuis_1": 15,
+     "parties": 55
+    },
+    "fort (observateur)|3|15": {
+     "credits_moy": 633,
+     "credits_p10": 300,
+     "credits_p90": 900,
+     "xp_moy": 368,
+     "niveau_depuis_1": 3,
+     "parties": 5
+    },
+    "fort (observateur)|3|30": {
+     "credits_moy": 1226,
+     "credits_p10": 600,
+     "credits_p90": 1800,
+     "xp_moy": 685,
+     "niveau_depuis_1": 5,
+     "parties": 10
+    },
+    "fort (observateur)|3|60": {
+     "credits_moy": 2546,
+     "credits_p10": 1800,
+     "credits_p90": 3300,
+     "xp_moy": 1339,
+     "niveau_depuis_1": 8,
+     "parties": 20
+    },
+    "fort (observateur)|3|120": {
+     "credits_moy": 5088,
+     "credits_p10": 3900,
+     "credits_p90": 6300,
+     "xp_moy": 2628,
+     "niveau_depuis_1": 12,
+     "parties": 40
+    },
+    "fort (observateur)|4|15": {
+     "credits_moy": 456,
+     "credits_p10": 0,
+     "credits_p90": 900,
+     "xp_moy": 299,
+     "niveau_depuis_1": 3,
+     "parties": 4
+    },
+    "fort (observateur)|4|30": {
+     "credits_moy": 947,
+     "credits_p10": 300,
+     "credits_p90": 1500,
+     "xp_moy": 569,
+     "niveau_depuis_1": 5,
+     "parties": 8
+    },
+    "fort (observateur)|4|60": {
+     "credits_moy": 1834,
+     "credits_p10": 1200,
+     "credits_p90": 2400,
+     "xp_moy": 1077,
+     "niveau_depuis_1": 7,
+     "parties": 16
+    },
+    "fort (observateur)|4|120": {
+     "credits_moy": 3580,
+     "credits_p10": 2400,
+     "credits_p90": 4800,
+     "xp_moy": 2086,
+     "niveau_depuis_1": 10,
+     "parties": 32
+    },
+    "débutant|2|15": {
+     "credits_moy": 910,
+     "credits_p10": 600,
+     "credits_p90": 1200,
+     "xp_moy": 456,
+     "niveau_depuis_1": 4,
+     "parties": 6
+    },
+    "débutant|2|30": {
+     "credits_moy": 2008,
+     "credits_p10": 1200,
+     "credits_p90": 2700,
+     "xp_moy": 932,
+     "niveau_depuis_1": 6,
+     "parties": 13
+    },
+    "débutant|2|60": {
+     "credits_moy": 4099,
+     "credits_p10": 3000,
+     "credits_p90": 5100,
+     "xp_moy": 1860,
+     "niveau_depuis_1": 10,
+     "parties": 27
+    },
+    "débutant|2|120": {
+     "credits_moy": 8264,
+     "credits_p10": 6900,
+     "credits_p90": 9600,
+     "xp_moy": 3713,
+     "niveau_depuis_1": 15,
+     "parties": 55
+    },
+    "débutant|3|15": {
+     "credits_moy": 417,
+     "credits_p10": 0,
+     "credits_p90": 900,
+     "xp_moy": 319,
+     "niveau_depuis_1": 3,
+     "parties": 5
+    },
+    "débutant|3|30": {
+     "credits_moy": 886,
+     "credits_p10": 300,
+     "credits_p90": 1500,
+     "xp_moy": 615,
+     "niveau_depuis_1": 5,
+     "parties": 10
+    },
+    "débutant|3|60": {
+     "credits_moy": 1702,
+     "credits_p10": 900,
+     "credits_p90": 2400,
+     "xp_moy": 1170,
+     "niveau_depuis_1": 7,
+     "parties": 20
+    },
+    "débutant|3|120": {
+     "credits_moy": 3434,
+     "credits_p10": 2400,
+     "credits_p90": 4500,
+     "xp_moy": 2297,
+     "niveau_depuis_1": 11,
+     "parties": 40
+    },
+    "débutant|4|15": {
+     "credits_moy": 220,
+     "credits_p10": 0,
+     "credits_p90": 600,
+     "xp_moy": 237,
+     "niveau_depuis_1": 3,
+     "parties": 4
+    },
+    "débutant|4|30": {
+     "credits_moy": 462,
+     "credits_p10": 0,
+     "credits_p90": 900,
+     "xp_moy": 463,
+     "niveau_depuis_1": 4,
+     "parties": 8
+    },
+    "débutant|4|60": {
+     "credits_moy": 911,
+     "credits_p10": 300,
+     "credits_p90": 1500,
+     "xp_moy": 891,
+     "niveau_depuis_1": 6,
+     "parties": 16
+    },
+    "débutant|4|120": {
+     "credits_moy": 1844,
+     "credits_p10": 1200,
+     "credits_p90": 2700,
+     "xp_moy": 1739,
+     "niveau_depuis_1": 9,
+     "parties": 32
+    }
+   }
+  },
+  "E2_150_par_joueur": {
+   "nom": "150 Crédits × nombre de joueurs (300, 450, 600)",
+   "tableau": {
+    "moyen|2|15": {
+     "credits_moy": 884,
+     "credits_p10": 300,
+     "credits_p90": 1500,
+     "xp_moy": 451,
+     "niveau_depuis_1": 4,
+     "parties": 6
+    },
+    "moyen|2|30": {
+     "credits_moy": 2008,
+     "credits_p10": 1200,
+     "credits_p90": 2700,
+     "xp_moy": 932,
+     "niveau_depuis_1": 6,
+     "parties": 13
+    },
+    "moyen|2|60": {
+     "credits_moy": 4066,
+     "credits_p10": 3000,
+     "credits_p90": 5100,
+     "xp_moy": 1853,
+     "niveau_depuis_1": 10,
+     "parties": 27
+    },
+    "moyen|2|120": {
+     "credits_moy": 8241,
+     "credits_p10": 6900,
+     "credits_p90": 9600,
+     "xp_moy": 3708,
+     "niveau_depuis_1": 15,
+     "parties": 55
+    },
+    "moyen|3|15": {
+     "credits_moy": 734,
+     "credits_p10": 0,
+     "credits_p90": 1350,
+     "xp_moy": 384,
+     "niveau_depuis_1": 4,
+     "parties": 5
+    },
+    "moyen|3|30": {
+     "credits_moy": 1530,
+     "credits_p10": 450,
+     "credits_p90": 2250,
+     "xp_moy": 745,
+     "niveau_depuis_1": 5,
+     "parties": 10
+    },
+    "moyen|3|60": {
+     "credits_moy": 2989,
+     "credits_p10": 1800,
+     "credits_p90": 4500,
+     "xp_moy": 1428,
+     "niveau_depuis_1": 8,
+     "parties": 20
+    },
+    "moyen|3|120": {
+     "credits_moy": 5856,
+     "credits_p10": 4050,
+     "credits_p90": 7650,
+     "xp_moy": 2781,
+     "niveau_depuis_1": 12,
+     "parties": 40
+    },
+    "moyen|4|15": {
+     "credits_moy": 586,
+     "credits_p10": 0,
+     "credits_p90": 1200,
+     "xp_moy": 316,
+     "niveau_depuis_1": 3,
+     "parties": 4
+    },
+    "moyen|4|30": {
+     "credits_moy": 1149,
+     "credits_p10": 600,
+     "credits_p90": 1800,
+     "xp_moy": 605,
+     "niveau_depuis_1": 5,
+     "parties": 8
+    },
+    "moyen|4|60": {
+     "credits_moy": 2386,
+     "credits_p10": 1200,
+     "credits_p90": 3600,
+     "xp_moy": 1187,
+     "niveau_depuis_1": 7,
+     "parties": 16
+    },
+    "moyen|4|120": {
+     "credits_moy": 4745,
+     "credits_p10": 3000,
+     "credits_p90": 6600,
+     "xp_moy": 2319,
+     "niveau_depuis_1": 11,
+     "parties": 32
+    },
+    "fort (observateur)|2|15": {
+     "credits_moy": 1066,
+     "credits_p10": 600,
+     "credits_p90": 1500,
+     "xp_moy": 488,
+     "niveau_depuis_1": 4,
+     "parties": 6
+    },
+    "fort (observateur)|2|30": {
+     "credits_moy": 2240,
+     "credits_p10": 1500,
+     "credits_p90": 3000,
+     "xp_moy": 978,
+     "niveau_depuis_1": 7,
+     "parties": 13
+    },
+    "fort (observateur)|2|60": {
+     "credits_moy": 4715,
+     "credits_p10": 3600,
+     "credits_p90": 5700,
+     "xp_moy": 1983,
+     "niveau_depuis_1": 10,
+     "parties": 27
+    },
+    "fort (observateur)|2|120": {
+     "credits_moy": 9443,
+     "credits_p10": 8100,
+     "credits_p90": 10650,
+     "xp_moy": 3949,
+     "niveau_depuis_1": 15,
+     "parties": 55
+    },
+    "fort (observateur)|3|15": {
+     "credits_moy": 980,
+     "credits_p10": 450,
+     "credits_p90": 1800,
+     "xp_moy": 438,
+     "niveau_depuis_1": 4,
+     "parties": 5
+    },
+    "fort (observateur)|3|30": {
+     "credits_moy": 1956,
+     "credits_p10": 900,
+     "credits_p90": 2700,
+     "xp_moy": 831,
+     "niveau_depuis_1": 6,
+     "parties": 10
+    },
+    "fort (observateur)|3|60": {
+     "credits_moy": 3883,
+     "credits_p10": 2700,
+     "credits_p90": 5400,
+     "xp_moy": 1607,
+     "niveau_depuis_1": 9,
+     "parties": 20
+    },
+    "fort (observateur)|3|120": {
+     "credits_moy": 7529,
+     "credits_p10": 5850,
+     "credits_p90": 9450,
+     "xp_moy": 3116,
+     "niveau_depuis_1": 13,
+     "parties": 40
+    },
+    "fort (observateur)|4|15": {
+     "credits_moy": 920,
+     "credits_p10": 0,
+     "credits_p90": 1800,
+     "xp_moy": 392,
+     "niveau_depuis_1": 4,
+     "parties": 4
+    },
+    "fort (observateur)|4|30": {
+     "credits_moy": 1812,
+     "credits_p10": 600,
+     "credits_p90": 3000,
+     "xp_moy": 741,
+     "niveau_depuis_1": 5,
+     "parties": 8
+    },
+    "fort (observateur)|4|60": {
+     "credits_moy": 3531,
+     "credits_p10": 1800,
+     "credits_p90": 4800,
+     "xp_moy": 1416,
+     "niveau_depuis_1": 8,
+     "parties": 16
+    },
+    "fort (observateur)|4|120": {
+     "credits_moy": 7086,
+     "credits_p10": 5400,
+     "credits_p90": 9000,
+     "xp_moy": 2787,
+     "niveau_depuis_1": 12,
+     "parties": 32
+    },
+    "débutant|2|15": {
+     "credits_moy": 891,
+     "credits_p10": 300,
+     "credits_p90": 1200,
+     "xp_moy": 453,
+     "niveau_depuis_1": 4,
+     "parties": 6
+    },
+    "débutant|2|30": {
+     "credits_moy": 2018,
+     "credits_p10": 1200,
+     "credits_p90": 2700,
+     "xp_moy": 934,
+     "niveau_depuis_1": 6,
+     "parties": 13
+    },
+    "débutant|2|60": {
+     "credits_moy": 4070,
+     "credits_p10": 3000,
+     "credits_p90": 5100,
+     "xp_moy": 1854,
+     "niveau_depuis_1": 10,
+     "parties": 27
+    },
+    "débutant|2|120": {
+     "credits_moy": 8335,
+     "credits_p10": 7200,
+     "credits_p90": 9750,
+     "xp_moy": 3727,
+     "niveau_depuis_1": 15,
+     "parties": 55
+    },
+    "débutant|3|15": {
+     "credits_moy": 632,
+     "credits_p10": 0,
+     "credits_p90": 1350,
+     "xp_moy": 362,
+     "niveau_depuis_1": 3,
+     "parties": 5
+    },
+    "débutant|3|30": {
+     "credits_moy": 1262,
+     "credits_p10": 450,
+     "credits_p90": 2250,
+     "xp_moy": 691,
+     "niveau_depuis_1": 5,
+     "parties": 10
+    },
+    "débutant|3|60": {
+     "credits_moy": 2488,
+     "credits_p10": 1350,
+     "credits_p90": 3600,
+     "xp_moy": 1327,
+     "niveau_depuis_1": 8,
+     "parties": 20
+    },
+    "débutant|3|120": {
+     "credits_moy": 4995,
+     "credits_p10": 3150,
+     "credits_p90": 6750,
+     "xp_moy": 2609,
+     "niveau_depuis_1": 12,
+     "parties": 40
+    },
+    "débutant|4|15": {
+     "credits_moy": 462,
+     "credits_p10": 0,
+     "credits_p90": 1200,
+     "xp_moy": 287,
+     "niveau_depuis_1": 3,
+     "parties": 4
+    },
+    "débutant|4|30": {
+     "credits_moy": 926,
+     "credits_p10": 0,
+     "credits_p90": 1800,
+     "xp_moy": 555,
+     "niveau_depuis_1": 5,
+     "parties": 8
+    },
+    "débutant|4|60": {
+     "credits_moy": 1820,
+     "credits_p10": 600,
+     "credits_p90": 3000,
+     "xp_moy": 1072,
+     "niveau_depuis_1": 7,
+     "parties": 16
+    },
+    "débutant|4|120": {
+     "credits_moy": 3734,
+     "credits_p10": 1800,
+     "credits_p90": 5400,
+     "xp_moy": 2117,
+     "niveau_depuis_1": 10,
+     "parties": 32
+    }
+   }
+  },
+  "E3_100n_plus_100": {
+   "nom": "100 × joueurs + 100 (300, 400, 500)",
+   "tableau": {
+    "moyen|2|15": {
+     "credits_moy": 868,
+     "credits_p10": 300,
+     "credits_p90": 1200,
+     "xp_moy": 447,
+     "niveau_depuis_1": 4,
+     "parties": 6
+    },
+    "moyen|2|30": {
+     "credits_moy": 1984,
+     "credits_p10": 1200,
+     "credits_p90": 2700,
+     "xp_moy": 927,
+     "niveau_depuis_1": 6,
+     "parties": 13
+    },
+    "moyen|2|60": {
+     "credits_moy": 4022,
+     "credits_p10": 3000,
+     "credits_p90": 5100,
+     "xp_moy": 1844,
+     "niveau_depuis_1": 10,
+     "parties": 27
+    },
+    "moyen|2|120": {
+     "credits_moy": 8205,
+     "credits_p10": 6600,
+     "credits_p90": 9600,
+     "xp_moy": 3701,
+     "niveau_depuis_1": 15,
+     "parties": 55
+    },
+    "moyen|3|15": {
+     "credits_moy": 649,
+     "credits_p10": 0,
+     "credits_p90": 1200,
+     "xp_moy": 368,
+     "niveau_depuis_1": 3,
+     "parties": 5
+    },
+    "moyen|3|30": {
+     "credits_moy": 1328,
+     "credits_p10": 400,
+     "credits_p90": 2000,
+     "xp_moy": 704,
+     "niveau_depuis_1": 5,
+     "parties": 10
+    },
+    "moyen|3|60": {
+     "credits_moy": 2657,
+     "credits_p10": 1600,
+     "credits_p90": 3600,
+     "xp_moy": 1361,
+     "niveau_depuis_1": 8,
+     "parties": 20
+    },
+    "moyen|3|120": {
+     "credits_moy": 5345,
+     "credits_p10": 3600,
+     "credits_p90": 7200,
+     "xp_moy": 2679,
+     "niveau_depuis_1": 12,
+     "parties": 40
+    },
+    "moyen|4|15": {
+     "credits_moy": 508,
+     "credits_p10": 0,
+     "credits_p90": 1000,
+     "xp_moy": 301,
+     "niveau_depuis_1": 3,
+     "parties": 4
+    },
+    "moyen|4|30": {
+     "credits_moy": 1002,
+     "credits_p10": 500,
+     "credits_p90": 2000,
+     "xp_moy": 576,
+     "niveau_depuis_1": 5,
+     "parties": 8
+    },
+    "moyen|4|60": {
+     "credits_moy": 1975,
+     "credits_p10": 1000,
+     "credits_p90": 3000,
+     "xp_moy": 1104,
+     "niveau_depuis_1": 7,
+     "parties": 16
+    },
+    "moyen|4|120": {
+     "credits_moy": 4026,
+     "credits_p10": 2500,
+     "credits_p90": 5500,
+     "xp_moy": 2175,
+     "niveau_depuis_1": 11,
+     "parties": 32
+    },
+    "fort (observateur)|2|15": {
+     "credits_moy": 1063,
+     "credits_p10": 600,
+     "credits_p90": 1500,
+     "xp_moy": 488,
+     "niveau_depuis_1": 4,
+     "parties": 6
+    },
+    "fort (observateur)|2|30": {
+     "credits_moy": 2320,
+     "credits_p10": 1500,
+     "credits_p90": 3000,
+     "xp_moy": 994,
+     "niveau_depuis_1": 7,
+     "parties": 13
+    },
+    "fort (observateur)|2|60": {
+     "credits_moy": 4718,
+     "credits_p10": 3600,
+     "credits_p90": 5700,
+     "xp_moy": 1984,
+     "niveau_depuis_1": 10,
+     "parties": 27
+    },
+    "fort (observateur)|2|120": {
+     "credits_moy": 9459,
+     "credits_p10": 8400,
+     "credits_p90": 10500,
+     "xp_moy": 3952,
+     "niveau_depuis_1": 15,
+     "parties": 55
+    },
+    "fort (observateur)|3|15": {
+     "credits_moy": 841,
+     "credits_p10": 400,
+     "credits_p90": 1200,
+     "xp_moy": 410,
+     "niveau_depuis_1": 4,
+     "parties": 5
+    },
+    "fort (observateur)|3|30": {
+     "credits_moy": 1730,
+     "credits_p10": 800,
+     "credits_p90": 2400,
+     "xp_moy": 786,
+     "niveau_depuis_1": 6,
+     "parties": 10
+    },
+    "fort (observateur)|3|60": {
+     "credits_moy": 3346,
+     "credits_p10": 2400,
+     "credits_p90": 4400,
+     "xp_moy": 1499,
+     "niveau_depuis_1": 8,
+     "parties": 20
+    },
+    "fort (observateur)|3|120": {
+     "credits_moy": 6718,
+     "credits_p10": 5200,
+     "credits_p90": 8400,
+     "xp_moy": 2954,
+     "niveau_depuis_1": 13,
+     "parties": 40
+    },
+    "fort (observateur)|4|15": {
+     "credits_moy": 740,
+     "credits_p10": 0,
+     "credits_p90": 1500,
+     "xp_moy": 355,
+     "niveau_depuis_1": 3,
+     "parties": 4
+    },
+    "fort (observateur)|4|30": {
+     "credits_moy": 1459,
+     "credits_p10": 500,
+     "credits_p90": 2500,
+     "xp_moy": 670,
+     "niveau_depuis_1": 5,
+     "parties": 8
+    },
+    "fort (observateur)|4|60": {
+     "credits_moy": 3034,
+     "credits_p10": 2000,
+     "credits_p90": 4500,
+     "xp_moy": 1316,
+     "niveau_depuis_1": 8,
+     "parties": 16
+    },
+    "fort (observateur)|4|120": {
+     "credits_moy": 6046,
+     "credits_p10": 4500,
+     "credits_p90": 7500,
+     "xp_moy": 2579,
+     "niveau_depuis_1": 12,
+     "parties": 32
+    },
+    "débutant|2|15": {
+     "credits_moy": 906,
+     "credits_p10": 300,
+     "credits_p90": 1200,
+     "xp_moy": 455,
+     "niveau_depuis_1": 4,
+     "parties": 6
+    },
+    "débutant|2|30": {
+     "credits_moy": 1964,
+     "credits_p10": 1200,
+     "credits_p90": 2700,
+     "xp_moy": 923,
+     "niveau_depuis_1": 6,
+     "parties": 13
+    },
+    "débutant|2|60": {
+     "credits_moy": 4135,
+     "credits_p10": 3000,
+     "credits_p90": 5100,
+     "xp_moy": 1867,
+     "niveau_depuis_1": 10,
+     "parties": 27
+    },
+    "débutant|2|120": {
+     "credits_moy": 8317,
+     "credits_p10": 6900,
+     "credits_p90": 9600,
+     "xp_moy": 3723,
+     "niveau_depuis_1": 15,
+     "parties": 55
+    },
+    "débutant|3|15": {
+     "credits_moy": 552,
+     "credits_p10": 0,
+     "credits_p90": 1200,
+     "xp_moy": 345,
+     "niveau_depuis_1": 3,
+     "parties": 5
+    },
+    "débutant|3|30": {
+     "credits_moy": 1152,
+     "credits_p10": 400,
+     "credits_p90": 2000,
+     "xp_moy": 669,
+     "niveau_depuis_1": 5,
+     "parties": 10
+    },
+    "débutant|3|60": {
+     "credits_moy": 2253,
+     "credits_p10": 1200,
+     "credits_p90": 3200,
+     "xp_moy": 1281,
+     "niveau_depuis_1": 8,
+     "parties": 20
+    },
+    "débutant|3|120": {
+     "credits_moy": 4547,
+     "credits_p10": 3200,
+     "credits_p90": 6000,
+     "xp_moy": 2519,
+     "niveau_depuis_1": 12,
+     "parties": 40
+    },
+    "débutant|4|15": {
+     "credits_moy": 351,
+     "credits_p10": 0,
+     "credits_p90": 1000,
+     "xp_moy": 262,
+     "niveau_depuis_1": 3,
+     "parties": 4
+    },
+    "débutant|4|30": {
+     "credits_moy": 732,
+     "credits_p10": 0,
+     "credits_p90": 1500,
+     "xp_moy": 517,
+     "niveau_depuis_1": 4,
+     "parties": 8
+    },
+    "débutant|4|60": {
+     "credits_moy": 1490,
+     "credits_p10": 500,
+     "credits_p90": 2500,
+     "xp_moy": 1006,
+     "niveau_depuis_1": 7,
+     "parties": 16
+    },
+    "débutant|4|120": {
+     "credits_moy": 3046,
+     "credits_p10": 2000,
+     "credits_p90": 4500,
+     "xp_moy": 1979,
+     "niveau_depuis_1": 10,
+     "parties": 32
+    }
+   }
+  }
+ },
+ "ententes_1h": {
+  "E1_fixe_300|2|aucune": {
+   "credits": 6958,
+   "brut": 7940,
+   "parties": 53,
+   "mesure": "aucune mesure"
+  },
+  "E1_fixe_300|2|duree_min": {
+   "credits": 5296,
+   "brut": 5366,
+   "parties": 36,
+   "mesure": "durée minimale payante de 90 s à 2 joueurs (+30 s par joueur)"
+  },
+  "E1_fixe_300|4|aucune": {
+   "credits": 2454,
+   "brut": 2454,
+   "parties": 33,
+   "mesure": "aucune mesure"
+  },
+  "E1_fixe_300|4|duree_min": {
+   "credits": 1622,
+   "brut": 1622,
+   "parties": 22,
+   "mesure": "durée minimale payante de 90 s à 2 joueurs (+30 s par joueur)"
+  },
+  "E2_150_par_joueur|2|aucune": {
+   "credits": 7021,
+   "brut": 8056,
+   "parties": 53,
+   "mesure": "aucune mesure"
+  },
+  "E2_150_par_joueur|2|duree_min": {
+   "credits": 5308,
+   "brut": 5379,
+   "parties": 36,
+   "mesure": "durée minimale payante de 90 s à 2 joueurs (+30 s par joueur)"
+  },
+  "E2_150_par_joueur|4|aucune": {
+   "credits": 4902,
+   "brut": 5018,
+   "parties": 33,
+   "mesure": "aucune mesure"
+  },
+  "E2_150_par_joueur|4|duree_min": {
+   "credits": 3315,
+   "brut": 3322,
+   "parties": 22,
+   "mesure": "durée minimale payante de 90 s à 2 joueurs (+30 s par joueur)"
+  },
+  "E3_100n_plus_100|2|aucune": {
+   "credits": 7003,
+   "brut": 8024,
+   "parties": 53,
+   "mesure": "aucune mesure"
+  },
+  "E3_100n_plus_100|2|duree_min": {
+   "credits": 5281,
+   "brut": 5334,
+   "parties": 36,
+   "mesure": "durée minimale payante de 90 s à 2 joueurs (+30 s par joueur)"
+  },
+  "E3_100n_plus_100|4|aucune": {
+   "credits": 4058,
+   "brut": 4077,
+   "parties": 33,
+   "mesure": "aucune mesure"
+  },
+  "E3_100n_plus_100|4|duree_min": {
+   "credits": 2635,
+   "brut": 2635,
+   "parties": 22,
+   "mesure": "durée minimale payante de 90 s à 2 joueurs (+30 s par joueur)"
+  }
+ },
+ "frequentation": {
+  "1|0.1|1|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.8,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.013
+  },
+  "1|0.1|1|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.9,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.028
+  },
+  "1|0.1|1|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.5,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.041
+  },
+  "1|0.1|2|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.6,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.007
+  },
+  "1|0.1|2|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.8,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.01
+  },
+  "1|0.1|2|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.6,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.004
+  },
+  "1|0.1|3|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.9,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.009
+  },
+  "1|0.1|3|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.9,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.011
+  },
+  "1|0.1|3|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.9,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.01
+  },
+  "1|0.1|4|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.2,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.008
+  },
+  "1|0.1|4|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.2,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.015
+  },
+  "1|0.1|4|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.2,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.005
+  },
+  "1|0.1|6|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.8,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.003
+  },
+  "1|0.1|6|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.8,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.005
+  },
+  "1|0.1|6|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.0,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.005
+  },
+  "1|0.25|1|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.5,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.069
+  },
+  "1|0.25|1|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 3.1,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.107
+  },
+  "1|0.25|1|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.9,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.056
+  },
+  "1|0.25|2|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.5,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.035
+  },
+  "1|0.25|2|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.1,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.012
+  },
+  "1|0.25|2|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.1,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.046
+  },
+  "1|0.25|3|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.1,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.018
+  },
+  "1|0.25|3|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.5,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.023
+  },
+  "1|0.25|3|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.4,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.027
+  },
+  "1|0.25|4|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.4,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.013
+  },
+  "1|0.25|4|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.4,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.024
+  },
+  "1|0.25|4|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.4,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.01
+  },
+  "1|0.25|6|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.5,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.009
+  },
+  "1|0.25|6|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.9,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.017
+  },
+  "1|0.25|6|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.1,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.011
+  },
+  "2|0.1|1|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.1,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.039
+  },
+  "2|0.1|1|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.9,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.024
+  },
+  "2|0.1|1|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.4,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.031
+  },
+  "2|0.1|2|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.4,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.033
+  },
+  "2|0.1|2|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.4,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.047
+  },
+  "2|0.1|2|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.2,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.046
+  },
+  "2|0.1|3|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.1,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.006
+  },
+  "2|0.1|3|priorite|0": {
+   "parties_par_heure": 0.1,
+   "attente_moy": 28.0,
+   "attente_p90": 45.0,
+   "abandons_par_heure": 2.2,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.022
+  },
+  "2|0.1|3|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 1.4,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.013
+  },
+  "2|0.1|4|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.1,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.014
+  },
+  "2|0.1|4|priorite|0": {
+   "parties_par_heure": 0.1,
+   "attente_moy": 58.5,
+   "attente_p90": 108.0,
+   "abandons_par_heure": 1.2,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.014
+  },
+  "2|0.1|4|priorite|1": {
+   "parties_par_heure": 0.4,
+   "attente_moy": 29.5,
+   "attente_p90": 73.0,
+   "abandons_par_heure": 1.8,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.017
+  },
+  "2|0.1|6|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.5,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.017
+  },
+  "2|0.1|6|priorite|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 2.6,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.016
+  },
+  "2|0.1|6|priorite|1": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 0.8,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.004
+  },
+  "2|0.25|1|dispersion|0": {
+   "parties_par_heure": 0.9,
+   "attente_moy": 41.9,
+   "attente_p90": 15.0,
+   "abandons_par_heure": 2.9,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.078
+  },
+  "2|0.25|1|priorite|0": {
+   "parties_par_heure": 0.6,
+   "attente_moy": 28.8,
+   "attente_p90": 80.0,
+   "abandons_par_heure": 4.0,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.14
+  },
+  "2|0.25|1|priorite|1": {
+   "parties_par_heure": 0.8,
+   "attente_moy": 33.6,
+   "attente_p90": 65.0,
+   "abandons_par_heure": 3.5,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.121
+  },
+  "2|0.25|2|dispersion|0": {
+   "parties_par_heure": 1.1,
+   "attente_moy": 26.4,
+   "attente_p90": 132.0,
+   "abandons_par_heure": 5.8,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.074
+  },
+  "2|0.25|2|priorite|0": {
+   "parties_par_heure": 0.8,
+   "attente_moy": 27.7,
+   "attente_p90": 55.0,
+   "abandons_par_heure": 3.2,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.046
+  },
+  "2|0.25|2|priorite|1": {
+   "parties_par_heure": 0.6,
+   "attente_moy": 41.4,
+   "attente_p90": 256.0,
+   "abandons_par_heure": 3.5,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.061
+  },
+  "2|0.25|3|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 4.6,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.048
+  },
+  "2|0.25|3|priorite|0": {
+   "parties_par_heure": 1.6,
+   "attente_moy": 39.7,
+   "attente_p90": 160.0,
+   "abandons_par_heure": 4.4,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.051
+  },
+  "2|0.25|3|priorite|1": {
+   "parties_par_heure": 0.5,
+   "attente_moy": 58.6,
+   "attente_p90": 308.0,
+   "abandons_par_heure": 3.4,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.048
+  },
+  "2|0.25|4|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 4.2,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.027
+  },
+  "2|0.25|4|priorite|0": {
+   "parties_par_heure": 0.8,
+   "attente_moy": 19.4,
+   "attente_p90": 46.0,
+   "abandons_par_heure": 4.0,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.029
+  },
+  "2|0.25|4|priorite|1": {
+   "parties_par_heure": 0.1,
+   "attente_moy": 457.0,
+   "attente_p90": 905.0,
+   "abandons_par_heure": 2.8,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.033
+  },
+  "2|0.25|6|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 4.0,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.016
+  },
+  "2|0.25|6|priorite|0": {
+   "parties_par_heure": 0.8,
+   "attente_moy": 18.3,
+   "attente_p90": 16.0,
+   "abandons_par_heure": 3.0,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.019
+  },
+  "2|0.25|6|priorite|1": {
+   "parties_par_heure": 0.9,
+   "attente_moy": 27.5,
+   "attente_p90": 72.0,
+   "abandons_par_heure": 4.2,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.027
+  },
+  "5|0.1|1|dispersion|0": {
+   "parties_par_heure": 0.2,
+   "attente_moy": 18.0,
+   "attente_p90": 46.0,
+   "abandons_par_heure": 2.9,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.095
+  },
+  "5|0.1|1|priorite|0": {
+   "parties_par_heure": 0.2,
+   "attente_moy": 76.0,
+   "attente_p90": 159.0,
+   "abandons_par_heure": 2.5,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.092
+  },
+  "5|0.1|1|priorite|1": {
+   "parties_par_heure": 0.5,
+   "attente_moy": 14.1,
+   "attente_p90": 35.0,
+   "abandons_par_heure": 3.8,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.115
+  },
+  "5|0.1|2|dispersion|0": {
+   "parties_par_heure": 0.1,
+   "attente_moy": 41.0,
+   "attente_p90": 73.0,
+   "abandons_par_heure": 3.5,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.071
+  },
+  "5|0.1|2|priorite|0": {
+   "parties_par_heure": 0.5,
+   "attente_moy": 46.6,
+   "attente_p90": 161.0,
+   "abandons_par_heure": 3.1,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.049
+  },
+  "5|0.1|2|priorite|1": {
+   "parties_par_heure": 1.2,
+   "attente_moy": 49.3,
+   "attente_p90": 107.0,
+   "abandons_par_heure": 2.6,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.063
+  },
+  "5|0.1|3|dispersion|0": {
+   "parties_par_heure": 0.5,
+   "attente_moy": 55.2,
+   "attente_p90": 204.0,
+   "abandons_par_heure": 2.9,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.039
+  },
+  "5|0.1|3|priorite|0": {
+   "parties_par_heure": 0.1,
+   "attente_moy": 85.5,
+   "attente_p90": 165.0,
+   "abandons_par_heure": 3.6,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.045
+  },
+  "5|0.1|3|priorite|1": {
+   "parties_par_heure": 0.6,
+   "attente_moy": 101.6,
+   "attente_p90": 385.0,
+   "abandons_par_heure": 2.5,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.047
+  },
+  "5|0.1|4|dispersion|0": {
+   "parties_par_heure": 0.1,
+   "attente_moy": 111.0,
+   "attente_p90": 211.0,
+   "abandons_par_heure": 3.4,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.037
+  },
+  "5|0.1|4|priorite|0": {
+   "parties_par_heure": 0.2,
+   "attente_moy": 33.0,
+   "attente_p90": 91.0,
+   "abandons_par_heure": 2.8,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.03
+  },
+  "5|0.1|4|priorite|1": {
+   "parties_par_heure": 1.8,
+   "attente_moy": 43.6,
+   "attente_p90": 135.0,
+   "abandons_par_heure": 3.6,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.04
+  },
+  "5|0.1|6|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 3.0,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.012
+  },
+  "5|0.1|6|priorite|0": {
+   "parties_par_heure": 0.8,
+   "attente_moy": 40.7,
+   "attente_p90": 30.0,
+   "abandons_par_heure": 2.9,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.013
+  },
+  "5|0.1|6|priorite|1": {
+   "parties_par_heure": 1.2,
+   "attente_moy": 41.4,
+   "attente_p90": 230.0,
+   "abandons_par_heure": 3.1,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.02
+  },
+  "5|0.25|1|dispersion|0": {
+   "parties_par_heure": 4.1,
+   "attente_moy": 36.1,
+   "attente_p90": 102.0,
+   "abandons_par_heure": 6.6,
+   "joueurs_par_partie": 2.03,
+   "part_temps_seul": 0.246
+  },
+  "5|0.25|1|priorite|0": {
+   "parties_par_heure": 5.0,
+   "attente_moy": 43.4,
+   "attente_p90": 120.0,
+   "abandons_par_heure": 5.6,
+   "joueurs_par_partie": 2.02,
+   "part_temps_seul": 0.223
+  },
+  "5|0.25|1|priorite|1": {
+   "parties_par_heure": 5.1,
+   "attente_moy": 25.7,
+   "attente_p90": 58.0,
+   "abandons_par_heure": 7.5,
+   "joueurs_par_partie": 2.1,
+   "part_temps_seul": 0.234
+  },
+  "5|0.25|2|dispersion|0": {
+   "parties_par_heure": 1.6,
+   "attente_moy": 38.0,
+   "attente_p90": 138.0,
+   "abandons_par_heure": 7.2,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.125
+  },
+  "5|0.25|2|priorite|0": {
+   "parties_par_heure": 2.9,
+   "attente_moy": 74.5,
+   "attente_p90": 187.0,
+   "abandons_par_heure": 6.6,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.155
+  },
+  "5|0.25|2|priorite|1": {
+   "parties_par_heure": 6.5,
+   "attente_moy": 31.6,
+   "attente_p90": 62.0,
+   "abandons_par_heure": 9.0,
+   "joueurs_par_partie": 2.02,
+   "part_temps_seul": 0.137
+  },
+  "5|0.25|3|dispersion|0": {
+   "parties_par_heure": 1.1,
+   "attente_moy": 60.6,
+   "attente_p90": 390.0,
+   "abandons_par_heure": 8.9,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.1
+  },
+  "5|0.25|3|priorite|0": {
+   "parties_par_heure": 3.6,
+   "attente_moy": 40.6,
+   "attente_p90": 142.0,
+   "abandons_par_heure": 7.4,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.07
+  },
+  "5|0.25|3|priorite|1": {
+   "parties_par_heure": 5.6,
+   "attente_moy": 30.5,
+   "attente_p90": 92.0,
+   "abandons_par_heure": 6.9,
+   "joueurs_par_partie": 2.02,
+   "part_temps_seul": 0.064
+  },
+  "5|0.25|4|dispersion|0": {
+   "parties_par_heure": 0.6,
+   "attente_moy": 41.5,
+   "attente_p90": 134.0,
+   "abandons_par_heure": 8.9,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.072
+  },
+  "5|0.25|4|priorite|0": {
+   "parties_par_heure": 5.5,
+   "attente_moy": 34.2,
+   "attente_p90": 104.0,
+   "abandons_par_heure": 6.2,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.058
+  },
+  "5|0.25|4|priorite|1": {
+   "parties_par_heure": 4.2,
+   "attente_moy": 39.7,
+   "attente_p90": 110.0,
+   "abandons_par_heure": 5.2,
+   "joueurs_par_partie": 2.12,
+   "part_temps_seul": 0.053
+  },
+  "5|0.25|6|dispersion|0": {
+   "parties_par_heure": 1.4,
+   "attente_moy": 35.8,
+   "attente_p90": 138.0,
+   "abandons_par_heure": 10.0,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.059
+  },
+  "5|0.25|6|priorite|0": {
+   "parties_par_heure": 5.4,
+   "attente_moy": 25.1,
+   "attente_p90": 79.0,
+   "abandons_par_heure": 7.0,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.036
+  },
+  "5|0.25|6|priorite|1": {
+   "parties_par_heure": 6.0,
+   "attente_moy": 27.1,
+   "attente_p90": 53.0,
+   "abandons_par_heure": 6.5,
+   "joueurs_par_partie": 2.1,
+   "part_temps_seul": 0.034
+  },
+  "10|0.1|1|dispersion|0": {
+   "parties_par_heure": 0.9,
+   "attente_moy": 45.3,
+   "attente_p90": 106.0,
+   "abandons_par_heure": 5.0,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.193
+  },
+  "10|0.1|1|priorite|0": {
+   "parties_par_heure": 2.8,
+   "attente_moy": 50.8,
+   "attente_p90": 173.0,
+   "abandons_par_heure": 4.6,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.202
+  },
+  "10|0.1|1|priorite|1": {
+   "parties_par_heure": 2.2,
+   "attente_moy": 42.1,
+   "attente_p90": 132.0,
+   "abandons_par_heure": 4.5,
+   "joueurs_par_partie": 2.17,
+   "part_temps_seul": 0.161
+  },
+  "10|0.1|2|dispersion|0": {
+   "parties_par_heure": 2.0,
+   "attente_moy": 26.9,
+   "attente_p90": 69.0,
+   "abandons_par_heure": 5.6,
+   "joueurs_par_partie": 2.12,
+   "part_temps_seul": 0.078
+  },
+  "10|0.1|2|priorite|0": {
+   "parties_par_heure": 1.6,
+   "attente_moy": 42.2,
+   "attente_p90": 101.0,
+   "abandons_par_heure": 5.5,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.094
+  },
+  "10|0.1|2|priorite|1": {
+   "parties_par_heure": 6.1,
+   "attente_moy": 31.7,
+   "attente_p90": 72.0,
+   "abandons_par_heure": 6.5,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.107
+  },
+  "10|0.1|3|dispersion|0": {
+   "parties_par_heure": 0.5,
+   "attente_moy": 50.9,
+   "attente_p90": 227.0,
+   "abandons_par_heure": 4.2,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.058
+  },
+  "10|0.1|3|priorite|0": {
+   "parties_par_heure": 1.2,
+   "attente_moy": 54.6,
+   "attente_p90": 117.0,
+   "abandons_par_heure": 5.8,
+   "joueurs_par_partie": 2.1,
+   "part_temps_seul": 0.062
+  },
+  "10|0.1|3|priorite|1": {
+   "parties_par_heure": 2.4,
+   "attente_moy": 42.9,
+   "attente_p90": 96.0,
+   "abandons_par_heure": 5.5,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.059
+  },
+  "10|0.1|4|dispersion|0": {
+   "parties_par_heure": 0.2,
+   "attente_moy": 44.0,
+   "attente_p90": 144.0,
+   "abandons_par_heure": 6.2,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.044
+  },
+  "10|0.1|4|priorite|0": {
+   "parties_par_heure": 1.8,
+   "attente_moy": 19.3,
+   "attente_p90": 25.0,
+   "abandons_par_heure": 6.4,
+   "joueurs_par_partie": 2.21,
+   "part_temps_seul": 0.048
+  },
+  "10|0.1|4|priorite|1": {
+   "parties_par_heure": 3.0,
+   "attente_moy": 39.0,
+   "attente_p90": 129.0,
+   "abandons_par_heure": 6.0,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.043
+  },
+  "10|0.1|6|dispersion|0": {
+   "parties_par_heure": 0.0,
+   "attente_moy": null,
+   "attente_p90": null,
+   "abandons_par_heure": 6.2,
+   "joueurs_par_partie": null,
+   "part_temps_seul": 0.036
+  },
+  "10|0.1|6|priorite|0": {
+   "parties_par_heure": 2.8,
+   "attente_moy": 39.2,
+   "attente_p90": 115.0,
+   "abandons_par_heure": 6.0,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.039
+  },
+  "10|0.1|6|priorite|1": {
+   "parties_par_heure": 2.9,
+   "attente_moy": 33.3,
+   "attente_p90": 109.0,
+   "abandons_par_heure": 5.5,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.026
+  },
+  "10|0.25|1|dispersion|0": {
+   "parties_par_heure": 11.4,
+   "attente_moy": 26.1,
+   "attente_p90": 56.0,
+   "abandons_par_heure": 7.0,
+   "joueurs_par_partie": 2.12,
+   "part_temps_seul": 0.219
+  },
+  "10|0.25|1|priorite|0": {
+   "parties_par_heure": 9.9,
+   "attente_moy": 30.3,
+   "attente_p90": 60.0,
+   "abandons_par_heure": 7.8,
+   "joueurs_par_partie": 2.06,
+   "part_temps_seul": 0.245
+  },
+  "10|0.25|1|priorite|1": {
+   "parties_par_heure": 11.9,
+   "attente_moy": 27.2,
+   "attente_p90": 52.0,
+   "abandons_par_heure": 6.4,
+   "joueurs_par_partie": 2.08,
+   "part_temps_seul": 0.21
+  },
+  "10|0.25|2|dispersion|0": {
+   "parties_par_heure": 8.8,
+   "attente_moy": 33.8,
+   "attente_p90": 96.0,
+   "abandons_par_heure": 13.5,
+   "joueurs_par_partie": 2.1,
+   "part_temps_seul": 0.196
+  },
+  "10|0.25|2|priorite|0": {
+   "parties_par_heure": 12.2,
+   "attente_moy": 32.3,
+   "attente_p90": 88.0,
+   "abandons_par_heure": 9.2,
+   "joueurs_par_partie": 2.08,
+   "part_temps_seul": 0.187
+  },
+  "10|0.25|2|priorite|1": {
+   "parties_par_heure": 14.6,
+   "attente_moy": 31.0,
+   "attente_p90": 69.0,
+   "abandons_par_heure": 8.5,
+   "joueurs_par_partie": 2.06,
+   "part_temps_seul": 0.161
+  },
+  "10|0.25|3|dispersion|0": {
+   "parties_par_heure": 4.0,
+   "attente_moy": 33.9,
+   "attente_p90": 104.0,
+   "abandons_par_heure": 14.8,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.152
+  },
+  "10|0.25|3|priorite|0": {
+   "parties_par_heure": 10.6,
+   "attente_moy": 34.3,
+   "attente_p90": 103.0,
+   "abandons_par_heure": 12.2,
+   "joueurs_par_partie": 2.02,
+   "part_temps_seul": 0.137
+  },
+  "10|0.25|3|priorite|1": {
+   "parties_par_heure": 13.6,
+   "attente_moy": 27.2,
+   "attente_p90": 60.0,
+   "abandons_par_heure": 10.5,
+   "joueurs_par_partie": 2.12,
+   "part_temps_seul": 0.112
+  },
+  "10|0.25|4|dispersion|0": {
+   "parties_par_heure": 3.8,
+   "attente_moy": 38.2,
+   "attente_p90": 113.0,
+   "abandons_par_heure": 17.5,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.14
+  },
+  "10|0.25|4|priorite|0": {
+   "parties_par_heure": 13.0,
+   "attente_moy": 29.9,
+   "attente_p90": 79.0,
+   "abandons_par_heure": 12.4,
+   "joueurs_par_partie": 2.05,
+   "part_temps_seul": 0.1
+  },
+  "10|0.25|4|priorite|1": {
+   "parties_par_heure": 14.8,
+   "attente_moy": 25.1,
+   "attente_p90": 49.0,
+   "abandons_par_heure": 11.0,
+   "joueurs_par_partie": 2.13,
+   "part_temps_seul": 0.081
+  },
+  "10|0.25|6|dispersion|0": {
+   "parties_par_heure": 3.4,
+   "attente_moy": 44.4,
+   "attente_p90": 112.0,
+   "abandons_par_heure": 17.8,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.103
+  },
+  "10|0.25|6|priorite|0": {
+   "parties_par_heure": 10.9,
+   "attente_moy": 25.8,
+   "attente_p90": 74.0,
+   "abandons_par_heure": 8.6,
+   "joueurs_par_partie": 2.01,
+   "part_temps_seul": 0.048
+  },
+  "10|0.25|6|priorite|1": {
+   "parties_par_heure": 16.1,
+   "attente_moy": 26.7,
+   "attente_p90": 64.0,
+   "abandons_par_heure": 11.1,
+   "joueurs_par_partie": 2.12,
+   "part_temps_seul": 0.066
+  },
+  "20|0.1|1|dispersion|0": {
+   "parties_par_heure": 6.0,
+   "attente_moy": 28.9,
+   "attente_p90": 79.0,
+   "abandons_par_heure": 5.9,
+   "joueurs_par_partie": 2.06,
+   "part_temps_seul": 0.191
+  },
+  "20|0.1|1|priorite|0": {
+   "parties_par_heure": 5.8,
+   "attente_moy": 35.0,
+   "attente_p90": 124.0,
+   "abandons_par_heure": 8.1,
+   "joueurs_par_partie": 2.07,
+   "part_temps_seul": 0.236
+  },
+  "20|0.1|1|priorite|1": {
+   "parties_par_heure": 9.4,
+   "attente_moy": 26.3,
+   "attente_p90": 52.0,
+   "abandons_par_heure": 5.8,
+   "joueurs_par_partie": 2.05,
+   "part_temps_seul": 0.203
+  },
+  "20|0.1|2|dispersion|0": {
+   "parties_par_heure": 4.8,
+   "attente_moy": 34.5,
+   "attente_p90": 126.0,
+   "abandons_par_heure": 9.1,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.187
+  },
+  "20|0.1|2|priorite|0": {
+   "parties_par_heure": 4.8,
+   "attente_moy": 46.1,
+   "attente_p90": 120.0,
+   "abandons_par_heure": 10.5,
+   "joueurs_par_partie": 2.08,
+   "part_temps_seul": 0.176
+  },
+  "20|0.1|2|priorite|1": {
+   "parties_par_heure": 10.8,
+   "attente_moy": 30.0,
+   "attente_p90": 82.0,
+   "abandons_par_heure": 8.9,
+   "joueurs_par_partie": 2.05,
+   "part_temps_seul": 0.152
+  },
+  "20|0.1|3|dispersion|0": {
+   "parties_par_heure": 2.9,
+   "attente_moy": 30.7,
+   "attente_p90": 101.0,
+   "abandons_par_heure": 11.1,
+   "joueurs_par_partie": 2.04,
+   "part_temps_seul": 0.107
+  },
+  "20|0.1|3|priorite|0": {
+   "parties_par_heure": 6.1,
+   "attente_moy": 30.2,
+   "attente_p90": 92.0,
+   "abandons_par_heure": 10.2,
+   "joueurs_par_partie": 2.12,
+   "part_temps_seul": 0.113
+  },
+  "20|0.1|3|priorite|1": {
+   "parties_par_heure": 10.4,
+   "attente_moy": 24.9,
+   "attente_p90": 58.0,
+   "abandons_par_heure": 9.1,
+   "joueurs_par_partie": 2.01,
+   "part_temps_seul": 0.102
+  },
+  "20|0.1|4|dispersion|0": {
+   "parties_par_heure": 3.0,
+   "attente_moy": 27.5,
+   "attente_p90": 69.0,
+   "abandons_par_heure": 13.1,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.128
+  },
+  "20|0.1|4|priorite|0": {
+   "parties_par_heure": 6.9,
+   "attente_moy": 40.0,
+   "attente_p90": 131.0,
+   "abandons_par_heure": 9.0,
+   "joueurs_par_partie": 2.09,
+   "part_temps_seul": 0.08
+  },
+  "20|0.1|4|priorite|1": {
+   "parties_par_heure": 14.9,
+   "attente_moy": 28.6,
+   "attente_p90": 62.0,
+   "abandons_par_heure": 7.9,
+   "joueurs_par_partie": 2.08,
+   "part_temps_seul": 0.082
+  },
+  "20|0.1|6|dispersion|0": {
+   "parties_par_heure": 0.8,
+   "attente_moy": 91.0,
+   "attente_p90": 335.0,
+   "abandons_par_heure": 13.0,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.077
+  },
+  "20|0.1|6|priorite|0": {
+   "parties_par_heure": 5.5,
+   "attente_moy": 32.3,
+   "attente_p90": 98.0,
+   "abandons_par_heure": 9.4,
+   "joueurs_par_partie": 2.09,
+   "part_temps_seul": 0.046
+  },
+  "20|0.1|6|priorite|1": {
+   "parties_par_heure": 11.8,
+   "attente_moy": 26.5,
+   "attente_p90": 66.0,
+   "abandons_par_heure": 9.6,
+   "joueurs_par_partie": 2.07,
+   "part_temps_seul": 0.056
+  },
+  "20|0.25|1|dispersion|0": {
+   "parties_par_heure": 17.4,
+   "attente_moy": 21.0,
+   "attente_p90": 48.0,
+   "abandons_par_heure": 4.4,
+   "joueurs_par_partie": 2.22,
+   "part_temps_seul": 0.169
+  },
+  "20|0.25|1|priorite|0": {
+   "parties_par_heure": 18.2,
+   "attente_moy": 20.8,
+   "attente_p90": 50.0,
+   "abandons_par_heure": 4.0,
+   "joueurs_par_partie": 2.21,
+   "part_temps_seul": 0.166
+  },
+  "20|0.25|1|priorite|1": {
+   "parties_par_heure": 19.6,
+   "attente_moy": 19.3,
+   "attente_p90": 42.0,
+   "abandons_par_heure": 3.9,
+   "joueurs_par_partie": 2.25,
+   "part_temps_seul": 0.132
+  },
+  "20|0.25|2|dispersion|0": {
+   "parties_par_heure": 25.5,
+   "attente_moy": 26.5,
+   "attente_p90": 66.0,
+   "abandons_par_heure": 14.0,
+   "joueurs_par_partie": 2.08,
+   "part_temps_seul": 0.195
+  },
+  "20|0.25|2|priorite|0": {
+   "parties_par_heure": 25.2,
+   "attente_moy": 24.5,
+   "attente_p90": 60.0,
+   "abandons_par_heure": 13.2,
+   "joueurs_par_partie": 2.1,
+   "part_temps_seul": 0.188
+  },
+  "20|0.25|2|priorite|1": {
+   "parties_par_heure": 30.2,
+   "attente_moy": 23.8,
+   "attente_p90": 54.0,
+   "abandons_par_heure": 8.5,
+   "joueurs_par_partie": 2.24,
+   "part_temps_seul": 0.162
+  },
+  "20|0.25|3|dispersion|0": {
+   "parties_par_heure": 17.2,
+   "attente_moy": 35.3,
+   "attente_p90": 90.0,
+   "abandons_par_heure": 23.6,
+   "joueurs_par_partie": 2.09,
+   "part_temps_seul": 0.27
+  },
+  "20|0.25|3|priorite|0": {
+   "parties_par_heure": 28.5,
+   "attente_moy": 26.0,
+   "attente_p90": 61.0,
+   "abandons_par_heure": 14.1,
+   "joueurs_par_partie": 2.19,
+   "part_temps_seul": 0.164
+  },
+  "20|0.25|3|priorite|1": {
+   "parties_par_heure": 35.0,
+   "attente_moy": 21.9,
+   "attente_p90": 49.0,
+   "abandons_par_heure": 14.0,
+   "joueurs_par_partie": 2.21,
+   "part_temps_seul": 0.134
+  },
+  "20|0.25|4|dispersion|0": {
+   "parties_par_heure": 20.4,
+   "attente_moy": 39.4,
+   "attente_p90": 108.0,
+   "abandons_par_heure": 24.5,
+   "joueurs_par_partie": 2.04,
+   "part_temps_seul": 0.241
+  },
+  "20|0.25|4|priorite|0": {
+   "parties_par_heure": 32.4,
+   "attente_moy": 23.8,
+   "attente_p90": 49.0,
+   "abandons_par_heure": 14.8,
+   "joueurs_par_partie": 2.17,
+   "part_temps_seul": 0.121
+  },
+  "20|0.25|4|priorite|1": {
+   "parties_par_heure": 38.5,
+   "attente_moy": 23.2,
+   "attente_p90": 52.0,
+   "abandons_par_heure": 12.9,
+   "joueurs_par_partie": 2.22,
+   "part_temps_seul": 0.12
+  },
+  "20|0.25|6|dispersion|0": {
+   "parties_par_heure": 11.9,
+   "attente_moy": 33.2,
+   "attente_p90": 90.0,
+   "abandons_par_heure": 31.4,
+   "joueurs_par_partie": 2.01,
+   "part_temps_seul": 0.167
+  },
+  "20|0.25|6|priorite|0": {
+   "parties_par_heure": 32.8,
+   "attente_moy": 24.0,
+   "attente_p90": 51.0,
+   "abandons_par_heure": 14.1,
+   "joueurs_par_partie": 2.15,
+   "part_temps_seul": 0.081
+  },
+  "20|0.25|6|priorite|1": {
+   "parties_par_heure": 38.4,
+   "attente_moy": 21.8,
+   "attente_p90": 47.0,
+   "abandons_par_heure": 14.8,
+   "joueurs_par_partie": 2.26,
+   "part_temps_seul": 0.079
+  },
+  "40|0.1|1|dispersion|0": {
+   "parties_par_heure": 13.0,
+   "attente_moy": 24.5,
+   "attente_p90": 59.0,
+   "abandons_par_heure": 6.6,
+   "joueurs_par_partie": 2.05,
+   "part_temps_seul": 0.199
+  },
+  "40|0.1|1|priorite|0": {
+   "parties_par_heure": 12.6,
+   "attente_moy": 25.0,
+   "attente_p90": 62.0,
+   "abandons_par_heure": 7.2,
+   "joueurs_par_partie": 2.05,
+   "part_temps_seul": 0.244
+  },
+  "40|0.1|1|priorite|1": {
+   "parties_par_heure": 17.6,
+   "attente_moy": 21.2,
+   "attente_p90": 46.0,
+   "abandons_par_heure": 4.4,
+   "joueurs_par_partie": 2.16,
+   "part_temps_seul": 0.145
+  },
+  "40|0.1|2|dispersion|0": {
+   "parties_par_heure": 12.8,
+   "attente_moy": 31.3,
+   "attente_p90": 85.0,
+   "abandons_par_heure": 15.8,
+   "joueurs_par_partie": 2.07,
+   "part_temps_seul": 0.251
+  },
+  "40|0.1|2|priorite|0": {
+   "parties_par_heure": 16.2,
+   "attente_moy": 25.4,
+   "attente_p90": 65.0,
+   "abandons_par_heure": 10.8,
+   "joueurs_par_partie": 2.12,
+   "part_temps_seul": 0.17
+  },
+  "40|0.1|2|priorite|1": {
+   "parties_par_heure": 22.9,
+   "attente_moy": 26.5,
+   "attente_p90": 60.0,
+   "abandons_par_heure": 9.1,
+   "joueurs_par_partie": 2.17,
+   "part_temps_seul": 0.172
+  },
+  "40|0.1|3|dispersion|0": {
+   "parties_par_heure": 12.8,
+   "attente_moy": 38.7,
+   "attente_p90": 135.0,
+   "abandons_par_heure": 18.9,
+   "joueurs_par_partie": 2.02,
+   "part_temps_seul": 0.224
+  },
+  "40|0.1|3|priorite|0": {
+   "parties_par_heure": 22.2,
+   "attente_moy": 29.4,
+   "attente_p90": 85.0,
+   "abandons_par_heure": 12.6,
+   "joueurs_par_partie": 2.13,
+   "part_temps_seul": 0.149
+  },
+  "40|0.1|3|priorite|1": {
+   "parties_par_heure": 26.2,
+   "attente_moy": 23.7,
+   "attente_p90": 53.0,
+   "abandons_par_heure": 13.4,
+   "joueurs_par_partie": 2.25,
+   "part_temps_seul": 0.132
+  },
+  "40|0.1|4|dispersion|0": {
+   "parties_par_heure": 11.1,
+   "attente_moy": 39.9,
+   "attente_p90": 131.0,
+   "abandons_par_heure": 19.2,
+   "joueurs_par_partie": 2.02,
+   "part_temps_seul": 0.171
+  },
+  "40|0.1|4|priorite|0": {
+   "parties_par_heure": 18.5,
+   "attente_moy": 24.4,
+   "attente_p90": 59.0,
+   "abandons_par_heure": 14.1,
+   "joueurs_par_partie": 2.11,
+   "part_temps_seul": 0.113
+  },
+  "40|0.1|4|priorite|1": {
+   "parties_par_heure": 31.6,
+   "attente_moy": 23.8,
+   "attente_p90": 54.0,
+   "abandons_par_heure": 14.0,
+   "joueurs_par_partie": 2.17,
+   "part_temps_seul": 0.11
+  },
+  "40|0.1|6|dispersion|0": {
+   "parties_par_heure": 9.5,
+   "attente_moy": 40.7,
+   "attente_p90": 110.0,
+   "abandons_par_heure": 24.9,
+   "joueurs_par_partie": 2,
+   "part_temps_seul": 0.157
+  },
+  "40|0.1|6|priorite|0": {
+   "parties_par_heure": 21.1,
+   "attente_moy": 23.4,
+   "attente_p90": 42.0,
+   "abandons_par_heure": 12.6,
+   "joueurs_par_partie": 2.27,
+   "part_temps_seul": 0.068
+  },
+  "40|0.1|6|priorite|1": {
+   "parties_par_heure": 31.9,
+   "attente_moy": 22.3,
+   "attente_p90": 46.0,
+   "abandons_par_heure": 11.2,
+   "joueurs_par_partie": 2.2,
+   "part_temps_seul": 0.066
+  },
+  "40|0.25|1|dispersion|0": {
+   "parties_par_heure": 21.1,
+   "attente_moy": 16.8,
+   "attente_p90": 33.0,
+   "abandons_par_heure": 2.4,
+   "joueurs_par_partie": 2.4,
+   "part_temps_seul": 0.085
+  },
+  "40|0.25|1|priorite|0": {
+   "parties_par_heure": 19.0,
+   "attente_moy": 19.1,
+   "attente_p90": 31.0,
+   "abandons_par_heure": 3.6,
+   "joueurs_par_partie": 2.49,
+   "part_temps_seul": 0.119
+  },
+  "40|0.25|1|priorite|1": {
+   "parties_par_heure": 19.6,
+   "attente_moy": 16.1,
+   "attente_p90": 28.0,
+   "abandons_par_heure": 2.9,
+   "joueurs_par_partie": 2.68,
+   "part_temps_seul": 0.072
+  },
+  "40|0.25|2|dispersion|0": {
+   "parties_par_heure": 38.6,
+   "attente_moy": 18.4,
+   "attente_p90": 28.0,
+   "abandons_par_heure": 8.2,
+   "joueurs_par_partie": 2.35,
+   "part_temps_seul": 0.123
+  },
+  "40|0.25|2|priorite|0": {
+   "parties_par_heure": 38.5,
+   "attente_moy": 19.7,
+   "attente_p90": 37.0,
+   "abandons_par_heure": 6.4,
+   "joueurs_par_partie": 2.41,
+   "part_temps_seul": 0.122
+  },
+  "40|0.25|2|priorite|1": {
+   "parties_par_heure": 39.5,
+   "attente_moy": 16.9,
+   "attente_p90": 31.0,
+   "abandons_par_heure": 5.4,
+   "joueurs_par_partie": 2.58,
+   "part_temps_seul": 0.077
+  },
+  "40|0.25|3|dispersion|0": {
+   "parties_par_heure": 52.6,
+   "attente_moy": 21.2,
+   "attente_p90": 47.0,
+   "abandons_par_heure": 16.2,
+   "joueurs_par_partie": 2.24,
+   "part_temps_seul": 0.173
+  },
+  "40|0.25|3|priorite|0": {
+   "parties_par_heure": 51.4,
+   "attente_moy": 19.9,
+   "attente_p90": 42.0,
+   "abandons_par_heure": 12.9,
+   "joueurs_par_partie": 2.39,
+   "part_temps_seul": 0.133
+  },
+  "40|0.25|3|priorite|1": {
+   "parties_par_heure": 56.9,
+   "attente_moy": 17.4,
+   "attente_p90": 31.0,
+   "abandons_par_heure": 10.1,
+   "joueurs_par_partie": 2.45,
+   "part_temps_seul": 0.096
+  },
+  "40|0.25|4|dispersion|0": {
+   "parties_par_heure": 66.6,
+   "attente_moy": 22.7,
+   "attente_p90": 42.0,
+   "abandons_par_heure": 18.5,
+   "joueurs_par_partie": 2.24,
+   "part_temps_seul": 0.186
+  },
+  "40|0.25|4|priorite|0": {
+   "parties_par_heure": 62.9,
+   "attente_moy": 20.4,
+   "attente_p90": 41.0,
+   "abandons_par_heure": 14.8,
+   "joueurs_par_partie": 2.36,
+   "part_temps_seul": 0.137
+  },
+  "40|0.25|4|priorite|1": {
+   "parties_par_heure": 68.8,
+   "attente_moy": 18.7,
+   "attente_p90": 36.0,
+   "abandons_par_heure": 13.1,
+   "joueurs_par_partie": 2.44,
+   "part_temps_seul": 0.107
+  },
+  "40|0.25|6|dispersion|0": {
+   "parties_par_heure": 42.0,
+   "attente_moy": 33.2,
+   "attente_p90": 94.0,
+   "abandons_par_heure": 44.4,
+   "joueurs_par_partie": 2.06,
+   "part_temps_seul": 0.249
+  },
+  "40|0.25|6|priorite|0": {
+   "parties_par_heure": 69.6,
+   "attente_moy": 21.4,
+   "attente_p90": 43.0,
+   "abandons_par_heure": 18.9,
+   "joueurs_par_partie": 2.29,
+   "part_temps_seul": 0.111
+  },
+  "40|0.25|6|priorite|1": {
+   "parties_par_heure": 76.2,
+   "attente_moy": 19.8,
+   "attente_p90": 38.0,
+   "abandons_par_heure": 16.1,
+   "joueurs_par_partie": 2.49,
+   "part_temps_seul": 0.101
+  },
+  "60|0.1|1|dispersion|0": {
+   "parties_par_heure": 16.5,
+   "attente_moy": 22.8,
+   "attente_p90": 55.0,
+   "abandons_par_heure": 5.8,
+   "joueurs_par_partie": 2.1,
+   "part_temps_seul": 0.182
+  },
+  "60|0.1|1|priorite|0": {
+   "parties_par_heure": 16.5,
+   "attente_moy": 20.8,
+   "attente_p90": 39.0,
+   "abandons_par_heure": 5.5,
+   "joueurs_par_partie": 2.17,
+   "part_temps_seul": 0.171
+  },
+  "60|0.1|1|priorite|1": {
+   "parties_par_heure": 18.2,
+   "attente_moy": 19.8,
+   "attente_p90": 48.0,
+   "abandons_par_heure": 3.8,
+   "joueurs_par_partie": 2.29,
+   "part_temps_seul": 0.134
+  },
+  "60|0.1|2|dispersion|0": {
+   "parties_par_heure": 22.9,
+   "attente_moy": 27.5,
+   "attente_p90": 72.0,
+   "abandons_par_heure": 14.9,
+   "joueurs_par_partie": 2.15,
+   "part_temps_seul": 0.254
+  },
+  "60|0.1|2|priorite|0": {
+   "parties_par_heure": 27.4,
+   "attente_moy": 22.5,
+   "attente_p90": 49.0,
+   "abandons_par_heure": 10.0,
+   "joueurs_par_partie": 2.23,
+   "part_temps_seul": 0.173
+  },
+  "60|0.1|2|priorite|1": {
+   "parties_par_heure": 32.0,
+   "attente_moy": 20.7,
+   "attente_p90": 45.0,
+   "abandons_par_heure": 8.1,
+   "joueurs_par_partie": 2.37,
+   "part_temps_seul": 0.143
+  },
+  "60|0.1|3|dispersion|0": {
+   "parties_par_heure": 30.4,
+   "attente_moy": 27.6,
+   "attente_p90": 65.0,
+   "abandons_par_heure": 22.2,
+   "joueurs_par_partie": 2.14,
+   "part_temps_seul": 0.237
+  },
+  "60|0.1|3|priorite|0": {
+   "parties_par_heure": 36.8,
+   "attente_moy": 23.6,
+   "attente_p90": 57.0,
+   "abandons_par_heure": 14.5,
+   "joueurs_par_partie": 2.19,
+   "part_temps_seul": 0.162
+  },
+  "60|0.1|3|priorite|1": {
+   "parties_par_heure": 42.4,
+   "attente_moy": 21.8,
+   "attente_p90": 44.0,
+   "abandons_par_heure": 11.5,
+   "joueurs_par_partie": 2.3,
+   "part_temps_seul": 0.147
+  },
+  "60|0.1|4|dispersion|0": {
+   "parties_par_heure": 22.0,
+   "attente_moy": 30.2,
+   "attente_p90": 90.0,
+   "abandons_par_heure": 27.0,
+   "joueurs_par_partie": 2.12,
+   "part_temps_seul": 0.228
+  },
+  "60|0.1|4|priorite|0": {
+   "parties_par_heure": 32.2,
+   "attente_moy": 24.3,
+   "attente_p90": 60.0,
+   "abandons_par_heure": 15.6,
+   "joueurs_par_partie": 2.15,
+   "part_temps_seul": 0.122
+  },
+  "60|0.1|4|priorite|1": {
+   "parties_par_heure": 44.5,
+   "attente_moy": 20.9,
+   "attente_p90": 48.0,
+   "abandons_par_heure": 15.8,
+   "joueurs_par_partie": 2.3,
+   "part_temps_seul": 0.117
+  },
+  "60|0.1|6|dispersion|0": {
+   "parties_par_heure": 19.8,
+   "attente_moy": 33.7,
+   "attente_p90": 94.0,
+   "abandons_par_heure": 29.5,
+   "joueurs_par_partie": 2.03,
+   "part_temps_seul": 0.166
+  },
+  "60|0.1|6|priorite|0": {
+   "parties_par_heure": 35.9,
+   "attente_moy": 24.8,
+   "attente_p90": 57.0,
+   "abandons_par_heure": 15.5,
+   "joueurs_par_partie": 2.18,
+   "part_temps_seul": 0.09
+  },
+  "60|0.1|6|priorite|1": {
+   "parties_par_heure": 48.6,
+   "attente_moy": 24.6,
+   "attente_p90": 59.0,
+   "abandons_par_heure": 15.2,
+   "joueurs_par_partie": 2.22,
+   "part_temps_seul": 0.096
+  },
+  "60|0.25|1|dispersion|0": {
+   "parties_par_heure": 20.2,
+   "attente_moy": 17.3,
+   "attente_p90": 28.0,
+   "abandons_par_heure": 1.9,
+   "joueurs_par_partie": 2.56,
+   "part_temps_seul": 0.07
+  },
+  "60|0.25|1|priorite|0": {
+   "parties_par_heure": 20.0,
+   "attente_moy": 16.8,
+   "attente_p90": 24.0,
+   "abandons_par_heure": 1.6,
+   "joueurs_par_partie": 2.65,
+   "part_temps_seul": 0.064
+  },
+  "60|0.25|1|priorite|1": {
+   "parties_par_heure": 19.5,
+   "attente_moy": 15.0,
+   "attente_p90": 23.0,
+   "abandons_par_heure": 1.9,
+   "joueurs_par_partie": 2.84,
+   "part_temps_seul": 0.035
+  },
+  "60|0.25|2|dispersion|0": {
+   "parties_par_heure": 40.4,
+   "attente_moy": 18.0,
+   "attente_p90": 33.0,
+   "abandons_par_heure": 4.6,
+   "joueurs_par_partie": 2.47,
+   "part_temps_seul": 0.097
+  },
+  "60|0.25|2|priorite|0": {
+   "parties_par_heure": 40.4,
+   "attente_moy": 16.7,
+   "attente_p90": 25.0,
+   "abandons_par_heure": 2.4,
+   "joueurs_par_partie": 2.6,
+   "part_temps_seul": 0.066
+  },
+  "60|0.25|2|priorite|1": {
+   "parties_par_heure": 39.1,
+   "attente_moy": 15.8,
+   "attente_p90": 25.0,
+   "abandons_par_heure": 1.9,
+   "joueurs_par_partie": 2.78,
+   "part_temps_seul": 0.05
+  },
+  "60|0.25|3|dispersion|0": {
+   "parties_par_heure": 58.5,
+   "attente_moy": 17.9,
+   "attente_p90": 31.0,
+   "abandons_par_heure": 6.8,
+   "joueurs_par_partie": 2.54,
+   "part_temps_seul": 0.099
+  },
+  "60|0.25|3|priorite|0": {
+   "parties_par_heure": 58.8,
+   "attente_moy": 16.8,
+   "attente_p90": 25.0,
+   "abandons_par_heure": 8.1,
+   "joueurs_par_partie": 2.56,
+   "part_temps_seul": 0.078
+  },
+  "60|0.25|3|priorite|1": {
+   "parties_par_heure": 59.9,
+   "attente_moy": 15.9,
+   "attente_p90": 26.0,
+   "abandons_par_heure": 5.9,
+   "joueurs_par_partie": 2.61,
+   "part_temps_seul": 0.06
+  },
+  "60|0.25|4|dispersion|0": {
+   "parties_par_heure": 77.1,
+   "attente_moy": 19.1,
+   "attente_p90": 33.0,
+   "abandons_par_heure": 14.4,
+   "joueurs_par_partie": 2.34,
+   "part_temps_seul": 0.128
+  },
+  "60|0.25|4|priorite|0": {
+   "parties_par_heure": 74.2,
+   "attente_moy": 17.5,
+   "attente_p90": 28.0,
+   "abandons_par_heure": 12.9,
+   "joueurs_par_partie": 2.48,
+   "part_temps_seul": 0.091
+  },
+  "60|0.25|4|priorite|1": {
+   "parties_par_heure": 76.0,
+   "attente_moy": 16.2,
+   "attente_p90": 25.0,
+   "abandons_par_heure": 8.0,
+   "joueurs_par_partie": 2.7,
+   "part_temps_seul": 0.062
+  },
+  "60|0.25|6|dispersion|0": {
+   "parties_par_heure": 87.8,
+   "attente_moy": 22.0,
+   "attente_p90": 51.0,
+   "abandons_par_heure": 37.9,
+   "joueurs_par_partie": 2.18,
+   "part_temps_seul": 0.198
+  },
+  "60|0.25|6|priorite|0": {
+   "parties_par_heure": 93.8,
+   "attente_moy": 18.3,
+   "attente_p90": 30.0,
+   "abandons_par_heure": 18.1,
+   "joueurs_par_partie": 2.56,
+   "part_temps_seul": 0.097
+  },
+  "60|0.25|6|priorite|1": {
+   "parties_par_heure": 105.2,
+   "attente_moy": 17.1,
+   "attente_p90": 28.0,
+   "abandons_par_heure": 14.0,
+   "joueurs_par_partie": 2.66,
+   "part_temps_seul": 0.078
+  },
+  "80|0.1|1|dispersion|0": {
+   "parties_par_heure": 18.6,
+   "attente_moy": 20.9,
+   "attente_p90": 43.0,
+   "abandons_par_heure": 3.6,
+   "joueurs_par_partie": 2.35,
+   "part_temps_seul": 0.147
+  },
+  "80|0.1|1|priorite|0": {
+   "parties_par_heure": 18.2,
+   "attente_moy": 20.9,
+   "attente_p90": 49.0,
+   "abandons_par_heure": 4.4,
+   "joueurs_par_partie": 2.23,
+   "part_temps_seul": 0.151
+  },
+  "80|0.1|1|priorite|1": {
+   "parties_par_heure": 20.4,
+   "attente_moy": 18.8,
+   "attente_p90": 44.0,
+   "abandons_par_heure": 3.4,
+   "joueurs_par_partie": 2.27,
+   "part_temps_seul": 0.116
+  },
+  "80|0.1|2|dispersion|0": {
+   "parties_par_heure": 30.1,
+   "attente_moy": 22.8,
+   "attente_p90": 48.0,
+   "abandons_par_heure": 13.1,
+   "joueurs_par_partie": 2.23,
+   "part_temps_seul": 0.2
+  },
+  "80|0.1|2|priorite|0": {
+   "parties_par_heure": 34.4,
+   "attente_moy": 21.2,
+   "attente_p90": 50.0,
+   "abandons_par_heure": 8.2,
+   "joueurs_par_partie": 2.31,
+   "part_temps_seul": 0.146
+  },
+  "80|0.1|2|priorite|1": {
+   "parties_par_heure": 37.8,
+   "attente_moy": 20.0,
+   "attente_p90": 41.0,
+   "abandons_par_heure": 5.1,
+   "joueurs_par_partie": 2.39,
+   "part_temps_seul": 0.121
+  },
+  "80|0.1|3|dispersion|0": {
+   "parties_par_heure": 39.5,
+   "attente_moy": 23.9,
+   "attente_p90": 54.0,
+   "abandons_par_heure": 20.8,
+   "joueurs_par_partie": 2.16,
+   "part_temps_seul": 0.212
+  },
+  "80|0.1|3|priorite|0": {
+   "parties_par_heure": 41.6,
+   "attente_moy": 22.8,
+   "attente_p90": 49.0,
+   "abandons_par_heure": 13.0,
+   "joueurs_par_partie": 2.25,
+   "part_temps_seul": 0.159
+  },
+  "80|0.1|3|priorite|1": {
+   "parties_par_heure": 51.2,
+   "attente_moy": 19.6,
+   "attente_p90": 41.0,
+   "abandons_par_heure": 10.5,
+   "joueurs_par_partie": 2.39,
+   "part_temps_seul": 0.12
+  },
+  "80|0.1|4|dispersion|0": {
+   "parties_par_heure": 37.9,
+   "attente_moy": 26.8,
+   "attente_p90": 65.0,
+   "abandons_par_heure": 28.4,
+   "joueurs_par_partie": 2.09,
+   "part_temps_seul": 0.235
+  },
+  "80|0.1|4|priorite|0": {
+   "parties_par_heure": 44.5,
+   "attente_moy": 22.8,
+   "attente_p90": 53.0,
+   "abandons_par_heure": 15.6,
+   "joueurs_par_partie": 2.23,
+   "part_temps_seul": 0.133
+  },
+  "80|0.1|4|priorite|1": {
+   "parties_par_heure": 58.8,
+   "attente_moy": 19.3,
+   "attente_p90": 39.0,
+   "abandons_par_heure": 15.1,
+   "joueurs_par_partie": 2.4,
+   "part_temps_seul": 0.115
+  },
+  "80|0.1|6|dispersion|0": {
+   "parties_par_heure": 27.6,
+   "attente_moy": 38.0,
+   "attente_p90": 103.0,
+   "abandons_par_heure": 36.8,
+   "joueurs_par_partie": 2.04,
+   "part_temps_seul": 0.226
+  },
+  "80|0.1|6|priorite|0": {
+   "parties_par_heure": 52.2,
+   "attente_moy": 22.9,
+   "attente_p90": 48.0,
+   "abandons_par_heure": 18.9,
+   "joueurs_par_partie": 2.21,
+   "part_temps_seul": 0.101
+  },
+  "80|0.1|6|priorite|1": {
+   "parties_par_heure": 65.2,
+   "attente_moy": 21.3,
+   "attente_p90": 44.0,
+   "abandons_par_heure": 16.1,
+   "joueurs_par_partie": 2.33,
+   "part_temps_seul": 0.1
+  },
+  "80|0.25|1|dispersion|0": {
+   "parties_par_heure": 20.1,
+   "attente_moy": 14.8,
+   "attente_p90": 23.0,
+   "abandons_par_heure": 1.5,
+   "joueurs_par_partie": 2.78,
+   "part_temps_seul": 0.033
+  },
+  "80|0.25|1|priorite|0": {
+   "parties_par_heure": 19.1,
+   "attente_moy": 14.6,
+   "attente_p90": 23.0,
+   "abandons_par_heure": 0.8,
+   "joueurs_par_partie": 3.01,
+   "part_temps_seul": 0.026
+  },
+  "80|0.25|1|priorite|1": {
+   "parties_par_heure": 19.1,
+   "attente_moy": 14.8,
+   "attente_p90": 23.0,
+   "abandons_par_heure": 0.9,
+   "joueurs_par_partie": 2.99,
+   "part_temps_seul": 0.026
+  },
+  "80|0.25|2|dispersion|0": {
+   "parties_par_heure": 39.8,
+   "attente_moy": 14.7,
+   "attente_p90": 22.0,
+   "abandons_par_heure": 2.2,
+   "joueurs_par_partie": 2.81,
+   "part_temps_seul": 0.037
+  },
+  "80|0.25|2|priorite|0": {
+   "parties_par_heure": 38.9,
+   "attente_moy": 15.5,
+   "attente_p90": 25.0,
+   "abandons_par_heure": 3.2,
+   "joueurs_par_partie": 2.81,
+   "part_temps_seul": 0.049
+  },
+  "80|0.25|2|priorite|1": {
+   "parties_par_heure": 39.2,
+   "attente_moy": 14.8,
+   "attente_p90": 24.0,
+   "abandons_par_heure": 2.1,
+   "joueurs_par_partie": 2.86,
+   "part_temps_seul": 0.035
+  },
+  "80|0.25|3|dispersion|0": {
+   "parties_par_heure": 59.4,
+   "attente_moy": 16.5,
+   "attente_p90": 26.0,
+   "abandons_par_heure": 6.2,
+   "joueurs_par_partie": 2.67,
+   "part_temps_seul": 0.066
+  },
+  "80|0.25|3|priorite|0": {
+   "parties_par_heure": 60.0,
+   "attente_moy": 15.7,
+   "attente_p90": 23.0,
+   "abandons_par_heure": 4.8,
+   "joueurs_par_partie": 2.68,
+   "part_temps_seul": 0.053
+  },
+  "80|0.25|3|priorite|1": {
+   "parties_par_heure": 57.0,
+   "attente_moy": 15.4,
+   "attente_p90": 25.0,
+   "abandons_par_heure": 2.8,
+   "joueurs_par_partie": 2.94,
+   "part_temps_seul": 0.039
+  },
+  "80|0.25|4|dispersion|0": {
+   "parties_par_heure": 77.4,
+   "attente_moy": 17.5,
+   "attente_p90": 27.0,
+   "abandons_par_heure": 7.6,
+   "joueurs_par_partie": 2.65,
+   "part_temps_seul": 0.083
+  },
+  "80|0.25|4|priorite|0": {
+   "parties_par_heure": 76.4,
+   "attente_moy": 16.0,
+   "attente_p90": 24.0,
+   "abandons_par_heure": 6.5,
+   "joueurs_par_partie": 2.77,
+   "part_temps_seul": 0.056
+  },
+  "80|0.25|4|priorite|1": {
+   "parties_par_heure": 77.2,
+   "attente_moy": 14.9,
+   "attente_p90": 23.0,
+   "abandons_par_heure": 3.6,
+   "joueurs_par_partie": 2.9,
+   "part_temps_seul": 0.034
+  },
+  "80|0.25|6|dispersion|0": {
+   "parties_par_heure": 111.9,
+   "attente_moy": 18.2,
+   "attente_p90": 31.0,
+   "abandons_par_heure": 22.8,
+   "joueurs_par_partie": 2.45,
+   "part_temps_seul": 0.113
+  },
+  "80|0.25|6|priorite|0": {
+   "parties_par_heure": 113.6,
+   "attente_moy": 16.6,
+   "attente_p90": 25.0,
+   "abandons_par_heure": 12.2,
+   "joueurs_par_partie": 2.64,
+   "part_temps_seul": 0.071
+  },
+  "80|0.25|6|priorite|1": {
+   "parties_par_heure": 113.4,
+   "attente_moy": 15.5,
+   "attente_p90": 24.0,
+   "abandons_par_heure": 10.9,
+   "joueurs_par_partie": 2.79,
+   "part_temps_seul": 0.051
+  }
+ }
+}

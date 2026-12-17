@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table de bluff — maquettes interactives B0 (GRAND CASINO)</title>
+<style>
+:root{
+  --noir:#0c0b0f; --noir2:#18161c; --noir3:#24212a; --laiton:#b89452; --or:#e2ba5c;
+  --champ:#f2deb0; --champ2:#faeed0; --encre:#1a1208; --blanc:#f0ece4; --gris:#807a84;
+  --ambre:#ffbe68; --rouge:#c83c46; --bordeaux:#300912; --vert:#1d5a40;
+  --titre:"Bodoni 72","Bodoni MT","Didot","Libre Bodoni",Georgia,"Times New Roman",serif;
+  --texte:"Josefin Sans","Gill Sans","Gill Sans MT","Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#070608;color:var(--blanc);font-family:var(--texte)}
+button{font-family:inherit}
+#app{display:grid;grid-template-columns:270px 1fr;height:100vh}
+/* ---------- barre latérale ---------- */
+#side{background:var(--noir2);border-right:1px solid #2c2830;overflow:auto;padding:14px 10px}
+#side h1{font-family:var(--titre);font-weight:400;font-size:20px;color:var(--or);margin:4px 6px 2px;letter-spacing:.04em}
+#side .sous{font-size:11.5px;color:var(--gris);margin:0 6px 12px;line-height:1.4}
+#liste{list-style:none;margin:0;padding:0;counter-reset:n}
+#liste li{margin:1px 0}
+#liste button{width:100%;text-align:left;background:none;border:0;color:#cfc8d2;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:13px;display:flex;gap:8px;align-items:baseline}
+#liste button:hover{background:#221f27}
+#liste button.on{background:linear-gradient(90deg,#3a2c14,#221d16);color:var(--champ2);box-shadow:inset 2px 0 0 var(--or)}
+#liste .num{color:var(--laiton);font-variant-numeric:tabular-nums;min-width:20px;font-size:12px}
+#side .retour{display:block;margin:14px 6px 0;color:var(--laiton);font-size:12px}
+/* ---------- zone principale ---------- */
+#main{display:grid;grid-template-rows:auto 1fr auto;min-width:0}
+#barre{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:10px 16px;border-bottom:1px solid #2c2830;background:#100e13}
+.groupe{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gris)}
+.seg{display:inline-flex;border:1px solid #3a3440;border-radius:7px;overflow:hidden}
+.seg button{background:none;border:0;color:#cfc8d2;padding:5px 10px;font-size:12px;cursor:pointer}
+.seg button.on{background:var(--laiton);color:var(--encre);font-weight:600}
+#nav{margin-left:auto;display:flex;gap:6px}
+#nav button{background:#1c1920;border:1px solid #3a3440;color:var(--champ);border-radius:7px;padding:5px 10px;cursor:pointer;font-size:12px}
+#centre{display:grid;grid-template-columns:1fr 330px;min-height:0}
+#scenewrap{display:flex;align-items:center;justify-content:center;padding:14px;min-width:0;min-height:0}
+#cadre{position:relative;background:#000;border-radius:14px;box-shadow:0 0 0 1px #3a3440,0 20px 60px #000c;overflow:hidden}
+#cadre.tel{border-radius:28px;box-shadow:0 0 0 8px #18161c,0 0 0 9px #3a3440,0 20px 60px #000c}
+#cadre.tab{border-radius:22px;box-shadow:0 0 0 12px #18161c,0 0 0 13px #3a3440,0 20px 60px #000c}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#ui{position:absolute;inset:0;font-size:var(--u,10px);pointer-events:none}
+#ui *{pointer-events:auto}
+#ui .passif,#ui .passif *{pointer-events:none}
+/* ---------- notes ---------- */
+#notes{border-left:1px solid #2c2830;background:var(--noir2);overflow:auto;padding:14px 16px;font-size:13px;line-height:1.5}
+#notes h2{font-family:var(--titre);font-weight:400;color:var(--or);font-size:21px;margin:0 0 4px}
+#notes .orig{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin:2px 4px 8px 0;border:1px solid #4a4250}
+#notes .orig.prevu{color:#bfe3c9;border-color:#2f6b47}
+#notes .orig.idee{color:var(--ambre);border-color:#7a5a2a}
+#notes h3{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--laiton);margin:14px 0 4px}
+#notes ul{margin:0;padding-left:18px}
+#notes li{margin:3px 0}
+#notes code{background:#24212a;padding:0 4px;border-radius:4px;font-size:12px;color:var(--champ)}
+#pied{font-size:11px;color:var(--gris);padding:6px 16px;border-top:1px solid #2c2830;background:#100e13}
+/* ---------- éléments d'interface du jeu (unités en em, relatives au cadre) ---------- */
+.plaque{position:absolute;background:linear-gradient(180deg,#1a171ee6,#0e0c11e6);border:.1em solid #b8945288;border-radius:.6em;color:var(--blanc);box-shadow:0 .3em 1em #0008;backdrop-filter:blur(3px)}
+.plaque .ligne{height:.1em;background:linear-gradient(90deg,transparent,var(--or),transparent);margin:.35em 0}
+.titreJeu{font-family:var(--titre);color:var(--or);letter-spacing:.06em}
+.petit{font-size:.82em;color:#cfc6b4}
+.tres-petit{font-size:.7em;color:#a59d8e}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;border-radius:.55em;border:.1em solid var(--laiton);background:linear-gradient(180deg,#2a241c,#16130f);color:var(--champ2);font-size:1.15em;padding:.55em 1.1em;cursor:pointer;font-weight:600;letter-spacing:.02em;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.2)}
+.btn:active{transform:scale(.97)}
+.btn.or{background:linear-gradient(180deg,#f0d08a,#c99a48);color:var(--encre);border-color:#f6e2b0}
+.btn.rouge{background:linear-gradient(180deg,#7a1824,#40080f);border-color:#d05a66;color:#fbe4e6}
+.btn.discret{background:#0e0c11cc;border-color:#5a5060;color:#d8d0dc;font-weight:500;font-size:.95em}
+.btn.sel{box-shadow:0 0 0 .18em var(--or),0 0 1.2em #e2ba5c88}
+.glyphe{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;padding:0 .3em;border-radius:.35em;background:#000a;border:.08em solid #fff4;font-size:.72em;color:#fff;font-weight:700}
+.glyphe.rond{border-radius:50%}
+.g-a{background:#2f8a4a}.g-b{background:#b8323c}.g-x{background:#2c5fb8}.g-y{background:#c79a20}
+.tel .cache-tel{display:none}
+.main{position:absolute;left:50%;bottom:1.2em;transform:translateX(-50%);display:flex;gap:.5em;align-items:flex-end}
+.carte{width:5.4em;height:7.8em;border-radius:.55em;background:linear-gradient(160deg,#fffaf0,#efe3c8);color:#1a1208;position:relative;box-shadow:0 .25em .8em #000a;border:.08em solid #d8c79f;cursor:pointer;transition:transform .15s;font-family:var(--titre)}
+.carte .r{position:absolute;left:.4em;top:.25em;font-size:1.55em;line-height:1}
+.carte .s{position:absolute;left:.45em;top:1.55em;font-size:1.05em}
+.carte .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6em;opacity:.9}
+.carte.rge{color:#9e1c28}
+.carte:hover{transform:translateY(-.4em)}
+.carte.sel{transform:translateY(-1.1em);box-shadow:0 0 0 .18em var(--or),0 .6em 1.4em #000c}
+.carte.jouee{opacity:.28;filter:grayscale(.6);cursor:default;transform:none}
+.dos{background:repeating-linear-gradient(45deg,#3a0c16 0 .5em,#300912 .5em 1em);border:.12em solid var(--laiton)}
+.valeurs{position:absolute;left:50%;transform:translateX(-50%);bottom:10.4em;display:flex;gap:.35em;padding:.4em .5em}
+.val{min-width:2.7em;height:2.7em;border-radius:.5em;border:.1em solid #5a5060;background:#0e0c11d9;color:var(--champ);font-family:var(--titre);font-size:1.15em;cursor:pointer}
+.val.on{background:var(--or);color:var(--encre);border-color:#f6e2b0}
+.val:disabled{opacity:.25;cursor:not-allowed}
+.bulle{position:absolute;transform:translate(-50%,-100%);background:var(--champ2);color:var(--encre);border-radius:.8em;padding:.35em .9em;font-family:var(--titre);font-size:1.5em;box-shadow:0 .3em .8em #000a;white-space:nowrap}
+.bulle:after{content:"";position:absolute;left:50%;bottom:-.45em;transform:translateX(-50%);border:.5em solid transparent;border-top-color:var(--champ2);border-bottom:0}
+.bulle.croupier{background:#16131a;color:var(--champ2);border:.08em solid var(--laiton);font-family:var(--texte);font-size:1.05em}
+.bulle.croupier:after{border-top-color:#16131a}
+.toast{position:absolute;left:50%;transform:translateX(-50%);padding:.55em 1.1em;border-radius:.6em;background:#0e0c11e6;border:.1em solid var(--laiton);color:var(--champ2);font-size:1.1em;white-space:nowrap;box-shadow:0 .3em 1em #000a}
+.toast.prive{border-color:#6b8f6f;background:#0d1a12ee;color:#cfeedd}
+.anneau{width:3.4em;height:3.4em;border-radius:50%;background:conic-gradient(var(--or) var(--p,75%),#ffffff1a 0);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--champ2)}
+.anneau span{width:2.7em;height:2.7em;border-radius:50%;background:#0e0c11;display:flex;align-items:center;justify-content:center;font-size:1em}
+.anneau.alerte{background:conic-gradient(var(--rouge) var(--p,25%),#ffffff1a 0)}
+@keyframes decompte{from{--p:100%}to{--p:0%}}
+.tableau{border-collapse:collapse;width:100%;font-size:1em}
+.tableau td,.tableau th{padding:.28em .5em;text-align:left;border-bottom:.06em solid #ffffff14}
+.tableau th{font-size:.75em;letter-spacing:.1em;text-transform:uppercase;color:var(--laiton);font-weight:600}
+.tableau .moi{color:var(--or)}
+.coche{display:inline-block;width:1.1em;height:1.1em;border-radius:.25em;border:.1em solid var(--laiton);vertical-align:-.15em;margin-right:.35em}
+.coche.on{background:var(--or)}
+.panneau-prop{position:absolute;right:1em;top:4.8em;max-width:23em}
+.prop{font-size:.72em;color:var(--ambre);border:.08em solid #7a5a2a;border-radius:1em;padding:.1em .6em;margin-left:.4em;vertical-align:.15em;white-space:nowrap}
+.confetti{position:absolute;top:-1em;width:.5em;height:.9em;border-radius:.1em;opacity:.95;animation:tombe linear forwards}
+@keyframes tombe{to{transform:translateY(60em) rotate(720deg);opacity:0}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes vole{from{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:0}15%{opacity:1}to{transform:translate(0,0) scale(1);opacity:1}}
+@keyframes retourne{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.flip{animation:retourne .7s ease-in-out}
+.tel .main .carte{width:4.3em;height:6.2em}.tel .main .carte .c{font-size:2em}.tel .valeurs{bottom:8.4em}
+@media (max-width:1100px){#app{grid-template-columns:200px 1fr}#centre{grid-template-columns:1fr}#notes{border-left:0;border-top:1px solid #2c2830;max-height:38vh}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>Table de bluff</h1>
+    <p class="sous">Maquettes interactives du lot B0 — GRAND CASINO.<br>Propositions à valider : rien n'est programmé dans le jeu.</p>
+    <ol id="liste"></ol>
+    <a class="retour" href="../index.html">← Retour au dossier B0</a>
+  </aside>
+  <section id="main">
+    <div id="barre">
+      <div class="groupe">Appareil <span class="seg" id="segApp"><button data-v="pc" class="on">Ordinateur</button><button data-v="tel">Téléphone</button><button data-v="tab">Tablette</button></span></div>
+      <div class="groupe">Commandes <span class="seg" id="segCmd"><button data-v="souris" class="on">Souris et clavier</button><button data-v="tactile">Tactile</button><button data-v="manette">Manette</button></span></div>
+      <div class="groupe">Règles <span class="seg" id="segRegle"><button data-v="v0" class="on">Dossier</button><button data-v="v2b">Deux valeurs (proposition)</button></span></div>
+      <div id="nav"><button id="prec">◀ Précédente</button><button id="suiv">Suivante ▶</button></div>
+    </div>
+    <div id="centre">
+      <div id="scenewrap"><div id="cadre"><svg id="scene" xmlns="http://www.w3.org/2000/svg"></svg><div id="ui"></div></div></div>
+      <aside id="notes"></aside>
+    </div>
+    <div id="pied">Touches : Page suivante / Page précédente pour changer de situation. Dans les situations de jeu : 1 à 5 (carte), ← → (valeur), Entrée (annoncer), C (croire), D (défier). Polices du système uniquement ; aucune ressource en ligne. Les prénoms sont fictifs.</div>
+  </section>
+</div>
+<script>
+"use strict";
+/* ================== données ================== */
+const RANGS = ["7","8","9","10","V","D","R","A"];
+const NOMS_RANGS = {"7":"7","8":"8","9":"9","10":"10","V":"Valet","D":"Dame","R":"Roi","A":"As"};
+const SIEGES = [ // vue de la caméra de table : S1 = vous (proche gauche), sens horaire
+  {x:380,y:735,s:1.18,proche:true},{x:455,y:372,s:.82},{x:1145,y:372,s:.82},{x:1220,y:735,s:1.18,proche:true}];
+const JOUEURS = [
+  {nom:"Vous",couleur:"#c9a14e",tete:"#d9b48f"},{nom:"Léa",couleur:"#2c6fb0",tete:"#b98a68"},
+  {nom:"Marc",couleur:"#7a3d9a",tete:"#e3c3a0"},{nom:"Hugo",couleur:"#2f8a5a",tete:"#8d5e44"}];
+const MAIN = [{r:"9",s:"♠"},{r:"D",s:"♥"},{r:"R",s:"♣"},{r:"7",s:"♦"},{r:"A",s:"♠"}];
+const etat = {app:"pc",cmd:"souris",regle:"v0",i:0,carte:null,valeur:null,annonce:false,decision:null,timers:[]};
+
+/* ================== commandes affichées ================== */
+function g(action){
+  const c = etat.cmd;
+  const T = {
+    souris:{annoncer:"Entrée",croire:"C",defier:"D",pret:"P",quitter:"Échap",rejouer:"R",camera:"V",regles:"F1",inviter:"I",assoir:"E",suivant:"Espace"},
+    manette:{annoncer:"A",croire:"X",defier:"Y",pret:"A",quitter:"B",rejouer:"A",camera:"R3",regles:"≡",inviter:"⧉",assoir:"A",suivant:"A"}
+  };
+  if(c==="tactile") return "";
+  const t = T[c][action]; if(!t) return "";
+  if(c==="manette"){
+    const cls = {A:"g-a rond",B:"g-b rond",X:"g-x rond",Y:"g-y rond"}[t]||"";
+    return `<span class="glyphe ${cls}">${t}</span>`;
+  }
+  return `<span class="glyphe">${t}</span>`;
+}
+
+/* ================== scène SVG ================== */
+function avatar(i, opts={}){
+  const p = SIEGES[i], j = JOUEURS[i], s = p.s;
+  const vide = opts.vides && opts.vides.includes(i);
+  let out = `<g transform="translate(${p.x} ${p.y}) scale(${s})">`;
+  // halo du joueur actif
+  if(opts.actif===i) out += `<ellipse cx="0" cy="38" rx="95" ry="26" fill="url(#halo)" class="pulse"/>`;
+  // fauteuil (velours bordeaux, cadre laiton)
+  out += `<rect x="-52" y="-120" width="104" height="128" rx="22" fill="#4a0f1c" stroke="#b89452" stroke-width="3"/>`;
+  out += `<rect x="-40" y="-108" width="80" height="100" rx="16" fill="#5d1424"/>`;
+  if(!vide){
+    if(opts.parti===i){ out += `<g opacity=".35">`; }
+    // avatar stylisé (blocs, comme un avatar Roblox)
+    out += `<rect x="-38" y="-62" width="76" height="70" rx="10" fill="${j.couleur}"/>`;
+    out += `<rect x="-24" y="-112" width="48" height="46" rx="9" fill="${j.tete}"/>`;
+    if(!p.proche){ out += `<circle cx="-9" cy="-92" r="3.2" fill="#1a1208"/><circle cx="9" cy="-92" r="3.2" fill="#1a1208"/>`;
+      out += opts.reflexion===i ? `<rect x="10" y="-78" width="16" height="22" rx="5" fill="${j.tete}" stroke="#0003"/>` : `<path d="M-8 -80 Q0 -75 8 -80" stroke="#1a1208" stroke-width="2.4" fill="none"/>`; }
+    if(opts.parti===i){ out += `</g>`; }
+  } else {
+    out += `<text x="0" y="-40" text-anchor="middle" fill="#e2ba5c" font-size="22" font-family="Georgia">Libre</text>`;
+  }
+  out += `</g>`;
+  return out;
+}
+function plaqueNom(i, opts){
+  const p = SIEGES[i], j = JOUEURS[i];
+  if(opts.vides && opts.vides.includes(i)) return "";
+  const y = p.proche ? p.y+62 : p.y+16, nom = (opts.noms && opts.noms[i]) || j.nom;
+  const sc = opts.scores ? opts.scores[i] : null;
+  const w = 150 + (sc!=null?36:0);
+  let o = `<g transform="translate(${p.x} ${y})">`;
+  o += `<rect x="${-w/2}" y="-17" width="${w}" height="34" rx="9" fill="#0e0c11" fill-opacity=".88" stroke="${opts.actif===i?'#e2ba5c':'#b8945277'}" stroke-width="${opts.actif===i?2.5:1.5}"/>`;
+  o += `<text x="${sc!=null?-16:0}" y="7" text-anchor="middle" fill="${i===0?'#e2ba5c':'#f0ece4'}" font-size="19" font-family="Segoe UI,Helvetica,Arial">${nom}</text>`;
+  if(sc!=null) o += `<circle cx="${w/2-20}" cy="0" r="13" fill="#e2ba5c"/><text x="${w/2-20}" y="6" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1208" font-family="Segoe UI,Arial">${sc}</text>`;
+  o += `</g>`;
+  return o;
+}
+function dosCartes(i, n){
+  if(!n) return "";
+  const p = SIEGES[i];
+  const cx = p.x + (800-p.x)*0.30, cy = p.y + (530-p.y)*0.42 - (p.proche? 40:0);
+  let o = "";
+  for(let k=0;k<n;k++){
+    const a = (k-(n-1)/2)*7;
+    o += `<g transform="translate(${cx+(k-(n-1)/2)*12} ${cy}) rotate(${a}) scale(${p.proche?0.9:0.7})"><rect x="-22" y="-32" width="44" height="64" rx="5" fill="url(#dosmotif)" stroke="#b89452" stroke-width="2"/></g>`;
+  }
+  return o;
+}
+function carteSVG(x,y,r,face,rot=0,sc=1){
+  if(!face) return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><rect x="-30" y="-44" width="60" height="88" rx="7" fill="url(#dosmotif)" stroke="#b89452" stroke-width="2.4"/></g>`;
+  const rouge = /[♥♦]/.test(face.s);
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><rect x="-30" y="-44" width="60" height="88" rx="7" fill="#fbf3e0" stroke="#d8c79f" stroke-width="2"/>
+    <text x="-21" y="-20" font-size="20" font-family="Georgia" fill="${rouge?'#9e1c28':'#1a1208'}">${face.r}</text>
+    <text x="0" y="16" text-anchor="middle" font-size="34" fill="${rouge?'#9e1c28':'#1a1208'}">${face.s}</text></g>`;
+}
+function croupier(opts){
+  let o = `<g transform="translate(800 292)">`;
+  o += `<rect x="-62" y="-56" width="124" height="104" rx="14" fill="#141217"/>`; // veste noire
+  o += `<path d="M-20 -56 L0 -10 L20 -56 Z" fill="#f2deb0"/>`; // chemise champagne
+  o += `<path d="M-14 -50 L0 -42 L14 -50 L14 -36 L0 -44 L-14 -36 Z" fill="#e2ba5c"/>`; // nœud
+  o += `<rect x="-64" y="-20" width="14" height="10" fill="#b89452"/>`; // brassard laiton
+  o += `<rect x="-26" y="-112" width="52" height="52" rx="10" fill="#c99a78"/>`;
+  o += `<rect x="-28" y="-118" width="56" height="16" rx="6" fill="#2a1f18"/>`;
+  o += `<circle cx="-10" cy="-88" r="3.4" fill="#1a1208"/><circle cx="10" cy="-88" r="3.4" fill="#1a1208"/>`;
+  o += opts.croupierSourit ? `<path d="M-10 -74 Q0 -66 10 -74" stroke="#1a1208" stroke-width="2.6" fill="none"/>` : `<path d="M-8 -73 L8 -73" stroke="#1a1208" stroke-width="2.6"/>`;
+  if(opts.paquet!==false) o += `<g transform="translate(70 30)"><rect x="-24" y="-30" width="48" height="66" rx="5" fill="url(#dosmotif)" stroke="#b89452" stroke-width="2"/><rect x="-22" y="-34" width="48" height="66" rx="5" fill="url(#dosmotif)" stroke="#b89452" stroke-width="2"/></g>`;
+  o += `</g>`;
+
+  return o;
+}
+function decor(loin){
+  let o = `<defs>
+    <linearGradient id="mur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17141b"/><stop offset="1" stop-color="#0b0a0d"/></linearGradient>
+    <radialGradient id="feutre" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#22684a"/><stop offset=".7" stop-color="#14462f"/><stop offset="1" stop-color="#0c2c1e"/></radialGradient>
+    <linearGradient id="laiton" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e5226"/><stop offset=".3" stop-color="#e2ba5c"/><stop offset=".55" stop-color="#a5803f"/><stop offset=".8" stop-color="#f0d08a"/><stop offset="1" stop-color="#6e5226"/></linearGradient>
+    <linearGradient id="boisnoir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1714"/><stop offset="1" stop-color="#050404"/></linearGradient>
+    <radialGradient id="lampe" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe3a6" stop-opacity=".42"/><stop offset="1" stop-color="#ffe3a6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e2ba5c" stop-opacity=".75"/><stop offset="1" stop-color="#e2ba5c" stop-opacity="0"/></radialGradient>
+    <pattern id="dosmotif" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#300912"/><rect width="6" height="12" fill="#3d0d18"/><rect x="5.4" width="1.2" height="12" fill="#b8945255"/></pattern>
+    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0a0e"/><stop offset="1" stop-color="#0b0507"/></linearGradient>
+  </defs>`;
+  o += `<rect x="-300" y="-300" width="2200" height="1500" fill="url(#mur)"/>`;
+  // panneaux Art déco du mur
+  for(let k=-2;k<9;k++){ const x = 30+k*200; o += `<rect x="${x}" y="-120" width="170" height="${loin?560:470}" fill="none" stroke="#b8945233" stroke-width="2"/><path d="M${x+85} ${loin?440:350} L${x+85} -100" stroke="#b8945222" stroke-width="2"/>`; }
+  // éventail (soleil Art déco) derrière le croupier
+  let r = ""; for(let a=-80;a<=80;a+=10){ const rad=(a-90)*Math.PI/180; r += `<path d="M800 ${loin?380:300} L${800+Math.cos(rad)*330} ${(loin?380:300)+Math.sin(rad)*330}" stroke="#e2ba5c" stroke-opacity=".16" stroke-width="3"/>`; }
+  o += r + `<path d="M470 ${loin?380:300} A330 330 0 0 1 1130 ${loin?380:300}" fill="none" stroke="#e2ba5c" stroke-opacity=".28" stroke-width="3"/>`;
+  o += `<rect x="-300" y="${loin?470:420}" width="2200" height="900" fill="url(#sol)"/>`;
+  if(loin){ for(let k=-8;k<=8;k++){ o += `<path d="M${800+k*60} 470 L${800+k*260} 1100" stroke="#b8945222" stroke-width="2"/>`; } for(let y=520;y<1100;y+=y/7){ o += `<path d="M-300 ${y} L1900 ${y}" stroke="#b8945218" stroke-width="2"/>`; } }
+  return o;
+}
+function table(opts){
+  let o = `<ellipse cx="800" cy="88" rx="80" ry="10" fill="#e2ba5c" opacity=".7"/><path d="M800 -200 L800 82" stroke="#b89452" stroke-width="3"/><path d="M720 88 Q800 40 880 88" fill="#2a241c" stroke="#e2ba5c" stroke-width="2"/>`;
+  o += `<ellipse cx="800" cy="560" rx="760" ry="330" fill="url(#lampe)"/>`;
+  o += croupier(opts);
+  [1,2].forEach(i=>{ o += avatar(i,opts); });
+  o += `<ellipse cx="800" cy="600" rx="625" ry="250" fill="url(#boisnoir)"/>`;
+  o += `<ellipse cx="800" cy="560" rx="620" ry="236" fill="url(#laiton)"/>`;
+  o += `<ellipse cx="800" cy="556" rx="600" ry="222" fill="url(#boisnoir)"/>`;
+  o += `<ellipse cx="800" cy="552" rx="560" ry="200" fill="url(#feutre)"/>`;
+  o += `<ellipse cx="800" cy="552" rx="470" ry="160" fill="none" stroke="#e2ba5c" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="2 10"/>`;
+  o += `<text x="800" y="566" text-anchor="middle" font-family="Georgia" font-size="44" fill="#e2ba5c" fill-opacity=".14" letter-spacing="10">G C</text>`;
+  o += `<g transform="translate(800 372)"><rect x="-80" y="-14" width="160" height="28" rx="7" fill="#0e0c11" fill-opacity=".9" stroke="#b89452aa"/><text x="0" y="6" text-anchor="middle" font-size="16" fill="#f2deb0" font-family="Georgia" letter-spacing="1">VICTOR · croupier</text></g>`;
+  if(opts.pile) for(let k=0;k<opts.pile;k++) o += carteSVG(778+k*1.5, 548-k*1.5, 0, null, -8+k*3, .9);
+  if(opts.centre) o += `<g class="${opts.flip?'flip':''}" style="transform-origin:820px 520px">${carteSVG(820,520,0,opts.centre.face||null,6,1.15)}</g>`;
+  [0,1,2,3].forEach(i=>{ const n = opts.cartes? opts.cartes[i]:0; o += dosCartes(i,n); });
+  if(opts.reveles) opts.reveles.forEach((c,k)=>{ o += carteSVG(560+k*34, 610, 0, c, -4+k*2, .62); });
+  [0,3].forEach(i=>{ o += avatar(i,opts); });
+  [0,1,2,3].forEach(i=>{ o += plaqueNom(i,opts); });
+  if(opts.spect) { [[180,520],[1420,520],[110,640],[1490,640]].forEach(([x,y])=>{ o += `<g transform="translate(${x} ${y}) scale(.75)" opacity=".75"><rect x="-30" y="-50" width="60" height="70" rx="9" fill="#5a5060"/><rect x="-19" y="-92" width="38" height="38" rx="8" fill="#b28c6e"/></g>`; }); }
+  return o;
+}
+function sceneLoin(opts){
+  // vue de découverte : le salon des cartes depuis l'arrivée de l'escalier
+  let o = decor(true);
+  o += `<text x="800" y="150" text-anchor="middle" font-family="Georgia" font-size="64" fill="#e2ba5c" letter-spacing="6">SALON DES CARTES</text>`;
+  o += `<text x="800" y="200" text-anchor="middle" font-family="Segoe UI,Arial" font-size="26" fill="#f2deb0" fill-opacity=".8">Jeux de cartes · sans mise · pour le plaisir</text>`;
+  o += `<g transform="translate(800 520) scale(.5) translate(-800 -560)">${table(Object.assign({},opts,{cartes:[0,0,0,0]}))}</g>`;
+  [[250,640],[1350,640]].forEach(([x,y])=>{ o += `<g transform="translate(${x} ${y})"><ellipse rx="120" ry="44" fill="#14462f" stroke="#b89452" stroke-width="3"/><rect x="-14" y="0" width="28" height="70" fill="#1c1714"/></g>`; });
+  o += `<text x="250" y="760" text-anchor="middle" font-size="22" fill="#cfc6b4" font-family="Segoe UI,Arial">Huit américain (solo)</text><text x="1350" y="760" text-anchor="middle" font-size="22" fill="#cfc6b4" font-family="Segoe UI,Arial">Rami (solo)</text>`;
+  return o;
+}
+function dessiner(opts){
+  const vb = {pc:"0 0 1600 900", tel:"0 110 1600 740", tab:"100 -60 1400 1050"}[etat.app];
+  const svg = document.getElementById("scene");
+  svg.setAttribute("viewBox", vb);
+  svg.setAttribute("preserveAspectRatio","xMidYMid slice");
+  svg.innerHTML = opts.loin ? sceneLoin(opts) : decor(false) + table(opts);
+}
+/* coordonnées SVG -> position dans le cadre (pour placer les bulles HTML) */
+function pos(x,y){
+  const vb = {pc:[0,0,1600,900], tel:[0,110,1600,740], tab:[100,-60,1400,1050]}[etat.app];
+  const c = document.getElementById("cadre"), W=c.clientWidth, H=c.clientHeight;
+  const k = Math.max(W/vb[2], H/vb[3]);
+  const ox = (W - vb[2]*k)/2, oy = (H - vb[3]*k)/2;
+  return {left:(ox+(x-vb[0])*k)+"px", top:(oy+(y-vb[1])*k)+"px"};
+}
+function bulle(i, texte, cls=""){
+  const p = SIEGES[i]; const q = pos(p.x, p.y - 150*p.s);
+  return `<div class="bulle ${cls}" style="left:${q.left};top:${q.top}">${texte}</div>`;
+}
+function bulleCroupier(texte){ const q = pos(800, 168); return `<div class="bulle croupier" style="left:${q.left};top:${q.top}">${texte}</div>`; }
+
+/* ================== éléments d'interface réutilisés ================== */
+function plaqueTable(t){ return `<div class="plaque passif" style="left:1em;top:1em;padding:.5em .9em;min-width:14em"><div class="titreJeu" style="font-size:1.25em">Table de bluff</div><div class="petit">${t}</div></div>`; }
+function scoresCoin(sc, note){
+  return `<div class="plaque passif" style="right:1em;top:1em;padding:.5em .9em;min-width:12em"><div class="tres-petit" style="letter-spacing:.12em;text-transform:uppercase;color:var(--laiton)">Scores publics</div>${sc.map((v,i)=>`<div style="display:flex;justify-content:space-between;gap:1em;${i===0?'color:var(--or)':''}"><span>${JOUEURS[i].nom}</span><b>${v}</b></div>`).join("")}${note?`<div class="tres-petit" style="margin-top:.3em">${note}</div>`:""}</div>`;
+}
+function monTotal(n){ return `<div class="plaque passif" style="left:1em;bottom:1.2em;padding:.45em .8em"><div class="tres-petit">Votre total (vous seul)</div><div style="font-family:var(--titre);font-size:1.6em;color:var(--or)">${n}</div></div>`; }
+function main(jouees=[], interactive=true){
+  return `<div class="main">${MAIN.map((c,k)=>{ const rge=/[♥♦]/.test(c.s); const j=jouees.includes(k); return `<div class="carte ${rge?'rge':''} ${j?'jouee':''} ${etat.carte===k&&!j?'sel':''}" data-k="${k}" ${interactive&&!j?'':'data-off="1"'}><span class="r">${c.r}</span><span class="s">${c.s}</span><span class="c">${c.s}</span>${etat.cmd==="souris"?`<span class="glyphe" style="position:absolute;right:.3em;bottom:.3em;font-size:.6em">${k+1}</span>`:""}</div>`; }).join("")}</div>`;
+}
+function selecteurValeurs(){
+  const v2b = etat.regle==="v2b";
+  const permis = v2b ? ["D","R"] : RANGS;
+  return `<div class="plaque valeurs">${RANGS.map(r=>`<button class="val ${etat.valeur===r?'on':''}" data-v="${r}" ${permis.includes(r)?'':'disabled'} title="${NOMS_RANGS[r]}">${r}</button>`).join("")}</div>`;
+}
+function minuteur(sec, alerte=false, p=70){ return `<div class="anneau ${alerte?'alerte':''}" style="--p:${p}%"><span>${sec}</span></div>`; }
+
+/* ================== les 20 situations ================== */
+const SIT = [
+{t:"Découverte depuis le casino", o:"prevu", d:"En haut de l'escalier nord du 2e étage, le Salon des cartes est en face. La table de bluff est au centre, signalée sans grande fenêtre.",
+ scene:{loin:true,vides:[0,2],actif:-1,cartes:[0,0,0,0]},
+ ui:()=>`<div class="plaque passif" style="left:50%;top:${pos(800,330).top};transform:translate(-50%,-100%);padding:.5em 1.1em;text-align:center"><div class="titreJeu" style="font-size:1.3em">Table de bluff</div><div class="petit">2 / 4 joueurs · en attente</div><div class="tres-petit">Victor, croupier</div></div>
+ <div class="plaque" style="left:1em;top:1em;padding:.7em 1em;max-width:19em"><div class="titreJeu">Tables ouvertes</div><div class="ligne"></div><div class="petit" style="display:grid;grid-template-columns:1fr auto;gap:.2em .8em"><span>Bluff · Table Victor</span><b style="color:var(--or)">2 / 4</b><span>Bluff · Table Margaux</span><span>Libre</span><span>Bluff · Table Armand</span><span>Partie · tour 2/3</span></div><div style="margin-top:.6em;display:flex;gap:.4em;flex-wrap:wrap"><button class="btn discret">Y aller ${g("suivant")}</button><button class="btn discret">Comment jouer ?</button></div><div class="tres-petit" style="margin-top:.4em">Affichage du panneau du hall (décor inchangé)</div></div>`,
+ n:["Vue d'arrivée depuis l'escalier nord ; panneau « Tables ouvertes » reproduit en petit (dans le jeu : affichage branché sur le panneau du hall, D-79).","Au-dessus de la table : <code>BillboardGui</code> discret, visible à moins de 40 studs.","« Y aller » trace un chemin au sol, sans téléportation (C10, proposition)."], r:["<code>BillboardGui</code> + attribut de table (places, phase) répliqué par le serveur.","Panneau : <code>SurfaceGui</code> du hall mis à jour toutes les 2 s."]},
+{t:"Installation et choix d'une place", o:"prevu", d:"Le joueur s'approche : chaque place libre affiche une invite. Le serveur attribue le siège d'un seul coup ; si deux joueurs visent la même place, un seul l'obtient.",
+ scene:{vides:[2,3],actif:-1,cartes:[0,0,0,0]},
+ ui:()=>{ const a=pos(SIEGES[2].x,SIEGES[2].y-150), b=pos(SIEGES[3].x,SIEGES[3].y-170); return plaqueTable("2 / 4 · en attente")+`<div class="plaque" style="left:${a.left};top:${a.top};transform:translate(-50%,-100%);padding:.45em .8em;text-align:center"><div style="font-size:1.05em">S'asseoir</div><div class="tres-petit">Place 3</div><div style="margin-top:.3em">${g("assoir")||'<span class="tres-petit">Toucher</span>'}</div></div><div class="plaque" style="left:${b.left};top:${b.top};transform:translate(-50%,-100%);padding:.45em .8em;text-align:center"><div style="font-size:1.05em">S'asseoir</div><div class="tres-petit">Place 4</div></div><div class="toast" style="bottom:2em">Vous êtes assis face au croupier · Place 1</div>`; },
+ n:["Invite de proximité sur chaque <code>Seat</code> libre ; le joueur est assis par le serveur.","Message court de confirmation, puis la caméra passe en vue de table (0,6 s)."], r:["Attribution atomique (procédé de <code>CartesMulti.asseoir</code>), refus poli si la place vient d'être prise : « Place prise à l'instant — une autre est libre ».","<code>Player.Presence</code> : n'installer qu'un joueur entièrement chargé."]},
+{t:"Attente", o:"prevu", d:"Deux joueurs assis : chacun coche « Prêt ». La partie part dès que tous sont prêts (à 4 : décompte de 10 s).",
+ scene:{vides:[2,3],actif:-1,cartes:[0,0,0,0]},
+ ui:()=>plaqueTable("2 / 4 · en attente de joueurs")+bulleCroupier("Bienvenue. La partie commence dès que chacun est prêt.")+`<div class="plaque" style="left:50%;bottom:1.4em;transform:translateX(-50%);padding:.7em 1em;display:flex;gap:1em;align-items:center"><div><div class="petit"><span class="coche on"></span>Léa est prête</div><div class="petit"><span class="coche"></span>Vous</div></div><button class="btn or" data-act="pret">Je suis prêt ${g("pret")}</button><button class="btn discret">Inviter un ami ${g("inviter")}</button><button class="btn discret">Règles ${g("regles")}</button></div><div class="plaque passif" style="right:1em;top:1em;padding:.5em .9em;max-width:17em"><div class="tres-petit" style="color:var(--laiton);letter-spacing:.1em;text-transform:uppercase">Pendant l'attente</div><div class="petit">Le croupier montre un coup exemple (C14).</div></div>`,
+ n:["2 ou 3 joueurs : départ quand tous sont prêts ; 4 joueurs : décompte de 10 s (dossier § 04).","Une place qui se libère annule le décompte ; un ancien chronomètre ne lance jamais une partie.","« Inviter un ami » : invitation Roblox standard vers ce serveur (proposition)."], r:["État « Prêt » tenu par le serveur ; le bouton n'envoie qu'une intention.","Aucun ordinateur n'est ajouté (D-81)."]},
+{t:"Présentation des participants", o:"idee", d:"Au départ, les plaques des joueurs s'allument une à une (1,5 s en tout). Seules des informations publiques apparaissent.",
+ scene:{actif:-1,cartes:[0,0,0,0],noms:["Vous","Léa · 12 victoires","Marc · nouveau","Hugo · 3 victoires"]},
+ ui:()=>plaqueTable("4 joueurs · la partie va commencer")+`<div class="plaque passif" style="left:50%;top:44%;transform:translate(-50%,-50%);padding:.8em 1.6em;text-align:center"><div class="titreJeu" style="font-size:1.6em">Vous · Léa · Marc · Hugo</div><div class="petit">Premier à annoncer : Léa (tiré au hasard)</div></div>`,
+ n:["Statistiques publiques facultatives (victoires au bluff) ; aucun crédit affiché.","L'ordre de départ est tiré au hasard, sans effet sur les gains (équité des places vérifiée en simulation)."], r:["Animation côté client, déclenchée par un ordre du serveur horodaté (<code>GetServerTimeNow</code>)."]},
+{t:"Présentation du croupier", o:"prevu", d:"Victor salue la table et rappelle la règle en une phrase.",
+ scene:{actif:-1,cartes:[0,0,0,0],croupierSourit:true},
+ ui:()=>plaqueTable("Croupier : Victor")+bulleCroupier("Bonsoir. Je suis Victor. Annoncez une carte, vraie ou non ; votre voisin vous croit… ou non."),
+ n:["Prénom affiché (dossier § 04). Tenue Art déco : gilet noir, nœud champagne, brassard laiton (proposition C11).","Phrases neutres, jamais de vocabulaire de pari (B0-13)."], r:["Croupier R15 piloté par le serveur ; graphe d'animation (<code>AnimationGraph</code>, <code>SetParameter</code>).","Animations créées pour le jeu, téléversées sur accord seulement."]},
+{t:"Distribution", o:"prevu", d:"Le croupier distribue 5 cartes à chacun ; la carte suit sa main, du paquet jusqu'à la place.",
+ scene:{actif:-1,cartes:[3,3,3,3]}, anim:"distribution",
+ ui:()=>plaqueTable("Distribution")+bulleCroupier("Cinq cartes chacun.")+`<div class="toast passif" style="bottom:2em">Distribution · 0,25 s par carte</div>`,
+ n:["20 cartes à 4 joueurs : ≈ 5 s. Les dos sont identiques ; aucune face n'est chargée chez les autres.","Son d'une carte posée sur le feutre à chaque passage."], r:["Cartes 3D réutilisées (pas de création à chaque partie).","Chaque client ne reçoit que sa propre main par <code>FireClient</code>."]},
+{t:"Main privée", o:"prevu", d:"Votre main s'affiche en bas, en éventail. Vous seul la voyez ; les autres voient 5 dos devant votre place.",
+ scene:{actif:-1,cartes:[5,5,5,5]},
+ ui:()=>plaqueTable("Tour 1 / 3")+main([],false)+`<div class="toast prive passif" style="bottom:11.5em">Votre main · vous seul la voyez</div>`,
+ n:["Éventail 2D lisible sur téléphone ; les cartes restent dans le cadre de la table.","Le total privé apparaît dès le premier point (situation 8)."], r:["Interface <code>ScreenGui</code> unique, mise à jour en place.","Les mains ne sont jamais stockées dans le monde ni dans des attributs."]},
+{t:"Vérité ou bluff", o:"prevu", d:"À vous d'annoncer : choisissez une carte, puis une valeur. Si elles diffèrent, c'est un bluff — vous seul le savez.",
+ scene:{actif:0,cartes:[5,4,4,4],pile:3,scores:[0,0,0,0],reflexion:-1},
+ ui:()=>{ const c = etat.carte, v = etat.valeur; const bl = (c!=null && v) ? (MAIN[c].r!==v) : null;
+   const v2b = etat.regle==="v2b";
+   return plaqueTable(`Tour 1 / 3 · à vous d'annoncer${v2b?' · <span style="color:var(--ambre)">variante proposée</span>':''}`)+scoresCoin([0,0,0,0],"mis à jour en fin de tour")+(v2b?bulleCroupier("Annoncez : Dame ou Roi."):"")
+   +selecteurValeurs()+main([],true)
+   +`<div style="position:absolute;right:1.2em;bottom:1.4em;display:flex;flex-direction:column;align-items:flex-end;gap:.5em">${minuteur(17,false,85)}<div class="plaque passif" style="position:relative;padding:.35em .7em">${bl===null?'<span class="petit">Choisissez une carte et une valeur</span>':bl?'<span style="color:var(--ambre)">Bluff</span> <span class="tres-petit">(vous seul le voyez)</span>':'<span style="color:#9fe0b4">Vérité</span>'}</div><button class="btn or" data-act="annoncer" ${c!=null&&v?'':'disabled style="opacity:.45"'}>Annoncer ${v?NOMS_RANGS[v]:''} ${g("annoncer")}</button></div>`
+   +monTotal(0)+(etat.annonce?`<div class="toast" style="top:38%">Carte posée face cachée · Léa décide…</div>`:""); },
+ n:["Valeur choisie dans une liste (aucun texte libre).","<b>Règles du dossier</b> : 8 valeurs possibles. <b>Variante proposée (V2b)</b> : le croupier propose deux valeurs ; utilisez le sélecteur « Règles » en haut pour comparer.","Indication « Vérité / Bluff » visible par vous seul."], r:["Le client envoie <code>{carte = index, valeur = rang}</code> ; le serveur vérifie la phase, la carte et la valeur.","Commandes : <code>InputContext</code> « TableBluff » ; 1-5, ← →, Entrée ; manette : croix, gâchettes, Ⓐ."]},
+{t:"Croire ou défier", o:"prevu", d:"Hugo annonce « Roi ». C'est à vous de décider. Les autres attendent.",
+ scene:{actif:3,cartes:[4,4,4,4],pile:4,centre:{},scores:[1,0,1,0],reflexion:-1},
+ ui:()=>plaqueTable("Tour 2 / 3 · Hugo annonce")+bulle(3,"« Roi »")+scoresCoin([1,0,1,0],"mis à jour en fin de tour")+main([1],false)+monTotal(1)
+   +`<div style="position:absolute;left:50%;top:${{pc:"47%",tel:"44%",tab:"46%"}[etat.app]};transform:translate(-50%,-50%);display:flex;gap:1.2em;align-items:center">${minuteur(12,false,75)}<button class="btn" data-act="croire" style="font-size:1.35em">Je te crois ${g("croire")}</button><button class="btn rouge" data-act="defier" style="font-size:1.35em">Tu bluffes ! ${g("defier")}</button></div>`
+   +`<div class="plaque passif" style="right:1em;top:12.5em;padding:.45em .8em;max-width:15em"><div class="tres-petit">Aide (facultative)</div><div class="petit">Rois révélés : 1 · dans votre main : 1</div></div>`
+   +(etat.decision==="croire"?`<div class="toast" style="top:30%">Vous croyez Hugo · la carte rejoint la pile</div>`:""),
+ n:["Deux grands boutons, hors des bords (≥ 48 px sur téléphone).","« Je te crois » : même animation et même durée que la carte soit vraie ou fausse — rien ne trahit un bluff accepté.","Aide de comptage facultative pour les débutants (proposition)."], r:["Le décideur n'a aucune information de plus que les autres sur la carte.","Commandes : C / D ; manette Ⓧ / Ⓨ ; tactile : boutons."]},
+{t:"Révélation", o:"prevu", d:"Vous avez défié : la carte se retourne pour tous au même instant. C'était un 9 : bluff démasqué, +1 pour vous.",
+ scene:{actif:3,cartes:[4,4,4,3],pile:4,centre:{face:{r:"9",s:"♣"}},flip:true,scores:[1,0,1,0],reveles:[{r:"R",s:"♦"}]},
+ ui:()=>plaqueTable("Tour 2 / 3 · révélation")+bulle(3,"« Roi »")+`<div class="toast" style="top:22%;font-size:1.5em;border-color:var(--or)">Bluff démasqué · <b style="color:var(--or)">+1 Vous</b></div>`+scoresCoin([1,0,1,0],"mis à jour en fin de tour")+monTotal(2),
+ n:["Retournement synchronisé sur l'heure du serveur ; léger zoom de 0,4 s pour tous.","Le point d'un défi est public tout de suite ; le score public, lui, attend la fin du tour."], r:["La valeur de la carte n'est envoyée à tous qu'à cet instant.","Ordre unique « révéler » horodaté ; une animation interrompue ne produit jamais un second résultat."]},
+{t:"Scores", o:"prevu", d:"Fin du tour de table : les scores publics se mettent à jour. Un bluff cru plus tôt apparaît seulement ici, mêlé aux autres points.",
+ scene:{actif:-1,cartes:[3,3,3,3],pile:8,scores:[2,1,1,2]},
+ ui:()=>plaqueTable("Fin du tour 2 / 3")+`<div class="plaque passif" style="left:50%;top:40%;transform:translate(-50%,-50%);padding:.8em 1.3em;min-width:20em"><div class="titreJeu" style="font-size:1.3em;text-align:center">Scores après 2 tours</div><div class="ligne"></div><table class="tableau"><tr><th>Joueur</th><th>Points</th></tr><tr class="moi"><td>Vous</td><td>2</td></tr><tr><td>Hugo</td><td>2</td></tr><tr><td>Léa</td><td>1</td></tr><tr><td>Marc</td><td>1</td></tr></table><div class="tres-petit" style="margin-top:.4em">À 2 joueurs, proposition : scores publics seulement en fin de partie (C8)</div></div>`+monTotal(2),
+ n:["Tableau bref (3 s), puis il se range en haut à droite.","Limite connue : à 2 joueurs, cette mise à jour révèle le bluff accepté (C8)."], r:["Message public unique de fin de tour, même forme pour tous."]},
+{t:"Historique public", o:"idee", d:"Un volet discret rappelle les annonces, décisions et cartes révélées. Il aide à lire les adversaires.",
+ scene:{actif:1,cartes:[3,3,3,3],pile:8,scores:[2,1,1,2]},
+ ui:()=>plaqueTable("Tour 3 / 3 · Léa annonce")+`<div class="plaque" style="right:1em;top:1em;bottom:1em;width:21em;padding:.7em .9em;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center"><div class="titreJeu">Historique</div><button class="btn discret" style="font-size:.8em;padding:.2em .6em">Fermer</button></div><div class="ligne"></div><table class="tableau" style="font-size:.9em"><tr><th>Tour</th><th>Annonce</th><th>Décision</th></tr>
+ <tr><td>1</td><td>Léa « 8 »</td><td>Marc croit</td></tr><tr><td>1</td><td>Marc « Dame »</td><td>Hugo défie · <b>Dame</b> ✔ +1 Marc</td></tr><tr><td>1</td><td>Hugo « 7 »</td><td>Vous croyez</td></tr><tr class="moi"><td>1</td><td>Vous « Dame »</td><td>Léa croit</td></tr><tr><td>2</td><td>Léa « As »</td><td>Marc croit</td></tr><tr><td>2</td><td>Marc « Valet »</td><td>Hugo croit</td></tr><tr><td>2</td><td>Hugo « Roi »</td><td>Vous défiez · <b>9</b> ✘ +1 Vous</td></tr><tr class="moi"><td>2</td><td>Vous « 9 »</td><td>Léa défie · <b>9</b> ✔ +1 Vous</td></tr></table><div class="tres-petit" style="margin-top:.5em">Jamais de mention « bluff réussi » : un bluff cru reste secret.</div></div>`+main([1,0],false),
+ n:["Uniquement des faits publics : annonces, décisions, cartes révélées par un défi.","Fermé par défaut sur téléphone (bouton « Historique »)."], r:["Journal construit côté serveur à partir des seuls événements publics."]},
+{t:"Égalités et départage", o:"idee", d:"Fin de partie : Vous et Hugo avez 3 points. Proposition : départage par les défis réussis, puis par les bluffs démasqués subis.",
+ scene:{actif:-1,cartes:[2,2,2,2],pile:12,scores:[3,1,2,3]},
+ ui:()=>plaqueTable("Fin de partie")+`<div class="plaque passif" style="left:50%;top:42%;transform:translate(-50%,-50%);padding:.8em 1.3em;min-width:24em"><div class="titreJeu" style="font-size:1.3em;text-align:center">Égalité en tête <span class="prop">proposition</span></div><div class="ligne"></div><table class="tableau"><tr><th></th><th>Points</th><th>Défis réussis</th><th>Bluffs démasqués subis</th></tr><tr class="moi"><td>Vous</td><td>3</td><td><b>2</b></td><td>0</td></tr><tr><td>Hugo</td><td>3</td><td>1</td><td>0</td></tr></table><div class="petit" style="margin-top:.5em;text-align:center">Départage : <b style="color:var(--or)">Vous</b> (plus de défis réussis)</div><div class="tres-petit" style="text-align:center">Égalité parfaite : victoire partagée, une récompense divisée (dossier § 05)</div></div>`,
+ n:["Règle du dossier : les premiers ex æquo se partagent une seule récompense.","Départage proposé : il ramène les égalités de 24-35 % à 7-13 % (simulation). Non validé."], r:["Calcul côté serveur dans le module de règles pur."]},
+{t:"Fin et récompenses", o:"prevu", d:"Le résultat s'affiche dans un cartouche compact ; la table reste visible derrière.",
+ scene:{actif:-1,cartes:[2,2,2,2],pile:12,scores:[3,1,2,3]},
+ ui:()=>plaqueTable("Partie terminée · 3 min 12 s")+`<div class="plaque" style="left:50%;bottom:1.3em;transform:translateX(-50%);padding:.8em 1.3em;min-width:27em"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="titreJeu" style="font-size:1.45em">Vous gagnez la partie</div><div class="petit">1re place · 3 points · départage <span class="prop">proposition</span></div></div><div class="ligne"></div><div style="display:flex;gap:1.4em;justify-content:center;font-size:1.1em"><div>Crédits <b style="color:var(--or)">+600</b><div class="tres-petit">vainqueur · table de 4 <span class="prop">montant proposé</span></div></div><div>XP <b style="color:var(--or)">+150</b><div class="tres-petit">dont 30 de participation</div></div><div>Série <b style="color:var(--or)">3</b></div></div><div style="display:flex;gap:.5em;justify-content:center;margin-top:.7em"><button class="btn or">Rejouer à cette table ${g("rejouer")}</button><button class="btn discret">Quitter ${g("quitter")}</button></div><div class="tres-petit" style="text-align:center;margin-top:.4em">Aucune mise, aucune perte de crédits : les autres joueurs reçoivent leur XP de participation.</div></div>`,
+ n:["Crédits au vainqueur seul (dossier § 08) ; montant 150 × nombre de joueurs proposé (C5).","XP de participation pour tous (10 par annonce résolue, proposition).","Rendement horaire (Économie V2) appliqué comme ailleurs."], r:["Versement unique, référence <code>bluff:&lt;partie&gt;:&lt;UserId&gt;</code> ; garde de fin ; pendant les essais : gains simulés."]},
+{t:"Victoire et animations", o:"prevu", d:"Le vainqueur reçoit un effet bref à la table : halo doré et confettis champagne. Les effets personnalisés sont cosmétiques.",
+ scene:{actif:0,cartes:[2,2,2,2],pile:12,scores:[3,1,2,3],croupierSourit:true}, anim:"confettis",
+ ui:()=>plaqueTable("Victoire")+bulleCroupier("Bravo ! Belle lecture de la table.")+`<div class="toast passif" style="top:16%;font-size:1.6em;border-color:var(--or)">Victoire</div><div class="plaque" style="right:1em;bottom:1.3em;padding:.6em .9em;max-width:19em"><div class="tres-petit" style="color:var(--laiton);letter-spacing:.1em;text-transform:uppercase">Effet de victoire équipé</div><div class="petit">Confettis champagne</div><div class="tres-petit">Autres effets : étincelles laiton, éventail doré… achetables en crédits ou en Robux, sans tirage au sort, sans effet sur le jeu <span class="prop">proposition</span></div></div>`,
+ n:["Effet de 2 à 3 s, visible à la table et par les spectateurs proches seulement.","Réglage « effets réduits » respecté."], r:["Effet côté client (particules), déclenché par le serveur à la fin."]},
+{t:"Revanche et retour au casino", o:"prevu", d:"Chacun choisit : rejouer à la même table, changer de place, ou quitter. Si tous acceptent, la revanche part aussitôt.",
+ scene:{actif:-1,cartes:[0,0,0,0],scores:[3,1,2,3]},
+ ui:()=>plaqueTable("Revanche ?")+`<div class="plaque" style="left:50%;top:50%;transform:translate(-50%,-50%);padding:.9em 1.3em;min-width:23em"><div class="titreJeu" style="font-size:1.3em;text-align:center">Revanche</div><div class="ligne"></div><div class="petit"><span class="coche on"></span>Léa · <span class="coche on"></span>Hugo · <span class="coche"></span>Marc · <span class="coche"></span>Vous</div><div style="display:flex;gap:.5em;justify-content:center;margin-top:.7em;flex-wrap:wrap"><button class="btn or">Rejouer ${g("rejouer")}</button><button class="btn discret">Changer de place</button><button class="btn discret">Retour au casino ${g("quitter")}</button></div><div style="display:flex;justify-content:center;margin-top:.6em">${minuteur(11,false,70)}</div></div>`,
+ n:["15 s pour répondre ; ceux qui ne répondent pas se lèvent, la table repasse « en attente ».","« Retour au casino » : l'avatar se relève à côté du siège."], r:["Nouvelle partie = nouvel identifiant ; aucun état réutilisé."]},
+{t:"Mode spectateur", o:"prevu", d:"Un spectateur voit la table, les annonces, les défis et les scores publics — jamais les mains ni les points privés.",
+ scene:{actif:2,cartes:[3,3,3,3],pile:6,scores:[1,1,1,0],spect:true},
+ ui:()=>plaqueTable("Spectateur · Tour 2 / 3")+bulle(2,"« Valet »")+scoresCoin([1,1,1,0],"")+`<div class="plaque" style="left:50%;bottom:1.3em;transform:translateX(-50%);padding:.6em 1em;display:flex;gap:.8em;align-items:center"><span class="petit">Vous regardez la table de Victor</span><button class="btn discret">Prendre la prochaine place</button><button class="btn discret">Vue libre ${g("camera")}</button></div>`,
+ n:["Anneau de spectateurs de 6 à 8 studs autour de la table.","« Prendre la prochaine place » : file simple, sans priorité payante (proposition)."], r:["Le spectateur reçoit la vue publique (<code>vueSpectateur</code>) : aucune donnée privée."]},
+{t:"Apprentissage et règles", o:"prevu", d:"« Comment jouer ? » en trois vignettes, avec l'exemple du dossier (un 4 annoncé Roi). Un mode Apprentissage sans crédits est proposé à part.",
+ scene:{actif:-1,cartes:[0,0,0,0],vides:[1,2,3]},
+ ui:()=>`<div class="plaque" style="left:50%;top:50%;transform:translate(-50%,-50%);padding:1em 1.4em;width:44em;max-width:92%;font-size:1.12em"><div class="titreJeu" style="font-size:1.45em;text-align:center">Comment jouer ?</div><div class="ligne"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.9em;font-size:.95em">
+ <div><div class="titreJeu">1 · Annoncer</div><div class="petit">Posez une carte face cachée et annoncez une valeur. Vous pouvez mentir : vous posez un 7 et dites « Roi ».</div></div>
+ <div><div class="titreJeu">2 · Croire ou défier</div><div class="petit">Seul votre voisin décide. S'il vous croit et que vous mentiez, vous marquez — en secret. S'il défie, la carte est retournée.</div></div>
+ <div><div class="titreJeu">3 · Marquer</div><div class="petit">Vérité défiée : +1 pour vous. Bluff démasqué : +1 pour lui. Après 3 tours, le meilleur total gagne.</div></div></div>
+ <div class="tres-petit" style="margin-top:.6em;text-align:center">Astuce : à 3 ou 4 joueurs, on gagne à défier un peu plus souvent.</div><div style="display:flex;gap:.5em;justify-content:center;margin-top:.7em"><button class="btn or">J'ai compris</button><button class="btn discret">Partie d'apprentissage <span class="prop">proposition</span></button></div></div>`,
+ n:["Vignettes lisibles en 15 s ; démonstration du croupier pendant l'attente (C14).","Partie d'apprentissage : contre le croupier, sans crédits, jamais mélangée aux parties publiques (C3, proposition)."], r:["Contenu statique du client ; aucune donnée de jeu."]},
+{t:"Déconnexion et abandon", o:"prevu", d:"Marc quitte la table pendant le tour 2. Victor joue ses annonces restantes ; la partie continue à 3.",
+ scene:{actif:0,cartes:[4,4,3,4],pile:5,scores:[1,1,1,0],parti:2},
+ ui:()=>plaqueTable("Tour 2 / 3")+`<div class="toast" style="top:18%">Marc a quitté la table · Victor joue sa main</div>`+bulleCroupier("Je joue pour Marc jusqu'à la fin.")+main([],false)+monTotal(1),
+ n:["À 2 joueurs ou plus, la partie continue ; en dessous, elle s'arrête sans crédits et le dernier joueur garde sa série (dossier § 08).","Le joueur parti ne reçoit rien ; son siège est libéré tout de suite (C12)."], r:["Coup automatique : annonce vraie d'une carte, décision « croire ».","Une réapparition ou reconnexion ne relance rien."]},
+{t:"Joueur inactif et expiration", o:"prevu", d:"Il vous reste 5 secondes pour annoncer. Sans action, le coup automatique sera joué ; après 2 absences, vous serez levé de table.",
+ scene:{actif:0,cartes:[5,5,5,5],pile:0,scores:[0,0,0,0]},
+ ui:()=>plaqueTable("Tour 1 / 3 · à vous d'annoncer")+selecteurValeurs()+main([],true)+`<div style="position:absolute;right:1.2em;bottom:1.4em;display:flex;flex-direction:column;align-items:flex-end;gap:.5em">${minuteur(5,true,25)}<button class="btn or">Annoncer ${g("annoncer")}</button></div><div class="toast" style="top:30%;border-color:var(--rouge)">5 s · sinon coup automatique (annonce vraie)</div><div class="tres-petit plaque passif" style="left:1em;top:5.2em;padding:.35em .7em">Absences : 1 / 2</div>`,
+ n:["Délais proposés : 20 s pour annoncer, 15 s pour décider (C9).","Coup automatique neutre : il ne donne d'avantage à personne."], r:["Minuteur côté serveur ; l'anneau du client n'est qu'un affichage.","Tout délai vérifie l'identifiant de partie et la phase."]}
+];
+
+/* ================== rendu ================== */
+function taille(){
+  const w = document.getElementById("scenewrap"), c = document.getElementById("cadre");
+  const R = {pc:16/9, tel:2.164, tab:4/3}[etat.app];
+  let W = w.clientWidth-28, H = w.clientHeight-28;
+  if(etat.app==="tel") W = Math.min(W, 900);
+  if(etat.app==="tab") W = Math.min(W, 900);
+  if(W/H > R) W = H*R; else H = W/R;
+  c.style.width = W+"px"; c.style.height = H+"px";
+  c.className = etat.app==="pc"?"":etat.app;
+  // unité d'interface : plus grande sur téléphone pour les zones tactiles
+  const u = etat.app==="tel" ? W/62 : etat.app==="tab" ? W/78 : W/96;
+  document.getElementById("ui").style.setProperty("--u", u+"px");
+}
+function afficher(){
+  etat.timers.forEach(clearTimeout); etat.timers = [];
+  const s = SIT[etat.i];
+  taille();
+  dessiner(s.scene);
+  document.getElementById("ui").innerHTML = s.ui();
+  if(s.anim==="distribution") animDistribution();
+  if(s.anim==="confettis") confettis();
+  document.querySelectorAll("#liste button").forEach((b,k)=>b.classList.toggle("on",k===etat.i));
+  const N = document.getElementById("notes");
+  N.innerHTML = `<h2>${etat.i+1}. ${s.t}</h2><span class="orig ${s.o==="prevu"?"prevu":"idee"}">${s.o==="prevu"?"📘 Prévu (dossier ou D-81)":"💡 Nouvelle idée — à valider"}</span><span class="orig">${{pc:"Ordinateur",tel:"Téléphone (paysage)",tab:"Tablette"}[etat.app]} · ${{souris:"souris et clavier",tactile:"tactile",manette:"manette"}[etat.cmd]}</span><p>${s.d}</p><h3>Ce que montre la maquette</h3><ul>${s.n.map(x=>`<li>${x}</li>`).join("")}</ul><h3>Mise en œuvre dans Roblox</h3><ul>${s.r.map(x=>`<li>${x}</li>`).join("")}</ul><h3>Direction artistique</h3><ul><li>Noir profond, laiton brossé, or champagne, velours bordeaux, tapis vert bouteille.</li><li>La table, les cartes, le croupier et les avatars restent au centre ; les panneaux sont compacts et translucides.</li></ul>`;
+  brancher();
+}
+function brancher(){
+  document.querySelectorAll("#ui .carte").forEach(el=>el.addEventListener("click",()=>{ if(el.dataset.off) return; etat.carte=+el.dataset.k; afficherUI(); }));
+  document.querySelectorAll("#ui .val").forEach(el=>el.addEventListener("click",()=>{ etat.valeur=el.dataset.v; afficherUI(); }));
+  document.querySelectorAll("#ui [data-act]").forEach(el=>el.addEventListener("click",()=>action(el.dataset.act)));
+}
+function afficherUI(){ document.getElementById("ui").innerHTML = SIT[etat.i].ui(); brancher(); }
+function action(a){
+  const id = SIT[etat.i].t;
+  if(a==="annoncer"){ if(etat.carte==null||!etat.valeur) return; etat.annonce=true; afficherUI();
+    const s = Object.assign({},SIT[etat.i].scene,{cartes:[4,4,4,4],pile:4,centre:{},actif:1}); dessiner(s);
+    etat.timers.push(setTimeout(()=>{ aller(8); },1800)); }
+  if(a==="croire"){ etat.decision="croire"; afficherUI(); }
+  if(a==="defier"){ aller(9); }
+  if(a==="pret"){ const b=document.querySelector('[data-act="pret"]'); if(b){ b.textContent="Prêt ✔"; b.classList.remove("or"); } }
+}
+function animDistribution(){
+  const svg = document.getElementById("scene");
+  let n = 0;
+  const tick = ()=>{
+    n++; const i = (n-1)%4; const p = SIEGES[i];
+    const g1 = document.createElementNS("http://www.w3.org/2000/svg","g");
+    const cx = p.x + (800-p.x)*0.30, cy = p.y + (530-p.y)*0.42 - (p.proche?40:0);
+    g1.setAttribute("transform",`translate(${cx} ${cy})`);
+    g1.innerHTML = `<g style="--dx:${870-cx}px;--dy:${322-cy}px;animation:vole .45s ease-out">${carteSVG(0,0,0,null,0,p.proche?.9:.7)}</g>`;
+    svg.appendChild(g1);
+    if(n<8) etat.timers.push(setTimeout(tick,260));
+  };
+  etat.timers.push(setTimeout(tick,300));
+}
+function confettis(){
+  const ui = document.getElementById("ui");
+  const cols = ["#e2ba5c","#f2deb0","#faeed0","#b89452","#ffffff"];
+  for(let k=0;k<70;k++){
+    const d = document.createElement("span"); d.className="confetti passif";
+    d.style.left = (Math.random()*100)+"%"; d.style.background = cols[k%cols.length];
+    d.style.animationDuration = (2.2+Math.random()*1.8)+"s"; d.style.animationDelay = (Math.random()*.9)+"s";
+    ui.appendChild(d);
+  }
+}
+function aller(i){ etat.i = (i+SIT.length)%SIT.length; etat.carte=null; etat.valeur=null; etat.annonce=false; etat.decision=null; afficher(); }
+
+/* ================== commandes de la page ================== */
+document.getElementById("liste").innerHTML = SIT.map((s,k)=>`<li><button data-i="${k}"><span class="num">${k+1}</span><span>${s.t}${s.o==="idee"?' <span style="color:var(--ambre)">·💡</span>':''}</span></button></li>`).join("");
+document.querySelectorAll("#liste button").forEach(b=>b.addEventListener("click",()=>aller(+b.dataset.i)));
+function seg(id,cle){ document.querySelectorAll(`#${id} button`).forEach(b=>b.addEventListener("click",()=>{ etat[cle]=b.dataset.v; document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.toggle("on",x===b)); afficher(); })); }
+seg("segApp","app"); seg("segCmd","cmd"); seg("segRegle","regle");
+document.getElementById("prec").addEventListener("click",()=>aller(etat.i-1));
+document.getElementById("suiv").addEventListener("click",()=>aller(etat.i+1));
+document.addEventListener("keydown",e=>{
+  if(e.key==="PageDown"){ aller(etat.i+1); e.preventDefault(); return; }
+  if(e.key==="PageUp"){ aller(etat.i-1); e.preventDefault(); return; }
+  const t = SIT[etat.i].t;
+  if(/^[1-5]$/.test(e.key) && document.querySelector('#ui .carte:not([data-off])')){ etat.carte=+e.key-1; afficherUI(); }
+  if((e.key==="ArrowRight"||e.key==="ArrowLeft") && document.querySelector("#ui .val")){
+    const permis = etat.regle==="v2b"?["D","R"]:RANGS; let k = permis.indexOf(etat.valeur);
+    k = e.key==="ArrowRight" ? (k+1)%permis.length : (k<=0?permis.length-1:k-1); etat.valeur = permis[k]; afficherUI(); e.preventDefault(); }
+  if(e.key==="Enter" && document.querySelector('[data-act="annoncer"]')) action("annoncer");
+  if((e.key==="c"||e.key==="C") && document.querySelector('[data-act="croire"]')) action("croire");
+  if((e.key==="d"||e.key==="D") && document.querySelector('[data-act="defier"]')) action("defier");
+});
+window.addEventListener("resize",()=>afficher());
+const h = parseInt((location.hash||"").replace("#",""),10); if(h>=1&&h<=20) etat.i=h-1;
+const q = new URLSearchParams(location.search);
+["app","cmd","regle"].forEach(k=>{ if(q.get(k)){ etat[k]=q.get(k); document.querySelectorAll(`#seg${{app:"App",cmd:"Cmd",regle:"Regle"}[k]} button`).forEach(b=>b.classList.toggle("on",b.dataset.v===etat[k])); } });
+afficher();
+</script>
+</body>
+</html>

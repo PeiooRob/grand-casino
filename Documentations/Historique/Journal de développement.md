@@ -21,6 +21,14 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 16/12/2026 — Table de bluff : lot B0, dossier de conception (D-81), sans modification du jeu (PC)
+- Le propriétaire **valide** la clôture du hall en version 517, les conclusions générales de l'audit, le principe de l'option B (moteur indépendant) et une **nouvelle règle d'accès** : étages 0 à 3 libres dès la première connexion, VIP et toit inchangés (conception validée, scripts inchangés jusqu'à son accord). Il autorise **B0 seulement**.
+- **Fait** : [[Table de bluff - B0 (dossier de conception)]] et 13 notes `B0-01` à `B0-13` (audit technique, accès aux étages, implantation au 2e étage, exemples, équilibrage, économie, fréquentation, social, sécurité, plan technique, découpage B0-B7, décisions, conformité Roblox).
+- **Simulé** (pas réel) : `Tests/Table de bluff/B0/` — 9 profils, 10 variantes de règles, 6 000 parties par cas ; sessions de 15 min à 2 h avec le rendement V2 ; affluence de 1 à 80 joueurs. Constats : l'hypothèse des 33 % ne vaut qu'à 2 joueurs ; avec les règles du dossier, le clic au hasard fait aussi bien que la moyenne ; égalités 24 à 35 %. Variante proposée : deux valeurs proposées + départage.
+- **Maquettes** : `Assets/UI/Table de bluff/maquettes-B0/index.html`, 20 situations, ordinateur, téléphone, tablette, souris, tactile, manette ; 60 rendus vérifiés dans un navigateur sans interface.
+- **Studio** : lecture seule (relevé du 2e étage, 8 captures caméra en mode Édition) ; **aucune modification, aucune sauvegarde nécessaire**. Aucun profil touché. Graphify non relancé.
+- **Livrable** : `Grand-Casino-Bluff-B0.zip` sur le bureau, liens relatifs vérifiés après extraction.
+
 ### 16/12/2026 — Clôture du hall : K-59, K-60, K-47, ancien menu ; audit de la table de bluff (D-80), version 517 (PC)
 - Le propriétaire **valide la clôture de J4 en version 515**, sous réserve des essais multijoueurs et matériels avant publication, après avoir fusionné le travail du Mac et du PC sur GitHub (commits `14221af` et `6e755c8`). Numérotation conservée : D-79, B-94 à B-97.
 - **Corrigé** (archives `AscenseursCabines_AvantK59` et `AscenseursCabines_Bascule_AvantK60`) : K-60 (B-98), la bascule règle l'attribut `AscenseursSysteme` ; K-59 (B-99), un seul bandeau de refus, celui de l'ascenseur, avec le niveau requis ; `Zones`, `ClientZones` et règles d'accès inchangés.
