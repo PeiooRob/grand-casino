@@ -30,3 +30,17 @@ Tests/Table de bluff/B1/grand-casino-B1/Rapport-B1-bis.html
 Tests/Table de bluff/B1/grand-casino-B1/outils/transmission_*.md
 # 5) Manifeste des empreintes SHA-256 (liste de fichiers, sans contenu utile au graphe).
 Tests/Table de bluff/B1/EMPREINTES.md
+
+# Étude B1 ter (ajout du 17/12/2026, D-100). Ses 1 183 résultats JSON sont déjà
+# exclus par le motif « Tests/Table de bluff/**/*.json » ci-dessus.
+# RAPPORT_B1_ter.md, LISEZ-MOI.md et les scripts de l'étude restent analysés.
+# 6) Journaux bruts des scripts : les valeurs utiles sont dans RAPPORT_B1_ter.md.
+Tests/Table de bluff/B1 ter/journaux/*.txt
+# 7) Rapport HTML, gabarit et source du rapport : même texte que RAPPORT_B1_ter.md.
+Tests/Table de bluff/B1 ter/Rapport-B1-ter.html
+Tests/Table de bluff/B1 ter/rapport/gabarit.html
+Tests/Table de bluff/B1 ter/rapport/rapport_source.md
+# 8) Copies inchangées de fichiers de B1 bis, déjà analysés dans B1/.
+Tests/Table de bluff/B1 ter/reference/
+# 9) Manifeste des empreintes SHA-256.
+Tests/Table de bluff/B1 ter/EMPREINTES.md

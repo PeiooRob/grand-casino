@@ -1,0 +1,49 @@
+﻿== A. Partie isolee (6000 donnes en miroir) : part du joueur suivi, selon son profil, face a chaque type d'adversaire
+   2 joueurs (part equitable 50.0) |      H0      H1     H1a      H2      H4     H5s      P1      P3      P4     pop
+   H5       expert equilibre, sans memoire     |    70.2    50.6    64.3    56.5    57.8    54.3    38.5    67.2    70.5    55.0
+   H5s      expert prudent, sans memoire       |    25.9    66.2    45.9    59.7    54.0    50.4    78.3    15.8    26.4    56.4
+   H6i      attentif pendant la partie         |    75.0    52.1    62.7    54.9    61.9    55.9    49.6    81.8    86.6    55.9
+   H6r      attentif et reactif                |    74.5    59.9    58.5    55.6    67.4    63.2    73.5    83.2    88.5    59.3
+   P2       dit vrai, defie toujours           |    99.3    18.3    83.8    40.1    28.5    40.1     0.0   100.0   100.0    40.8
+   P4       bluffe toujours, defie toujours    |    87.5    49.9    50.5    48.7    85.3    73.1    50.0   100.0    50.0    53.4
+   M:H5:P2  annonce en expert, defie toujours  |    97.3    30.8    73.0    46.4    60.2    56.8     0.9   100.0    99.7    48.9
+   3 joueurs (part equitable 33.3) |      H0      H1     H1a      H2      H4     H5s      P1      P3      P4     pop
+   H5       expert equilibre, sans memoire     |    39.3    45.0    39.4    43.1    49.2    44.2    48.3    46.6    34.5    42.4
+   H5s      expert prudent, sans memoire       |     8.2    51.6    20.0    38.6    38.3    33.4    77.2     6.4     4.9    36.2
+   H6i      attentif pendant la partie         |    53.9    45.1    41.5    42.7    49.7    44.5    47.6    53.4    63.6    42.7
+   H6r      attentif et reactif                |    59.2    49.6    40.1    42.1    53.5    45.4    69.4    62.6    91.8    43.1
+   P2       dit vrai, defie toujours           |    93.9    22.4    66.0    36.4    34.7    38.8     0.0   100.0   100.0    39.8
+   P4       bluffe toujours, defie toujours    |    76.4    64.8    44.2    52.6    87.5    80.5   100.0   100.0    33.3    57.5
+   M:H5:P2  annonce en expert, defie toujours  |    89.5    35.5    59.0    44.1    60.0    58.0     9.5   100.0    99.3    48.6
+   4 joueurs (part equitable 25.0) |      H0      H1     H1a      H2      H4     H5s      P1      P3      P4     pop
+   H5       expert equilibre, sans memoire     |    23.3    41.1    25.7    35.6    40.8    36.7    60.5    33.4    37.0    33.7
+   H5s      expert prudent, sans memoire       |     2.9    42.4     9.5    28.4    29.0    25.1    77.3     5.6     5.5    25.6
+   H6i      attentif pendant la partie         |    38.9    39.6    28.6    34.7    39.1    34.9    56.8    38.6    80.1    33.2
+   H6r      attentif et reactif                |    46.7    44.6    28.6    34.8    47.0    38.7    74.4    48.1    90.4    34.6
+   P2       dit vrai, defie toujours           |    87.1    22.9    56.0    32.7    31.4    36.0     0.0   100.0   100.0    35.6
+   P4       bluffe toujours, defie toujours    |    69.0    66.8    39.5    52.4    87.3    85.4   100.0   100.0    25.0    56.2
+   M:H5:P2  annonce en expert, defie toujours  |    81.8    38.0    50.0    41.4    58.7    59.2    42.0   100.0    99.0    46.7
+== B. Series de 10 revanches (5000 series) : 1re partie, moyenne des 10, parties 6 a 10
+   2j contre H0   | H6  68.5  93.6  97.6 | H6i  75.2  94.4  97.6 | H6r  74.7  92.5  95.9
+   2j contre H1   | H6  48.8  65.6  69.6 | H6i  52.8  66.5  69.8 | H6r  59.7  69.0  71.5
+   2j contre pop  | H6  53.5  63.5  65.5 | H6i  56.3  63.9  65.5 | H6r  59.7  64.4  65.8
+   2j contre H5s  | H6  51.5  63.8  66.3 | H6i  54.3  64.6  66.8 | H6r  62.3  65.5  66.4
+   3j contre H0   | H6  40.4  82.8  89.9 | H6i  55.1  85.1  89.9 | H6r  60.6  86.1  90.2
+   3j contre H1   | H6  42.2  55.0  58.5 | H6i  43.8  56.0  59.3 | H6r  49.2  58.1  60.0
+   3j contre pop  | H6  41.0  46.9  48.3 | H6i  42.4  47.2  48.2 | H6r  43.7  47.5  48.1
+   3j contre H5s  | H6  41.9  53.2  55.9 | H6i  43.4  53.8  56.0 | H6r  44.7  54.2  55.7
+   4j contre H0   | H6  21.9  72.0  82.0 | H6i  38.8  75.2  82.1 | H6r  46.6  77.6  82.8
+   4j contre H1   | H6  38.6  48.1  51.7 | H6i  39.6  49.3  52.5 | H6r  44.3  51.5  53.8
+   4j contre pop  | H6  32.6  36.5  38.1 | H6i  32.8  37.0  38.3 | H6r  33.9  37.8  38.6
+   4j contre H5s  | H6  34.7  46.0  49.9 | H6i  34.2  46.4  50.1 | H6r  38.4  49.0  50.9
+== C. Information disponible pendant une partie (6000 donnes en miroir) : moyennes par partie pour le joueur suivi
+   2j population de reference  | annonces jugees 6.3 | cartes revelees des autres 1.46 (1.46 par adversaire) | jugements recus 3.15 | parties sans aucune carte revelee 18.2 % | au moins 2 cartes du meme adversaire 51.0 %
+   2j adversaires au hasard    | annonces jugees 6.2 | cartes revelees des autres 1.39 (1.39 par adversaire) | jugements recus 3.12 | parties sans aucune carte revelee 12.1 % | au moins 2 cartes du meme adversaire 46.7 %
+   2j debutants prudents       | annonces jugees 6.3 | cartes revelees des autres 1.50 (1.50 par adversaire) | jugements recus 3.14 | parties sans aucune carte revelee 18.6 % | au moins 2 cartes du meme adversaire 53.9 %
+   3j population de reference  | annonces jugees 9.5 | cartes revelees des autres 2.25 (1.12 par adversaire) | jugements recus 3.17 | parties sans aucune carte revelee 8.0 % | au moins 2 cartes du meme adversaire 56.2 %
+   3j adversaires au hasard    | annonces jugees 9.4 | cartes revelees des autres 3.00 (1.50 par adversaire) | jugements recus 3.14 | parties sans aucune carte revelee 1.4 % | au moins 2 cartes du meme adversaire 75.5 %
+   3j debutants prudents       | annonces jugees 9.5 | cartes revelees des autres 1.94 (0.97 par adversaire) | jugements recus 3.19 | parties sans aucune carte revelee 10.9 % | au moins 2 cartes du meme adversaire 48.8 %
+   4j population de reference  | annonces jugees 12.6 | cartes revelees des autres 2.94 (0.98 par adversaire) | jugements recus 3.17 | parties sans aucune carte revelee 4.2 % | au moins 2 cartes du meme adversaire 58.2 %
+   4j adversaires au hasard    | annonces jugees 12.4 | cartes revelees des autres 4.45 (1.48 par adversaire) | jugements recus 3.11 | parties sans aucune carte revelee 0.1 % | au moins 2 cartes du meme adversaire 87.8 %
+   4j debutants prudents       | annonces jugees 12.7 | cartes revelees des autres 2.31 (0.77 par adversaire) | jugements recus 3.21 | parties sans aucune carte revelee 7.0 % | au moins 2 cartes du meme adversaire 44.9 %
+== Termine en 86 s : resultats/reflexion_ter.json

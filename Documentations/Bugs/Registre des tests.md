@@ -174,6 +174,39 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
 
+## Table de bluff, étude B1 ter (17/12/2026, D-100) — simulations hors du jeu
+
+> [!caution] Nature
+> **Aucun test dans Roblox Studio, aucun profil chargé, aucune partie réelle.** Tout est simulé en Python sur le PC, dans la copie de travail `Tests/Table de bluff/B1 ter/`. « Testé » veut dire ici : contrôle automatique rejoué sur le **moteur de simulation**. Détail : [[Table de bluff - B1 ter (vérification et corrections)]] et [[RAPPORT_B1_ter]].
+
+### Réalisés ✅ sur le PC (contrôles automatiques, Python 3.13.17)
+- **GitHub, en lecture seule**, avant l'étude et à la fin : `main` local et `origin/main` sur le même commit `cad8c45` ; seul le nouveau dossier `Tests/Table de bluff/B1 ter/` et les notes modifiées apparaissent ; `B0/` et `B1/` sans aucune modification.
+- **`tests_k65.py 2000`** : **45 contrôles réussis sur 45**.
+  - défaut reproduit sur l'ancien moteur (graine 12, table de 3 : finalistes 0 et 2, décision prise par le joueur 1), puis absent du moteur corrigé ;
+  - les sept cas demandés : déconnexion d'un finaliste, exclusion pour inactivité, retour d'un joueur, dernier finaliste encore présent, expirations simultanées, égalité persistante, absence de décideur admissible ;
+  - 2 000 parties aléatoires : aucune annonce, décision ni remplacement par un joueur hors finale (53 parties fautives sur l'ancien moteur) ;
+  - cinq contrôles de non-régression et un contrôle de reproductibilité.
+- **`tests_k64.py`** : **38 contrôles réussis sur 38** : Économie V2 recopiée sans changement (6 500 bruts → 6 250 versés ; 14 000 bruts → 9 000 versés) ; défaut reproduit au chiffre près (7 647,61 bruts) puis fermé (1 530) ; protections P1 à P7.
+- **Les deux séries relancées en fin d'intervention** : mêmes résultats.
+- **Rejeu de B1 bis avec le moteur corrigé** (`ter_1_k65_impact.py`) : 359 études, **342 identiques au chiffre près**, 17 modifiées (connexions lentes ou instables), écart maximal 0,28 point, aucun des 11 260 indicateurs hors de son intervalle historique.
+- **Reproductibilité** : campagne relancée après l'ajout d'un profil d'étude, synthèse identique à l'octet près.
+- **Archive** `Grand-Casino-Bluff-B1-ter.zip` (version finale, 1 579 fichiers) extraite dans un dossier vide : 1 578 fichiers identiques octet par octet à ceux du dépôt (le 1 579e est la notice propre à l'archive), 1 214 empreintes identiques, tests réussis (38 sur 38 et 45 sur 45), rapport reconstruit à l'identique, résultats historiques lisibles par les scripts.
+- **Rapport HTML** ouvert dans un navigateur sans affichage : aucune erreur, 35 figures remplies, aucun repère chiffré manquant ; relu sur captures en thème sombre, en thème clair et en largeur réduite.
+- **Confidentialité** : les 1 579 fichiers de l'archive finale parcourus, aucun chemin personnel, nom de compte ni adresse (3 signalements, tous sur l'expression « pierre-feuille-ciseaux » : fausses alertes).
+
+### Simulés 🧮 (résultats d'étude, pas des tests du jeu)
+- Comparaison des protections P0 à P7 (`ter_2_k64.py`) : les huit situations demandées (égalités légitimes, deux amis, comptes complices, alternance, ententes à trois et quatre, taux sous le seuil, déplacements, expérimentés contre débutants) ; 394 manœuvres essayées par protection.
+- Campagne (`ter_3_campagne.py`, 563 études), compléments (`ter_3b`), réflexion contre hasard (`ter_3c`, 255 études), économie (`ter_4_economie.py`).
+- Durée totale des calculs : environ un quart d'heure sur 12 processus.
+
+### Non testés ⚠️
+- Aucune vraie partie, aucun client Roblox, aucune durée chronométrée : les durées, donc tous les chiffres « par heure », viennent d'un modèle repris de B1 bis sans changement.
+- Le moteur du jeu n'existe pas : les mêmes contrôles seront à refaire en B4.
+- Missions, bonus du jour et série globale sur 24 heures : non simulés.
+- Suspension de reconnexion de 30 s (D-93) : non simulée.
+- Compteur d'inactivité séparé pour les annonces et les décisions (Q-13) : non simulé.
+- Deux fichiers économiques de B1 bis ne sont pas rejouables tels quels : traités par la comparaison « avant et après » du rapport.
+
 ## Table de bluff, lots B1 et B1 bis (16 et 17/12/2026) et leur intégration au dépôt (17/12/2026, D-99) — hors du jeu
 
 > [!caution] Nature
@@ -200,7 +233,7 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 
 ### Non testés ⚠️
 - Aucune vraie partie, aucun client Roblox, aucune durée chronométrée, rien dans Studio.
-- Effet des défauts K-64 et K-65 sur les résultats déjà produits : **non mesuré** (correction suspendue, D-99).
+- ~~Effet des défauts K-64 et K-65 sur les résultats déjà produits : **non mesuré** (correction suspendue, D-99).~~ Mesuré le 17/12/2026 dans l'étude B1 ter (D-100), voir la section ci-dessus.
 - Empreinte du ZIP d'origine du Mac : ce ZIP n'est pas sur le PC ; seule la copie du bureau a servi de référence.
 - Fins de ligne : la copie garde celles du Mac. Git peut les convertir lors d'une prochaine récupération ; les empreintes changeraient alors sans que le texte change.
 

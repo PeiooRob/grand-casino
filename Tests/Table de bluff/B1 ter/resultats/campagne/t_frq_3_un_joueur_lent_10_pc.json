@@ -1,0 +1,50 @@
+{
+ "arret": {
+  "moy": 0.0,
+  "ic95": 0.0,
+  "N": 10000
+ },
+ "dernier_finaliste_partage": {
+  "moy": 0.0019666666666666665,
+  "ic95": 0.0005003772721183051,
+  "N": 10000
+ },
+ "dernier_finaliste_victoire": {
+  "moy": 0.0006333333333333333,
+  "ic95": 0.0002845249532904003,
+  "N": 10000
+ },
+ "exclusion": {
+  "moy": 0.020166666666666666,
+  "ic95": 0.001590241712648817,
+  "N": 10000
+ },
+ "finaliste_elimine": {
+  "moy": 0.0051,
+  "ic95": 0.000801962787684867,
+  "N": 10000
+ },
+ "ms_jouee": {
+  "moy": 0.3528333333333333,
+  "ic95": 0.005474558958960536,
+  "N": 10000
+ },
+ "_duree_s": 0.4,
+ "_N": 10000,
+ "_depart": 0,
+ "_cfg": {
+  "joueurs": [
+   "H5s~lent0.1",
+   "H5s",
+   "H5s"
+  ],
+  "regles": {
+   "decideur": "tournant",
+   "premier": "tours",
+   "expiration": "croire",
+   "ms": "A",
+   "exclusion": "3t",
+   "n": 3
+  }
+ }
+}

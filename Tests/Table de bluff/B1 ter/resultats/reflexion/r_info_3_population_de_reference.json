@@ -1,0 +1,50 @@
+{
+ "annonces_jugees": {
+  "moy": 9.466277777777778,
+  "ic95": 0.013646871028085388,
+  "N": 6000
+ },
+ "au_moins_2_cartes_du_meme_adversaire": {
+  "moy": 0.5619444444444445,
+  "ic95": 0.00802659689339378,
+  "N": 6000
+ },
+ "aucune_carte_revelee": {
+  "moy": 0.08033333333333334,
+  "ic95": 0.004143154674143172,
+  "N": 6000
+ },
+ "cartes_revelees_des_autres": {
+  "moy": 2.248222222222222,
+  "ic95": 0.021655320378374286,
+  "N": 6000
+ },
+ "cartes_revelees_par_adversaire": {
+  "moy": 1.124111111111111,
+  "ic95": 0.010827660189187143,
+  "N": 6000
+ },
+ "jugements_recus": {
+  "moy": 3.1658888888888885,
+  "ic95": 0.0055141173488076865,
+  "N": 6000
+ },
+ "_duree_s": 0.2,
+ "_N": 6000,
+ "_depart": 0,
+ "_cfg": {
+  "joueurs": [
+   "H5",
+   "pop",
+   "pop"
+  ],
+  "regles": {
+   "decideur": "tournant",
+   "premier": "tours",
+   "expiration": "croire",
+   "ms": "A",
+   "exclusion": "3t",
+   "n": 3
+  }
+ }
+}

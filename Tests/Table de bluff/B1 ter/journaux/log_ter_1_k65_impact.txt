@@ -1,0 +1,36 @@
+﻿identique  entb_sans_H5s_3                     56 indicateurs (2 s) ... [21 / 361, 44 s ecoulees]
+CHANGE     exb_instable_0.02_3                 48 indicateur(s) sur  70 ; plus grand ecart : DUREE t|typique [p99] 250.66000 -> 250.50130 (1 s)
+CHANGE     exb_instable_0.02_4                 54 indicateur(s) sur  76 ; plus grand ecart : DUREE t|typique [p99] 304.57000 -> 304.45100 (2 s)
+CHANGE     exb_instable_0.05_3                 51 indicateur(s) sur  70 ; plus grand ecart : DUREE t|typique [p99] 254.59050 -> 254.32010 (1 s)
+CHANGE     exb_instable_0.05_4                 54 indicateur(s) sur  76 ; plus grand ecart : DUREE t|typique [p95] 281.18000 -> 281.15000 (2 s)
+CHANGE     exb_instable_0.1_3                  49 indicateur(s) sur  70 ; plus grand ecart : DUREE t|typique [p95] 237.92050 -> 237.85050 (1 s)
+CHANGE     exb_instable_0.1_4                  50 indicateur(s) sur  76 ; plus grand ecart : DUREE t|typique [p99] 314.16060 -> 314.03010 (2 s)
+CHANGE     exb_instable_0.2_3                  44 indicateur(s) sur  70 ; plus grand ecart : DUREE t|typique [p95] 248.51050 -> 248.30050 (1 s)
+CHANGE     exb_instable_0.2_4                  57 indicateur(s) sur  76 ; plus grand ecart : DUREE t|typique [p99] 325.19020 -> 325.01000 (2 s)
+identique  exb_lent_0.02_2                     64 indicateurs (1 s) ... [41 / 361, 72 s ecoulees]
+CHANGE     exb_lent_0.05_2                     12 indicateur(s) sur  64 ; plus grand ecart : c|joueur1 0.51933 -> 0.51915 (1 s)
+CHANGE     exb_lent_0.05_3                     17 indicateur(s) sur  70 ; plus grand ecart : c|pos1 0.34741 -> 0.34731 (1 s)
+CHANGE     exb_lent_0.05_4                     21 indicateur(s) sur  76 ; plus grand ecart : c|pos1 0.28051 -> 0.28044 (2 s)
+CHANGE     exb_lent_0.1_2                      12 indicateur(s) sur  64 ; plus grand ecart : c|joueur1 0.54017 -> 0.53925 (1 s)
+CHANGE     exb_lent_0.1_3                      18 indicateur(s) sur  70 ; plus grand ecart : c|joueur1 0.35751 -> 0.35717 (1 s)
+CHANGE     exb_lent_0.1_4                      24 indicateur(s) sur  76 ; plus grand ecart : t|joueur2 0.26287 -> 0.26266 (2 s)
+CHANGE     exb_lent_0.2_2                      12 indicateur(s) sur  64 ; plus grand ecart : t|joueur1 0.58898 -> 0.58613 (1 s)
+CHANGE     exb_lent_0.2_3                      18 indicateur(s) sur  70 ; plus grand ecart : t|joueur1 0.37684 -> 0.37566 (1 s)
+CHANGE     exb_lent_0.2_4                      24 indicateur(s) sur  76 ; plus grand ecart : t|joueur1 0.27799 -> 0.27745 (2 s)
+identique  h6p_0.5_0.45_0.25_P1                13 indicateurs (0 s) ... [61 / 361, 94 s ecoulees]
+identique  h6p_1.0_0.45_0.25_H6                13 indicateurs (0 s) ... [81 / 361, 101 s ecoulees]
+identique  h6p_3.0_0.45_0.25_H5s               13 indicateurs (0 s) ... [101 / 361, 109 s ecoulees]
+identique  main_H1_4                           34 indicateurs (2 s) ... [121 / 361, 119 s ecoulees]
+identique  mse_H5s-pop4                       151 indicateurs (3 s) ... [141 / 361, 168 s ecoulees]
+identique  popu_exp_ref_3                      34 indicateurs (1 s) ... [161 / 361, 187 s ecoulees]
+identique  popu_h5_uniforme_2                  33 indicateurs (1 s) ... [181 / 361, 203 s ecoulees]
+identique  popu_ref_4                          72 indicateurs (2 s) ... [201 / 361, 219 s ecoulees]
+identique  rot_D_H5s_2_p0                      24 indicateurs (1 s) ... [221 / 361, 252 s ecoulees]
+identique  x_H5_2_H5p                          13 indicateurs (1 s) ... [241 / 361, 278 s ecoulees]
+identique  x_H5_3_P4                           13 indicateurs (1 s) ... [261 / 361, 291 s ecoulees]
+identique  x_H5s_2_H4                          13 indicateurs (1 s) ... [281 / 361, 307 s ecoulees]
+identique  x_H5s_3_P1                          13 indicateurs (1 s) ... [301 / 361, 320 s ecoulees]
+identique  x_H6_2_H1a                          13 indicateurs (1 s) ... [321 / 361, 336 s ecoulees]
+identique  x_H6_3_H5                           13 indicateurs (1 s) ... [341 / 361, 349 s ecoulees]
+identique  x_H6_4_pop                          13 indicateurs (1 s) ... [361 / 361, 365 s ecoulees]
+== Bilan : 359 etudes rejouees ; 342 identiques ; 17 modifiees ; 2 fichiers non rejouables (economie_bis, economie_bis_complement) ; 365 s

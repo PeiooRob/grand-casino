@@ -1,0 +1,3307 @@
+{
+ "_N": 6000,
+ "_H": 300,
+ "grille": "150/340/600",
+ "regles": {
+  "decideur": "tournant",
+  "premier": "tours",
+  "expiration": "croire",
+  "ms": "A",
+  "exclusion": "3t"
+ },
+ "seuils_duree": {
+  "2": 49.709382759458975,
+  "3": 68.28155645095649,
+  "4": 87.07430690138989
+ },
+ "cible_brut_protocole": 6500,
+ "plafond_versement_v2": 9000,
+ "objectifs_horaires_v2": [
+  [
+   "Debutant",
+   2000,
+   3000
+  ],
+  [
+   "Occasionnel",
+   3000,
+   4000
+  ],
+  [
+   "Regulier",
+   4000,
+   5000
+  ],
+  [
+   "Experimente",
+   5000,
+   6500
+  ],
+  [
+   "Expert",
+   6500,
+   8000
+  ]
+ ],
+ "_note": "Simulations hors du jeu ; configuration de travail provisoire ; Economie V2 lue et appliquee sans modification.",
+ "niveaux": [
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 2,
+   "table": [
+    "H1",
+    "H2"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 40.9,
+   "partages_pct": 10.2,
+   "P1": {
+    "brut": 2013.2,
+    "ic_brut": 42.4,
+    "verse": 2013.2,
+    "xp": 704.6,
+    "victoires": 11.98,
+    "partages": 2.93,
+    "parties": 29.9,
+    "perte_entente": 3.6,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.01
+   },
+   "B_seul": {
+    "brut": 2016.8,
+    "ic_brut": 43.0,
+    "verse": 2016.8,
+    "xp": 705.4,
+    "victoires": 11.98,
+    "partages": 2.93,
+    "parties": 29.9,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2013.2,
+    "ic_brut": 42.4,
+    "verse": 2013.2,
+    "xp": 704.6,
+    "victoires": 11.98,
+    "partages": 2.93,
+    "parties": 29.9,
+    "perte_entente": 3.6,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.01
+   }
+  },
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 2,
+   "table": [
+    "H1",
+    "H2"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 40.9,
+   "partages_pct": 10.2,
+   "P1": {
+    "brut": 3114.1,
+    "ic_brut": 51.4,
+    "verse": 3114.1,
+    "xp": 924.8,
+    "victoires": 18.54,
+    "partages": 4.52,
+    "parties": 45.73,
+    "perte_entente": 5.4,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0167
+   },
+   "B_seul": {
+    "brut": 3119.5,
+    "ic_brut": 51.4,
+    "verse": 3119.5,
+    "xp": 925.9,
+    "victoires": 18.54,
+    "partages": 4.52,
+    "parties": 45.73,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 3114.1,
+    "ic_brut": 51.4,
+    "verse": 3114.1,
+    "xp": 924.8,
+    "victoires": 18.54,
+    "partages": 4.52,
+    "parties": 45.73,
+    "perte_entente": 5.4,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0167
+   }
+  },
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 2,
+   "table": [
+    "H1",
+    "H2"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 40.9,
+   "partages_pct": 10.2,
+   "P1": {
+    "brut": 1638.7,
+    "ic_brut": 39.8,
+    "verse": 1638.7,
+    "xp": 629.7,
+    "victoires": 9.76,
+    "partages": 2.39,
+    "parties": 24.19,
+    "perte_entente": 4.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0167
+   },
+   "B_seul": {
+    "brut": 1642.8,
+    "ic_brut": 40.2,
+    "verse": 1642.8,
+    "xp": 630.5,
+    "victoires": 9.76,
+    "partages": 2.39,
+    "parties": 24.19,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 1638.7,
+    "ic_brut": 39.8,
+    "verse": 1638.7,
+    "xp": 629.7,
+    "victoires": 9.76,
+    "partages": 2.39,
+    "parties": 24.19,
+    "perte_entente": 4.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0167
+   }
+  },
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 3,
+   "table": [
+    "H1",
+    "H1",
+    "H4"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 21.0,
+   "partages_pct": 9.3,
+   "P1": {
+    "brut": 1852.7,
+    "ic_brut": 71.3,
+    "verse": 1852.7,
+    "xp": 672.5,
+    "victoires": 4.59,
+    "partages": 1.92,
+    "parties": 21.76,
+    "perte_entente": 10.7,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0233
+   },
+   "B_seul": {
+    "brut": 1863.4,
+    "ic_brut": 73.1,
+    "verse": 1863.4,
+    "xp": 674.7,
+    "victoires": 4.59,
+    "partages": 1.92,
+    "parties": 21.76,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 1852.7,
+    "ic_brut": 71.3,
+    "verse": 1852.7,
+    "xp": 672.5,
+    "victoires": 4.59,
+    "partages": 1.92,
+    "parties": 21.76,
+    "perte_entente": 10.7,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0233
+   }
+  },
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 3,
+   "table": [
+    "H1",
+    "H1",
+    "H4"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 21.0,
+   "partages_pct": 9.3,
+   "P1": {
+    "brut": 2958.5,
+    "ic_brut": 88.4,
+    "verse": 2958.5,
+    "xp": 893.7,
+    "victoires": 7.27,
+    "partages": 3.1,
+    "parties": 35.12,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.2,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "B_seul": {
+    "brut": 2958.5,
+    "ic_brut": 88.4,
+    "verse": 2958.5,
+    "xp": 893.7,
+    "victoires": 7.27,
+    "partages": 3.1,
+    "parties": 35.12,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.2,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2958.5,
+    "ic_brut": 88.4,
+    "verse": 2958.5,
+    "xp": 893.7,
+    "victoires": 7.27,
+    "partages": 3.1,
+    "parties": 35.12,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.2,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   }
+  },
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 3,
+   "table": [
+    "H1",
+    "H1",
+    "H4"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 21.0,
+   "partages_pct": 9.3,
+   "P1": {
+    "brut": 1419.8,
+    "ic_brut": 63.5,
+    "verse": 1419.8,
+    "xp": 572.2,
+    "victoires": 3.51,
+    "partages": 1.47,
+    "parties": 17.25,
+    "perte_entente": 5.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.02
+   },
+   "B_seul": {
+    "brut": 1424.9,
+    "ic_brut": 64.5,
+    "verse": 1424.9,
+    "xp": 573.2,
+    "victoires": 3.51,
+    "partages": 1.47,
+    "parties": 17.25,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 1419.8,
+    "ic_brut": 63.5,
+    "verse": 1419.8,
+    "xp": 572.2,
+    "victoires": 3.51,
+    "partages": 1.47,
+    "parties": 17.25,
+    "perte_entente": 5.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.02
+   }
+  },
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 4,
+   "table": [
+    "H1",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 15.7,
+   "partages_pct": 8.2,
+   "P1": {
+    "brut": 1936.7,
+    "ic_brut": 106.9,
+    "verse": 1936.7,
+    "xp": 674.6,
+    "victoires": 2.6,
+    "partages": 1.46,
+    "parties": 17.05,
+    "perte_entente": 9.3,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0133
+   },
+   "B_seul": {
+    "brut": 1946.0,
+    "ic_brut": 109.7,
+    "verse": 1945.9,
+    "xp": 676.4,
+    "victoires": 2.6,
+    "partages": 1.46,
+    "parties": 17.05,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 1936.7,
+    "ic_brut": 106.9,
+    "verse": 1936.7,
+    "xp": 674.6,
+    "victoires": 2.6,
+    "partages": 1.46,
+    "parties": 17.05,
+    "perte_entente": 9.3,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0133
+   }
+  },
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 4,
+   "table": [
+    "H1",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 15.7,
+   "partages_pct": 8.2,
+   "P1": {
+    "brut": 3232.1,
+    "ic_brut": 139.6,
+    "verse": 3225.8,
+    "xp": 947.2,
+    "victoires": 4.39,
+    "partages": 2.35,
+    "parties": 28.25,
+    "perte_entente": 22.2,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.04
+   },
+   "B_seul": {
+    "brut": 3254.3,
+    "ic_brut": 145.4,
+    "verse": 3241.7,
+    "xp": 950.3,
+    "victoires": 4.39,
+    "partages": 2.35,
+    "parties": 28.25,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 3227.8,
+    "ic_brut": 138.2,
+    "verse": 3223.6,
+    "xp": 946.7,
+    "victoires": 4.39,
+    "partages": 2.35,
+    "parties": 28.25,
+    "perte_entente": 22.2,
+    "perte_rythme": 0.0,
+    "perte_plafond": 4.3,
+    "heures_touchees": 0.0533
+   }
+  },
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 4,
+   "table": [
+    "H1",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 15.7,
+   "partages_pct": 8.2,
+   "P1": {
+    "brut": 1532.3,
+    "ic_brut": 94.5,
+    "verse": 1532.3,
+    "xp": 570.9,
+    "victoires": 2.06,
+    "partages": 1.12,
+    "parties": 13.37,
+    "perte_entente": 3.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0167
+   },
+   "B_seul": {
+    "brut": 1535.3,
+    "ic_brut": 95.3,
+    "verse": 1535.3,
+    "xp": 571.5,
+    "victoires": 2.06,
+    "partages": 1.12,
+    "parties": 13.37,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 1532.3,
+    "ic_brut": 94.5,
+    "verse": 1532.3,
+    "xp": 570.9,
+    "victoires": 2.06,
+    "partages": 1.12,
+    "parties": 13.37,
+    "perte_entente": 3.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0167
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 2,
+   "table": [
+    "H2",
+    "H2"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 45.5,
+   "partages_pct": 8.3,
+   "P1": {
+    "brut": 2225.7,
+    "ic_brut": 43.5,
+    "verse": 2225.7,
+    "xp": 747.1,
+    "victoires": 13.74,
+    "partages": 2.42,
+    "parties": 29.78,
+    "perte_entente": 17.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0367
+   },
+   "B_seul": {
+    "brut": 2242.8,
+    "ic_brut": 44.8,
+    "verse": 2242.8,
+    "xp": 750.5,
+    "victoires": 13.74,
+    "partages": 2.42,
+    "parties": 29.78,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2225.7,
+    "ic_brut": 43.5,
+    "verse": 2225.7,
+    "xp": 747.1,
+    "victoires": 13.74,
+    "partages": 2.42,
+    "parties": 29.78,
+    "perte_entente": 17.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0367
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 2,
+   "table": [
+    "H2",
+    "H2"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 45.5,
+   "partages_pct": 8.3,
+   "P1": {
+    "brut": 3416.7,
+    "ic_brut": 51.2,
+    "verse": 3416.7,
+    "xp": 985.3,
+    "victoires": 20.98,
+    "partages": 3.77,
+    "parties": 45.44,
+    "perte_entente": 13.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0367
+   },
+   "B_seul": {
+    "brut": 3429.8,
+    "ic_brut": 51.7,
+    "verse": 3429.8,
+    "xp": 988.0,
+    "victoires": 20.98,
+    "partages": 3.77,
+    "parties": 45.44,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 3416.7,
+    "ic_brut": 51.2,
+    "verse": 3416.7,
+    "xp": 985.3,
+    "victoires": 20.98,
+    "partages": 3.77,
+    "parties": 45.44,
+    "perte_entente": 13.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0367
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 2,
+   "table": [
+    "H2",
+    "H2"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 45.5,
+   "partages_pct": 8.3,
+   "P1": {
+    "brut": 1797.6,
+    "ic_brut": 37.5,
+    "verse": 1797.6,
+    "xp": 661.5,
+    "victoires": 11.09,
+    "partages": 1.94,
+    "parties": 24.12,
+    "perte_entente": 12.2,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0233
+   },
+   "B_seul": {
+    "brut": 1809.8,
+    "ic_brut": 38.5,
+    "verse": 1809.8,
+    "xp": 664.0,
+    "victoires": 11.09,
+    "partages": 1.94,
+    "parties": 24.12,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 1797.6,
+    "ic_brut": 37.5,
+    "verse": 1797.6,
+    "xp": 661.5,
+    "victoires": 11.09,
+    "partages": 1.94,
+    "parties": 24.12,
+    "perte_entente": 12.2,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0233
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 3,
+   "table": [
+    "H2",
+    "H1",
+    "H4"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 30.1,
+   "partages_pct": 9.4,
+   "P1": {
+    "brut": 2526.9,
+    "ic_brut": 79.4,
+    "verse": 2526.9,
+    "xp": 807.4,
+    "victoires": 6.65,
+    "partages": 2.0,
+    "parties": 21.62,
+    "perte_entente": 55.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.11
+   },
+   "B_seul": {
+    "brut": 2582.0,
+    "ic_brut": 87.1,
+    "verse": 2582.0,
+    "xp": 818.4,
+    "victoires": 6.65,
+    "partages": 2.0,
+    "parties": 21.62,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2526.9,
+    "ic_brut": 79.4,
+    "verse": 2526.9,
+    "xp": 807.4,
+    "victoires": 6.65,
+    "partages": 2.0,
+    "parties": 21.62,
+    "perte_entente": 55.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.11
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 3,
+   "table": [
+    "H2",
+    "H1",
+    "H4"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 30.1,
+   "partages_pct": 9.4,
+   "P1": {
+    "brut": 4129.3,
+    "ic_brut": 96.3,
+    "verse": 4123.9,
+    "xp": 1126.8,
+    "victoires": 10.78,
+    "partages": 3.28,
+    "parties": 34.83,
+    "perte_entente": 59.7,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0767
+   },
+   "B_seul": {
+    "brut": 4189.0,
+    "ic_brut": 100.6,
+    "verse": 4182.7,
+    "xp": 1138.5,
+    "victoires": 10.78,
+    "partages": 3.28,
+    "parties": 34.83,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 4125.0,
+    "ic_brut": 94.7,
+    "verse": 4121.7,
+    "xp": 1126.3,
+    "victoires": 10.78,
+    "partages": 3.28,
+    "parties": 34.83,
+    "perte_entente": 59.7,
+    "perte_rythme": 0.0,
+    "perte_plafond": 4.3,
+    "heures_touchees": 0.0867
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 3,
+   "table": [
+    "H2",
+    "H1",
+    "H4"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 30.1,
+   "partages_pct": 9.4,
+   "P1": {
+    "brut": 2031.7,
+    "ic_brut": 69.0,
+    "verse": 2031.7,
+    "xp": 694.5,
+    "victoires": 5.35,
+    "partages": 1.57,
+    "parties": 17.23,
+    "perte_entente": 39.8,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1
+   },
+   "B_seul": {
+    "brut": 2071.5,
+    "ic_brut": 75.5,
+    "verse": 2071.5,
+    "xp": 702.4,
+    "victoires": 5.35,
+    "partages": 1.57,
+    "parties": 17.23,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2031.7,
+    "ic_brut": 69.0,
+    "verse": 2031.7,
+    "xp": 694.5,
+    "victoires": 5.35,
+    "partages": 1.57,
+    "parties": 17.23,
+    "perte_entente": 39.8,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 4,
+   "table": [
+    "H2",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 24.3,
+   "partages_pct": 7.5,
+   "P1": {
+    "brut": 2744.6,
+    "ic_brut": 114.0,
+    "verse": 2744.6,
+    "xp": 835.8,
+    "victoires": 4.08,
+    "partages": 1.2,
+    "parties": 16.97,
+    "perte_entente": 22.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0667
+   },
+   "B_seul": {
+    "brut": 2766.7,
+    "ic_brut": 118.1,
+    "verse": 2766.7,
+    "xp": 840.2,
+    "victoires": 4.08,
+    "partages": 1.2,
+    "parties": 16.97,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2744.6,
+    "ic_brut": 114.0,
+    "verse": 2744.6,
+    "xp": 835.8,
+    "victoires": 4.08,
+    "partages": 1.2,
+    "parties": 16.97,
+    "perte_entente": 22.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0667
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 4,
+   "table": [
+    "H2",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 24.3,
+   "partages_pct": 7.5,
+   "P1": {
+    "brut": 4614.3,
+    "ic_brut": 145.9,
+    "verse": 4566.0,
+    "xp": 1215.2,
+    "victoires": 6.87,
+    "partages": 2.07,
+    "parties": 28.28,
+    "perte_entente": 57.9,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0967
+   },
+   "B_seul": {
+    "brut": 4672.2,
+    "ic_brut": 153.6,
+    "verse": 4607.1,
+    "xp": 1223.4,
+    "victoires": 6.87,
+    "partages": 2.07,
+    "parties": 28.28,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 4570.9,
+    "ic_brut": 136.9,
+    "verse": 4544.3,
+    "xp": 1210.9,
+    "victoires": 6.87,
+    "partages": 2.07,
+    "parties": 28.28,
+    "perte_entente": 57.9,
+    "perte_rythme": 0.0,
+    "perte_plafond": 43.4,
+    "heures_touchees": 0.1633
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 4,
+   "table": [
+    "H2",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 24.3,
+   "partages_pct": 7.5,
+   "P1": {
+    "brut": 2197.1,
+    "ic_brut": 104.7,
+    "verse": 2197.1,
+    "xp": 704.5,
+    "victoires": 3.31,
+    "partages": 0.86,
+    "parties": 13.42,
+    "perte_entente": 16.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.05
+   },
+   "B_seul": {
+    "brut": 2213.2,
+    "ic_brut": 108.3,
+    "verse": 2213.2,
+    "xp": 707.7,
+    "victoires": 3.31,
+    "partages": 0.86,
+    "parties": 13.42,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2197.1,
+    "ic_brut": 104.7,
+    "verse": 2197.1,
+    "xp": 704.5,
+    "victoires": 3.31,
+    "partages": 0.86,
+    "parties": 13.42,
+    "perte_entente": 16.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.05
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 2,
+   "table": [
+    "H4",
+    "H2"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 50.5,
+   "partages_pct": 8.0,
+   "P1": {
+    "brut": 2434.3,
+    "ic_brut": 42.1,
+    "verse": 2434.3,
+    "xp": 788.9,
+    "victoires": 15.38,
+    "partages": 2.34,
+    "parties": 30.43,
+    "perte_entente": 48.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0933
+   },
+   "B_seul": {
+    "brut": 2482.5,
+    "ic_brut": 44.4,
+    "verse": 2482.5,
+    "xp": 798.5,
+    "victoires": 15.38,
+    "partages": 2.34,
+    "parties": 30.43,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2434.3,
+    "ic_brut": 42.1,
+    "verse": 2434.3,
+    "xp": 788.9,
+    "victoires": 15.38,
+    "partages": 2.34,
+    "parties": 30.43,
+    "perte_entente": 48.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0933
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 2,
+   "table": [
+    "H4",
+    "H2"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 50.5,
+   "partages_pct": 8.0,
+   "P1": {
+    "brut": 3780.6,
+    "ic_brut": 54.1,
+    "verse": 3780.6,
+    "xp": 1058.1,
+    "victoires": 23.64,
+    "partages": 3.57,
+    "parties": 46.69,
+    "perte_entente": 33.3,
+    "perte_rythme": 0.1,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0733
+   },
+   "B_seul": {
+    "brut": 3813.9,
+    "ic_brut": 55.8,
+    "verse": 3813.9,
+    "xp": 1064.8,
+    "victoires": 23.64,
+    "partages": 3.57,
+    "parties": 46.69,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.1,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 3780.6,
+    "ic_brut": 54.1,
+    "verse": 3780.6,
+    "xp": 1058.1,
+    "victoires": 23.64,
+    "partages": 3.57,
+    "parties": 46.69,
+    "perte_entente": 33.3,
+    "perte_rythme": 0.1,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0733
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 2,
+   "table": [
+    "H4",
+    "H2"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 50.5,
+   "partages_pct": 8.0,
+   "P1": {
+    "brut": 1996.3,
+    "ic_brut": 36.6,
+    "verse": 1996.3,
+    "xp": 701.3,
+    "victoires": 12.55,
+    "partages": 1.92,
+    "parties": 24.59,
+    "perte_entente": 29.7,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0567
+   },
+   "B_seul": {
+    "brut": 2026.0,
+    "ic_brut": 37.9,
+    "verse": 2026.0,
+    "xp": 707.2,
+    "victoires": 12.55,
+    "partages": 1.92,
+    "parties": 24.59,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 1996.3,
+    "ic_brut": 36.6,
+    "verse": 1996.3,
+    "xp": 701.3,
+    "victoires": 12.55,
+    "partages": 1.92,
+    "parties": 24.59,
+    "perte_entente": 29.7,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0567
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 3,
+   "table": [
+    "H4",
+    "H1",
+    "H4"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 31.9,
+   "partages_pct": 13.8,
+   "P1": {
+    "brut": 2716.0,
+    "ic_brut": 66.7,
+    "verse": 2716.0,
+    "xp": 845.2,
+    "victoires": 6.8,
+    "partages": 2.9,
+    "parties": 21.86,
+    "perte_entente": 62.7,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.15
+   },
+   "B_seul": {
+    "brut": 2778.8,
+    "ic_brut": 71.7,
+    "verse": 2778.8,
+    "xp": 857.7,
+    "victoires": 6.8,
+    "partages": 2.9,
+    "parties": 21.86,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2716.0,
+    "ic_brut": 66.7,
+    "verse": 2716.0,
+    "xp": 845.2,
+    "victoires": 6.8,
+    "partages": 2.9,
+    "parties": 21.86,
+    "perte_entente": 62.7,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.15
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 3,
+   "table": [
+    "H4",
+    "H1",
+    "H4"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 31.9,
+   "partages_pct": 13.8,
+   "P1": {
+    "brut": 4460.8,
+    "ic_brut": 91.9,
+    "verse": 4454.8,
+    "xp": 1193.0,
+    "victoires": 11.16,
+    "partages": 4.81,
+    "parties": 35.37,
+    "perte_entente": 108.1,
+    "perte_rythme": 0.3,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1733
+   },
+   "B_seul": {
+    "brut": 4568.9,
+    "ic_brut": 98.4,
+    "verse": 4557.8,
+    "xp": 1213.6,
+    "victoires": 11.16,
+    "partages": 4.81,
+    "parties": 35.37,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.3,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 4456.6,
+    "ic_brut": 90.4,
+    "verse": 4452.7,
+    "xp": 1192.5,
+    "victoires": 11.16,
+    "partages": 4.81,
+    "parties": 35.37,
+    "perte_entente": 108.1,
+    "perte_rythme": 0.3,
+    "perte_plafond": 4.2,
+    "heures_touchees": 0.18
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 3,
+   "table": [
+    "H4",
+    "H1",
+    "H4"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 31.9,
+   "partages_pct": 13.8,
+   "P1": {
+    "brut": 2144.4,
+    "ic_brut": 56.2,
+    "verse": 2144.4,
+    "xp": 717.5,
+    "victoires": 5.39,
+    "partages": 2.27,
+    "parties": 17.32,
+    "perte_entente": 53.5,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.14
+   },
+   "B_seul": {
+    "brut": 2198.0,
+    "ic_brut": 62.4,
+    "verse": 2198.0,
+    "xp": 728.2,
+    "victoires": 5.39,
+    "partages": 2.27,
+    "parties": 17.32,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2144.4,
+    "ic_brut": 56.2,
+    "verse": 2144.4,
+    "xp": 717.5,
+    "victoires": 5.39,
+    "partages": 2.27,
+    "parties": 17.32,
+    "perte_entente": 53.5,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.14
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 4,
+   "table": [
+    "H4",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 24.3,
+   "partages_pct": 11.0,
+   "P1": {
+    "brut": 2933.2,
+    "ic_brut": 104.1,
+    "verse": 2933.2,
+    "xp": 873.8,
+    "victoires": 4.17,
+    "partages": 1.82,
+    "parties": 17.04,
+    "perte_entente": 76.3,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1433
+   },
+   "B_seul": {
+    "brut": 3009.5,
+    "ic_brut": 117.2,
+    "verse": 3008.5,
+    "xp": 888.9,
+    "victoires": 4.17,
+    "partages": 1.82,
+    "parties": 17.04,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2933.2,
+    "ic_brut": 104.1,
+    "verse": 2933.2,
+    "xp": 873.8,
+    "victoires": 4.17,
+    "partages": 1.82,
+    "parties": 17.04,
+    "perte_entente": 76.3,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1433
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 4,
+   "table": [
+    "H4",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 24.3,
+   "partages_pct": 11.0,
+   "P1": {
+    "brut": 4900.2,
+    "ic_brut": 138.6,
+    "verse": 4834.4,
+    "xp": 1268.9,
+    "victoires": 6.94,
+    "partages": 3.1,
+    "parties": 28.41,
+    "perte_entente": 116.5,
+    "perte_rythme": 0.1,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.2
+   },
+   "B_seul": {
+    "brut": 5016.7,
+    "ic_brut": 149.9,
+    "verse": 4920.0,
+    "xp": 1286.0,
+    "victoires": 6.94,
+    "partages": 3.1,
+    "parties": 28.41,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.1,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 4840.3,
+    "ic_brut": 126.0,
+    "verse": 4804.5,
+    "xp": 1262.9,
+    "victoires": 6.94,
+    "partages": 3.1,
+    "parties": 28.41,
+    "perte_entente": 116.5,
+    "perte_rythme": 0.1,
+    "perte_plafond": 59.8,
+    "heures_touchees": 0.2733
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 4,
+   "table": [
+    "H4",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 24.3,
+   "partages_pct": 11.0,
+   "P1": {
+    "brut": 2331.1,
+    "ic_brut": 101.2,
+    "verse": 2331.1,
+    "xp": 730.3,
+    "victoires": 3.27,
+    "partages": 1.46,
+    "parties": 13.34,
+    "perte_entente": 33.9,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0767
+   },
+   "B_seul": {
+    "brut": 2365.0,
+    "ic_brut": 107.6,
+    "verse": 2365.0,
+    "xp": 737.0,
+    "victoires": 3.27,
+    "partages": 1.46,
+    "parties": 13.34,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2331.1,
+    "ic_brut": 101.2,
+    "verse": 2331.1,
+    "xp": 730.3,
+    "victoires": 3.27,
+    "partages": 1.46,
+    "parties": 13.34,
+    "perte_entente": 33.9,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0767
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 2,
+   "table": [
+    "H5s",
+    "H2"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 54.4,
+   "partages_pct": 8.2,
+   "P1": {
+    "brut": 2611.7,
+    "ic_brut": 42.2,
+    "verse": 2611.7,
+    "xp": 824.3,
+    "victoires": 16.46,
+    "partages": 2.44,
+    "parties": 30.1,
+    "perte_entente": 40.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0967
+   },
+   "B_seul": {
+    "brut": 2651.8,
+    "ic_brut": 45.1,
+    "verse": 2651.8,
+    "xp": 832.4,
+    "victoires": 16.46,
+    "partages": 2.44,
+    "parties": 30.1,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2611.7,
+    "ic_brut": 42.2,
+    "verse": 2611.7,
+    "xp": 824.3,
+    "victoires": 16.46,
+    "partages": 2.44,
+    "parties": 30.1,
+    "perte_entente": 40.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0967
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 2,
+   "table": [
+    "H5s",
+    "H2"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 54.4,
+   "partages_pct": 8.2,
+   "P1": {
+    "brut": 4046.2,
+    "ic_brut": 54.1,
+    "verse": 4046.2,
+    "xp": 1111.2,
+    "victoires": 25.21,
+    "partages": 3.78,
+    "parties": 46.23,
+    "perte_entente": 18.4,
+    "perte_rythme": 0.1,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0633
+   },
+   "B_seul": {
+    "brut": 4064.7,
+    "ic_brut": 54.1,
+    "verse": 4064.7,
+    "xp": 1114.9,
+    "victoires": 25.21,
+    "partages": 3.78,
+    "parties": 46.23,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.1,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 4046.2,
+    "ic_brut": 54.1,
+    "verse": 4046.2,
+    "xp": 1111.2,
+    "victoires": 25.21,
+    "partages": 3.78,
+    "parties": 46.23,
+    "perte_entente": 18.4,
+    "perte_rythme": 0.1,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0633
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 2,
+   "table": [
+    "H5s",
+    "H2"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 54.4,
+   "partages_pct": 8.2,
+   "P1": {
+    "brut": 2100.4,
+    "ic_brut": 37.6,
+    "verse": 2100.4,
+    "xp": 722.1,
+    "victoires": 13.3,
+    "partages": 2.03,
+    "parties": 24.42,
+    "perte_entente": 46.4,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1
+   },
+   "B_seul": {
+    "brut": 2146.8,
+    "ic_brut": 40.4,
+    "verse": 2146.8,
+    "xp": 731.4,
+    "victoires": 13.3,
+    "partages": 2.03,
+    "parties": 24.42,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2100.4,
+    "ic_brut": 37.6,
+    "verse": 2100.4,
+    "xp": 722.1,
+    "victoires": 13.3,
+    "partages": 2.03,
+    "parties": 24.42,
+    "perte_entente": 46.4,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 3,
+   "table": [
+    "H5s",
+    "H1",
+    "H4"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 37.9,
+   "partages_pct": 13.0,
+   "P1": {
+    "brut": 3088.4,
+    "ic_brut": 70.9,
+    "verse": 3088.4,
+    "xp": 919.7,
+    "victoires": 8.28,
+    "partages": 2.8,
+    "parties": 21.57,
+    "perte_entente": 179.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.2733
+   },
+   "B_seul": {
+    "brut": 3267.5,
+    "ic_brut": 83.0,
+    "verse": 3267.5,
+    "xp": 955.5,
+    "victoires": 8.28,
+    "partages": 2.8,
+    "parties": 21.57,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 3088.4,
+    "ic_brut": 70.9,
+    "verse": 3088.4,
+    "xp": 919.7,
+    "victoires": 8.28,
+    "partages": 2.8,
+    "parties": 21.57,
+    "perte_entente": 179.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.2733
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 3,
+   "table": [
+    "H5s",
+    "H1",
+    "H4"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 37.9,
+   "partages_pct": 13.0,
+   "P1": {
+    "brut": 4997.7,
+    "ic_brut": 99.9,
+    "verse": 4967.9,
+    "xp": 1295.6,
+    "victoires": 13.29,
+    "partages": 4.41,
+    "parties": 34.99,
+    "perte_entente": 234.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.3
+   },
+   "B_seul": {
+    "brut": 5231.8,
+    "ic_brut": 109.7,
+    "verse": 5171.7,
+    "xp": 1336.3,
+    "victoires": 13.29,
+    "partages": 4.41,
+    "parties": 34.99,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 4979.9,
+    "ic_brut": 95.6,
+    "verse": 4959.0,
+    "xp": 1293.8,
+    "victoires": 13.29,
+    "partages": 4.41,
+    "parties": 34.99,
+    "perte_entente": 234.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 17.8,
+    "heures_touchees": 0.3267
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 3,
+   "table": [
+    "H5s",
+    "H1",
+    "H4"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 37.9,
+   "partages_pct": 13.0,
+   "P1": {
+    "brut": 2445.8,
+    "ic_brut": 62.7,
+    "verse": 2445.8,
+    "xp": 776.7,
+    "victoires": 6.56,
+    "partages": 2.2,
+    "parties": 17.1,
+    "perte_entente": 140.8,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.2733
+   },
+   "B_seul": {
+    "brut": 2586.5,
+    "ic_brut": 77.4,
+    "verse": 2586.5,
+    "xp": 804.8,
+    "victoires": 6.56,
+    "partages": 2.2,
+    "parties": 17.1,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2445.8,
+    "ic_brut": 62.7,
+    "verse": 2445.8,
+    "xp": 776.7,
+    "victoires": 6.56,
+    "partages": 2.2,
+    "parties": 17.1,
+    "perte_entente": 140.8,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.2733
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 4,
+   "table": [
+    "H5s",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 27.9,
+   "partages_pct": 11.2,
+   "P1": {
+    "brut": 3205.6,
+    "ic_brut": 110.4,
+    "verse": 3205.6,
+    "xp": 927.9,
+    "victoires": 4.54,
+    "partages": 2.0,
+    "parties": 16.95,
+    "perte_entente": 74.5,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1567
+   },
+   "B_seul": {
+    "brut": 3280.2,
+    "ic_brut": 121.2,
+    "verse": 3279.7,
+    "xp": 942.7,
+    "victoires": 4.54,
+    "partages": 2.0,
+    "parties": 16.95,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 3205.6,
+    "ic_brut": 110.4,
+    "verse": 3205.6,
+    "xp": 927.9,
+    "victoires": 4.54,
+    "partages": 2.0,
+    "parties": 16.95,
+    "perte_entente": 74.5,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1567
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 4,
+   "table": [
+    "H5s",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 27.9,
+   "partages_pct": 11.2,
+   "P1": {
+    "brut": 5351.3,
+    "ic_brut": 139.6,
+    "verse": 5233.4,
+    "xp": 1348.7,
+    "victoires": 7.65,
+    "partages": 3.23,
+    "parties": 28.25,
+    "perte_entente": 136.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1867
+   },
+   "B_seul": {
+    "brut": 5487.3,
+    "ic_brut": 155.8,
+    "verse": 5319.8,
+    "xp": 1366.0,
+    "victoires": 7.65,
+    "partages": 3.23,
+    "parties": 28.25,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 5233.1,
+    "ic_brut": 118.1,
+    "verse": 5174.3,
+    "xp": 1336.9,
+    "victoires": 7.65,
+    "partages": 3.23,
+    "parties": 28.25,
+    "perte_entente": 136.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 118.2,
+    "heures_touchees": 0.2933
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 4,
+   "table": [
+    "H5s",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 27.9,
+   "partages_pct": 11.2,
+   "P1": {
+    "brut": 2527.1,
+    "ic_brut": 95.7,
+    "verse": 2527.1,
+    "xp": 768.6,
+    "victoires": 3.55,
+    "partages": 1.56,
+    "parties": 13.26,
+    "perte_entente": 36.6,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.12
+   },
+   "B_seul": {
+    "brut": 2563.7,
+    "ic_brut": 101.4,
+    "verse": 2563.7,
+    "xp": 775.9,
+    "victoires": 3.55,
+    "partages": 1.56,
+    "parties": 13.26,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2527.1,
+    "ic_brut": 95.7,
+    "verse": 2527.1,
+    "xp": 768.6,
+    "victoires": 3.55,
+    "partages": 1.56,
+    "parties": 13.26,
+    "perte_entente": 36.6,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.12
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 2,
+   "table": [
+    "H6",
+    "H2"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 52.3,
+   "partages_pct": 5.5,
+   "P1": {
+    "brut": 2514.1,
+    "ic_brut": 44.0,
+    "verse": 2514.1,
+    "xp": 804.8,
+    "victoires": 15.94,
+    "partages": 1.79,
+    "parties": 30.39,
+    "perte_entente": 11.7,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.04
+   },
+   "B_seul": {
+    "brut": 2525.8,
+    "ic_brut": 44.6,
+    "verse": 2525.8,
+    "xp": 807.1,
+    "victoires": 15.94,
+    "partages": 1.79,
+    "parties": 30.39,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2514.1,
+    "ic_brut": 44.0,
+    "verse": 2514.1,
+    "xp": 804.8,
+    "victoires": 15.94,
+    "partages": 1.79,
+    "parties": 30.39,
+    "perte_entente": 11.7,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.04
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 2,
+   "table": [
+    "H6",
+    "H2"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 52.3,
+   "partages_pct": 5.5,
+   "P1": {
+    "brut": 3843.2,
+    "ic_brut": 54.7,
+    "verse": 3843.2,
+    "xp": 1070.6,
+    "victoires": 24.43,
+    "partages": 2.61,
+    "parties": 46.33,
+    "perte_entente": 16.6,
+    "perte_rythme": 0.1,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.06
+   },
+   "B_seul": {
+    "brut": 3859.9,
+    "ic_brut": 56.2,
+    "verse": 3859.9,
+    "xp": 1074.0,
+    "victoires": 24.43,
+    "partages": 2.61,
+    "parties": 46.33,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.1,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 3843.2,
+    "ic_brut": 54.7,
+    "verse": 3843.2,
+    "xp": 1070.6,
+    "victoires": 24.43,
+    "partages": 2.61,
+    "parties": 46.33,
+    "perte_entente": 16.6,
+    "perte_rythme": 0.1,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.06
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 2,
+   "table": [
+    "H6",
+    "H2"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 52.3,
+   "partages_pct": 5.5,
+   "P1": {
+    "brut": 2030.8,
+    "ic_brut": 37.7,
+    "verse": 2030.8,
+    "xp": 708.2,
+    "victoires": 12.91,
+    "partages": 1.44,
+    "parties": 24.65,
+    "perte_entente": 13.9,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0467
+   },
+   "B_seul": {
+    "brut": 2044.8,
+    "ic_brut": 39.3,
+    "verse": 2044.8,
+    "xp": 711.0,
+    "victoires": 12.91,
+    "partages": 1.44,
+    "parties": 24.65,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 2030.8,
+    "ic_brut": 37.7,
+    "verse": 2030.8,
+    "xp": 708.2,
+    "victoires": 12.91,
+    "partages": 1.44,
+    "parties": 24.65,
+    "perte_entente": 13.9,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0467
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 3,
+   "table": [
+    "H6",
+    "H1",
+    "H4"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 57.8,
+   "partages_pct": 8.6,
+   "P1": {
+    "brut": 4077.4,
+    "ic_brut": 75.5,
+    "verse": 4077.4,
+    "xp": 1117.5,
+    "victoires": 12.71,
+    "partages": 1.76,
+    "parties": 22.06,
+    "perte_entente": 536.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.5133
+   },
+   "B_seul": {
+    "brut": 4613.4,
+    "ic_brut": 84.7,
+    "verse": 4605.9,
+    "xp": 1223.2,
+    "victoires": 12.71,
+    "partages": 1.76,
+    "parties": 22.06,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 4077.4,
+    "ic_brut": 75.5,
+    "verse": 4077.4,
+    "xp": 1117.5,
+    "victoires": 12.71,
+    "partages": 1.76,
+    "parties": 22.06,
+    "perte_entente": 536.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.5133
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 3,
+   "table": [
+    "H6",
+    "H1",
+    "H4"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 57.8,
+   "partages_pct": 8.6,
+   "P1": {
+    "brut": 6526.1,
+    "ic_brut": 114.7,
+    "verse": 6158.0,
+    "xp": 1533.6,
+    "victoires": 20.52,
+    "partages": 2.88,
+    "parties": 35.56,
+    "perte_entente": 929.7,
+    "perte_rythme": 0.3,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.6167
+   },
+   "B_seul": {
+    "brut": 7455.9,
+    "ic_brut": 109.6,
+    "verse": 6714.5,
+    "xp": 1644.9,
+    "victoires": 20.52,
+    "partages": 2.88,
+    "parties": 35.56,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.3,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 6104.4,
+    "ic_brut": 71.2,
+    "verse": 5947.1,
+    "xp": 1491.4,
+    "victoires": 20.52,
+    "partages": 2.88,
+    "parties": 35.56,
+    "perte_entente": 929.7,
+    "perte_rythme": 0.3,
+    "perte_plafond": 421.7,
+    "heures_touchees": 0.9033
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 3,
+   "table": [
+    "H6",
+    "H1",
+    "H4"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 57.8,
+   "partages_pct": 8.6,
+   "P1": {
+    "brut": 3154.6,
+    "ic_brut": 56.0,
+    "verse": 3154.6,
+    "xp": 920.4,
+    "victoires": 10.15,
+    "partages": 1.45,
+    "parties": 17.49,
+    "perte_entente": 537.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.5733
+   },
+   "B_seul": {
+    "brut": 3691.6,
+    "ic_brut": 74.9,
+    "verse": 3691.6,
+    "xp": 1027.8,
+    "victoires": 10.15,
+    "partages": 1.45,
+    "parties": 17.49,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 3154.6,
+    "ic_brut": 56.0,
+    "verse": 3154.6,
+    "xp": 920.4,
+    "victoires": 10.15,
+    "partages": 1.45,
+    "parties": 17.49,
+    "perte_entente": 537.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.5733
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 4,
+   "table": [
+    "H6",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "typique",
+   "victoires_pct": 42.4,
+   "partages_pct": 7.7,
+   "P1": {
+    "brut": 4404.3,
+    "ic_brut": 95.3,
+    "verse": 4402.5,
+    "xp": 1168.5,
+    "victoires": 7.29,
+    "partages": 1.3,
+    "parties": 17.2,
+    "perte_entente": 335.4,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.4033
+   },
+   "B_seul": {
+    "brut": 4739.7,
+    "ic_brut": 133.2,
+    "verse": 4690.8,
+    "xp": 1226.1,
+    "victoires": 7.29,
+    "partages": 1.3,
+    "parties": 17.2,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 4404.3,
+    "ic_brut": 95.3,
+    "verse": 4402.5,
+    "xp": 1168.5,
+    "victoires": 7.29,
+    "partages": 1.3,
+    "parties": 17.2,
+    "perte_entente": 335.4,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.4033
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 4,
+   "table": [
+    "H6",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "rapide",
+   "victoires_pct": 42.4,
+   "partages_pct": 7.7,
+   "P1": {
+    "brut": 7354.5,
+    "ic_brut": 141.6,
+    "verse": 6634.7,
+    "xp": 1628.9,
+    "victoires": 12.27,
+    "partages": 2.21,
+    "parties": 28.55,
+    "perte_entente": 626.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.5333
+   },
+   "B_seul": {
+    "brut": 7980.5,
+    "ic_brut": 176.9,
+    "verse": 6939.7,
+    "xp": 1689.9,
+    "victoires": 12.27,
+    "partages": 2.21,
+    "parties": 28.55,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 6320.2,
+    "ic_brut": 47.9,
+    "verse": 6118.8,
+    "xp": 1525.8,
+    "victoires": 12.27,
+    "partages": 2.21,
+    "parties": 28.55,
+    "perte_entente": 626.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 1034.3,
+    "heures_touchees": 0.85
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 4,
+   "table": [
+    "H6",
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "rythme": "lent",
+   "victoires_pct": 42.4,
+   "partages_pct": 7.7,
+   "P1": {
+    "brut": 3549.0,
+    "ic_brut": 88.8,
+    "verse": 3549.0,
+    "xp": 976.2,
+    "victoires": 5.79,
+    "partages": 1.01,
+    "parties": 13.54,
+    "perte_entente": 208.3,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.3
+   },
+   "B_seul": {
+    "brut": 3757.3,
+    "ic_brut": 115.5,
+    "verse": 3751.3,
+    "xp": 1016.7,
+    "victoires": 5.79,
+    "partages": 1.01,
+    "parties": 13.54,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "P6": {
+    "brut": 3549.0,
+    "ic_brut": 88.8,
+    "verse": 3549.0,
+    "xp": 976.2,
+    "victoires": 5.79,
+    "partages": 1.01,
+    "parties": 13.54,
+    "perte_entente": 208.3,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.3
+   }
+  }
+ ],
+ "sessions": [
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 2,
+   "15 min": {
+    "brut": 512.4,
+    "verse": 512.4,
+    "xp": 280.6,
+    "parties": 7.12
+   },
+   "30 min": {
+    "brut": 1034.2,
+    "verse": 1034.2,
+    "xp": 482.3,
+    "parties": 14.75
+   },
+   "1 h": {
+    "brut": 2067.2,
+    "verse": 2067.2,
+    "xp": 715.4,
+    "parties": 29.9
+   },
+   "2e heure": {
+    "brut": 2109.2,
+    "verse": 2109.2,
+    "xp": 421.9,
+    "parties": 30.29
+   }
+  },
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 3,
+   "15 min": {
+    "brut": 446.5,
+    "verse": 446.5,
+    "xp": 216.5,
+    "parties": 5.09
+   },
+   "30 min": {
+    "brut": 957.8,
+    "verse": 957.8,
+    "xp": 423.8,
+    "parties": 10.69
+   },
+   "1 h": {
+    "brut": 1879.3,
+    "verse": 1879.3,
+    "xp": 677.9,
+    "parties": 21.78
+   },
+   "2e heure": {
+    "brut": 1927.3,
+    "verse": 1927.3,
+    "xp": 385.6,
+    "parties": 22.19
+   }
+  },
+  {
+   "profil": "H1",
+   "niveau": "Debutant prudent",
+   "n": 4,
+   "15 min": {
+    "brut": 427.3,
+    "verse": 427.3,
+    "xp": 184.1,
+    "parties": 3.95
+   },
+   "30 min": {
+    "brut": 910.0,
+    "verse": 910.0,
+    "xp": 385.2,
+    "parties": 8.29
+   },
+   "1 h": {
+    "brut": 1876.8,
+    "verse": 1876.8,
+    "xp": 662.5,
+    "parties": 17.03
+   },
+   "2e heure": {
+    "brut": 1985.6,
+    "verse": 1985.6,
+    "xp": 483.9,
+    "parties": 17.36
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 2,
+   "15 min": {
+    "brut": 510.4,
+    "verse": 510.4,
+    "xp": 281.3,
+    "parties": 7.17
+   },
+   "30 min": {
+    "brut": 1066.3,
+    "verse": 1066.3,
+    "xp": 488.3,
+    "parties": 14.67
+   },
+   "1 h": {
+    "brut": 2197.8,
+    "verse": 2197.8,
+    "xp": 741.5,
+    "parties": 29.81
+   },
+   "2e heure": {
+    "brut": 2218.2,
+    "verse": 2218.2,
+    "xp": 443.6,
+    "parties": 30.23
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 3,
+   "15 min": {
+    "brut": 622.4,
+    "verse": 622.4,
+    "xp": 252.4,
+    "parties": 5.12
+   },
+   "30 min": {
+    "brut": 1218.4,
+    "verse": 1218.4,
+    "xp": 475.0,
+    "parties": 10.61
+   },
+   "1 h": {
+    "brut": 2524.2,
+    "verse": 2524.2,
+    "xp": 806.8,
+    "parties": 21.64
+   },
+   "2e heure": {
+    "brut": 2588.8,
+    "verse": 2588.8,
+    "xp": 518.0,
+    "parties": 22.02
+   }
+  },
+  {
+   "profil": "H2",
+   "niveau": "Joueur occasionnel",
+   "n": 4,
+   "15 min": {
+    "brut": 617.0,
+    "verse": 617.0,
+    "xp": 221.8,
+    "parties": 3.94
+   },
+   "30 min": {
+    "brut": 1359.7,
+    "verse": 1359.7,
+    "xp": 474.8,
+    "parties": 8.27
+   },
+   "1 h": {
+    "brut": 2822.9,
+    "verse": 2822.9,
+    "xp": 851.7,
+    "parties": 17.03
+   },
+   "2e heure": {
+    "brut": 2781.7,
+    "verse": 2781.7,
+    "xp": 644.1,
+    "parties": 17.56
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 2,
+   "15 min": {
+    "brut": 575.9,
+    "verse": 575.9,
+    "xp": 297.7,
+    "parties": 7.3
+   },
+   "30 min": {
+    "brut": 1187.3,
+    "verse": 1187.3,
+    "xp": 514.4,
+    "parties": 14.99
+   },
+   "1 h": {
+    "brut": 2445.5,
+    "verse": 2445.5,
+    "xp": 791.1,
+    "parties": 30.42
+   },
+   "2e heure": {
+    "brut": 2514.9,
+    "verse": 2514.9,
+    "xp": 503.0,
+    "parties": 30.85
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 3,
+   "15 min": {
+    "brut": 720.0,
+    "verse": 720.0,
+    "xp": 272.2,
+    "parties": 5.13
+   },
+   "30 min": {
+    "brut": 1413.7,
+    "verse": 1413.7,
+    "xp": 515.3,
+    "parties": 10.72
+   },
+   "1 h": {
+    "brut": 2822.6,
+    "verse": 2822.6,
+    "xp": 866.5,
+    "parties": 21.83
+   },
+   "2e heure": {
+    "brut": 2859.7,
+    "verse": 2859.7,
+    "xp": 571.9,
+    "parties": 22.21
+   }
+  },
+  {
+   "profil": "H4",
+   "niveau": "Joueur regulier",
+   "n": 4,
+   "15 min": {
+    "brut": 719.3,
+    "verse": 719.3,
+    "xp": 242.5,
+    "parties": 3.95
+   },
+   "30 min": {
+    "brut": 1454.1,
+    "verse": 1454.1,
+    "xp": 494.2,
+    "parties": 8.3
+   },
+   "1 h": {
+    "brut": 2918.3,
+    "verse": 2918.3,
+    "xp": 871.0,
+    "parties": 17.07
+   },
+   "2e heure": {
+    "brut": 2970.0,
+    "verse": 2970.0,
+    "xp": 681.8,
+    "parties": 17.56
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 2,
+   "15 min": {
+    "brut": 619.2,
+    "verse": 619.2,
+    "xp": 303.7,
+    "parties": 7.19
+   },
+   "30 min": {
+    "brut": 1274.0,
+    "verse": 1274.0,
+    "xp": 530.9,
+    "parties": 14.84
+   },
+   "1 h": {
+    "brut": 2576.3,
+    "verse": 2576.3,
+    "xp": 817.3,
+    "parties": 30.08
+   },
+   "2e heure": {
+    "brut": 2690.8,
+    "verse": 2690.8,
+    "xp": 538.2,
+    "parties": 30.55
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 3,
+   "15 min": {
+    "brut": 755.7,
+    "verse": 755.7,
+    "xp": 277.6,
+    "parties": 5.06
+   },
+   "30 min": {
+    "brut": 1553.9,
+    "verse": 1553.9,
+    "xp": 541.0,
+    "parties": 10.52
+   },
+   "1 h": {
+    "brut": 3130.3,
+    "verse": 3130.3,
+    "xp": 928.1,
+    "parties": 21.59
+   },
+   "2e heure": {
+    "brut": 3231.0,
+    "verse": 3231.0,
+    "xp": 646.6,
+    "parties": 21.98
+   }
+  },
+  {
+   "profil": "H5s",
+   "niveau": "Joueur experimente",
+   "n": 4,
+   "15 min": {
+    "brut": 800.7,
+    "verse": 800.7,
+    "xp": 258.6,
+    "parties": 3.94
+   },
+   "30 min": {
+    "brut": 1631.8,
+    "verse": 1631.8,
+    "xp": 529.5,
+    "parties": 8.28
+   },
+   "1 h": {
+    "brut": 3223.6,
+    "verse": 3223.6,
+    "xp": 931.6,
+    "parties": 16.98
+   },
+   "2e heure": {
+    "brut": 3396.4,
+    "verse": 3395.5,
+    "xp": 766.2,
+    "parties": 17.42
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 2,
+   "15 min": {
+    "brut": 594.6,
+    "verse": 594.6,
+    "xp": 301.8,
+    "parties": 7.31
+   },
+   "30 min": {
+    "brut": 1234.0,
+    "verse": 1234.0,
+    "xp": 524.2,
+    "parties": 15.08
+   },
+   "1 h": {
+    "brut": 2509.6,
+    "verse": 2509.6,
+    "xp": 803.9,
+    "parties": 30.47
+   },
+   "2e heure": {
+    "brut": 2558.5,
+    "verse": 2558.5,
+    "xp": 511.7,
+    "parties": 30.89
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 3,
+   "15 min": {
+    "brut": 1058.6,
+    "verse": 1058.6,
+    "xp": 340.3,
+    "parties": 5.14
+   },
+   "30 min": {
+    "brut": 2050.7,
+    "verse": 2050.7,
+    "xp": 643.7,
+    "parties": 10.8
+   },
+   "1 h": {
+    "brut": 3970.7,
+    "verse": 3970.7,
+    "xp": 1096.1,
+    "parties": 22.01
+   },
+   "2e heure": {
+    "brut": 4247.0,
+    "verse": 4246.5,
+    "xp": 849.3,
+    "parties": 22.45
+   }
+  },
+  {
+   "profil": "H6",
+   "niveau": "Expert qui s'adapte (apres 5 parties contre les memes joueurs)",
+   "n": 4,
+   "15 min": {
+    "brut": 1105.8,
+    "verse": 1105.8,
+    "xp": 320.7,
+    "parties": 3.98
+   },
+   "30 min": {
+    "brut": 2293.1,
+    "verse": 2293.1,
+    "xp": 663.0,
+    "parties": 8.37
+   },
+   "1 h": {
+    "brut": 4337.0,
+    "verse": 4335.8,
+    "xp": 1155.0,
+    "parties": 17.17
+   },
+   "2e heure": {
+    "brut": 4228.9,
+    "verse": 4219.2,
+    "xp": 931.7,
+    "parties": 17.58
+   }
+  }
+ ],
+ "avant_apres": [
+  {
+   "scenario": "S1 deux amis honnetes (duel)",
+   "n": 2,
+   "rythme": "typique",
+   "suivi": 0,
+   "b1bis_publie_B": {
+    "brut": 2085.8,
+    "verse": 2085.8,
+    "xp": 719.1
+   },
+   "b1bis_publie_B_O4r": {
+    "brut": 2083.1,
+    "verse": 2083.1,
+    "xp": 718.6
+   },
+   "modele_bisB_P0": {
+    "brut": 2068.4,
+    "ic_brut": 44.0,
+    "verse": 2068.4,
+    "xp": 715.7,
+    "victoires": 12.97,
+    "partages": 1.82,
+    "parties": 28.26,
+    "perte_entente": 13.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.02
+   },
+   "modele_terA_P0": {
+    "brut": 2144.7,
+    "ic_brut": 42.5,
+    "verse": 2144.7,
+    "xp": 730.9,
+    "victoires": 12.26,
+    "partages": 4.12,
+    "parties": 29.31,
+    "perte_entente": 3.6,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0133
+   },
+   "modele_terA_P1": {
+    "brut": 2144.7,
+    "ic_brut": 42.5,
+    "verse": 2144.7,
+    "xp": 730.9,
+    "victoires": 12.26,
+    "partages": 4.12,
+    "parties": 29.31,
+    "perte_entente": 3.6,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0133
+   },
+   "modele_terA_Bseul": {
+    "brut": 2148.2,
+    "ic_brut": 43.0,
+    "verse": 2148.2,
+    "xp": 731.6,
+    "victoires": 12.26,
+    "partages": 4.12,
+    "parties": 29.31,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "modele_terA_P6": {
+    "brut": 2144.7,
+    "ic_brut": 42.5,
+    "verse": 2144.7,
+    "xp": 730.9,
+    "victoires": 12.26,
+    "partages": 4.12,
+    "parties": 29.31,
+    "perte_entente": 3.6,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0133
+   }
+  },
+  {
+   "scenario": "S2 niveaux tres differents (H5s-H1)",
+   "n": 2,
+   "rythme": "typique",
+   "suivi": 0,
+   "b1bis_publie_B": {
+    "brut": 2825.2,
+    "verse": 2825.2,
+    "xp": 867.0
+   },
+   "b1bis_publie_B_O4r": {
+    "brut": 2699.7,
+    "verse": 2699.7,
+    "xp": 841.9
+   },
+   "modele_bisB_P0": {
+    "brut": 2846.4,
+    "ic_brut": 49.2,
+    "verse": 2846.4,
+    "xp": 871.3,
+    "victoires": 19.41,
+    "partages": 0.89,
+    "parties": 29.92,
+    "perte_entente": 132.3,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1733
+   },
+   "modele_terA_P0": {
+    "brut": 2900.4,
+    "ic_brut": 47.3,
+    "verse": 2900.4,
+    "xp": 882.1,
+    "victoires": 18.86,
+    "partages": 2.43,
+    "parties": 30.58,
+    "perte_entente": 111.6,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1633
+   },
+   "modele_terA_P1": {
+    "brut": 2900.4,
+    "ic_brut": 47.3,
+    "verse": 2900.4,
+    "xp": 882.1,
+    "victoires": 18.86,
+    "partages": 2.43,
+    "parties": 30.58,
+    "perte_entente": 111.6,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1633
+   },
+   "modele_terA_Bseul": {
+    "brut": 3012.0,
+    "ic_brut": 43.6,
+    "verse": 3012.0,
+    "xp": 904.4,
+    "victoires": 18.86,
+    "partages": 2.43,
+    "parties": 30.58,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "modele_terA_P6": {
+    "brut": 2900.4,
+    "ic_brut": 47.3,
+    "verse": 2900.4,
+    "xp": 882.1,
+    "victoires": 18.86,
+    "partages": 2.43,
+    "parties": 30.58,
+    "perte_entente": 111.6,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.1633
+   }
+  },
+  {
+   "scenario": "S3 experimente contre 3 debutants (4j)",
+   "n": 4,
+   "rythme": "typique",
+   "suivi": 0,
+   "b1bis_publie_B": {
+    "brut": 4340.0,
+    "verse": 4322.3,
+    "xp": 1149.5
+   },
+   "b1bis_publie_B_O4r": {
+    "brut": 4106.6,
+    "verse": 4106.5,
+    "xp": 1106.3
+   },
+   "modele_bisB_P0": {
+    "brut": 4165.0,
+    "ic_brut": 106.2,
+    "verse": 4163.9,
+    "xp": 1118.0,
+    "victoires": 7.05,
+    "partages": 0.86,
+    "parties": 16.65,
+    "perte_entente": 312.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.3967
+   },
+   "modele_terA_P0": {
+    "brut": 4195.0,
+    "ic_brut": 106.2,
+    "verse": 4194.8,
+    "xp": 1126.5,
+    "victoires": 6.53,
+    "partages": 1.97,
+    "parties": 17.11,
+    "perte_entente": 270.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.3667
+   },
+   "modele_terA_P1": {
+    "brut": 4126.0,
+    "ic_brut": 103.4,
+    "verse": 4126.0,
+    "xp": 1112.7,
+    "victoires": 6.53,
+    "partages": 1.97,
+    "parties": 17.11,
+    "perte_entente": 339.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.3933
+   },
+   "modele_terA_Bseul": {
+    "brut": 4465.0,
+    "ic_brut": 140.7,
+    "verse": 4429.9,
+    "xp": 1173.5,
+    "victoires": 6.53,
+    "partages": 1.97,
+    "parties": 17.11,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "modele_terA_P6": {
+    "brut": 4126.0,
+    "ic_brut": 103.4,
+    "verse": 4126.0,
+    "xp": 1112.7,
+    "victoires": 6.53,
+    "partages": 1.97,
+    "parties": 17.11,
+    "perte_entente": 339.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.3933
+   }
+  },
+  {
+   "scenario": "S6 joueur honnete (compte 2) face a une paire complice (3j)",
+   "n": 3,
+   "rythme": "typique",
+   "suivi": 2,
+   "b1bis_publie_B": null,
+   "b1bis_publie_B_O4r": null,
+   "modele_bisB_P0": {
+    "brut": 978.2,
+    "ic_brut": 57.2,
+    "verse": 978.2,
+    "xp": 497.1,
+    "victoires": 2.54,
+    "partages": 0.68,
+    "parties": 20.66,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "modele_terA_P0": {
+    "brut": 1053.9,
+    "ic_brut": 55.2,
+    "verse": 1053.9,
+    "xp": 512.8,
+    "victoires": 2.36,
+    "partages": 1.59,
+    "parties": 21.5,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "modele_terA_P1": {
+    "brut": 1053.9,
+    "ic_brut": 55.2,
+    "verse": 1053.9,
+    "xp": 512.8,
+    "victoires": 2.36,
+    "partages": 1.59,
+    "parties": 21.5,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "modele_terA_Bseul": {
+    "brut": 1053.9,
+    "ic_brut": 55.2,
+    "verse": 1053.9,
+    "xp": 512.8,
+    "victoires": 2.36,
+    "partages": 1.59,
+    "parties": 21.5,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "modele_terA_P6": {
+    "brut": 1053.9,
+    "ic_brut": 55.2,
+    "verse": 1053.9,
+    "xp": 512.8,
+    "victoires": 2.36,
+    "partages": 1.59,
+    "parties": 21.5,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   }
+  },
+  {
+   "scenario": "S7 serveur peu peuple : les 3 memes joueurs (3j)",
+   "n": 3,
+   "rythme": "typique",
+   "suivi": 0,
+   "b1bis_publie_B": {
+    "brut": 2200.2,
+    "verse": 2200.2,
+    "xp": 741.9
+   },
+   "b1bis_publie_B_O4r": {
+    "brut": 2195.1,
+    "verse": 2195.1,
+    "xp": 740.9
+   },
+   "modele_bisB_P0": {
+    "brut": 2186.4,
+    "ic_brut": 82.3,
+    "verse": 2186.4,
+    "xp": 739.0,
+    "victoires": 6.16,
+    "partages": 0.6,
+    "parties": 21.04,
+    "perte_entente": 8.7,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0233
+   },
+   "modele_terA_P0": {
+    "brut": 2262.3,
+    "ic_brut": 81.8,
+    "verse": 2262.3,
+    "xp": 754.5,
+    "victoires": 6.03,
+    "partages": 1.42,
+    "parties": 21.64,
+    "perte_entente": 11.2,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0367
+   },
+   "modele_terA_P1": {
+    "brut": 2269.5,
+    "ic_brut": 82.9,
+    "verse": 2269.5,
+    "xp": 755.9,
+    "victoires": 6.03,
+    "partages": 1.42,
+    "parties": 21.64,
+    "perte_entente": 4.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.02
+   },
+   "modele_terA_Bseul": {
+    "brut": 2273.6,
+    "ic_brut": 83.6,
+    "verse": 2273.6,
+    "xp": 756.7,
+    "victoires": 6.03,
+    "partages": 1.42,
+    "parties": 21.64,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "modele_terA_P6": {
+    "brut": 2269.5,
+    "ic_brut": 82.9,
+    "verse": 2269.5,
+    "xp": 755.9,
+    "victoires": 6.03,
+    "partages": 1.42,
+    "parties": 21.64,
+    "perte_entente": 4.1,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.02
+   }
+  },
+  {
+   "scenario": "S8 deux joueurs honnetes RAPIDES",
+   "n": 2,
+   "rythme": "rapide",
+   "suivi": 0,
+   "b1bis_publie_B": {
+    "brut": 3258.5,
+    "verse": 3258.5,
+    "xp": 953.7
+   },
+   "b1bis_publie_B_O4r": {
+    "brut": 3256.7,
+    "verse": 3256.7,
+    "xp": 953.3
+   },
+   "modele_bisB_P0": {
+    "brut": 3261.8,
+    "ic_brut": 56.4,
+    "verse": 3261.8,
+    "xp": 954.4,
+    "victoires": 20.44,
+    "partages": 2.68,
+    "parties": 43.64,
+    "perte_entente": 5.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.02
+   },
+   "modele_terA_P0": {
+    "brut": 3389.2,
+    "ic_brut": 54.6,
+    "verse": 3389.2,
+    "xp": 979.8,
+    "victoires": 19.49,
+    "partages": 6.3,
+    "parties": 45.06,
+    "perte_entente": 6.3,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0167
+   },
+   "modele_terA_P1": {
+    "brut": 3389.2,
+    "ic_brut": 54.6,
+    "verse": 3389.2,
+    "xp": 979.8,
+    "victoires": 19.49,
+    "partages": 6.3,
+    "parties": 45.06,
+    "perte_entente": 6.3,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0167
+   },
+   "modele_terA_Bseul": {
+    "brut": 3395.5,
+    "ic_brut": 54.9,
+    "verse": 3395.5,
+    "xp": 981.1,
+    "victoires": 19.49,
+    "partages": 6.3,
+    "parties": 45.06,
+    "perte_entente": 0.0,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0
+   },
+   "modele_terA_P6": {
+    "brut": 3389.2,
+    "ic_brut": 54.6,
+    "verse": 3389.2,
+    "xp": 979.8,
+    "victoires": 19.49,
+    "partages": 6.3,
+    "parties": 45.06,
+    "perte_entente": 6.3,
+    "perte_rythme": 0.0,
+    "perte_plafond": 0.0,
+    "heures_touchees": 0.0167
+   }
+  }
+ ],
+ "_duree_s": 15.2
+}

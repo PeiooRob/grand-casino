@@ -60,6 +60,18 @@ Retour : [[Accueil]].
     - (h) vente d'effets de victoire cosmétiques **hors de la table** (aucune offre en Robux à la table, D-94).
 
     Voir [[B1-03 Arbitrages avant B2 et défauts des simulations]] et [[B1-01 Réconciliation B0 et B1]], § 6.
+  - **17/12/2026 (D-100) : propositions nées de l'étude B1 ter, non validées** (simulations seulement) :
+    - (i) étendre O4r aux récompenses partagées (protection « P1 ») : c'est la correction de K-64 dans les simulations ; sa reprise dans le jeu reste à décider ;
+    - (j) plafond de Crédits **propre à la table**, strict (P6 : rien au-delà de 6 500 bruts par heure) ou souple (P5 : 10 % au-delà) ; seule mesure qui tient la cible de 6 500 ;
+    - (k) pistes écartées par les mesures : seuil d'O4r durci ou progressif (P2, P3), plafond de l'avance nette (P4) ;
+    - (l) compteurs des protections attachés au joueur, avec la même durabilité que l'identifiant de partie ;
+    - (m) seules les victoires à plein tarif font avancer la série personnelle ;
+    - (n) message au joueur quand sa récompense est réduite ;
+    - (o) suspendre la mort subite pendant le délai de reconnexion d'un finaliste absent ;
+    - (p) mesurer l'adaptation d'un joueur attentif plutôt que remplacer H5 par H5s ;
+    - (q) mélanger les sièges, ou signaler discrètement que deux joueurs sont entrés ensemble, contre l'entente à 3.
+
+    Voir [[Table de bluff - B1 ter (vérification et corrections)]] et [[RAPPORT_B1_ter]].
 
 - **Azure Network, Sapphire Control, Cœur de Saphir** : configurations prêtes, mais **ne pas commencer** sans demande (D-21). Voir [[Salon Saphir]].
 - **Progression obligatoire des difficultés dans tous les jeux de l'Aile** (14/12/2026) : règle validée pour Azure Network seulement (D-58), programmée le 14/12/2026 (D-59) avec un module réutilisable (`ProgressionDifficultes` : il suffira d'ajouter `CONFIG.PROGRESSION` à un jeu) ; sa généralisation (Ruby Pulse, Ruby Prism, Crimson Code, Sapphire Tactics, puis Sapphire Control) est **à étudier**. Points ouverts : définition d'une « victoire » propre à chaque jeu, préservation des acquis par lecture des records existants, protection du Salon Rubis. Voir [[Azure Network]], section 7 bis.

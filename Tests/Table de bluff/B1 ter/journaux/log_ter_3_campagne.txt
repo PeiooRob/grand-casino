@@ -1,0 +1,361 @@
+﻿== 0. Controle : entente a deux par Coalition identique a la paire X4 du moteur : OK (0 difference(s) sur 900 parties)
+== 1. Habilete (series de 10 revanches, 5000 series) : part de l'experimente | 1re partie, moyenne des 10, parties 6 a 10
+2j H0   | H5s  26.5  26.0  25.9 | H6   68.5  93.6  97.6 | H5   70.1  70.0  69.9
+2j H1   | H5s  66.0  66.3  66.3 | H6   48.8  65.6  69.6 | H5   51.0  50.3  49.9
+2j H1a  | H5s  45.6  45.0  45.2 | H6   62.4  68.0  70.0 | H5   63.7  63.3  63.2
+2j H2   | H5s  58.9  59.3  59.2 | H6   54.6  55.8  56.3 | H5   56.1  55.7  55.6
+2j H3   | H5s  54.0  54.0  54.0 | H6   58.7  54.9  54.3 | H5   60.0  59.3  59.1
+2j H4   | H5s  54.4  53.7  53.5 | H6   55.7  71.5  73.9 | H5   56.9  57.4  57.4
+2j H5   | H5s  46.4  46.2  46.2 | H6   47.7  48.8  48.9 | H5   50.1  50.0  50.1
+2j H5p  | H5s  59.9  59.2  58.9 | H6   47.6  74.4  78.9 | H5   49.4  49.4  49.1
+2j H5a  | H5s  41.3  40.8  40.8 | H6   42.9  64.9  67.3 | H5   46.4  46.4  46.4
+2j H5s  | H5s  50.9  50.1  50.0 | H6   51.5  63.8  66.3 | H5   53.3  53.7  53.7
+2j H6   | H5s  48.3  35.7  33.0 | H6   50.2  50.2  50.1 | H5   52.7  50.7  50.5
+2j P1   | H5s  77.7  78.1  78.0 | H6   33.4  87.0  94.2 | H5   37.7  37.7  37.4
+2j P2   | H5s  59.7  59.2  59.5 | H6   39.0  81.5  88.0 | H5   40.2  39.6  39.8
+2j P3   | H5s  17.5  16.6  16.5 | H6   70.5  96.8 100.0 | H5   66.9  66.3  65.8
+2j P4   | H5s  26.6  27.0  27.1 | H6   66.8  96.4 100.0 | H5   71.0  70.5  70.0
+3j H0   | H5s   8.9   8.1   8.0 | H6   40.4  82.8  89.9 | H5   41.3  39.5  39.3
+3j H1   | H5s  51.0  51.6  51.4 | H6   42.2  54.9  58.5 | H5   44.6  45.4  45.5
+3j H1a  | H5s  20.5  20.1  19.7 | H6   39.9  48.8  52.4 | H5   41.1  39.5  39.0
+3j H2   | H5s  39.9  39.2  38.9 | H6   42.7  41.6  40.8 | H5   43.9  43.6  43.2
+3j H4   | H5s  38.1  38.2  38.0 | H6   47.3  63.1  65.0 | H5   48.6  49.0  48.8
+3j H5   | H5s  23.9  23.9  23.7 | H6   31.8  30.5  29.8 | H5   33.5  33.5  33.4
+3j H5s  | H5s  33.4  33.3  33.2 | H6   41.9  53.2  55.9 | H5   43.2  44.3  44.0
+3j H6   | H5s  25.6  22.2  20.8 | H6   34.2  33.6  33.5 | H5   35.9  36.8  37.8
+3j P1   | H5s  76.3  77.2  77.3 | H6   40.3  85.3  92.2 | H5   45.9  48.4  49.0
+3j P2   | H5s  31.5  28.7  28.0 | H6   24.1  57.5  61.3 | H5   22.3  21.2  20.9
+3j P3   | H5s   6.2   6.4   6.6 | H6   50.5  93.7 100.0 | H5   47.7  46.7  46.6
+3j P4   | H5s   5.8   4.9   4.7 | H6   36.5  93.5 100.0 | H5   39.8  34.1  33.0
+3j pop  | H5s  35.7  35.8  35.6 | H6   41.0  46.9  48.3 | H5   42.3  42.1  41.8
+4j H0   | H5s   2.9   2.9   2.8 | H6   21.9  72.0  82.0 | H5   22.2  22.7  22.6
+4j H1   | H5s  42.1  42.5  42.6 | H6   38.6  48.1  51.7 | H5   41.1  41.6  41.5
+4j H1a  | H5s   8.8   9.4   9.6 | H6   26.0  37.0  40.9 | H5   26.5  26.2  26.2
+4j H2   | H5s  28.5  28.4  28.1 | H6   34.8  33.0  32.6 | H5   35.7  35.7  35.3
+4j H4   | H5s  28.7  29.1  29.1 | H6   39.0  54.5  58.6 | H5   40.5  41.0  40.9
+4j H5   | H5s  14.7  14.4  14.2 | H6   23.6  22.1  21.2 | H5   25.0  25.1  25.3
+4j H5s  | H5s  24.7  25.1  25.2 | H6   34.7  46.0  49.9 | H5   36.4  36.8  36.8
+4j H6   | H5s  15.9  15.4  14.6 | H6   24.7  24.9  25.2 | H5   26.1  28.1  29.2
+4j P1   | H5s  78.1  77.2  77.1 | H6   53.8  84.3  92.2 | H5   61.3  60.3  60.3
+4j P2   | H5s  23.4  24.3  24.4 | H6   19.4  57.6  61.5 | H5   15.2  15.8  15.9
+4j P3   | H5s   5.7   5.5   5.5 | H6   37.8  85.8  96.0 | H5   32.7  33.8  33.9
+4j P4   | H5s   5.0   5.3   5.2 | H6   32.7  93.1 100.0 | H5   35.9  36.0  35.8
+4j pop  | H5s  25.6  25.2  25.2 | H6   32.6  36.5  38.1 | H5   33.3  33.5  33.4
+== 1b. Habilete sur donnes en miroir (10000 donnes), sans mort subite (D), mort subite A, mort subite B
+H5s-H1    D  64.6 | A  66.5 ±0.6 | B  66.9 | (B1 bis : A 66.45, B 66.88) | retour du mene (A) 11.0 %
+H5-H1     D  50.3 | A  50.8 ±0.7 | B  50.6 | (B1 bis : A 50.82, B 50.57) | retour du mene (A) 10.2 %
+H5s-H0    D  28.3 | A  26.0 ±0.6 | B  24.6 | (B1 bis : A None, B None) | retour du mene (A) 10.8 %
+H5-H0     D  68.9 | A  70.1 ±0.6 | B  70.1 | (B1 bis : A None, B None) | retour du mene (A) 12.5 %
+H5s-pop   D  55.5 | A  56.5 ±0.7 | B  56.9 | (B1 bis : A 56.54, B 56.9) | retour du mene (A) 13.6 %
+H5s-pop3  D  35.0 | A  35.8 ±0.5 | B  36.1 | (B1 bis : A 35.82, B 36.14) | retour du mene (A) 10.7 %
+H5s-pop4  D  24.6 | A  25.5 ±0.4 | B  25.8 | (B1 bis : A 25.52, B 25.78) | retour du mene (A) 7.8 %
+P2-H5s    D  40.2 | A  40.2 ±0.7 | B  40.2 | (B1 bis : A 40.24, B 40.24) | retour du mene (A) 1.5 %
+P4-H5s    D  68.3 | A  73.0 ±0.5 | B  75.5 | (B1 bis : A 73.02, B 75.45) | retour du mene (A) 15.8 %
+H0-H5s    D  71.5 | A  74.1 ±0.6 | B  75.4 | (B1 bis : A 74.07, B 75.44) | retour du mene (A) 10.1 %
+P1-H5     D  61.9 | A  61.8 ±0.7 | B  62.6 | (B1 bis : A 61.82, B 62.61) | retour du mene (A) 2.8 %
+H1-H5s3   D  21.8 | A  20.1 ±0.4 | B  19.7 | (B1 bis : A 20.09, B 19.67) | retour du mene (A) 11.5 %
+H1-H5s4   D  15.4 | A  14.2 ±0.3 | B  13.9 | (B1 bis : A 14.16, B 13.93) | retour du mene (A) 9.4 %
+== 1c. D'ou vient l'avantage : annonce ou decision ? (duel, 5000 donnes en miroir ; M:x:y = annonce comme x, decide comme y)
+H0         contre H0  49.5 | H1  64.1 | H2  53.2 | H5s  73.8
+M:H5s:H0   contre H0  70.1 | H1  45.6 | H2  49.9 | H5s  53.0
+M:H0:H5s   contre H0  17.8 | H1  77.2 | H2  59.1 | H5s  76.9
+H5s        contre H0  25.9 | H1  66.2 | H2  59.9 | H5s  50.4
+M:H5s:H1   contre H0  31.9 | H1  61.4 | H2  55.3 | H5s  50.3
+M:H1:H5s   contre H0  28.4 | H1  55.4 | H2  55.4 | H5s  34.1
+H1         contre H0  36.3 | H1  50.3 | H2  49.7 | H5s  33.4
+== 2. Equite des sieges, partie isolee (50000 parties, joueurs identiques) : part selon la position (0 = premier annonceur)
+H5s  2j parite 0 A  | positions 50.58 49.42 | ecart max 0.58 pt (ic ±0.40) | B1 bis (mort subite B) 0.27
+H5s  2j parite 0 D  | positions 48.80 51.20 | ecart max 1.20 pt (ic ±0.36)
+H5s  3j parite 0 A  | positions 33.54 34.58 31.88 | ecart max 1.46 pt (ic ±0.39) | B1 bis (mort subite B) 1.53
+H5s  3j parite 0 D  | positions 35.10 34.25 30.64 | ecart max 2.69 pt (ic ±0.36)
+H5s  3j parite 0 AJ | positions 33.58 34.53 31.89 | ecart max 1.44 pt (ic ±0.39)
+H5s  3j parite 1 A  | positions 31.95 34.88 33.16 | ecart max 1.55 pt (ic ±0.39) | B1 bis (mort subite B) 1.46
+H5s  3j parite 1 D  | positions 33.67 34.61 31.71 | ecart max 1.62 pt (ic ±0.35)
+H5s  3j parite 1 AJ | positions 31.91 34.91 33.18 | ecart max 1.58 pt (ic ±0.39)
+H5s  4j parite 0 A  | positions 25.25 27.99 24.71 22.04 | ecart max 2.99 pt (ic ±0.37) | B1 bis (mort subite B) 2.87
+H5s  4j parite 0 D  | positions 25.43 27.30 23.62 23.64 | ecart max 2.30 pt (ic ±0.33)
+H5   2j parite 0 A  | positions 50.80 49.20 | ecart max 0.80 pt (ic ±0.42) | B1 bis (mort subite B) 0.56
+H5   2j parite 0 D  | positions 50.73 49.27 | ecart max 0.73 pt (ic ±0.39)
+H5   3j parite 0 A  | positions 33.97 33.02 33.02 | ecart max 0.63 pt (ic ±0.40) | B1 bis (mort subite B) 0.81
+H5   3j parite 0 D  | positions 34.15 32.91 32.94 | ecart max 0.82 pt (ic ±0.39)
+H5   3j parite 0 AJ | positions 33.92 33.11 32.98 | ecart max 0.58 pt (ic ±0.40)
+H5   3j parite 1 A  | positions 30.10 33.41 36.49 | ecart max 3.24 pt (ic ±0.41) | B1 bis (mort subite B) 3.19
+H5   3j parite 1 D  | positions 30.42 33.33 36.25 | ecart max 2.92 pt (ic ±0.38)
+H5   3j parite 1 AJ | positions 30.11 33.43 36.46 | ecart max 3.23 pt (ic ±0.41)
+H5   4j parite 0 A  | positions 22.47 27.41 24.53 25.60 | ecart max 2.53 pt (ic ±0.38) | B1 bis (mort subite B) 2.49
+H5   4j parite 0 D  | positions 22.59 27.12 24.19 26.10 | ecart max 2.41 pt (ic ±0.36)
+pop  2j parite 0 A  | positions 50.27 49.73 | ecart max 0.27 pt (ic ±0.41) | B1 bis (mort subite B) 0.31
+pop  2j parite 0 D  | positions 50.27 49.73 | ecart max 0.27 pt (ic ±0.39)
+pop  3j parite 0 A  | positions 33.43 33.20 33.37 | ecart max 0.14 pt (ic ±0.39) | B1 bis (mort subite B) 0.16
+pop  3j parite 0 D  | positions 33.52 33.23 33.25 | ecart max 0.18 pt (ic ±0.37)
+pop  3j parite 0 AJ | positions 33.45 33.20 33.35 | ecart max 0.13 pt (ic ±0.39)
+pop  3j parite 1 A  | positions 32.87 33.69 33.44 | ecart max 0.47 pt (ic ±0.39) | B1 bis (mort subite B) 0.53
+pop  3j parite 1 D  | positions 32.98 33.57 33.45 | ecart max 0.35 pt (ic ±0.37)
+pop  3j parite 1 AJ | positions 32.90 33.73 33.37 | ecart max 0.43 pt (ic ±0.39)
+pop  4j parite 0 A  | positions 25.00 25.01 25.02 24.97 | ecart max 0.03 pt (ic ±0.36) | B1 bis (mort subite B) 0.05
+pop  4j parite 0 D  | positions 25.04 25.00 24.87 25.09 | ecart max 0.13 pt (ic ±0.34)
+H1   2j parite 0 A  | positions 49.80 50.20 | ecart max 0.20 pt (ic ±0.38)
+H1   2j parite 0 D  | positions 49.85 50.15 | ecart max 0.15 pt (ic ±0.36)
+H1   3j parite 0 A  | positions 33.41 33.21 33.38 | ecart max 0.13 pt (ic ±0.37)
+H1   3j parite 0 D  | positions 33.35 33.30 33.35 | ecart max 0.03 pt (ic ±0.35)
+H1   3j parite 0 AJ | positions 33.41 33.21 33.38 | ecart max 0.13 pt (ic ±0.37)
+H1   3j parite 1 A  | positions 33.19 33.36 33.46 | ecart max 0.15 pt (ic ±0.37)
+H1   3j parite 1 D  | positions 33.12 33.46 33.42 | ecart max 0.21 pt (ic ±0.35)
+H1   3j parite 1 AJ | positions 33.19 33.36 33.46 | ecart max 0.15 pt (ic ±0.37)
+H1   4j parite 0 A  | positions 24.90 25.16 24.80 25.14 | ecart max 0.20 pt (ic ±0.35)
+H1   4j parite 0 D  | positions 24.98 25.08 24.82 25.12 | ecart max 0.18 pt (ic ±0.32)
+table mixte 3j, debutant en position 0 : debutant 20.8 | experts 38.9 40.3 | ecart entre experts 1.3 pt
+table mixte 3j, debutant en position 1 : debutant 18.8 | experts 40.5 40.7 | ecart entre experts 0.2 pt
+table mixte 3j, debutant en position 2 : debutant 19.9 | experts 37.7 42.5 | ecart entre experts 4.8 pt
+table mixte 4j, debutant en position 0 : debutant 14.0 | experts 30.1 29.3 26.7 | ecart entre experts 3.4 pt
+table mixte 4j, debutant en position 1 : debutant 14.5 | experts 30.2 27.1 28.2 | ecart entre experts 3.1 pt
+table mixte 4j, debutant en position 2 : debutant 15.4 | experts 29.0 29.9 25.7 | ecart entre experts 4.1 pt
+table mixte 4j, debutant en position 3 : debutant 13.8 | experts 27.1 30.2 28.8 | ecart entre experts 3.1 pt
+== 3. Chaque profil seul face a la population de reference, face a des experimentes H5s, face a des debutants H1 (5000 donnes)
+H0   2j | face a la population  57.3 ±1.0 | face a H5s  73.8 | face a H1  64.1 | equitable 50.0
+H0   3j | face a la population  51.6 ±0.9 | face a H5s  70.0 | face a H1  65.6 | equitable 33.3
+H0   4j | face a la population  45.9 ±0.8 | face a H5s  69.8 | face a H1  64.1 | equitable 25.0
+H1   2j | face a la population  47.0 ±0.9 | face a H5s  33.4 | face a H1  50.3 | equitable 50.0
+H1   3j | face a la population  26.6 ±0.7 | face a H5s  20.4 | face a H1  33.6 | equitable 33.3
+H1   4j | face a la population  17.5 ±0.5 | face a H5s  14.2 | face a H1  25.1 | equitable 25.0
+H1a  2j | face a la population  50.4 ±0.9 | face a H5s  54.2 | face a H1  49.6 | equitable 50.0
+H1a  3j | face a la population  42.2 ±0.8 | face a H5s  48.6 | face a H1  48.0 | equitable 33.3
+H1a  4j | face a la population  36.4 ±0.7 | face a H5s  46.2 | face a H1  44.9 | equitable 25.0
+H2   2j | face a la population  48.5 ±0.9 | face a H5s  39.5 | face a H1  50.6 | equitable 50.0
+H2   3j | face a la population  32.3 ±0.7 | face a H5s  28.9 | face a H1  38.6 | equitable 33.3
+H2   4j | face a la population  23.9 ±0.6 | face a H5s  23.2 | face a H1  31.7 | equitable 25.0
+H3   2j | face a la population  49.2 ±0.9 | face a H5s  45.6 | face a H1  50.4 | equitable 50.0
+H3   3j | face a la population  36.1 ±0.8 | face a H5s  35.8 | face a H1  42.2 | equitable 33.3
+H3   4j | face a la population  28.2 ±0.6 | face a H5s  30.7 | face a H1  36.2 | equitable 25.0
+H4   2j | face a la population  53.8 ±0.9 | face a H5s  46.5 | face a H1  66.4 | equitable 50.0
+H4   3j | face a la population  33.1 ±0.7 | face a H5s  28.7 | face a H1  49.0 | equitable 33.3
+H4   4j | face a la population  22.2 ±0.6 | face a H5s  20.9 | face a H1  39.0 | equitable 25.0
+H5   2j | face a la population  55.0 ±1.0 | face a H5s  54.2 | face a H1  50.5 | equitable 50.0
+H5   3j | face a la population  42.5 ±0.8 | face a H5s  44.3 | face a H1  44.8 | equitable 33.3
+H5   4j | face a la population  33.7 ±0.6 | face a H5s  36.7 | face a H1  41.3 | equitable 25.0
+H5p  2j | face a la population  53.9 ±0.9 | face a H5s  40.5 | face a H1  65.7 | equitable 50.0
+H5p  3j | face a la population  29.8 ±0.7 | face a H5s  22.1 | face a H1  46.4 | equitable 33.3
+H5p  4j | face a la population  19.3 ±0.5 | face a H5s  14.7 | face a H1  35.9 | equitable 25.0
+H5a  2j | face a la population  49.6 ±1.0 | face a H5s  58.9 | face a H1  32.5 | equitable 50.0
+H5a  3j | face a la population  50.1 ±0.8 | face a H5s  58.7 | face a H1  40.4 | equitable 33.3
+H5a  4j | face a la population  45.6 ±0.7 | face a H5s  56.2 | face a H1  41.4 | equitable 25.0
+H5s  2j | face a la population  56.6 ±0.9 | face a H5s  50.4 | face a H1  66.2 | equitable 50.0
+H5s  3j | face a la population  36.3 ±0.8 | face a H5s  33.4 | face a H1  51.6 | equitable 33.3
+H5s  4j | face a la population  25.6 ±0.6 | face a H5s  25.1 | face a H1  42.7 | equitable 25.0
+P1   2j | face a la population  46.8 ±0.9 | face a H5s  21.1 | face a H1  51.3 | equitable 50.0
+P1   3j | face a la population  18.0 ±0.6 | face a H5s   6.2 | face a H1  24.9 | equitable 33.3
+P1   4j | face a la population   7.8 ±0.3 | face a H5s   2.9 | face a H1  14.9 | equitable 25.0
+P2   2j | face a la population  41.0 ±1.1 | face a H5s  40.5 | face a H1  18.5 | equitable 50.0
+P2   3j | face a la population  39.7 ±0.8 | face a H5s  38.7 | face a H1  22.6 | equitable 33.3
+P2   4j | face a la population  35.5 ±0.7 | face a H5s  35.9 | face a H1  22.9 | equitable 25.0
+P3   2j | face a la population  63.3 ±1.1 | face a H5s  83.6 | face a H1  81.6 | equitable 50.0
+P3   3j | face a la population  50.8 ±1.0 | face a H5s  72.8 | face a H1  75.5 | equitable 33.3
+P3   4j | face a la population  42.9 ±0.9 | face a H5s  71.3 | face a H1  73.4 | equitable 25.0
+P4   2j | face a la population  53.8 ±0.9 | face a H5s  73.1 | face a H1  49.7 | equitable 50.0
+P4   3j | face a la population  57.6 ±0.9 | face a H5s  80.4 | face a H1  64.9 | equitable 33.3
+P4   4j | face a la population  56.7 ±0.8 | face a H5s  85.3 | face a H1  67.2 | equitable 25.0
+== 3b. Debutant dans d'autres milieux (5000 donnes)
+H0  2j parmi les debutants :  53.9 ±1.0 (equitable 50.0)
+H0  2j parmi les experts   :  53.8 ±1.1 (equitable 50.0)
+H0  3j parmi les debutants :  47.4 ±0.8 (equitable 33.3)
+H0  3j parmi les experts   :  44.1 ±1.0 (equitable 33.3)
+H0  4j parmi les debutants :  42.3 ±0.7 (equitable 25.0)
+H0  4j parmi les experts   :  39.7 ±0.9 (equitable 25.0)
+H1  2j parmi les debutants :  48.4 ±0.9 (equitable 50.0)
+H1  2j parmi les experts   :  43.7 ±0.9 (equitable 50.0)
+H1  3j parmi les debutants :  26.3 ±0.7 (equitable 33.3)
+H1  3j parmi les experts   :  23.2 ±0.6 (equitable 33.3)
+H1  4j parmi les debutants :  17.4 ±0.5 (equitable 25.0)
+H1  4j parmi les experts   :  14.0 ±0.5 (equitable 25.0)
+H2  2j parmi les debutants :  49.8 ±0.9 (equitable 50.0)
+H2  2j parmi les experts   :  43.8 ±0.9 (equitable 50.0)
+H2  3j parmi les debutants :  32.1 ±0.7 (equitable 33.3)
+H2  3j parmi les experts   :  27.2 ±0.7 (equitable 33.3)
+H2  4j parmi les debutants :  23.7 ±0.6 (equitable 25.0)
+H2  4j parmi les experts   :  19.8 ±0.6 (equitable 25.0)
+== 3c. Matrice des duels (6000 donnes en miroir par paire) : part de la ligne contre la colonne
+H0    50.0  64.1  36.4  53.2  47.5  83.2  29.4  86.8   3.6  73.6  87.5   0.7  93.3  12.4
+H1    35.9  50.0  50.2  49.6  49.6  33.5  49.3  33.8  68.0  33.1  49.8  81.5  18.5  50.0
+H1a   63.6  49.8  50.0  49.1  49.6  61.7  36.2  57.9  29.4  54.2  49.7  16.2  83.5  50.6
+H2    46.8  50.4  50.9  50.0  50.4  42.3  43.4  41.3  53.8  39.5  50.0  59.3  41.4  51.1
+H3    52.5  50.4  50.4  49.6  50.0  49.7  40.6  47.8  44.5  45.5  50.2  41.9  57.8  50.2
+H4    16.8  66.5  38.3  57.7  50.3  50.0  43.0  56.7  36.2  46.6  83.3  71.3   9.6  14.9
+H5    70.6  50.7  63.8  56.6  59.4  57.0  50.0  50.3  46.5  54.3  38.5  39.9  67.2  70.5
+H5p   13.2  66.2  42.1  58.7  52.2  43.3  49.7  50.0  53.6  40.5  81.6  78.1   1.6  19.4
+H5a   96.4  32.0  70.5  46.2  55.5  63.8  53.5  46.4  50.0  58.8   3.1   9.7 100.0  97.9
+H5s   26.4  66.9  45.8  60.5  54.5  53.4  45.7  59.5  41.2  50.0  78.3  59.3  15.8  26.4
+P1    12.5  50.2  50.3  50.0  49.8  16.6  61.5  18.4  96.9  21.7  50.0 100.0   0.0  50.0
+P2    99.3  18.5  83.8  40.7  58.1  28.7  60.1  21.9  90.3  40.7   0.0  50.0 100.0 100.0
+P3     6.7  81.5  16.5  58.6  42.2  90.4  32.8  98.4   0.0  84.2 100.0   0.0  50.0   0.0
+P4    87.6  50.0  49.4  48.9  49.8  85.1  29.5  80.6   2.1  73.6  50.0   0.0 100.0  50.0
+   pire cas de chaque profil : H0 0.7 (contre P2) ; H1 18.5 (contre P3) ; H1a 16.2 (contre P2) ; H2 39.5 (contre H5s) ; H3 40.6 (contre H5) ; H4 9.6 (contre P3) ; H5 38.5 (contre P1) ; H5p 1.6 (contre P3) ; H5a 3.1 (contre P1) ; H5s 15.8 (contre P3) ; P1 0.0 (contre P3) ; P2 0.0 (contre P1) ; P3 0.0 (contre H5a) ; P4 0.0 (contre P2)
+== 4. Apprentissage : H6 sur 20 revanches (2500 series), part partie par partie
+2j contre H1   : parties 1-5  61.3 | parties 6-20  71.1 | 48 60 65 66 67 68 68 69 69 71 72 72 71 71 71 73 73 73 72 72
+2j contre H2   : parties 1-5  55.2 | parties 6-20  56.9 | 55 54 57 55 55 56 57 56 58 57 56 58 56 57 56 58 58 57 57 58
+2j contre pop  : parties 1-5  61.2 | parties 6-20  66.4 | 53 61 63 64 65 66 66 64 67 67 65 67 66 68 66 68 67 65 68 66
+2j contre H5s  : parties 1-5  61.3 | parties 6-20  67.2 | 52 61 63 65 66 67 66 67 65 67 69 69 69 65 67 67 68 68 68 66
+2j contre H0   : parties 1-5  89.3 | parties 6-20  98.0 | 68 90 94 97 97 97 97 97 98 98 98 98 98 98 98 98 98 98 98 98
+3j contre H1   : parties 1-5  51.2 | parties 6-20  60.5 | 43 54 50 53 57 57 58 60 59 59 61 60 61 60 62 63 62 62 61 62
+3j contre H2   : parties 1-5  42.2 | parties 6-20  40.9 | 44 43 41 40 43 41 42 41 40 40 42 41 43 40 41 41 41 43 40 39
+3j contre pop  : parties 1-5  45.7 | parties 6-20  49.3 | 42 46 47 46 48 47 49 51 48 48 50 49 50 50 50 50 50 50 49 48
+3j contre H5s  : parties 1-5  50.6 | parties 6-20  55.8 | 42 54 49 53 55 55 54 56 55 57 54 55 55 57 56 58 55 57 56 57
+3j contre H0   : parties 1-5  75.7 | parties 6-20  90.5 | 40 75 86 89 90 89 90 91 90 90 89 91 91 91 91 91 90 91 91 91
+4j contre H1   : parties 1-5  43.6 | parties 6-20  53.5 | 37 39 43 49 50 49 50 53 53 53 54 53 55 53 54 55 55 56 55 55
+4j contre H2   : parties 1-5  33.0 | parties 6-20  32.6 | 34 32 34 33 32 32 33 32 32 34 33 32 33 32 32 32 33 33 33 33
+4j contre pop  : parties 1-5  34.6 | parties 6-20  39.2 | 32 32 35 38 36 38 38 39 38 39 40 39 40 40 40 38 40 41 39 40
+4j contre H5s  : parties 1-5  41.7 | parties 6-20  50.5 | 35 33 44 47 49 49 49 50 51 51 50 50 52 49 52 51 51 50 52 52
+4j contre H0   : parties 1-5  62.5 | parties 6-20  82.6 | 23 59 73 78 80 81 82 83 82 82 81 82 83 82 82 84 84 83 82 85
+== 5. Ententes : part de l'inconnu avec entente / sans entente (memes joueurs, profil H5 a la place des complices) ; 10000 donnes
+3j, 2 complices, inconnu H5s A  | avec entente  14.8 ±0.4 | sans  24.1 | equitable 33.3 | litteral  44 % | effet propre  61 % (B1 bis 60) | chaque complice 44.9
+3j, 2 complices, inconnu H5s AJ | avec entente  17.5 ±0.4 | sans  23.9 | equitable 33.3 | litteral  53 % | effet propre  73 % (B1 bis 72) | chaque complice 43.4
+3j, 2 complices, inconnu H5  A  | avec entente  22.5 ±0.5 | sans  33.4 | equitable 33.3 | litteral  68 % | effet propre  67 % (B1 bis 67) | chaque complice 39.9
+3j, 2 complices, inconnu H5  AJ | avec entente  26.1 ±0.5 | sans  33.4 | equitable 33.3 | litteral  78 % | effet propre  78 % (B1 bis 78) | chaque complice 38.1
+3j, 2 complices, inconnu H4  A  | avec entente  14.1 ±0.4 | sans  20.8 | equitable 33.3 | litteral  42 % | effet propre  68 % (B1 bis 68) | chaque complice 45.7
+3j, 2 complices, inconnu H4  AJ | avec entente  14.1 ±0.4 | sans  20.4 | equitable 33.3 | litteral  42 % | effet propre  69 % (B1 bis 69) | chaque complice 45.8
+3j, 2 complices, inconnu H1  A  | avec entente  17.9 ±0.4 | sans  24.3 | equitable 33.3 | litteral  54 % | effet propre  73 % | chaque complice 42.5
+3j, 2 complices, inconnu H1  AJ | avec entente  17.9 ±0.4 | sans  23.9 | equitable 33.3 | litteral  54 % | effet propre  75 % | chaque complice 42.5
+4j, 2 complices, inconnu H5s A  | avec entente  15.1 ±0.3 | sans  17.9 | equitable 25.0 | litteral  60 % | effet propre  84 % (B1 bis 84) | chaque complice 39.5
+4j, 2 complices, inconnu H5  A  | avec entente  23.0 ±0.4 | sans  24.9 | equitable 25.0 | litteral  92 % | effet propre  93 % (B1 bis 92) | chaque complice 29.6
+4j, 2 complices, inconnu H4  A  | avec entente  12.9 ±0.3 | sans  15.8 | equitable 25.0 | litteral  52 % | effet propre  81 % (B1 bis 81) | chaque complice 40.8
+4j, 2 complices, inconnu H1  A  | avec entente  14.9 ±0.3 | sans  16.9 | equitable 25.0 | litteral  60 % | effet propre  88 % | chaque complice 36.8
+4j, 3 complices, inconnu H5s A  | avec entente   8.6 ±0.2 | sans  14.9 | equitable 25.0 | litteral  35 % | effet propre  58 % | chaque complice 32.5
+4j, 3 complices, inconnu H5  A  | avec entente  18.8 ±0.4 | sans  25.3 | equitable 25.0 | litteral  75 % | effet propre  74 % | chaque complice 27.4
+4j, 3 complices, inconnu H4  A  | avec entente   7.8 ±0.2 | sans  12.5 | equitable 25.0 | litteral  31 % | effet propre  63 % | chaque complice 31.3
+4j, 3 complices, inconnu H1  A  | avec entente  11.0 ±0.3 | sans  14.5 | equitable 25.0 | litteral  44 % | effet propre  75 % | chaque complice 28.7
+== 6. Egalites et durees (tables de population ; variantes appariees sur les memes donnes)
+ref       2j D  | egalites  16.5 ±0.4 (B1 bis 16.5) | mort subite jouee   0.0 | defi 25.4 % | retour du mene 15.2 | typique moy 102 med 101 p95 121 p99 129 max 151 | rapide moy 64 | lent moy 127 p95 146 max 171
+ref       2j A  | egalites   7.6 ±0.3 (B1 bis 7.6) | mort subite jouee  16.5 | defi 25.4 % | retour du mene 12.5 | typique moy 108 med 104 p95 146 p99 160 max 192 | rapide moy 68 | lent moy 135 p95 181 max 220
+ref       2j B  | egalites   3.6 ±0.2 (B1 bis 3.6) | mort subite jouee  16.5 | defi 25.5 % | retour du mene 11.2 | typique moy 110 med 104 p95 165 p99 187 max 219 | rapide moy 69 | lent moy 138 p95 207 max 270
+ref       3j D  | egalites  24.0 ±0.3 (B1 bis 24.0) | mort subite jouee   0.0 | defi 25.4 % | retour du mene 12.6 | typique moy 143 med 143 p95 167 p99 177 max 208 | rapide moy 86 | lent moy 182 p95 205 max 243
+ref       3j A  | egalites  11.3 ±0.3 (B1 bis 11.3) | mort subite jouee  24.0 | defi 25.5 % | retour du mene  9.6 | typique moy 154 med 149 p95 198 p99 214 max 256 | rapide moy 93 | lent moy 194 p95 246 max 298
+ref       3j B  | egalites   5.3 ±0.2 (B1 bis 5.3) | mort subite jouee  24.0 | defi 25.5 % | retour du mene  8.4 | typique moy 157 med 149 p95 219 p99 242 max 299 | rapide moy 95 | lent moy 199 p95 275 max 354
+ref       3j AJ | egalites  11.3 ±0.3 | mort subite jouee  23.8 | defi 25.7 % | retour du mene  9.6 | typique moy 154 med 149 p95 197 p99 213 max 255 | rapide moy 93 | lent moy 194 p95 246 max 301
+ref       4j D  | egalites  26.1 ±0.3 (B1 bis 26.1) | mort subite jouee   0.0 | defi 25.1 % | retour du mene 10.3 | typique moy 185 med 185 p95 212 p99 224 max 257 | rapide moy 109 | lent moy 237 p95 263 max 302
+ref       4j A  | egalites  12.3 ±0.2 (B1 bis 12.3) | mort subite jouee  26.1 | defi 25.2 % | retour du mene  7.5 | typique moy 197 med 192 p95 245 p99 264 max 310 | rapide moy 117 | lent moy 251 p95 307 max 380
+ref       4j B  | egalites   5.6 ±0.2 (B1 bis 5.6) | mort subite jouee  26.1 | defi 25.2 % | retour du mene  6.5 | typique moy 201 med 192 p95 268 p99 294 max 368 | rapide moy 119 | lent moy 256 p95 337 max 443
+debutants 2j D  | egalites  17.8 ±0.5 | mort subite jouee   0.0 | defi 28.4 % | retour du mene 16.2 | typique moy 102 med 102 p95 121 p99 129 max 149 | rapide moy 64 | lent moy 128 p95 146 max 168
+debutants 2j A  | egalites   8.4 ±0.4 | mort subite jouee  17.8 | defi 28.4 % | retour du mene 13.2 | typique moy 109 med 105 p95 148 p99 162 max 188 | rapide moy 69 | lent moy 136 p95 183 max 223
+debutants 2j B  | egalites   4.0 ±0.3 | mort subite jouee  17.8 | defi 28.5 % | retour du mene 11.8 | typique moy 112 med 105 p95 169 p99 188 max 242 | rapide moy 70 | lent moy 139 p95 211 max 258
+debutants 3j D  | egalites  23.0 ±0.5 | mort subite jouee   0.0 | defi 28.7 % | retour du mene 12.5 | typique moy 144 med 144 p95 167 p99 177 max 204 | rapide moy 87 | lent moy 183 p95 205 max 243
+debutants 3j A  | egalites  10.8 ±0.4 | mort subite jouee  23.0 | defi 28.8 % | retour du mene  9.6 | typique moy 154 med 149 p95 198 p99 214 max 248 | rapide moy 94 | lent moy 194 p95 246 max 312
+debutants 3j B  | egalites   5.2 ±0.3 | mort subite jouee  23.0 | defi 28.8 % | retour du mene  8.5 | typique moy 157 med 149 p95 219 p99 243 max 301 | rapide moy 96 | lent moy 199 p95 276 max 358
+debutants 3j AJ | egalites  10.8 ±0.4 | mort subite jouee  23.0 | defi 28.8 % | retour du mene  9.6 | typique moy 154 med 149 p95 198 p99 215 max 251 | rapide moy 94 | lent moy 194 p95 247 max 300
+debutants 4j D  | egalites  23.6 ±0.4 | mort subite jouee   0.0 | defi 28.8 % | retour du mene  9.2 | typique moy 186 med 186 p95 213 p99 225 max 260 | rapide moy 110 | lent moy 238 p95 263 max 301
+debutants 4j A  | egalites  11.1 ±0.3 | mort subite jouee  23.6 | defi 28.9 % | retour du mene  6.9 | typique moy 196 med 192 p95 244 p99 263 max 304 | rapide moy 117 | lent moy 250 p95 307 max 372
+debutants 4j B  | egalites   5.2 ±0.2 | mort subite jouee  23.6 | defi 29.0 % | retour du mene  6.1 | typique moy 200 med 192 p95 266 p99 293 max 354 | rapide moy 119 | lent moy 255 p95 335 max 466
+experts   2j D  | egalites  18.7 ±0.6 | mort subite jouee   0.0 | defi 31.2 % | retour du mene 17.3 | typique moy 102 med 102 p95 122 p99 131 max 153 | rapide moy 64 | lent moy 128 p95 147 max 168
+experts   2j A  | egalites   8.3 ±0.4 | mort subite jouee  18.7 | defi 31.1 % | retour du mene 14.3 | typique moy 110 med 106 p95 148 p99 162 max 195 | rapide moy 69 | lent moy 137 p95 182 max 221
+experts   2j B  | egalites   3.6 ±0.3 | mort subite jouee  18.7 | defi 31.3 % | retour du mene 12.8 | typique moy 112 med 106 p95 167 p99 188 max 215 | rapide moy 71 | lent moy 140 p95 208 max 255
+experts   3j D  | egalites  22.9 ±0.5 | mort subite jouee   0.0 | defi 31.5 % | retour du mene 13.7 | typique moy 144 med 144 p95 168 p99 179 max 208 | rapide moy 88 | lent moy 183 p95 206 max 239
+experts   3j A  | egalites  10.5 ±0.4 | mort subite jouee  22.9 | defi 31.4 % | retour du mene 10.7 | typique moy 154 med 150 p95 198 p99 215 max 246 | rapide moy 94 | lent moy 195 p95 246 max 294
+experts   3j B  | egalites   5.0 ±0.2 | mort subite jouee  22.9 | defi 31.4 % | retour du mene  9.5 | typique moy 158 med 150 p95 219 p99 242 max 311 | rapide moy 96 | lent moy 199 p95 275 max 357
+experts   3j AJ | egalites  10.4 ±0.3 | mort subite jouee  22.7 | defi 32.2 % | retour du mene 10.6 | typique moy 154 med 150 p95 197 p99 215 max 256 | rapide moy 94 | lent moy 195 p95 246 max 301
+experts   4j D  | egalites  26.5 ±0.5 | mort subite jouee   0.0 | defi 30.0 % | retour du mene 11.2 | typique moy 186 med 186 p95 214 p99 226 max 259 | rapide moy 110 | lent moy 238 p95 264 max 303
+experts   4j A  | egalites  12.3 ±0.3 | mort subite jouee  26.5 | defi 29.9 % | retour du mene  8.0 | typique moy 198 med 194 p95 247 p99 266 max 321 | rapide moy 118 | lent moy 252 p95 309 max 373
+experts   4j B  | egalites   5.9 ±0.2 | mort subite jouee  26.5 | defi 29.9 % | retour du mene  7.0 | typique moy 202 med 194 p95 269 p99 297 max 373 | rapide moy 120 | lent moy 258 p95 340 max 436
+agressifs 2j D  | egalites  16.4 ±0.5 | mort subite jouee   0.0 | defi 60.6 % | retour du mene 13.4 | typique moy 106 med 105 p95 125 p99 133 max 157 | rapide moy 68 | lent moy 132 p95 150 max 173
+agressifs 2j A  | egalites   7.7 ±0.4 | mort subite jouee  16.4 | defi 60.4 % | retour du mene 11.2 | typique moy 113 med 108 p95 153 p99 167 max 195 | rapide moy 72 | lent moy 140 p95 188 max 226
+agressifs 2j B  | egalites   4.1 ±0.3 | mort subite jouee  16.4 | defi 60.4 % | retour du mene 10.2 | typique moy 115 med 108 p95 175 p99 197 max 242 | rapide moy 74 | lent moy 143 p95 218 max 286
+agressifs 3j D  | egalites  14.4 ±0.4 | mort subite jouee   0.0 | defi 60.7 % | retour du mene 11.2 | typique moy 150 med 149 p95 173 p99 183 max 212 | rapide moy 93 | lent moy 188 p95 211 max 247
+agressifs 3j A  | egalites   6.0 ±0.3 | mort subite jouee  14.4 | defi 60.8 % | retour du mene  9.4 | typique moy 156 med 152 p95 198 p99 217 max 250 | rapide moy 97 | lent moy 196 p95 246 max 307
+agressifs 3j B  | egalites   2.6 ±0.2 | mort subite jouee  14.4 | defi 60.8 % | retour du mene  8.8 | typique moy 158 med 152 p95 214 p99 244 max 309 | rapide moy 98 | lent moy 198 p95 268 max 360
+agressifs 3j AJ | egalites   6.0 ±0.3 | mort subite jouee  14.3 | defi 61.1 % | retour du mene  9.4 | typique moy 156 med 153 p95 197 p99 216 max 270 | rapide moy 97 | lent moy 196 p95 245 max 306
+agressifs 4j D  | egalites  16.8 ±0.4 | mort subite jouee   0.0 | defi 60.0 % | retour du mene  9.1 | typique moy 194 med 193 p95 221 p99 233 max 264 | rapide moy 118 | lent moy 245 p95 271 max 311
+agressifs 4j A  | egalites   6.9 ±0.2 | mort subite jouee  16.8 | defi 60.0 % | retour du mene  7.5 | typique moy 201 med 197 p95 245 p99 265 max 313 | rapide moy 122 | lent moy 254 p95 307 max 368
+agressifs 4j B  | egalites   2.9 ±0.2 | mort subite jouee  16.8 | defi 60.0 % | retour du mene  6.9 | typique moy 203 med 197 p95 263 p99 291 max 372 | rapide moy 124 | lent moy 257 p95 330 max 460
+uniforme  2j D  | egalites  16.0 ±0.5 | mort subite jouee   0.0 | defi 32.8 % | retour du mene 15.2 | typique moy 102 med 102 p95 122 p99 130 max 155 | rapide moy 65 | lent moy 128 p95 146 max 169
+uniforme  2j A  | egalites   6.8 ±0.3 | mort subite jouee  16.0 | defi 32.8 % | retour du mene 12.7 | typique moy 109 med 105 p95 147 p99 162 max 194 | rapide moy 69 | lent moy 136 p95 181 max 221
+uniforme  2j B  | egalites   3.0 ±0.2 | mort subite jouee  16.0 | defi 32.9 % | retour du mene 11.6 | typique moy 111 med 105 p95 164 p99 188 max 242 | rapide moy 70 | lent moy 138 p95 205 max 260
+uniforme  3j D  | egalites  20.5 ±0.5 | mort subite jouee   0.0 | defi 33.1 % | retour du mene 12.3 | typique moy 145 med 144 p95 168 p99 179 max 208 | rapide moy 88 | lent moy 184 p95 206 max 239
+uniforme  3j A  | egalites   9.0 ±0.3 | mort subite jouee  20.5 | defi 33.1 % | retour du mene  9.6 | typique moy 153 med 149 p95 197 p99 214 max 253 | rapide moy 93 | lent moy 194 p95 245 max 299
+uniforme  3j B  | egalites   4.1 ±0.2 | mort subite jouee  20.5 | defi 33.1 % | retour du mene  8.7 | typique moy 156 med 149 p95 216 p99 242 max 307 | rapide moy 95 | lent moy 198 p95 272 max 349
+uniforme  3j AJ | egalites   8.9 ±0.3 | mort subite jouee  20.2 | defi 33.5 % | retour du mene  9.6 | typique moy 154 med 150 p95 197 p99 213 max 255 | rapide moy 94 | lent moy 194 p95 245 max 290
+uniforme  4j D  | egalites  21.8 ±0.4 | mort subite jouee   0.0 | defi 32.6 % | retour du mene  9.5 | typique moy 187 med 187 p95 214 p99 226 max 259 | rapide moy 111 | lent moy 238 p95 264 max 303
+uniforme  4j A  | egalites   9.9 ±0.3 | mort subite jouee  21.8 | defi 32.7 % | retour du mene  7.3 | typique moy 196 med 192 p95 243 p99 262 max 303 | rapide moy 117 | lent moy 250 p95 305 max 376
+uniforme  4j B  | egalites   4.2 ±0.2 | mort subite jouee  21.8 | defi 32.7 % | retour du mene  6.5 | typique moy 200 med 193 p95 263 p99 290 max 356 | rapide moy 119 | lent moy 254 p95 331 max 438
+== 6b. Poids de la main de depart (joueurs identiques, 10000 donnes en miroir)
+H5s  2j | brelan+ 48.7 | deux_paires 50.6 | une_paire 50.2 | cinq_valeurs 49.8 | ecart max a la part equitable 1.3 pt (B1 bis 1.9)
+H5s  3j | brelan+ 30.4 | deux_paires 34.1 | une_paire 33.7 | cinq_valeurs 33.1 | ecart max a la part equitable 2.9 pt (B1 bis 3.1)
+H5s  4j | brelan+ 22.6 | deux_paires 26.8 | une_paire 25.4 | cinq_valeurs 24.3 | ecart max a la part equitable 2.4 pt (B1 bis 2.9)
+H5   2j | brelan+ 46.3 | deux_paires 49.8 | une_paire 50.4 | cinq_valeurs 50.4 | ecart max a la part equitable 3.7 pt (B1 bis 3.0)
+H5   3j | brelan+ 27.2 | deux_paires 31.2 | une_paire 33.1 | cinq_valeurs 36.5 | ecart max a la part equitable 6.1 pt (B1 bis 6.4)
+H5   4j | brelan+ 17.9 | deux_paires 22.8 | une_paire 25.0 | cinq_valeurs 27.8 | ecart max a la part equitable 7.1 pt (B1 bis 6.8)
+H1   2j | brelan+ 49.2 | deux_paires 50.5 | une_paire 49.7 | cinq_valeurs 50.4 | ecart max a la part equitable 0.8 pt (B1 bis 0.3)
+H1   3j | brelan+ 33.1 | deux_paires 33.5 | une_paire 33.4 | cinq_valeurs 33.3 | ecart max a la part equitable 0.2 pt (B1 bis 0.5)
+H1   4j | brelan+ 24.5 | deux_paires 24.2 | une_paire 25.2 | cinq_valeurs 25.2 | ecart max a la part equitable 0.8 pt (B1 bis 0.8)
+pop  2j | brelan+ 50.4 | deux_paires 50.5 | une_paire 49.8 | cinq_valeurs 50.1 | ecart max a la part equitable 0.5 pt (B1 bis 0.9)
+pop  3j | brelan+ 32.9 | deux_paires 33.9 | une_paire 33.4 | cinq_valeurs 33.4 | ecart max a la part equitable 0.5 pt (B1 bis 0.3)
+pop  4j | brelan+ 25.6 | deux_paires 24.7 | une_paire 24.9 | cinq_valeurs 25.0 | ecart max a la part equitable 0.6 pt (B1 bis 0.6)
+== 7. Joker de defi a 3 joueurs, compare a son absence (10000 donnes, variantes appariees)
+H5s+2H1   joueur suivi : sans joker  51.2 | avec  51.4 | difference +0.2 ±0.1 | egalites 13.5 -> 13.5 | jokers joues par partie 0.02 | defis 13.5 -> 13.7 % | duree 153 -> 153 s
+H5s+2pop  joueur suivi : sans joker  35.8 | avec  35.9 | difference +0.1 ±0.1 | egalites 12.2 -> 12.1 | jokers joues par partie 0.04 | defis 20.6 -> 21.0 % | duree 154 -> 154 s
+H1+2H5s   joueur suivi : sans joker  20.1 | avec  20.0 | difference -0.1 ±0.1 | egalites 15.3 -> 15.2 | jokers joues par partie 0.04 | defis 12.1 -> 12.4 % | duree 154 -> 154 s
+H0+2H5s   joueur suivi : sans joker  70.1 | avec  68.6 | difference -1.5 ±0.1 | egalites 10.0 ->  9.9 | jokers joues par partie 0.04 | defis 26.1 -> 26.5 % | duree 152 -> 152 s
+P3+2H5s   joueur suivi : sans joker  73.0 | avec  70.8 | difference -2.2 ±0.2 | egalites  3.6 ->  3.8 | jokers joues par partie 0.05 | defis  7.8 ->  8.3 % | duree 144 -> 144 s
+P1+2H5s   joueur suivi : sans joker   6.0 | avec   6.1 | difference +0.1 ±0.1 | egalites 18.1 -> 18.2 | jokers joues par partie 0.04 | defis  6.3 ->  6.7 % | duree 154 -> 154 s
+H1+2pop   joueur suivi : sans joker  26.4 | avec  26.3 | difference -0.1 ±0.1 | egalites 12.8 -> 12.8 | jokers joues par partie 0.02 | defis 21.8 -> 22.0 % | duree 154 -> 154 s
+3H5s      joueur suivi : sans joker  33.5 | avec  33.5 | difference +0.0 ±0.1 | egalites 17.3 -> 17.3 | jokers joues par partie 0.05 | defis 10.1 -> 10.7 % | duree 156 -> 156 s
+series H5s contre 2 H1  : moyenne des 10 sans joker  51.6 | avec  51.8 ±0.4 | parties 6-10 :  51.4 ->  51.5
+series H5s contre 2 pop : moyenne des 10 sans joker  35.8 | avec  36.0 ±0.5 | parties 6-10 :  35.6 ->  35.9
+series H6  contre 2 H1  : moyenne des 10 sans joker  55.0 | avec  55.0 ±0.4 | parties 6-10 :  58.5 ->  58.7
+series H6  contre 2 pop : moyenne des 10 sans joker  46.9 | avec  47.7 ±0.5 | parties 6-10 :  48.3 ->  49.1
+== 8. Connexions : joueur honnete gene (base H5s) contre des H5s ; exclusion a 3 cumulees (t) ou 2 consecutives / 3 cumulees (c) ; 10000 donnes
+2j lent        2 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.2 % (B1 bis 0.01 / 0.26) | part :  49.5 /  49.5 (equitable 50.0 ; B1 bis 49.49 / 49.43) | duree moy 111 p95 150 max 184 s (sans gene 111)
+2j lent        5 % | exclu : 3 cumulees   0.3 / 2 consecutives   1.5 % (B1 bis 0.37 / 1.6) | part :  48.3 /  48.1 (equitable 50.0 ; B1 bis 48.19 / 47.95) | duree moy 112 p95 150 max 187 s (sans gene 111)
+2j lent       10 % | exclu : 3 cumulees   2.0 / 2 consecutives   5.4 % (B1 bis 2.53 / 5.91) | part :  46.5 /  45.9 (equitable 50.0 ; B1 bis 46.24 / 45.63) | duree moy 112 p95 151 max 187 s (sans gene 111)
+2j lent       20 % | exclu : 3 cumulees  12.8 / 2 consecutives  21.0 % (B1 bis 14.62 / 22.64) | part :  40.4 /  39.5 (equitable 50.0 ; B1 bis 39.65 / 38.8) | duree moy 112 p95 152 max 188 s (sans gene 111)
+2j instable    2 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  49.5 /  49.5 (equitable 50.0 ; B1 bis 49.49 / 49.49) | duree moy 112 p95 151 max 193 s (sans gene 111)
+2j instable    5 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  48.4 /  48.4 (equitable 50.0 ; B1 bis 48.3 / 48.3) | duree moy 114 p95 155 max 207 s (sans gene 111)
+2j instable   10 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  46.9 /  46.9 (equitable 50.0 ; B1 bis 46.91 / 46.91) | duree moy 118 p95 160 max 219 s (sans gene 111)
+2j instable   20 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  43.1 /  43.1 (equitable 50.0 ; B1 bis 43.23 / 43.23) | duree moy 125 p95 171 max 228 s (sans gene 111)
+3j lent        2 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.2 % (B1 bis 0.03 / 0.23) | part :  32.7 /  32.7 (equitable 33.3 ; B1 bis 32.67 / 32.63) | duree moy 156 p95 201 max 252 s (sans gene 156)
+3j lent        5 % | exclu : 3 cumulees   0.3 / 2 consecutives   1.4 % (B1 bis 0.36 / 1.47) | part :  31.6 /  31.3 (equitable 33.3 ; B1 bis 31.47 / 31.21) | duree moy 157 p95 202 max 252 s (sans gene 156)
+3j lent       10 % | exclu : 3 cumulees   2.0 / 2 consecutives   5.5 % (B1 bis 2.4 / 5.91) | part :  29.4 /  28.6 (equitable 33.3 ; B1 bis 29.16 / 28.38) | duree moy 158 p95 203 max 252 s (sans gene 156)
+3j lent       20 % | exclu : 3 cumulees  12.1 / 2 consecutives  20.1 % (B1 bis 13.54 / 21.52) | part :  24.0 /  22.3 (equitable 33.3 ; B1 bis 23.33 / 21.67) | duree moy 159 p95 204 max 257 s (sans gene 156)
+3j instable    2 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  32.6 /  32.6 (equitable 33.3 ; B1 bis 32.58 / 32.58) | duree moy 157 p95 202 max 262 s (sans gene 156)
+3j instable    5 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  31.4 /  31.4 (equitable 33.3 ; B1 bis 31.31 / 31.31) | duree moy 159 p95 206 max 262 s (sans gene 156)
+3j instable   10 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  29.4 /  29.4 (equitable 33.3 ; B1 bis 29.29 / 29.29) | duree moy 163 p95 211 max 264 s (sans gene 156)
+3j instable   20 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  25.6 /  25.6 (equitable 33.3 ; B1 bis 25.38 / 25.38) | duree moy 170 p95 221 max 284 s (sans gene 156)
+4j lent        2 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.2 % (B1 bis 0.01 / 0.22) | part :  24.3 /  24.2 (equitable 25.0 ; B1 bis 24.29 / 24.26) | duree moy 200 p95 249 max 308 s (sans gene 199)
+4j lent        5 % | exclu : 3 cumulees   0.3 / 2 consecutives   1.4 % (B1 bis 0.39 / 1.43) | part :  23.1 /  23.0 (equitable 25.0 ; B1 bis 23.09 / 22.95) | duree moy 200 p95 250 max 308 s (sans gene 199)
+4j lent       10 % | exclu : 3 cumulees   2.1 / 2 consecutives   5.5 % (B1 bis 2.44 / 5.89) | part :  21.2 /  20.8 (equitable 25.0 ; B1 bis 21.1 / 20.63) | duree moy 201 p95 251 max 316 s (sans gene 199)
+4j lent       20 % | exclu : 3 cumulees  11.8 / 2 consecutives  19.8 % (B1 bis 12.84 / 20.71) | part :  16.9 /  15.7 (equitable 25.0 ; B1 bis 16.4 / 15.32) | duree moy 202 p95 252 max 310 s (sans gene 199)
+4j instable    2 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  24.2 /  24.2 (equitable 25.0 ; B1 bis 24.19 / 24.19) | duree moy 200 p95 250 max 313 s (sans gene 199)
+4j instable    5 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  23.0 /  23.0 (equitable 25.0 ; B1 bis 22.93 / 22.93) | duree moy 203 p95 254 max 324 s (sans gene 199)
+4j instable   10 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  21.2 /  21.2 (equitable 25.0 ; B1 bis 21.13 / 21.13) | duree moy 206 p95 259 max 326 s (sans gene 199)
+4j instable   20 % | exclu : 3 cumulees   0.0 / 2 consecutives   0.0 % (B1 bis 0.0 / 0.0) | part :  17.7 /  17.7 (equitable 25.0 ; B1 bis 17.51 / 17.51) | duree moy 213 p95 268 max 344 s (sans gene 199)
+2j debutant gene H1~lent0.1      face a la population : exclu  2.0 % (3 cumulees) /  5.5 % (2 consecutives) | part  44.8 contre  47.0 sans gene
+2j debutant gene H1~instable0.1  face a la population : exclu  0.0 % (3 cumulees) /  0.0 % (2 consecutives) | part  45.2 contre  47.0 sans gene
+2j debutant gene H2~lent0.2      face a la population : exclu 12.2 % (3 cumulees) / 20.2 % (2 consecutives) | part  40.6 contre  48.5 sans gene
+3j debutant gene H1~lent0.1      face a la population : exclu  1.9 % (3 cumulees) /  5.4 % (2 consecutives) | part  23.4 contre  26.6 sans gene
+3j debutant gene H1~instable0.1  face a la population : exclu  0.0 % (3 cumulees) /  0.0 % (2 consecutives) | part  22.7 contre  26.6 sans gene
+3j debutant gene H2~lent0.2      face a la population : exclu 11.6 % (3 cumulees) / 19.6 % (2 consecutives) | part  23.5 contre  32.3 sans gene
+4j debutant gene H1~lent0.1      face a la population : exclu  1.8 % (3 cumulees) /  5.2 % (2 consecutives) | part  15.1 contre  17.5 sans gene
+4j debutant gene H1~instable0.1  face a la population : exclu  0.0 % (3 cumulees) /  0.0 % (2 consecutives) | part  14.8 contre  17.5 sans gene
+4j debutant gene H2~lent0.2      face a la population : exclu 11.2 % (3 cumulees) / 19.4 % (2 consecutives) | part  16.6 contre  23.9 sans gene
+2j X1 (abus d'expiration) | part  52.0 (3 cumulees) /  36.6 (2 consecutives) ; equitable 50.0 ; B1 bis 52.22 | exclu   0.0 /  50.0 % | duree moy 122 / 95 s
+2j X6 (abus d'expiration) | part  27.8 (3 cumulees) /  33.4 (2 consecutives) ; equitable 50.0 ; B1 bis 27.79 | exclu 100.0 / 100.0 % | duree moy 69 / 52 s
+3j X1 (abus d'expiration) | part  36.4 (3 cumulees) /  24.1 (2 consecutives) ; equitable 33.3 ; B1 bis 36.56 | exclu   0.0 /  33.3 % | duree moy 166 / 156 s
+3j X6 (abus d'expiration) | part   0.6 (3 cumulees) /   0.6 (2 consecutives) ; equitable 33.3 ; B1 bis 0.58 | exclu 100.0 / 100.0 % | duree moy 141 / 131 s
+4j X1 (abus d'expiration) | part  27.8 (3 cumulees) /  20.6 (2 consecutives) ; equitable 25.0 ; B1 bis 28.02 | exclu   0.0 /  25.0 % | duree moy 210 / 202 s
+4j X6 (abus d'expiration) | part   0.0 (3 cumulees) /   0.0 (2 consecutives) ; equitable 25.0 ; B1 bis 0.04 | exclu 100.0 / 100.0 % | duree moy 187 / 177 s
+== 8b. Frequence des situations traitees par le correctif K-65 (finaliste elimine pendant la mort subite)
+2j table variee sans gene   | mort subite 20.30 % des parties | finaliste elimine pendant la mort subite 0.000 % | dernier finaliste : victoire 0.000 %, simple part 0.000 %
+2j un joueur lent 10 %      | mort subite 28.33 % des parties | finaliste elimine pendant la mort subite 0.550 % | dernier finaliste : victoire 0.160 %, simple part 0.390 %
+2j un joueur lent 20 %      | mort subite 25.82 % des parties | finaliste elimine pendant la mort subite 2.860 % | dernier finaliste : victoire 0.825 %, simple part 2.035 %
+2j un joueur instable 10 %  | mort subite 28.66 % des parties | finaliste elimine pendant la mort subite 0.000 % | dernier finaliste : victoire 0.000 %, simple part 0.000 %
+2j tous lents 10 %          | mort subite 28.21 % des parties | finaliste elimine pendant la mort subite 1.015 % | dernier finaliste : victoire 0.245 %, simple part 0.770 %
+2j un abus X1               | mort subite 27.62 % des parties | finaliste elimine pendant la mort subite 0.000 % | dernier finaliste : victoire 0.000 %, simple part 0.000 %
+3j table variee sans gene   | mort subite 27.18 % des parties | finaliste elimine pendant la mort subite 0.000 % | dernier finaliste : victoire 0.000 %, simple part 0.000 %
+3j un joueur lent 10 %      | mort subite 35.28 % des parties | finaliste elimine pendant la mort subite 0.510 % | dernier finaliste : victoire 0.063 %, simple part 0.197 %
+3j un joueur lent 20 %      | mort subite 34.99 % des parties | finaliste elimine pendant la mort subite 2.430 % | dernier finaliste : victoire 0.330 %, simple part 0.973 %
+3j un joueur instable 10 %  | mort subite 35.11 % des parties | finaliste elimine pendant la mort subite 0.000 % | dernier finaliste : victoire 0.000 %, simple part 0.000 %
+3j tous lents 10 %          | mort subite 36.14 % des parties | finaliste elimine pendant la mort subite 1.623 % | dernier finaliste : victoire 0.243 %, simple part 0.663 %
+3j un abus X1               | mort subite 32.81 % des parties | finaliste elimine pendant la mort subite 0.000 % | dernier finaliste : victoire 0.000 %, simple part 0.000 %
+4j table variee sans gene   | mort subite 27.98 % des parties | finaliste elimine pendant la mort subite 0.000 % | dernier finaliste : victoire 0.000 %, simple part 0.000 %
+4j un joueur lent 10 %      | mort subite 38.78 % des parties | finaliste elimine pendant la mort subite 0.465 % | dernier finaliste : victoire 0.043 %, simple part 0.135 %
+4j un joueur lent 20 %      | mort subite 38.22 % des parties | finaliste elimine pendant la mort subite 1.935 % | dernier finaliste : victoire 0.175 %, simple part 0.545 %
+4j un joueur instable 10 %  | mort subite 38.45 % des parties | finaliste elimine pendant la mort subite 0.000 % | dernier finaliste : victoire 0.000 %, simple part 0.000 %
+4j tous lents 10 %          | mort subite 39.15 % des parties | finaliste elimine pendant la mort subite 1.760 % | dernier finaliste : victoire 0.160 %, simple part 0.517 %
+4j un abus X1               | mort subite 37.60 % des parties | finaliste elimine pendant la mort subite 0.000 % | dernier finaliste : victoire 0.000 %, simple part 0.000 %
+== Termine en 359 s : resultats/campagne_synthese.json ; 563 etudes dans resultats/campagne/

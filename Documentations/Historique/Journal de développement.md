@@ -21,6 +21,21 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 17/12/2026 — Table de bluff : étude B1 ter, vérification approfondie et correction des simulations avant B2 (D-100), sans modification du jeu (PC)
+- **Contexte** : après la deuxième sauvegarde GitHub (commit `cad8c45`), le propriétaire a autorisé sur le PC une dernière phase de vérification et de correction des simulations. Neuf points de configuration donnés comme **hypothèses de travail**, pas comme validations.
+- **Vérifié avant d'agir** : `main` local et `origin/main` sur le même commit ; dépôt propre.
+- **Copie de travail distincte** : `Tests/Table de bluff/B1 ter/`. Les dossiers `B0/` et `B1/` ne sont pas modifiés ; les fichiers d'origine utiles sont recopiés tels quels dans `reference/`.
+- **Décisions D-82 à D-99 relues une par une** : aucune contradiction avec les mesures ; cinq décisions à préciser (D-86, D-88, D-90, D-93, D-97) ; Q-13 et Q-14 restent ouvertes. Aucune recommandation transformée en décision.
+- **K-65 corrigé dans le simulateur** (B-101) : la finale est réservée aux finalistes ; 45 contrôles automatiques ; 342 études de B1 bis sur 359 identiques après correction.
+- **K-64 corrigé dans le modèle économique** (B-100) : les partages sont protégés comme les victoires ; 38 contrôles automatiques. **Constat principal** : cette correction ne suffit pas à tenir la cible de 6 500 Crédits bruts par heure face à un groupe organisé ; seul un plafond propre à la table la tient. La cible (protocole, Crédits bruts, appliquée par aucun code) est distincte du plafond de 9 000 Crédits versés de l'Économie V2.
+- **Nouvelle campagne** : 563 + 255 études ; seuils du protocole inchangés ; profils d'étude H6i et H6r ajoutés et signalés comme tels.
+- **Livrables** : `Rapport-B1-ter.html` (autonome, 35 graphiques et tableaux), [[RAPPORT_B1_ter]], `LISEZ-MOI.md`, `EMPREINTES.md`, archive `Grand-Casino-Bluff-B1-ter.zip` sur le bureau (hors dépôt), note [[Table de bluff - B1 ter (vérification et corrections)]].
+- **Relevé en relisant le rapport** : la « part de victoire » de 27,8 % d'un joueur qui ne joue jamais en duel vient de la convention de B1 bis sur les parties nulles (comptées pour moitié à chacun). Convention gardée, désormais expliquée dans le rapport, avec le taux de parties nulles (4,5 / 0,8 / 0,2 %).
+- **`.graphifyignore`** : journaux, rapport HTML, gabarit et manifeste de B1 ter exclus ; les JSON l'étaient déjà. Aucune analyse lancée.
+- **Non fait, sur consigne** : B2 ; validation des neuf arbitrages ; toute réalisation technique.
+- **Studio** : non ouvert. **Aucune sauvegarde de la place** (version 517 inchangée), aucun profil touché, Économie V2 inchangée, Graphify non relancé, aucun commit, aucun téléversement.
+- **En attente** : validation du propriétaire.
+
 ### 17/12/2026 — Table de bluff : intégration de B1 et B1 bis (Mac) et réconciliation avec B0 (D-99), sans modification du jeu (PC)
 - **Contexte** : B0 a été fait sur le PC pendant que B1 et B1 bis se faisaient sur le Mac, hors du dépôt. Le propriétaire a d'abord demandé un audit de reprise en lecture seule, puis sauvegardé B0 (commit `7e57775`) et autorisé l'intégration et la réconciliation.
 - **Vérifié avant d'agir** : `main` local, `origin/main` et GitHub sur le même commit ; dépôt propre ; aucun conflit.

@@ -1,0 +1,629 @@
+{
+ "_N": 40000,
+ "_python": "3.13.17",
+ "regles": {
+  "decideur": "tournant",
+  "premier": "tours",
+  "expiration": "croire",
+  "ms": "A",
+  "exclusion": "3t"
+ },
+ "_note": "Simulations hors du jeu ; configuration de travail provisoire.",
+ "k65_configuration_de_travail": [
+  {
+   "n": 2,
+   "cas": "un joueur instable 5 %",
+   "joueurs": [
+    "H5s~instable0.05",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 28.49,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.0,
+   "issues_changees": 0,
+   "finaliste_absent_pct_ms": 9.83,
+   "finaliste_absent": 1120,
+   "present_gagne": 346,
+   "absent_gagne": 151,
+   "partage_avec_absent": 623
+  },
+  {
+   "n": 2,
+   "cas": "un joueur instable 10 %",
+   "joueurs": [
+    "H5s~instable0.1",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 28.45,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.0,
+   "issues_changees": 0,
+   "finaliste_absent_pct_ms": 18.87,
+   "finaliste_absent": 2147,
+   "present_gagne": 660,
+   "absent_gagne": 273,
+   "partage_avec_absent": 1214
+  },
+  {
+   "n": 2,
+   "cas": "un joueur instable 20 %",
+   "joueurs": [
+    "H5s~instable0.2",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 27.79,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.0,
+   "issues_changees": 0,
+   "finaliste_absent_pct_ms": 34.85,
+   "finaliste_absent": 3874,
+   "present_gagne": 1171,
+   "absent_gagne": 456,
+   "partage_avec_absent": 2247
+  },
+  {
+   "n": 2,
+   "cas": "tous instables 10 %",
+   "joueurs": [
+    "H5s~instable0.1",
+    "H5s~instable0.1"
+   ],
+   "parties": 40000,
+   "ms_pct": 28.52,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.0,
+   "issues_changees": 0,
+   "finaliste_absent_pct_ms": 35.18,
+   "finaliste_absent": 4013,
+   "present_gagne": 1133,
+   "absent_gagne": 526,
+   "partage_avec_absent": 2354
+  },
+  {
+   "n": 2,
+   "cas": "un joueur lent 10 %",
+   "joueurs": [
+    "H5s~lent0.1",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 28.05,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.013,
+   "issues_changees": 5,
+   "finaliste_absent_pct_ms": 0.0,
+   "finaliste_absent": 0,
+   "present_gagne": 0,
+   "absent_gagne": 0,
+   "partage_avec_absent": 0
+  },
+  {
+   "n": 2,
+   "cas": "un joueur lent 20 %",
+   "joueurs": [
+    "H5s~lent0.2",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 25.45,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.09,
+   "issues_changees": 36,
+   "finaliste_absent_pct_ms": 0.0,
+   "finaliste_absent": 0,
+   "present_gagne": 0,
+   "absent_gagne": 0,
+   "partage_avec_absent": 0
+  },
+  {
+   "n": 2,
+   "cas": "table variee, un instable 10 %",
+   "joueurs": [
+    "H2~instable0.1",
+    "H1"
+   ],
+   "parties": 40000,
+   "ms_pct": 19.84,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.0,
+   "issues_changees": 0,
+   "finaliste_absent_pct_ms": 19.46,
+   "finaliste_absent": 1545,
+   "present_gagne": 316,
+   "absent_gagne": 232,
+   "partage_avec_absent": 997
+  },
+  {
+   "n": 2,
+   "cas": "table sans gene",
+   "joueurs": [
+    "H2",
+    "H1"
+   ],
+   "parties": 40000,
+   "ms_pct": 20.26,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.0,
+   "issues_changees": 0,
+   "finaliste_absent_pct_ms": 0.0,
+   "finaliste_absent": 0,
+   "present_gagne": 0,
+   "absent_gagne": 0,
+   "partage_avec_absent": 0
+  },
+  {
+   "n": 3,
+   "cas": "un joueur instable 5 %",
+   "joueurs": [
+    "H5s~instable0.05",
+    "H5s",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 34.78,
+   "defaut_ancien_pct_parties": 0.772,
+   "defaut_ancien_pct_ms": 2.22,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.06,
+   "issues_changees": 24,
+   "finaliste_absent_pct_ms": 7.42,
+   "finaliste_absent": 1033,
+   "present_gagne": 338,
+   "absent_gagne": 118,
+   "partage_avec_absent": 577
+  },
+  {
+   "n": 3,
+   "cas": "un joueur instable 10 %",
+   "joueurs": [
+    "H5s~instable0.1",
+    "H5s",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 35.09,
+   "defaut_ancien_pct_parties": 1.492,
+   "defaut_ancien_pct_ms": 4.25,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.125,
+   "issues_changees": 50,
+   "finaliste_absent_pct_ms": 14.12,
+   "finaliste_absent": 1982,
+   "present_gagne": 668,
+   "absent_gagne": 223,
+   "partage_avec_absent": 1091
+  },
+  {
+   "n": 3,
+   "cas": "un joueur instable 20 %",
+   "joueurs": [
+    "H5s~instable0.2",
+    "H5s",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 35.18,
+   "defaut_ancien_pct_parties": 2.612,
+   "defaut_ancien_pct_ms": 7.43,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.22,
+   "issues_changees": 88,
+   "finaliste_absent_pct_ms": 24.57,
+   "finaliste_absent": 3458,
+   "present_gagne": 1231,
+   "absent_gagne": 339,
+   "partage_avec_absent": 1888
+  },
+  {
+   "n": 3,
+   "cas": "tous instables 10 %",
+   "joueurs": [
+    "H5s~instable0.1",
+    "H5s~instable0.1",
+    "H5s~instable0.1"
+   ],
+   "parties": 40000,
+   "ms_pct": 35.52,
+   "defaut_ancien_pct_parties": 4.218,
+   "defaut_ancien_pct_ms": 11.87,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 1.317,
+   "issues_changees": 527,
+   "finaliste_absent_pct_ms": 38.85,
+   "finaliste_absent": 5520,
+   "present_gagne": 1772,
+   "absent_gagne": 630,
+   "partage_avec_absent": 3118
+  },
+  {
+   "n": 3,
+   "cas": "un joueur lent 10 %",
+   "joueurs": [
+    "H5s~lent0.1",
+    "H5s",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 35.29,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.01,
+   "issues_changees": 4,
+   "finaliste_absent_pct_ms": 0.0,
+   "finaliste_absent": 0,
+   "present_gagne": 0,
+   "absent_gagne": 0,
+   "partage_avec_absent": 0
+  },
+  {
+   "n": 3,
+   "cas": "un joueur lent 20 %",
+   "joueurs": [
+    "H5s~lent0.2",
+    "H5s",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 35.15,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.062,
+   "issues_changees": 25,
+   "finaliste_absent_pct_ms": 0.0,
+   "finaliste_absent": 0,
+   "present_gagne": 0,
+   "absent_gagne": 0,
+   "partage_avec_absent": 0
+  },
+  {
+   "n": 3,
+   "cas": "table variee, un instable 10 %",
+   "joueurs": [
+    "H2~instable0.1",
+    "H1",
+    "H4"
+   ],
+   "parties": 40000,
+   "ms_pct": 26.5,
+   "defaut_ancien_pct_parties": 1.268,
+   "defaut_ancien_pct_ms": 4.78,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.325,
+   "issues_changees": 130,
+   "finaliste_absent_pct_ms": 13.23,
+   "finaliste_absent": 1402,
+   "present_gagne": 470,
+   "absent_gagne": 177,
+   "partage_avec_absent": 755
+  },
+  {
+   "n": 3,
+   "cas": "table sans gene",
+   "joueurs": [
+    "H2",
+    "H1",
+    "H4"
+   ],
+   "parties": 40000,
+   "ms_pct": 27.0,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.0,
+   "issues_changees": 0,
+   "finaliste_absent_pct_ms": 0.0,
+   "finaliste_absent": 0,
+   "present_gagne": 0,
+   "absent_gagne": 0,
+   "partage_avec_absent": 0
+  },
+  {
+   "n": 4,
+   "cas": "un joueur instable 5 %",
+   "joueurs": [
+    "H5s~instable0.05",
+    "H5s",
+    "H5s",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 38.48,
+   "defaut_ancien_pct_parties": 0.647,
+   "defaut_ancien_pct_ms": 1.68,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.052,
+   "issues_changees": 21,
+   "finaliste_absent_pct_ms": 5.87,
+   "finaliste_absent": 903,
+   "present_gagne": 308,
+   "absent_gagne": 93,
+   "partage_avec_absent": 502
+  },
+  {
+   "n": 4,
+   "cas": "un joueur instable 10 %",
+   "joueurs": [
+    "H5s~instable0.1",
+    "H5s",
+    "H5s",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 38.31,
+   "defaut_ancien_pct_parties": 1.24,
+   "defaut_ancien_pct_ms": 3.24,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.117,
+   "issues_changees": 47,
+   "finaliste_absent_pct_ms": 11.11,
+   "finaliste_absent": 1702,
+   "present_gagne": 611,
+   "absent_gagne": 177,
+   "partage_avec_absent": 914
+  },
+  {
+   "n": 4,
+   "cas": "un joueur instable 20 %",
+   "joueurs": [
+    "H5s~instable0.2",
+    "H5s",
+    "H5s",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 38.16,
+   "defaut_ancien_pct_parties": 2.185,
+   "defaut_ancien_pct_ms": 5.73,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.182,
+   "issues_changees": 73,
+   "finaliste_absent_pct_ms": 19.35,
+   "finaliste_absent": 2954,
+   "present_gagne": 1090,
+   "absent_gagne": 251,
+   "partage_avec_absent": 1613
+  },
+  {
+   "n": 4,
+   "cas": "tous instables 10 %",
+   "joueurs": [
+    "H5s~instable0.1",
+    "H5s~instable0.1",
+    "H5s~instable0.1",
+    "H5s~instable0.1"
+   ],
+   "parties": 40000,
+   "ms_pct": 37.98,
+   "defaut_ancien_pct_parties": 4.65,
+   "defaut_ancien_pct_ms": 12.24,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 1.272,
+   "issues_changees": 509,
+   "finaliste_absent_pct_ms": 41.52,
+   "finaliste_absent": 6307,
+   "present_gagne": 2142,
+   "absent_gagne": 666,
+   "partage_avec_absent": 3499
+  },
+  {
+   "n": 4,
+   "cas": "un joueur lent 10 %",
+   "joueurs": [
+    "H5s~lent0.1",
+    "H5s",
+    "H5s",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 38.64,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.003,
+   "issues_changees": 1,
+   "finaliste_absent_pct_ms": 0.0,
+   "finaliste_absent": 0,
+   "present_gagne": 0,
+   "absent_gagne": 0,
+   "partage_avec_absent": 0
+  },
+  {
+   "n": 4,
+   "cas": "un joueur lent 20 %",
+   "joueurs": [
+    "H5s~lent0.2",
+    "H5s",
+    "H5s",
+    "H5s"
+   ],
+   "parties": 40000,
+   "ms_pct": 38.68,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.025,
+   "issues_changees": 10,
+   "finaliste_absent_pct_ms": 0.0,
+   "finaliste_absent": 0,
+   "present_gagne": 0,
+   "absent_gagne": 0,
+   "partage_avec_absent": 0
+  },
+  {
+   "n": 4,
+   "cas": "table variee, un instable 10 %",
+   "joueurs": [
+    "H2~instable0.1",
+    "H1",
+    "H4",
+    "H5"
+   ],
+   "parties": 40000,
+   "ms_pct": 28.02,
+   "defaut_ancien_pct_parties": 0.907,
+   "defaut_ancien_pct_ms": 3.24,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.247,
+   "issues_changees": 99,
+   "finaliste_absent_pct_ms": 8.99,
+   "finaliste_absent": 1008,
+   "present_gagne": 400,
+   "absent_gagne": 108,
+   "partage_avec_absent": 500
+  },
+  {
+   "n": 4,
+   "cas": "table sans gene",
+   "joueurs": [
+    "H2",
+    "H1",
+    "H4",
+    "H5"
+   ],
+   "parties": 40000,
+   "ms_pct": 27.72,
+   "defaut_ancien_pct_parties": 0.0,
+   "defaut_ancien_pct_ms": 0.0,
+   "defaut_corrige": 0,
+   "issues_changees_pct": 0.0,
+   "issues_changees": 0,
+   "finaliste_absent_pct_ms": 0.0,
+   "finaliste_absent": 0,
+   "present_gagne": 0,
+   "absent_gagne": 0,
+   "partage_avec_absent": 0
+  }
+ ],
+ "poids_main_litteral": [
+  {
+   "cas": "H5s identiques",
+   "n": 2,
+   "paires": 14324,
+   "meme_main_pct": 49.27,
+   "attendu_pct": 50.0,
+   "exces_points": -0.73,
+   "ic": 0.82
+  },
+  {
+   "cas": "H5s identiques",
+   "n": 3,
+   "paires": 40964,
+   "meme_main_pct": 33.82,
+   "attendu_pct": 33.34,
+   "exces_points": 0.49,
+   "ic": 0.46
+  },
+  {
+   "cas": "H5s identiques",
+   "n": 4,
+   "paires": 77039,
+   "meme_main_pct": 25.71,
+   "attendu_pct": 25.0,
+   "exces_points": 0.71,
+   "ic": 0.31
+  },
+  {
+   "cas": "H5 identiques",
+   "n": 2,
+   "paires": 16684,
+   "meme_main_pct": 50.42,
+   "attendu_pct": 50.0,
+   "exces_points": 0.42,
+   "ic": 0.76
+  },
+  {
+   "cas": "H5 identiques",
+   "n": 3,
+   "paires": 49789,
+   "meme_main_pct": 35.03,
+   "attendu_pct": 33.33,
+   "exces_points": 1.69,
+   "ic": 0.42
+  },
+  {
+   "cas": "H5 identiques",
+   "n": 4,
+   "paires": 95733,
+   "meme_main_pct": 26.47,
+   "attendu_pct": 25.0,
+   "exces_points": 1.47,
+   "ic": 0.28
+  },
+  {
+   "cas": "H1 identiques",
+   "n": 2,
+   "paires": 11275,
+   "meme_main_pct": 49.42,
+   "attendu_pct": 50.01,
+   "exces_points": -0.59,
+   "ic": 0.92
+  },
+  {
+   "cas": "H1 identiques",
+   "n": 3,
+   "paires": 36180,
+   "meme_main_pct": 33.16,
+   "attendu_pct": 33.33,
+   "exces_points": -0.17,
+   "ic": 0.49
+  },
+  {
+   "cas": "H1 identiques",
+   "n": 4,
+   "paires": 73099,
+   "meme_main_pct": 25.18,
+   "attendu_pct": 25.0,
+   "exces_points": 0.18,
+   "ic": 0.31
+  },
+  {
+   "cas": "table variee",
+   "n": 2,
+   "paires": 13764,
+   "meme_main_pct": 49.93,
+   "attendu_pct": 50.0,
+   "exces_points": -0.08,
+   "ic": 0.84
+  },
+  {
+   "cas": "table variee",
+   "n": 3,
+   "paires": 42925,
+   "meme_main_pct": 32.46,
+   "attendu_pct": 33.33,
+   "exces_points": -0.87,
+   "ic": 0.44
+  },
+  {
+   "cas": "table variee",
+   "n": 4,
+   "paires": 92420,
+   "meme_main_pct": 23.62,
+   "attendu_pct": 25.0,
+   "exces_points": -1.38,
+   "ic": 0.27
+  }
+ ],
+ "_duree_s": 39.5
+}

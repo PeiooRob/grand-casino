@@ -1,0 +1,8089 @@
+{
+ "_dossier_historique": "B1/grand-casino-B1/resultats_bis",
+ "fichiers": {
+  "ent3_H0_2H5s": {
+   "indicateurs": 84,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "ent3_H1_2H5s": {
+   "indicateurs": 84,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "ent3_H4": {
+   "indicateurs": 104,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "ent3_H5": {
+   "indicateurs": 104,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "ent3_H5s": {
+   "indicateurs": 104,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "ent3_H5s_2H1": {
+   "indicateurs": 84,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "ent3_P3_2H5s": {
+   "indicateurs": 84,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "ent3_pop": {
+   "indicateurs": 117,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_avec_H4_3": {
+   "indicateurs": 56,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_avec_H4_4": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_avec_H5_3": {
+   "indicateurs": 56,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_avec_H5_4": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_avec_H5s_3": {
+   "indicateurs": 56,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_avec_H5s_4": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_sans_H4_3": {
+   "indicateurs": 56,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_sans_H4_4": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_sans_H5_3": {
+   "indicateurs": 54,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_sans_H5_4": {
+   "indicateurs": 30,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_sans_H5s_3": {
+   "indicateurs": 56,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "entb_sans_H5s_4": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "exb_X1_2": {
+   "indicateurs": 62,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "exb_X1_3": {
+   "indicateurs": 68,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "exb_X1_4": {
+   "indicateurs": 74,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "exb_X6_2": {
+   "indicateurs": 61,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "exb_X6_3": {
+   "indicateurs": 68,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "exb_X6_4": {
+   "indicateurs": 74,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "exb_instable_0.02_2": {
+   "indicateurs": 64,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": []
+  },
+  "exb_instable_0.02_3": {
+   "indicateurs": 70,
+   "differents": 48,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.02,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": [
+    {
+     "indicateur": "c|annonces",
+     "avant": 10.122566666666728,
+     "apres": 10.122366666666666,
+     "ic95_avant": 0.020382398010831432
+    },
+    {
+     "indicateur": "c|egal_apres",
+     "avant": 0.09210000000000262,
+     "apres": 0.0923,
+     "ic95_avant": 0.0032769956633769046
+    },
+    {
+     "indicateur": "c|joueur0",
+     "avant": 0.32581666666667136,
+     "apres": 0.3258833333333333,
+     "ic95_avant": 0.005053071854799544
+    },
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.3361666666666727,
+     "apres": 0.33615,
+     "ic95_avant": 0.00509567296905514
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.3380166666666744,
+     "apres": 0.33796666666666664,
+     "ic95_avant": 0.0051687304915984805
+    },
+    {
+     "indicateur": "c|ms2",
+     "avant": 0.1751333333333268,
+     "apres": 0.17503333333333332,
+     "ic95_avant": 0.00431001162559096
+    },
+    {
+     "indicateur": "c|ms_partage",
+     "avant": 0.09210000000000262,
+     "apres": 0.0923,
+     "ic95_avant": 0.0032769956633769046
+    },
+    {
+     "indicateur": "c|ms_tours",
+     "avant": 0.5250999999999992,
+     "apres": 0.525,
+     "ic95_avant": 0.008837919187981037
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.3261500000000065,
+     "apres": 0.3260833333333333,
+     "ic95_avant": 0.005115945907409655
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.34758333333333924,
+     "apres": 0.3476333333333333,
+     "ic95_avant": 0.005217994197153757
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.3262666666666727,
+     "apres": 0.3262833333333333,
+     "ic95_avant": 0.0050791964245847365
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.3370916666666722,
+     "apres": 0.3370583333333333,
+     "ic95_avant": 0.00252653592739975
+    },
+    {
+     "indicateur": "c|profil_H5s~instable0.02",
+     "avant": 0.32581666666667136,
+     "apres": 0.3258833333333333,
+     "ic95_avant": 0.005053071854799544
+    },
+    {
+     "indicateur": "c|retour",
+     "avant": 0.1280712325098748,
+     "apres": 0.12812144339559484,
+     "ic95_avant": 0.003478682567032992
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.3345666666666743,
+     "apres": 0.33451666666666663,
+     "ic95_avant": 0.00513091186553717
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.3323500000000041,
+     "apres": 0.33236666666666664,
+     "ic95_avant": 0.005182087497388961
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.33308333333333917,
+     "apres": 0.33311666666666667,
+     "ic95_avant": 0.005181022549636048
+    },
+    {
+     "indicateur": "c|sup",
+     "avant": 1.1814999999999964,
+     "apres": 1.1813,
+     "ic95_avant": 0.020208579561878187
+    },
+    {
+     "indicateur": "c|taux_bluff",
+     "avant": 0.3505223023272991,
+     "apres": 0.3505152244052244,
+     "ic95_avant": 0.001533782838869561
+    },
+    {
+     "indicateur": "c|taux_defi",
+     "avant": 0.105645826858324,
+     "apres": 0.10557084073334075,
+     "ic95_avant": 0.001309300391768664
+    },
+    {
+     "indicateur": "t|annonces",
+     "avant": 10.122566666666728,
+     "apres": 10.122366666666666,
+     "ic95_avant": 0.020382398010831432
+    },
+    {
+     "indicateur": "t|egal_apres",
+     "avant": 0.09210000000000262,
+     "apres": 0.0923,
+     "ic95_avant": 0.0032769956633769046
+    },
+    {
+     "indicateur": "t|joueur0",
+     "avant": 0.32581666666667136,
+     "apres": 0.3258833333333333,
+     "ic95_avant": 0.005053071854799544
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.3361666666666727,
+     "apres": 0.33615,
+     "ic95_avant": 0.00509567296905514
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.3380166666666744,
+     "apres": 0.33796666666666664,
+     "ic95_avant": 0.0051687304915984805
+    },
+    {
+     "indicateur": "t|ms2",
+     "avant": 0.1751333333333268,
+     "apres": 0.17503333333333332,
+     "ic95_avant": 0.00431001162559096
+    },
+    {
+     "indicateur": "t|ms_partage",
+     "avant": 0.09210000000000262,
+     "apres": 0.0923,
+     "ic95_avant": 0.0032769956633769046
+    },
+    {
+     "indicateur": "t|ms_tours",
+     "avant": 0.5250999999999992,
+     "apres": 0.525,
+     "ic95_avant": 0.008837919187981037
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.3261500000000065,
+     "apres": 0.3260833333333333,
+     "ic95_avant": 0.005115945907409655
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.34758333333333924,
+     "apres": 0.3476333333333333,
+     "ic95_avant": 0.005217994197153757
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.3262666666666727,
+     "apres": 0.3262833333333333,
+     "ic95_avant": 0.0050791964245847365
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.3370916666666722,
+     "apres": 0.3370583333333333,
+     "ic95_avant": 0.00252653592739975
+    },
+    {
+     "indicateur": "t|profil_H5s~instable0.02",
+     "avant": 0.32581666666667136,
+     "apres": 0.3258833333333333,
+     "ic95_avant": 0.005053071854799544
+    },
+    {
+     "indicateur": "t|retour",
+     "avant": 0.1280712325098748,
+     "apres": 0.12812144339559484,
+     "ic95_avant": 0.003478682567032992
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.3345666666666743,
+     "apres": 0.33451666666666663,
+     "ic95_avant": 0.00513091186553717
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.3323500000000041,
+     "apres": 0.33236666666666664,
+     "ic95_avant": 0.005182087497388961
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.33308333333333917,
+     "apres": 0.33311666666666667,
+     "ic95_avant": 0.005181022549636048
+    },
+    {
+     "indicateur": "t|sup",
+     "avant": 1.1814999999999964,
+     "apres": 1.1813,
+     "ic95_avant": 0.020208579561878187
+    },
+    {
+     "indicateur": "t|taux_bluff",
+     "avant": 0.3505223023272991,
+     "apres": 0.3505152244052244,
+     "ic95_avant": 0.001533782838869561
+    },
+    {
+     "indicateur": "t|taux_defi",
+     "avant": 0.105645826858324,
+     "apres": 0.10557084073334075,
+     "ic95_avant": 0.001309300391768664
+    },
+    {
+     "indicateur": "DUREE c|typique",
+     "avant": 162.8266216666672,
+     "apres": 162.82095466666667,
+     "ic95_avant": 0.37876318986648166
+    },
+    {
+     "indicateur": "DUREE c|typique [p90]",
+     "avant": 214.6,
+     "apres": 214.58,
+     "ic95_avant": 0.37876318986648166
+    },
+    {
+     "indicateur": "DUREE c|typique [p95]",
+     "avant": 228.56,
+     "apres": 228.51149999999996,
+     "ic95_avant": 0.37876318986648166
+    },
+    {
+     "indicateur": "DUREE t|typique",
+     "avant": 162.85532333333234,
+     "apres": 162.849861,
+     "ic95_avant": 0.3784741164714582
+    },
+    {
+     "indicateur": "DUREE t|typique [mediane]",
+     "avant": 152.165,
+     "apres": 152.17,
+     "ic95_avant": 0.3784741164714582
+    },
+    {
+     "indicateur": "DUREE t|typique [p90]",
+     "avant": 214.65200000000004,
+     "apres": 214.64100000000002,
+     "ic95_avant": 0.3784741164714582
+    },
+    {
+     "indicateur": "DUREE t|typique [p95]",
+     "avant": 228.08,
+     "apres": 228.0605,
+     "ic95_avant": 0.3784741164714582
+    },
+    {
+     "indicateur": "DUREE t|typique [p99]",
+     "avant": 250.66,
+     "apres": 250.5012999999998,
+     "ic95_avant": 0.3784741164714582
+    }
+   ]
+  },
+  "exb_instable_0.02_4": {
+   "indicateurs": 76,
+   "differents": 54,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0375,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": [
+    {
+     "indicateur": "c|annonces",
+     "avant": 13.358575,
+     "apres": 13.3589,
+     "ic95_avant": 0.020020174869748036
+    },
+    {
+     "indicateur": "c|egal_apres",
+     "avant": 0.1054,
+     "apres": 0.105775,
+     "ic95_avant": 0.0029905687493424265
+    },
+    {
+     "indicateur": "c|joueur0",
+     "avant": 0.24193125000000004,
+     "apres": 0.24224791666666665,
+     "ic95_avant": 0.004069131902065717
+    },
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.2538145833333335,
+     "apres": 0.25366875,
+     "ic95_avant": 0.004083949408932436
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.2519520833333334,
+     "apres": 0.25187708333333336,
+     "ic95_avant": 0.004107919405000714
+    },
+    {
+     "indicateur": "c|joueur3",
+     "avant": 0.25230208333333354,
+     "apres": 0.25220625,
+     "ic95_avant": 0.004132021213716929
+    },
+    {
+     "indicateur": "c|ms2",
+     "avant": 0.20045,
+     "apres": 0.200625,
+     "ic95_avant": 0.0039254503338638615
+    },
+    {
+     "indicateur": "c|ms_partage",
+     "avant": 0.1054,
+     "apres": 0.105775,
+     "ic95_avant": 0.0029905687493424265
+    },
+    {
+     "indicateur": "c|ms_tours",
+     "avant": 0.586275,
+     "apres": 0.58645,
+     "ic95_avant": 0.007860588699669324
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.2504229166666666,
+     "apres": 0.25045208333333335,
+     "ic95_avant": 0.004057049247279708
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.28110208333333403,
+     "apres": 0.28113541666666664,
+     "ic95_avant": 0.0042177101363627895
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.24416041666666674,
+     "apres": 0.24405625,
+     "ic95_avant": 0.004019377911807778
+    },
+    {
+     "indicateur": "c|pos3",
+     "avant": 0.22431458333333304,
+     "apres": 0.22435625,
+     "ic95_avant": 0.0038857613031825214
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.2526895833333347,
+     "apres": 0.2525840277777778,
+     "ic95_avant": 0.0013563773006885931
+    },
+    {
+     "indicateur": "c|profil_H5s~instable0.02",
+     "avant": 0.24193125000000004,
+     "apres": 0.24224791666666665,
+     "ic95_avant": 0.004069131902065717
+    },
+    {
+     "indicateur": "c|retour",
+     "avant": 0.0907944444444456,
+     "apres": 0.09090138888888888,
+     "ic95_avant": 0.0020283490961403605
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.2517729166666669,
+     "apres": 0.25181458333333334,
+     "ic95_avant": 0.004106773257534136
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.25027708333333354,
+     "apres": 0.25021875,
+     "ic95_avant": 0.004130649547468956
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.24977708333333354,
+     "apres": 0.24973541666666665,
+     "ic95_avant": 0.00412362859879871
+    },
+    {
+     "indicateur": "c|siege3",
+     "avant": 0.24817291666666674,
+     "apres": 0.24823125,
+     "ic95_avant": 0.004113442194486969
+    },
+    {
+     "indicateur": "c|sup",
+     "avant": 1.41845,
+     "apres": 1.418775,
+     "ic95_avant": 0.0198507671053557
+    },
+    {
+     "indicateur": "c|taux_bluff",
+     "avant": 0.3557101204519817,
+     "apres": 0.3557113481193299,
+     "ic95_avant": 0.0011571099610390993
+    },
+    {
+     "indicateur": "c|taux_defi",
+     "avant": 0.09671653935224635,
+     "apres": 0.0966504862505056,
+     "ic95_avant": 0.0009530435581444483
+    },
+    {
+     "indicateur": "t|annonces",
+     "avant": 13.358575,
+     "apres": 13.3589,
+     "ic95_avant": 0.020020174869748036
+    },
+    {
+     "indicateur": "t|egal_apres",
+     "avant": 0.1054,
+     "apres": 0.105775,
+     "ic95_avant": 0.0029905687493424265
+    },
+    {
+     "indicateur": "t|joueur0",
+     "avant": 0.24193125000000004,
+     "apres": 0.24224791666666665,
+     "ic95_avant": 0.004069131902065717
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.2538145833333335,
+     "apres": 0.25366875,
+     "ic95_avant": 0.004083949408932436
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.2519520833333334,
+     "apres": 0.25187708333333336,
+     "ic95_avant": 0.004107919405000714
+    },
+    {
+     "indicateur": "t|joueur3",
+     "avant": 0.25230208333333354,
+     "apres": 0.25220625,
+     "ic95_avant": 0.004132021213716929
+    },
+    {
+     "indicateur": "t|ms2",
+     "avant": 0.20045,
+     "apres": 0.200625,
+     "ic95_avant": 0.0039254503338638615
+    },
+    {
+     "indicateur": "t|ms_partage",
+     "avant": 0.1054,
+     "apres": 0.105775,
+     "ic95_avant": 0.0029905687493424265
+    },
+    {
+     "indicateur": "t|ms_tours",
+     "avant": 0.586275,
+     "apres": 0.58645,
+     "ic95_avant": 0.007860588699669324
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.2504229166666666,
+     "apres": 0.25045208333333335,
+     "ic95_avant": 0.004057049247279708
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.28110208333333403,
+     "apres": 0.28113541666666664,
+     "ic95_avant": 0.0042177101363627895
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.24416041666666674,
+     "apres": 0.24405625,
+     "ic95_avant": 0.004019377911807778
+    },
+    {
+     "indicateur": "t|pos3",
+     "avant": 0.22431458333333304,
+     "apres": 0.22435625,
+     "ic95_avant": 0.0038857613031825214
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.2526895833333347,
+     "apres": 0.2525840277777778,
+     "ic95_avant": 0.0013563773006885931
+    },
+    {
+     "indicateur": "t|profil_H5s~instable0.02",
+     "avant": 0.24193125000000004,
+     "apres": 0.24224791666666665,
+     "ic95_avant": 0.004069131902065717
+    },
+    {
+     "indicateur": "t|retour",
+     "avant": 0.0907944444444456,
+     "apres": 0.09090138888888888,
+     "ic95_avant": 0.0020283490961403605
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.2517729166666669,
+     "apres": 0.25181458333333334,
+     "ic95_avant": 0.004106773257534136
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.25027708333333354,
+     "apres": 0.25021875,
+     "ic95_avant": 0.004130649547468956
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.24977708333333354,
+     "apres": 0.24973541666666665,
+     "ic95_avant": 0.00412362859879871
+    },
+    {
+     "indicateur": "t|siege3",
+     "avant": 0.24817291666666674,
+     "apres": 0.24823125,
+     "ic95_avant": 0.004113442194486969
+    },
+    {
+     "indicateur": "t|sup",
+     "avant": 1.41845,
+     "apres": 1.418775,
+     "ic95_avant": 0.0198507671053557
+    },
+    {
+     "indicateur": "t|taux_bluff",
+     "avant": 0.3557101204519817,
+     "apres": 0.3557113481193299,
+     "ic95_avant": 0.0011571099610390993
+    },
+    {
+     "indicateur": "t|taux_defi",
+     "avant": 0.09671653935224635,
+     "apres": 0.0966504862505056,
+     "ic95_avant": 0.0009530435581444483
+    },
+    {
+     "indicateur": "DUREE c|typique",
+     "avant": 207.26711800000106,
+     "apres": 207.27047775,
+     "ic95_avant": 0.3646789262921011
+    },
+    {
+     "indicateur": "DUREE c|typique [mediane]",
+     "avant": 196.555,
+     "apres": 196.55,
+     "ic95_avant": 0.3646789262921011
+    },
+    {
+     "indicateur": "DUREE c|typique [p90]",
+     "avant": 263.421,
+     "apres": 263.43,
+     "ic95_avant": 0.3646789262921011
+    },
+    {
+     "indicateur": "DUREE c|typique [p95]",
+     "avant": 278.53,
+     "apres": 278.55049999999994,
+     "ic95_avant": 0.3646789262921011
+    },
+    {
+     "indicateur": "DUREE c|typique [p99]",
+     "avant": 304.40020000000004,
+     "apres": 304.3109000000002,
+     "ic95_avant": 0.3646789262921011
+    },
+    {
+     "indicateur": "DUREE t|typique",
+     "avant": 207.1481229999989,
+     "apres": 207.14930149999998,
+     "ic95_avant": 0.364904684458791
+    },
+    {
+     "indicateur": "DUREE t|typique [p95]",
+     "avant": 277.95,
+     "apres": 277.91049999999996,
+     "ic95_avant": 0.364904684458791
+    },
+    {
+     "indicateur": "DUREE t|typique [p99]",
+     "avant": 304.57,
+     "apres": 304.4510000000002,
+     "ic95_avant": 0.364904684458791
+    }
+   ]
+  },
+  "exb_instable_0.05_2": {
+   "indicateurs": 64,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": []
+  },
+  "exb_instable_0.05_3": {
+   "indicateurs": 70,
+   "differents": 51,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0267,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": [
+    {
+     "indicateur": "c|abs",
+     "avant": 0.33380000000000876,
+     "apres": 0.3337333333333333,
+     "ic95_avant": 0.006414969677756001
+    },
+    {
+     "indicateur": "c|annonces",
+     "avant": 10.024166666666734,
+     "apres": 10.0239,
+     "ic95_avant": 0.020594448521598915
+    },
+    {
+     "indicateur": "c|egal_apres",
+     "avant": 0.0906666666666692,
+     "apres": 0.09063333333333333,
+     "ic95_avant": 0.0032643201226336413
+    },
+    {
+     "indicateur": "c|joueur0",
+     "avant": 0.31312222222222663,
+     "apres": 0.3133722222222222,
+     "ic95_avant": 0.005012363665135684
+    },
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.34275555555556114,
+     "apres": 0.34270555555555554,
+     "ic95_avant": 0.005146249418807124
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.3441222222222301,
+     "apres": 0.34392222222222224,
+     "ic95_avant": 0.0051510917761129205
+    },
+    {
+     "indicateur": "c|ms2",
+     "avant": 0.17519999999999344,
+     "apres": 0.17506666666666665,
+     "ic95_avant": 0.004310951464644456
+    },
+    {
+     "indicateur": "c|ms_partage",
+     "avant": 0.0906666666666692,
+     "apres": 0.09063333333333333,
+     "ic95_avant": 0.0032643201226336413
+    },
+    {
+     "indicateur": "c|ms_tours",
+     "avant": 0.5256333333333337,
+     "apres": 0.5255,
+     "ic95_avant": 0.008832015899471921
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.32578888888889534,
+     "apres": 0.32582222222222224,
+     "ic95_avant": 0.005134775839734735
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.34717222222222965,
+     "apres": 0.3474055555555555,
+     "ic95_avant": 0.005231128880307444
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.32703888888889515,
+     "apres": 0.32677222222222224,
+     "ic95_avant": 0.005098193038423676
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.3434388888888952,
+     "apres": 0.34331388888888886,
+     "ic95_avant": 0.0025061818325678342
+    },
+    {
+     "indicateur": "c|profil_H5s~instable0.05",
+     "avant": 0.31312222222222663,
+     "apres": 0.3133722222222222,
+     "ic95_avant": 0.005012363665135684
+    },
+    {
+     "indicateur": "c|retour",
+     "avant": 0.1282546854083,
+     "apres": 0.12818775100401605,
+     "ic95_avant": 0.0034845057930479504
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.3332555555555636,
+     "apres": 0.33328888888888886,
+     "ic95_avant": 0.0051165736030838365
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.33222222222222564,
+     "apres": 0.3323055555555555,
+     "ic95_avant": 0.0051624183986805315
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.33452222222222827,
+     "apres": 0.3344055555555555,
+     "ic95_avant": 0.005173081689890105
+    },
+    {
+     "indicateur": "c|sup",
+     "avant": 1.173299999999996,
+     "apres": 1.1730333333333334,
+     "ic95_avant": 0.020104788514921507
+    },
+    {
+     "indicateur": "c|taux_bluff",
+     "avant": 0.350674347319345,
+     "apres": 0.35066833444333445,
+     "ic95_avant": 0.0015434751220477648
+    },
+    {
+     "indicateur": "c|taux_defi",
+     "avant": 0.10660880841380588,
+     "apres": 0.106367345987346,
+     "ic95_avant": 0.0013163209408692496
+    },
+    {
+     "indicateur": "t|abs",
+     "avant": 0.33380000000000876,
+     "apres": 0.3337333333333333,
+     "ic95_avant": 0.006414969677756001
+    },
+    {
+     "indicateur": "t|annonces",
+     "avant": 10.024166666666734,
+     "apres": 10.0239,
+     "ic95_avant": 0.020594448521598915
+    },
+    {
+     "indicateur": "t|egal_apres",
+     "avant": 0.0906666666666692,
+     "apres": 0.09063333333333333,
+     "ic95_avant": 0.0032643201226336413
+    },
+    {
+     "indicateur": "t|joueur0",
+     "avant": 0.31312222222222663,
+     "apres": 0.3133722222222222,
+     "ic95_avant": 0.005012363665135684
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.34275555555556114,
+     "apres": 0.34270555555555554,
+     "ic95_avant": 0.005146249418807124
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.3441222222222301,
+     "apres": 0.34392222222222224,
+     "ic95_avant": 0.0051510917761129205
+    },
+    {
+     "indicateur": "t|ms2",
+     "avant": 0.17519999999999344,
+     "apres": 0.17506666666666665,
+     "ic95_avant": 0.004310951464644456
+    },
+    {
+     "indicateur": "t|ms_partage",
+     "avant": 0.0906666666666692,
+     "apres": 0.09063333333333333,
+     "ic95_avant": 0.0032643201226336413
+    },
+    {
+     "indicateur": "t|ms_tours",
+     "avant": 0.5256333333333337,
+     "apres": 0.5255,
+     "ic95_avant": 0.008832015899471921
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.32578888888889534,
+     "apres": 0.32582222222222224,
+     "ic95_avant": 0.005134775839734735
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.34717222222222965,
+     "apres": 0.3474055555555555,
+     "ic95_avant": 0.005231128880307444
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.32703888888889515,
+     "apres": 0.32677222222222224,
+     "ic95_avant": 0.005098193038423676
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.3434388888888952,
+     "apres": 0.34331388888888886,
+     "ic95_avant": 0.0025061818325678342
+    },
+    {
+     "indicateur": "t|profil_H5s~instable0.05",
+     "avant": 0.31312222222222663,
+     "apres": 0.3133722222222222,
+     "ic95_avant": 0.005012363665135684
+    },
+    {
+     "indicateur": "t|retour",
+     "avant": 0.1282546854083,
+     "apres": 0.12818775100401605,
+     "ic95_avant": 0.0034845057930479504
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.3332555555555636,
+     "apres": 0.33328888888888886,
+     "ic95_avant": 0.0051165736030838365
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.33222222222222564,
+     "apres": 0.3323055555555555,
+     "ic95_avant": 0.0051624183986805315
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.33452222222222827,
+     "apres": 0.3344055555555555,
+     "ic95_avant": 0.005173081689890105
+    },
+    {
+     "indicateur": "t|sup",
+     "avant": 1.173299999999996,
+     "apres": 1.1730333333333334,
+     "ic95_avant": 0.020104788514921507
+    },
+    {
+     "indicateur": "t|taux_bluff",
+     "avant": 0.350674347319345,
+     "apres": 0.35066833444333445,
+     "ic95_avant": 0.0015434751220477648
+    },
+    {
+     "indicateur": "t|taux_defi",
+     "avant": 0.10660880841380588,
+     "apres": 0.106367345987346,
+     "ic95_avant": 0.0013163209408692496
+    },
+    {
+     "indicateur": "DUREE c|typique",
+     "avant": 165.02997499999967,
+     "apres": 165.01763133333336,
+     "ic95_avant": 0.38644179497014053
+    },
+    {
+     "indicateur": "DUREE c|typique [mediane]",
+     "avant": 154.61,
+     "apres": 154.60500000000002,
+     "ic95_avant": 0.38644179497014053
+    },
+    {
+     "indicateur": "DUREE c|typique [p90]",
+     "avant": 217.25100000000003,
+     "apres": 217.19,
+     "ic95_avant": 0.38644179497014053
+    },
+    {
+     "indicateur": "DUREE c|typique [p95]",
+     "avant": 232.14049999999997,
+     "apres": 232.08,
+     "ic95_avant": 0.38644179497014053
+    },
+    {
+     "indicateur": "DUREE c|typique [p99]",
+     "avant": 254.87009999999998,
+     "apres": 254.70029999999994,
+     "ic95_avant": 0.38644179497014053
+    },
+    {
+     "indicateur": "DUREE t|typique",
+     "avant": 165.08095366666674,
+     "apres": 165.072746,
+     "ic95_avant": 0.38600132549421623
+    },
+    {
+     "indicateur": "DUREE t|typique [p90]",
+     "avant": 217.48200000000003,
+     "apres": 217.47,
+     "ic95_avant": 0.38600132549421623
+    },
+    {
+     "indicateur": "DUREE t|typique [p95]",
+     "avant": 231.78099999999998,
+     "apres": 231.7205,
+     "ic95_avant": 0.38600132549421623
+    },
+    {
+     "indicateur": "DUREE t|typique [p99]",
+     "avant": 254.59049999999993,
+     "apres": 254.32009999999997,
+     "ic95_avant": 0.38600132549421623
+    }
+   ]
+  },
+  "exb_instable_0.05_4": {
+   "indicateurs": 76,
+   "differents": 54,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0525,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": [
+    {
+     "indicateur": "c|annonces",
+     "avant": 13.258925,
+     "apres": 13.259075,
+     "ic95_avant": 0.020107625970196445
+    },
+    {
+     "indicateur": "c|egal_apres",
+     "avant": 0.105475,
+     "apres": 0.106,
+     "ic95_avant": 0.002973848809467769
+    },
+    {
+     "indicateur": "c|joueur0",
+     "avant": 0.22933749999999978,
+     "apres": 0.22980833333333334,
+     "ic95_avant": 0.003969234862817167
+    },
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.260166666666667,
+     "apres": 0.25997916666666665,
+     "ic95_avant": 0.004112940444988274
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.2562916666666668,
+     "apres": 0.256125,
+     "ic95_avant": 0.0041265110586798485
+    },
+    {
+     "indicateur": "c|joueur3",
+     "avant": 0.2542041666666669,
+     "apres": 0.2540875,
+     "ic95_avant": 0.004122720480658059
+    },
+    {
+     "indicateur": "c|ms2",
+     "avant": 0.200975,
+     "apres": 0.20105,
+     "ic95_avant": 0.003936226212450387
+    },
+    {
+     "indicateur": "c|ms_partage",
+     "avant": 0.105475,
+     "apres": 0.106,
+     "ic95_avant": 0.002973848809467769
+    },
+    {
+     "indicateur": "c|ms_tours",
+     "avant": 0.58685,
+     "apres": 0.586925,
+     "ic95_avant": 0.007870216447029505
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.25068333333333326,
+     "apres": 0.2508375,
+     "ic95_avant": 0.004063977980965278
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.28029166666666744,
+     "apres": 0.2803375,
+     "ic95_avant": 0.004230995844108169
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.24458750000000004,
+     "apres": 0.24450416666666666,
+     "ic95_avant": 0.004020480740586174
+    },
+    {
+     "indicateur": "c|pos3",
+     "avant": 0.2244374999999996,
+     "apres": 0.22432083333333336,
+     "ic95_avant": 0.0038762617377218886
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.2568875000000017,
+     "apres": 0.2567305555555556,
+     "ic95_avant": 0.0013230782876056768
+    },
+    {
+     "indicateur": "c|profil_H5s~instable0.05",
+     "avant": 0.22933749999999978,
+     "apres": 0.22980833333333334,
+     "ic95_avant": 0.003969234862817167
+    },
+    {
+     "indicateur": "c|retour",
+     "avant": 0.09163694147192614,
+     "apres": 0.09180918091809182,
+     "ic95_avant": 0.0020353443884217944
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.25292916666666687,
+     "apres": 0.25295833333333334,
+     "ic95_avant": 0.004122691254975123
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.2514666666666669,
+     "apres": 0.2514375,
+     "ic95_avant": 0.004167226402212763
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.24830000000000021,
+     "apres": 0.24820833333333334,
+     "ic95_avant": 0.004128550163289966
+    },
+    {
+     "indicateur": "c|siege3",
+     "avant": 0.24730416666666666,
+     "apres": 0.24739583333333334,
+     "ic95_avant": 0.0041165350706989096
+    },
+    {
+     "indicateur": "c|sup",
+     "avant": 1.409075,
+     "apres": 1.409225,
+     "ic95_avant": 0.019698023374836157
+    },
+    {
+     "indicateur": "c|taux_bluff",
+     "avant": 0.3560730866980884,
+     "apres": 0.35606150468286013,
+     "ic95_avant": 0.0011602017009865882
+    },
+    {
+     "indicateur": "c|taux_defi",
+     "avant": 0.0972975553534664,
+     "apres": 0.09713368732531658,
+     "ic95_avant": 0.0009563507611945766
+    },
+    {
+     "indicateur": "t|annonces",
+     "avant": 13.258925,
+     "apres": 13.259075,
+     "ic95_avant": 0.020107625970196445
+    },
+    {
+     "indicateur": "t|egal_apres",
+     "avant": 0.105475,
+     "apres": 0.106,
+     "ic95_avant": 0.002973848809467769
+    },
+    {
+     "indicateur": "t|joueur0",
+     "avant": 0.22933749999999978,
+     "apres": 0.22980833333333334,
+     "ic95_avant": 0.003969234862817167
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.260166666666667,
+     "apres": 0.25997916666666665,
+     "ic95_avant": 0.004112940444988274
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.2562916666666668,
+     "apres": 0.256125,
+     "ic95_avant": 0.0041265110586798485
+    },
+    {
+     "indicateur": "t|joueur3",
+     "avant": 0.2542041666666669,
+     "apres": 0.2540875,
+     "ic95_avant": 0.004122720480658059
+    },
+    {
+     "indicateur": "t|ms2",
+     "avant": 0.200975,
+     "apres": 0.20105,
+     "ic95_avant": 0.003936226212450387
+    },
+    {
+     "indicateur": "t|ms_partage",
+     "avant": 0.105475,
+     "apres": 0.106,
+     "ic95_avant": 0.002973848809467769
+    },
+    {
+     "indicateur": "t|ms_tours",
+     "avant": 0.58685,
+     "apres": 0.586925,
+     "ic95_avant": 0.007870216447029505
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.25068333333333326,
+     "apres": 0.2508375,
+     "ic95_avant": 0.004063977980965278
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.28029166666666744,
+     "apres": 0.2803375,
+     "ic95_avant": 0.004230995844108169
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.24458750000000004,
+     "apres": 0.24450416666666666,
+     "ic95_avant": 0.004020480740586174
+    },
+    {
+     "indicateur": "t|pos3",
+     "avant": 0.2244374999999996,
+     "apres": 0.22432083333333336,
+     "ic95_avant": 0.0038762617377218886
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.2568875000000017,
+     "apres": 0.2567305555555556,
+     "ic95_avant": 0.0013230782876056768
+    },
+    {
+     "indicateur": "t|profil_H5s~instable0.05",
+     "avant": 0.22933749999999978,
+     "apres": 0.22980833333333334,
+     "ic95_avant": 0.003969234862817167
+    },
+    {
+     "indicateur": "t|retour",
+     "avant": 0.09163694147192614,
+     "apres": 0.09180918091809182,
+     "ic95_avant": 0.0020353443884217944
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.25292916666666687,
+     "apres": 0.25295833333333334,
+     "ic95_avant": 0.004122691254975123
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.2514666666666669,
+     "apres": 0.2514375,
+     "ic95_avant": 0.004167226402212763
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.24830000000000021,
+     "apres": 0.24820833333333334,
+     "ic95_avant": 0.004128550163289966
+    },
+    {
+     "indicateur": "t|siege3",
+     "avant": 0.24730416666666666,
+     "apres": 0.24739583333333334,
+     "ic95_avant": 0.0041165350706989096
+    },
+    {
+     "indicateur": "t|sup",
+     "avant": 1.409075,
+     "apres": 1.409225,
+     "ic95_avant": 0.019698023374836157
+    },
+    {
+     "indicateur": "t|taux_bluff",
+     "avant": 0.3560730866980884,
+     "apres": 0.35606150468286013,
+     "ic95_avant": 0.0011602017009865882
+    },
+    {
+     "indicateur": "t|taux_defi",
+     "avant": 0.0972975553534664,
+     "apres": 0.09713368732531658,
+     "ic95_avant": 0.0009563507611945766
+    },
+    {
+     "indicateur": "DUREE c|typique",
+     "avant": 209.47204550000026,
+     "apres": 209.46813875,
+     "ic95_avant": 0.370505601129891
+    },
+    {
+     "indicateur": "DUREE c|typique [mediane]",
+     "avant": 198.875,
+     "apres": 198.87,
+     "ic95_avant": 0.370505601129891
+    },
+    {
+     "indicateur": "DUREE c|typique [p95]",
+     "avant": 281.59,
+     "apres": 281.5804999999999,
+     "ic95_avant": 0.370505601129891
+    },
+    {
+     "indicateur": "DUREE t|typique",
+     "avant": 209.39201649999868,
+     "apres": 209.39089725,
+     "ic95_avant": 0.3703196922584116
+    },
+    {
+     "indicateur": "DUREE t|typique [mediane]",
+     "avant": 198.825,
+     "apres": 198.84,
+     "ic95_avant": 0.3703196922584116
+    },
+    {
+     "indicateur": "DUREE t|typique [p90]",
+     "avant": 266.14199999999994,
+     "apres": 266.121,
+     "ic95_avant": 0.3703196922584116
+    },
+    {
+     "indicateur": "DUREE t|typique [p95]",
+     "avant": 281.18,
+     "apres": 281.15,
+     "ic95_avant": 0.3703196922584116
+    },
+    {
+     "indicateur": "DUREE t|typique [p99]",
+     "avant": 308.63030000000003,
+     "apres": 308.66010000000006,
+     "ic95_avant": 0.3703196922584116
+    }
+   ]
+  },
+  "exb_instable_0.1_2": {
+   "indicateurs": 64,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": []
+  },
+  "exb_instable_0.1_3": {
+   "indicateurs": 70,
+   "differents": 49,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0392,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": [
+    {
+     "indicateur": "c|abs",
+     "avant": 0.6741333333333318,
+     "apres": 0.6742,
+     "ic95_avant": 0.008840257481264335
+    },
+    {
+     "indicateur": "c|annonces",
+     "avant": 9.857333333333377,
+     "apres": 9.857233333333333,
+     "ic95_avant": 0.020835529372033378
+    },
+    {
+     "indicateur": "c|egal_apres",
+     "avant": 0.09023333333333587,
+     "apres": 0.0901,
+     "ic95_avant": 0.0032551892232556196
+    },
+    {
+     "indicateur": "c|joueur0",
+     "avant": 0.29288333333333727,
+     "apres": 0.2929833333333333,
+     "ic95_avant": 0.004923610112761512
+    },
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.3542166666666723,
+     "apres": 0.3542,
+     "ic95_avant": 0.005181654137290398
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.3529000000000067,
+     "apres": 0.35281666666666667,
+     "ic95_avant": 0.005175145803221246
+    },
+    {
+     "indicateur": "c|ms2",
+     "avant": 0.17693333333332664,
+     "apres": 0.1769,
+     "ic95_avant": 0.004332222393406111
+    },
+    {
+     "indicateur": "c|ms_partage",
+     "avant": 0.09023333333333587,
+     "apres": 0.0901,
+     "ic95_avant": 0.0032551892232556196
+    },
+    {
+     "indicateur": "c|ms_tours",
+     "avant": 0.528033333333336,
+     "apres": 0.528,
+     "ic95_avant": 0.008880797180265727
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.325650000000005,
+     "apres": 0.32576666666666665,
+     "ic95_avant": 0.005127035398372879
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.34818333333333995,
+     "apres": 0.3483833333333333,
+     "ic95_avant": 0.00524534530249135
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.3261666666666727,
+     "apres": 0.32585,
+     "ic95_avant": 0.005035578128861592
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.35355833333334036,
+     "apres": 0.35350833333333337,
+     "ic95_avant": 0.002461805056380702
+    },
+    {
+     "indicateur": "c|profil_H5s~instable0.1",
+     "avant": 0.29288333333333727,
+     "apres": 0.2929833333333333,
+     "ic95_avant": 0.004923610112761512
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.3342166666666748,
+     "apres": 0.33416666666666667,
+     "ic95_avant": 0.005121513320801764
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.330433333333337,
+     "apres": 0.3305166666666666,
+     "ic95_avant": 0.005169451001820397
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.3353500000000066,
+     "apres": 0.33531666666666665,
+     "ic95_avant": 0.0051686144967730665
+    },
+    {
+     "indicateur": "c|sup",
+     "avant": 1.158933333333329,
+     "apres": 1.1588333333333334,
+     "ic95_avant": 0.019907046488817123
+    },
+    {
+     "indicateur": "c|taux_bluff",
+     "avant": 0.35040759777259556,
+     "apres": 0.3503863580863581,
+     "ic95_avant": 0.0015564341624826272
+    },
+    {
+     "indicateur": "c|taux_defi",
+     "avant": 0.10744275604025388,
+     "apres": 0.10705052160802161,
+     "ic95_avant": 0.001338374115095014
+    },
+    {
+     "indicateur": "t|abs",
+     "avant": 0.6741333333333318,
+     "apres": 0.6742,
+     "ic95_avant": 0.008840257481264335
+    },
+    {
+     "indicateur": "t|annonces",
+     "avant": 9.857333333333377,
+     "apres": 9.857233333333333,
+     "ic95_avant": 0.020835529372033378
+    },
+    {
+     "indicateur": "t|egal_apres",
+     "avant": 0.09023333333333587,
+     "apres": 0.0901,
+     "ic95_avant": 0.0032551892232556196
+    },
+    {
+     "indicateur": "t|joueur0",
+     "avant": 0.29288333333333727,
+     "apres": 0.2929833333333333,
+     "ic95_avant": 0.004923610112761512
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.3542166666666723,
+     "apres": 0.3542,
+     "ic95_avant": 0.005181654137290398
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.3529000000000067,
+     "apres": 0.35281666666666667,
+     "ic95_avant": 0.005175145803221246
+    },
+    {
+     "indicateur": "t|ms2",
+     "avant": 0.17693333333332664,
+     "apres": 0.1769,
+     "ic95_avant": 0.004332222393406111
+    },
+    {
+     "indicateur": "t|ms_partage",
+     "avant": 0.09023333333333587,
+     "apres": 0.0901,
+     "ic95_avant": 0.0032551892232556196
+    },
+    {
+     "indicateur": "t|ms_tours",
+     "avant": 0.528033333333336,
+     "apres": 0.528,
+     "ic95_avant": 0.008880797180265727
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.325650000000005,
+     "apres": 0.32576666666666665,
+     "ic95_avant": 0.005127035398372879
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.34818333333333995,
+     "apres": 0.3483833333333333,
+     "ic95_avant": 0.00524534530249135
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.3261666666666727,
+     "apres": 0.32585,
+     "ic95_avant": 0.005035578128861592
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.35355833333334036,
+     "apres": 0.35350833333333337,
+     "ic95_avant": 0.002461805056380702
+    },
+    {
+     "indicateur": "t|profil_H5s~instable0.1",
+     "avant": 0.29288333333333727,
+     "apres": 0.2929833333333333,
+     "ic95_avant": 0.004923610112761512
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.3342166666666748,
+     "apres": 0.33416666666666667,
+     "ic95_avant": 0.005121513320801764
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.330433333333337,
+     "apres": 0.3305166666666666,
+     "ic95_avant": 0.005169451001820397
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.3353500000000066,
+     "apres": 0.33531666666666665,
+     "ic95_avant": 0.0051686144967730665
+    },
+    {
+     "indicateur": "t|sup",
+     "avant": 1.158933333333329,
+     "apres": 1.1588333333333334,
+     "ic95_avant": 0.019907046488817123
+    },
+    {
+     "indicateur": "t|taux_bluff",
+     "avant": 0.35040759777259556,
+     "apres": 0.3503863580863581,
+     "ic95_avant": 0.0015564341624826272
+    },
+    {
+     "indicateur": "t|taux_defi",
+     "avant": 0.10744275604025388,
+     "apres": 0.10705052160802161,
+     "ic95_avant": 0.001338374115095014
+    },
+    {
+     "indicateur": "DUREE c|typique",
+     "avant": 168.80522900000037,
+     "apres": 168.793026,
+     "ic95_avant": 0.39882669535681803
+    },
+    {
+     "indicateur": "DUREE c|typique [mediane]",
+     "avant": 158.575,
+     "apres": 158.57,
+     "ic95_avant": 0.39882669535681803
+    },
+    {
+     "indicateur": "DUREE c|typique [p90]",
+     "avant": 222.60100000000003,
+     "apres": 222.56,
+     "ic95_avant": 0.39882669535681803
+    },
+    {
+     "indicateur": "DUREE c|typique [p95]",
+     "avant": 237.771,
+     "apres": 237.71149999999997,
+     "ic95_avant": 0.39882669535681803
+    },
+    {
+     "indicateur": "DUREE c|typique [p99]",
+     "avant": 261.9004999999999,
+     "apres": 261.9505999999999,
+     "ic95_avant": 0.39882669535681803
+    },
+    {
+     "indicateur": "DUREE t|typique",
+     "avant": 168.91065199999935,
+     "apres": 168.90323466666666,
+     "ic95_avant": 0.39899366988756263
+    },
+    {
+     "indicateur": "DUREE t|typique [p90]",
+     "avant": 222.96,
+     "apres": 222.91,
+     "ic95_avant": 0.39899366988756263
+    },
+    {
+     "indicateur": "DUREE t|typique [p95]",
+     "avant": 237.92049999999998,
+     "apres": 237.85049999999998,
+     "ic95_avant": 0.39899366988756263
+    },
+    {
+     "indicateur": "DUREE t|typique [p99]",
+     "avant": 262.33009999999996,
+     "apres": 262.3402999999999,
+     "ic95_avant": 0.39899366988756263
+    }
+   ]
+  },
+  "exb_instable_0.1_4": {
+   "indicateurs": 76,
+   "differents": 50,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0825,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": [
+    {
+     "indicateur": "c|abs",
+     "avant": 0.6607,
+     "apres": 0.66075,
+     "ic95_avant": 0.007604081675482877
+    },
+    {
+     "indicateur": "c|annonces",
+     "avant": 13.089975,
+     "apres": 13.0899,
+     "ic95_avant": 0.020053184497748826
+    },
+    {
+     "indicateur": "c|egal_apres",
+     "avant": 0.104,
+     "apres": 0.104825,
+     "ic95_avant": 0.002961889045638497
+    },
+    {
+     "indicateur": "c|joueur0",
+     "avant": 0.21133333333333248,
+     "apres": 0.2119375,
+     "ic95_avant": 0.0038466460417151687
+    },
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.26718750000000036,
+     "apres": 0.2669916666666666,
+     "ic95_avant": 0.004130747480805696
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.2632875000000003,
+     "apres": 0.263025,
+     "ic95_avant": 0.004164651969791585
+    },
+    {
+     "indicateur": "c|joueur3",
+     "avant": 0.25819166666666704,
+     "apres": 0.25804583333333336,
+     "ic95_avant": 0.0041339518890458156
+    },
+    {
+     "indicateur": "c|ms_partage",
+     "avant": 0.104,
+     "apres": 0.104825,
+     "ic95_avant": 0.002961889045638497
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.25238333333333324,
+     "apres": 0.2523125,
+     "ic95_avant": 0.004079278464479608
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.2769625000000006,
+     "apres": 0.27694583333333334,
+     "ic95_avant": 0.00419906106861273
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.24536250000000004,
+     "apres": 0.24555,
+     "ic95_avant": 0.004013347730175955
+    },
+    {
+     "indicateur": "c|pos3",
+     "avant": 0.22529166666666625,
+     "apres": 0.22519166666666665,
+     "ic95_avant": 0.003916961965242724
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.26288888888889095,
+     "apres": 0.2626875,
+     "ic95_avant": 0.0012822153472384012
+    },
+    {
+     "indicateur": "c|profil_H5s~instable0.1",
+     "avant": 0.21133333333333248,
+     "apres": 0.2119375,
+     "ic95_avant": 0.0038466460417151687
+    },
+    {
+     "indicateur": "c|retour",
+     "avant": 0.09057016812792507,
+     "apres": 0.09076879910213242,
+     "ic95_avant": 0.0020113613483194607
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.2530375000000002,
+     "apres": 0.2531541666666666,
+     "ic95_avant": 0.004114904029805981
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.25215833333333343,
+     "apres": 0.252175,
+     "ic95_avant": 0.0041858842447113605
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.24894166666666687,
+     "apres": 0.24863333333333335,
+     "ic95_avant": 0.004103465948867363
+    },
+    {
+     "indicateur": "c|siege3",
+     "avant": 0.24586249999999982,
+     "apres": 0.2460375,
+     "ic95_avant": 0.0041333864066302505
+    },
+    {
+     "indicateur": "c|sup",
+     "avant": 1.38755,
+     "apres": 1.387475,
+     "ic95_avant": 0.019342180172694894
+    },
+    {
+     "indicateur": "c|taux_bluff",
+     "avant": 0.3564982713267323,
+     "apres": 0.35647482638684846,
+     "ic95_avant": 0.0011676436155854863
+    },
+    {
+     "indicateur": "c|taux_defi",
+     "avant": 0.09820430762177342,
+     "apres": 0.09792911541685438,
+     "ic95_avant": 0.0009576022247628732
+    },
+    {
+     "indicateur": "t|abs",
+     "avant": 0.6607,
+     "apres": 0.66075,
+     "ic95_avant": 0.007604081675482877
+    },
+    {
+     "indicateur": "t|annonces",
+     "avant": 13.089975,
+     "apres": 13.0899,
+     "ic95_avant": 0.020053184497748826
+    },
+    {
+     "indicateur": "t|egal_apres",
+     "avant": 0.104,
+     "apres": 0.104825,
+     "ic95_avant": 0.002961889045638497
+    },
+    {
+     "indicateur": "t|joueur0",
+     "avant": 0.21133333333333248,
+     "apres": 0.2119375,
+     "ic95_avant": 0.0038466460417151687
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.26718750000000036,
+     "apres": 0.2669916666666666,
+     "ic95_avant": 0.004130747480805696
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.2632875000000003,
+     "apres": 0.263025,
+     "ic95_avant": 0.004164651969791585
+    },
+    {
+     "indicateur": "t|joueur3",
+     "avant": 0.25819166666666704,
+     "apres": 0.25804583333333336,
+     "ic95_avant": 0.0041339518890458156
+    },
+    {
+     "indicateur": "t|ms_partage",
+     "avant": 0.104,
+     "apres": 0.104825,
+     "ic95_avant": 0.002961889045638497
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.25238333333333324,
+     "apres": 0.2523125,
+     "ic95_avant": 0.004079278464479608
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.2769625000000006,
+     "apres": 0.27694583333333334,
+     "ic95_avant": 0.00419906106861273
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.24536250000000004,
+     "apres": 0.24555,
+     "ic95_avant": 0.004013347730175955
+    },
+    {
+     "indicateur": "t|pos3",
+     "avant": 0.22529166666666625,
+     "apres": 0.22519166666666665,
+     "ic95_avant": 0.003916961965242724
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.26288888888889095,
+     "apres": 0.2626875,
+     "ic95_avant": 0.0012822153472384012
+    },
+    {
+     "indicateur": "t|profil_H5s~instable0.1",
+     "avant": 0.21133333333333248,
+     "apres": 0.2119375,
+     "ic95_avant": 0.0038466460417151687
+    },
+    {
+     "indicateur": "t|retour",
+     "avant": 0.09057016812792507,
+     "apres": 0.09076879910213242,
+     "ic95_avant": 0.0020113613483194607
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.2530375000000002,
+     "apres": 0.2531541666666666,
+     "ic95_avant": 0.004114904029805981
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.25215833333333343,
+     "apres": 0.252175,
+     "ic95_avant": 0.0041858842447113605
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.24894166666666687,
+     "apres": 0.24863333333333335,
+     "ic95_avant": 0.004103465948867363
+    },
+    {
+     "indicateur": "t|siege3",
+     "avant": 0.24586249999999982,
+     "apres": 0.2460375,
+     "ic95_avant": 0.0041333864066302505
+    },
+    {
+     "indicateur": "t|sup",
+     "avant": 1.38755,
+     "apres": 1.387475,
+     "ic95_avant": 0.019342180172694894
+    },
+    {
+     "indicateur": "t|taux_bluff",
+     "avant": 0.3564982713267323,
+     "apres": 0.35647482638684846,
+     "ic95_avant": 0.0011676436155854863
+    },
+    {
+     "indicateur": "t|taux_defi",
+     "avant": 0.09820430762177342,
+     "apres": 0.09792911541685438,
+     "ic95_avant": 0.0009576022247628732
+    },
+    {
+     "indicateur": "DUREE c|typique",
+     "avant": 212.96164650000048,
+     "apres": 212.95209975,
+     "ic95_avant": 0.378692123684302
+    },
+    {
+     "indicateur": "DUREE c|typique [p99]",
+     "avant": 315.1005000000001,
+     "apres": 315.1513000000002,
+     "ic95_avant": 0.378692123684302
+    },
+    {
+     "indicateur": "DUREE t|typique",
+     "avant": 212.84593349999935,
+     "apres": 212.83781150000002,
+     "ic95_avant": 0.37775771140555275
+    },
+    {
+     "indicateur": "DUREE t|typique [p90]",
+     "avant": 270.45,
+     "apres": 270.41,
+     "ic95_avant": 0.37775771140555275
+    },
+    {
+     "indicateur": "DUREE t|typique [p95]",
+     "avant": 286.17,
+     "apres": 286.14,
+     "ic95_avant": 0.37775771140555275
+    },
+    {
+     "indicateur": "DUREE t|typique [p99]",
+     "avant": 314.16060000000016,
+     "apres": 314.0301,
+     "ic95_avant": 0.37775771140555275
+    }
+   ]
+  },
+  "exb_instable_0.2_2": {
+   "indicateurs": 64,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": []
+  },
+  "exb_instable_0.2_3": {
+   "indicateurs": 70,
+   "differents": 44,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0831,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": [
+    {
+     "indicateur": "c|egal_apres",
+     "avant": 0.08996666666666918,
+     "apres": 0.08983333333333332,
+     "ic95_avant": 0.0032317122459574904
+    },
+    {
+     "indicateur": "c|joueur0",
+     "avant": 0.25375555555555696,
+     "apres": 0.2541222222222222,
+     "ic95_avant": 0.004728726912432297
+    },
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.3716388888888946,
+     "apres": 0.3716555555555555,
+     "ic95_avant": 0.005266219345075324
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.37460555555556235,
+     "apres": 0.37422222222222223,
+     "ic95_avant": 0.005232573817540168
+    },
+    {
+     "indicateur": "c|ms2",
+     "avant": 0.18006666666666005,
+     "apres": 0.1801,
+     "ic95_avant": 0.004409053789311883
+    },
+    {
+     "indicateur": "c|ms_partage",
+     "avant": 0.08996666666666918,
+     "apres": 0.08983333333333332,
+     "ic95_avant": 0.0032317122459574904
+    },
+    {
+     "indicateur": "c|ms_tours",
+     "avant": 0.5291333333333339,
+     "apres": 0.5291666666666666,
+     "ic95_avant": 0.008971743599418847
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.32510555555556037,
+     "apres": 0.32500555555555555,
+     "ic95_avant": 0.005081174186961386
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.34530555555556186,
+     "apres": 0.34580555555555553,
+     "ic95_avant": 0.005197883672080337
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.32958888888889487,
+     "apres": 0.32918888888888886,
+     "ic95_avant": 0.00501028228554826
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.37312222222223057,
+     "apres": 0.3729388888888889,
+     "ic95_avant": 0.002364363456216192
+    },
+    {
+     "indicateur": "c|profil_H5s~instable0.2",
+     "avant": 0.25375555555555696,
+     "apres": 0.2541222222222222,
+     "ic95_avant": 0.004728726912432297
+    },
+    {
+     "indicateur": "c|retour",
+     "avant": 0.12722339463370544,
+     "apres": 0.12727364084011658,
+     "ic95_avant": 0.0034539605970550728
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.3303555555555624,
+     "apres": 0.3307222222222222,
+     "ic95_avant": 0.005107727818475503
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.3316055555555596,
+     "apres": 0.33132222222222224,
+     "ic95_avant": 0.005131122820549809
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.33803888888889594,
+     "apres": 0.3379555555555555,
+     "ic95_avant": 0.005105591391012363
+    },
+    {
+     "indicateur": "c|taux_bluff",
+     "avant": 0.3508320837495819,
+     "apres": 0.3507808232508232,
+     "ic95_avant": 0.0015972015212775206
+    },
+    {
+     "indicateur": "c|taux_defi",
+     "avant": 0.10902753607503453,
+     "apres": 0.10819689097939097,
+     "ic95_avant": 0.001359240504303151
+    },
+    {
+     "indicateur": "t|egal_apres",
+     "avant": 0.08996666666666918,
+     "apres": 0.08983333333333332,
+     "ic95_avant": 0.0032317122459574904
+    },
+    {
+     "indicateur": "t|joueur0",
+     "avant": 0.25375555555555696,
+     "apres": 0.2541222222222222,
+     "ic95_avant": 0.004728726912432297
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.3716388888888946,
+     "apres": 0.3716555555555555,
+     "ic95_avant": 0.005266219345075324
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.37460555555556235,
+     "apres": 0.37422222222222223,
+     "ic95_avant": 0.005232573817540168
+    },
+    {
+     "indicateur": "t|ms2",
+     "avant": 0.18006666666666005,
+     "apres": 0.1801,
+     "ic95_avant": 0.004409053789311883
+    },
+    {
+     "indicateur": "t|ms_partage",
+     "avant": 0.08996666666666918,
+     "apres": 0.08983333333333332,
+     "ic95_avant": 0.0032317122459574904
+    },
+    {
+     "indicateur": "t|ms_tours",
+     "avant": 0.5291333333333339,
+     "apres": 0.5291666666666666,
+     "ic95_avant": 0.008971743599418847
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.32510555555556037,
+     "apres": 0.32500555555555555,
+     "ic95_avant": 0.005081174186961386
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.34530555555556186,
+     "apres": 0.34580555555555553,
+     "ic95_avant": 0.005197883672080337
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.32958888888889487,
+     "apres": 0.32918888888888886,
+     "ic95_avant": 0.00501028228554826
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.37312222222223057,
+     "apres": 0.3729388888888889,
+     "ic95_avant": 0.002364363456216192
+    },
+    {
+     "indicateur": "t|profil_H5s~instable0.2",
+     "avant": 0.25375555555555696,
+     "apres": 0.2541222222222222,
+     "ic95_avant": 0.004728726912432297
+    },
+    {
+     "indicateur": "t|retour",
+     "avant": 0.12722339463370544,
+     "apres": 0.12727364084011658,
+     "ic95_avant": 0.0034539605970550728
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.3303555555555624,
+     "apres": 0.3307222222222222,
+     "ic95_avant": 0.005107727818475503
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.3316055555555596,
+     "apres": 0.33132222222222224,
+     "ic95_avant": 0.005131122820549809
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.33803888888889594,
+     "apres": 0.3379555555555555,
+     "ic95_avant": 0.005105591391012363
+    },
+    {
+     "indicateur": "t|taux_bluff",
+     "avant": 0.3508320837495819,
+     "apres": 0.3507808232508232,
+     "ic95_avant": 0.0015972015212775206
+    },
+    {
+     "indicateur": "t|taux_defi",
+     "avant": 0.10902753607503453,
+     "apres": 0.10819689097939097,
+     "ic95_avant": 0.001359240504303151
+    },
+    {
+     "indicateur": "DUREE c|typique",
+     "avant": 176.05648699999938,
+     "apres": 176.036594,
+     "ic95_avant": 0.4199219565809641
+    },
+    {
+     "indicateur": "DUREE c|typique [p90]",
+     "avant": 232.46,
+     "apres": 232.38100000000003,
+     "ic95_avant": 0.4199219565809641
+    },
+    {
+     "indicateur": "DUREE c|typique [p95]",
+     "avant": 248.89049999999997,
+     "apres": 248.79049999999998,
+     "ic95_avant": 0.4199219565809641
+    },
+    {
+     "indicateur": "DUREE c|typique [p99]",
+     "avant": 274.95019999999994,
+     "apres": 274.9001999999999,
+     "ic95_avant": 0.4199219565809641
+    },
+    {
+     "indicateur": "DUREE t|typique",
+     "avant": 176.11690133333352,
+     "apres": 176.09676633333333,
+     "ic95_avant": 0.4193094103152169
+    },
+    {
+     "indicateur": "DUREE t|typique [p90]",
+     "avant": 233.15100000000004,
+     "apres": 232.96,
+     "ic95_avant": 0.4193094103152169
+    },
+    {
+     "indicateur": "DUREE t|typique [p95]",
+     "avant": 248.51049999999998,
+     "apres": 248.3005,
+     "ic95_avant": 0.4193094103152169
+    },
+    {
+     "indicateur": "DUREE t|typique [p99]",
+     "avant": 273.87,
+     "apres": 273.81039999999996,
+     "ic95_avant": 0.4193094103152169
+    }
+   ]
+  },
+  "exb_instable_0.2_4": {
+   "indicateurs": 76,
+   "differents": 57,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.1275,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": true,
+   "expirations": false,
+   "differences": [
+    {
+     "indicateur": "c|abs",
+     "avant": 1.3084,
+     "apres": 1.3083,
+     "ic95_avant": 0.010261107264941055
+    },
+    {
+     "indicateur": "c|annonces",
+     "avant": 12.736425,
+     "apres": 12.736125,
+     "ic95_avant": 0.02017636925570925
+    },
+    {
+     "indicateur": "c|egal_apres",
+     "avant": 0.101925,
+     "apres": 0.1032,
+     "ic95_avant": 0.002966493191511494
+    },
+    {
+     "indicateur": "c|joueur0",
+     "avant": 0.17506249999999932,
+     "apres": 0.1758875,
+     "ic95_avant": 0.003597362261405807
+    },
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.2815458333333341,
+     "apres": 0.281175,
+     "ic95_avant": 0.004196923069820498
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.27875000000000083,
+     "apres": 0.27840833333333337,
+     "ic95_avant": 0.004217588568496354
+    },
+    {
+     "indicateur": "c|joueur3",
+     "avant": 0.2646416666666673,
+     "apres": 0.26452916666666665,
+     "ic95_avant": 0.004174407528094312
+    },
+    {
+     "indicateur": "c|ms2",
+     "avant": 0.1948,
+     "apres": 0.1947,
+     "ic95_avant": 0.0039025379042120526
+    },
+    {
+     "indicateur": "c|ms_partage",
+     "avant": 0.101925,
+     "apres": 0.1032,
+     "ic95_avant": 0.002966493191511494
+    },
+    {
+     "indicateur": "c|ms_tours",
+     "avant": 0.57225,
+     "apres": 0.57215,
+     "ic95_avant": 0.007797210683279365
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.2512458333333335,
+     "apres": 0.25130833333333336,
+     "ic95_avant": 0.00407058080240569
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.2768750000000007,
+     "apres": 0.27684166666666665,
+     "ic95_avant": 0.004232513256382804
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.2443083333333335,
+     "apres": 0.24459583333333335,
+     "ic95_avant": 0.003987435059249942
+    },
+    {
+     "indicateur": "c|pos3",
+     "avant": 0.2275708333333331,
+     "apres": 0.22725416666666665,
+     "ic95_avant": 0.003953567321882129
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.27497916666667127,
+     "apres": 0.27470416666666664,
+     "ic95_avant": 0.0011991207538019895
+    },
+    {
+     "indicateur": "c|profil_H5s~instable0.2",
+     "avant": 0.17506249999999932,
+     "apres": 0.1758875,
+     "ic95_avant": 0.003597362261405807
+    },
+    {
+     "indicateur": "c|retour",
+     "avant": 0.09055905590559148,
+     "apres": 0.09076879910213242,
+     "ic95_avant": 0.0019954665755683425
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.25272500000000025,
+     "apres": 0.25273333333333337,
+     "ic95_avant": 0.004088232749535858
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.24960833333333357,
+     "apres": 0.24963333333333335,
+     "ic95_avant": 0.004162670225550603
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.2497541666666669,
+     "apres": 0.24960416666666665,
+     "ic95_avant": 0.004080617982906829
+    },
+    {
+     "indicateur": "c|siege3",
+     "avant": 0.24791249999999995,
+     "apres": 0.24802916666666666,
+     "ic95_avant": 0.004102001546535074
+    },
+    {
+     "indicateur": "c|sup",
+     "avant": 1.33305,
+     "apres": 1.33275,
+     "ic95_avant": 0.01897024225677462
+    },
+    {
+     "indicateur": "c|taux_bluff",
+     "avant": 0.35658995351558853,
+     "apres": 0.3565340654959076,
+     "ic95_avant": 0.00118782806898228
+    },
+    {
+     "indicateur": "c|taux_defi",
+     "avant": 0.09935114933172738,
+     "apres": 0.0988666866147913,
+     "ic95_avant": 0.0009638271708715113
+    },
+    {
+     "indicateur": "t|abs",
+     "avant": 1.3084,
+     "apres": 1.3083,
+     "ic95_avant": 0.010261107264941055
+    },
+    {
+     "indicateur": "t|annonces",
+     "avant": 12.736425,
+     "apres": 12.736125,
+     "ic95_avant": 0.02017636925570925
+    },
+    {
+     "indicateur": "t|egal_apres",
+     "avant": 0.101925,
+     "apres": 0.1032,
+     "ic95_avant": 0.002966493191511494
+    },
+    {
+     "indicateur": "t|joueur0",
+     "avant": 0.17506249999999932,
+     "apres": 0.1758875,
+     "ic95_avant": 0.003597362261405807
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.2815458333333341,
+     "apres": 0.281175,
+     "ic95_avant": 0.004196923069820498
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.27875000000000083,
+     "apres": 0.27840833333333337,
+     "ic95_avant": 0.004217588568496354
+    },
+    {
+     "indicateur": "t|joueur3",
+     "avant": 0.2646416666666673,
+     "apres": 0.26452916666666665,
+     "ic95_avant": 0.004174407528094312
+    },
+    {
+     "indicateur": "t|ms2",
+     "avant": 0.1948,
+     "apres": 0.1947,
+     "ic95_avant": 0.0039025379042120526
+    },
+    {
+     "indicateur": "t|ms_partage",
+     "avant": 0.101925,
+     "apres": 0.1032,
+     "ic95_avant": 0.002966493191511494
+    },
+    {
+     "indicateur": "t|ms_tours",
+     "avant": 0.57225,
+     "apres": 0.57215,
+     "ic95_avant": 0.007797210683279365
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.2512458333333335,
+     "apres": 0.25130833333333336,
+     "ic95_avant": 0.00407058080240569
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.2768750000000007,
+     "apres": 0.27684166666666665,
+     "ic95_avant": 0.004232513256382804
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.2443083333333335,
+     "apres": 0.24459583333333335,
+     "ic95_avant": 0.003987435059249942
+    },
+    {
+     "indicateur": "t|pos3",
+     "avant": 0.2275708333333331,
+     "apres": 0.22725416666666665,
+     "ic95_avant": 0.003953567321882129
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.27497916666667127,
+     "apres": 0.27470416666666664,
+     "ic95_avant": 0.0011991207538019895
+    },
+    {
+     "indicateur": "t|profil_H5s~instable0.2",
+     "avant": 0.17506249999999932,
+     "apres": 0.1758875,
+     "ic95_avant": 0.003597362261405807
+    },
+    {
+     "indicateur": "t|retour",
+     "avant": 0.09055905590559148,
+     "apres": 0.09076879910213242,
+     "ic95_avant": 0.0019954665755683425
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.25272500000000025,
+     "apres": 0.25273333333333337,
+     "ic95_avant": 0.004088232749535858
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.24960833333333357,
+     "apres": 0.24963333333333335,
+     "ic95_avant": 0.004162670225550603
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.2497541666666669,
+     "apres": 0.24960416666666665,
+     "ic95_avant": 0.004080617982906829
+    },
+    {
+     "indicateur": "t|siege3",
+     "avant": 0.24791249999999995,
+     "apres": 0.24802916666666666,
+     "ic95_avant": 0.004102001546535074
+    },
+    {
+     "indicateur": "t|sup",
+     "avant": 1.33305,
+     "apres": 1.33275,
+     "ic95_avant": 0.01897024225677462
+    },
+    {
+     "indicateur": "t|taux_bluff",
+     "avant": 0.35658995351558853,
+     "apres": 0.3565340654959076,
+     "ic95_avant": 0.00118782806898228
+    },
+    {
+     "indicateur": "t|taux_defi",
+     "avant": 0.09935114933172738,
+     "apres": 0.0988666866147913,
+     "ic95_avant": 0.0009638271708715113
+    },
+    {
+     "indicateur": "DUREE c|typique",
+     "avant": 219.55202674999944,
+     "apres": 219.53068125,
+     "ic95_avant": 0.3921846845349543
+    },
+    {
+     "indicateur": "DUREE c|typique [p90]",
+     "avant": 279.2819999999999,
+     "apres": 279.20099999999996,
+     "ic95_avant": 0.3921846845349543
+    },
+    {
+     "indicateur": "DUREE c|typique [p95]",
+     "avant": 296.0209999999999,
+     "apres": 295.86,
+     "ic95_avant": 0.3921846845349543
+    },
+    {
+     "indicateur": "DUREE c|typique [p99]",
+     "avant": 325.9601,
+     "apres": 325.93,
+     "ic95_avant": 0.3921846845349543
+    },
+    {
+     "indicateur": "DUREE t|typique",
+     "avant": 219.53356800000014,
+     "apres": 219.51158625,
+     "ic95_avant": 0.3908391500919266
+    },
+    {
+     "indicateur": "DUREE t|typique [mediane]",
+     "avant": 209.515,
+     "apres": 209.49,
+     "ic95_avant": 0.3908391500919266
+    },
+    {
+     "indicateur": "DUREE t|typique [p90]",
+     "avant": 278.71099999999996,
+     "apres": 278.602,
+     "ic95_avant": 0.3908391500919266
+    },
+    {
+     "indicateur": "DUREE t|typique [p95]",
+     "avant": 295.82,
+     "apres": 295.7804999999999,
+     "ic95_avant": 0.3908391500919266
+    },
+    {
+     "indicateur": "DUREE t|typique [p99]",
+     "avant": 325.19020000000006,
+     "apres": 325.01,
+     "ic95_avant": 0.3908391500919266
+    }
+   ]
+  },
+  "exb_lent_0.02_2": {
+   "indicateurs": 64,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "exb_lent_0.02_3": {
+   "indicateurs": 70,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "exb_lent_0.02_4": {
+   "indicateurs": 76,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "exb_lent_0.05_2": {
+   "indicateurs": 64,
+   "differents": 12,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0175,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": [
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.519325,
+     "apres": 0.51915,
+     "ic95_avant": 0.006663837254900049
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.5055,
+     "apres": 0.50535,
+     "ic95_avant": 0.006677500435133501
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.493275,
+     "apres": 0.49325,
+     "ic95_avant": 0.006676530141425829
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.519325,
+     "apres": 0.51915,
+     "ic95_avant": 0.006663837254900049
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.504425,
+     "apres": 0.504375,
+     "ic95_avant": 0.006553125914632275
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.49435,
+     "apres": 0.494225,
+     "ic95_avant": 0.006551114894660367
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.51755,
+     "apres": 0.517425,
+     "ic95_avant": 0.0066731045842306136
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.50635,
+     "apres": 0.506275,
+     "ic95_avant": 0.006681165280499427
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.4931,
+     "apres": 0.49305,
+     "ic95_avant": 0.006681315150448758
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.51755,
+     "apres": 0.517425,
+     "ic95_avant": 0.0066731045842306136
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.504425,
+     "apres": 0.5044,
+     "ic95_avant": 0.006572517836124169
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.495025,
+     "apres": 0.494925,
+     "ic95_avant": 0.006572366727468865
+    }
+   ]
+  },
+  "exb_lent_0.05_3": {
+   "indicateurs": 70,
+   "differents": 17,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.01,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": [
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.3430111111111168,
+     "apres": 0.34294444444444444,
+     "ic95_avant": 0.005153251549764324
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.3444277777777855,
+     "apres": 0.34436111111111106,
+     "ic95_avant": 0.005160261072614242
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.3263277777777841,
+     "apres": 0.3263111111111111,
+     "ic95_avant": 0.005137458649006692
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.3474111111111189,
+     "apres": 0.34731111111111107,
+     "ic95_avant": 0.005226972080785633
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.3257611111111172,
+     "apres": 0.32574444444444445,
+     "ic95_avant": 0.005087256380662432
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.3437194444444507,
+     "apres": 0.3436527777777778,
+     "ic95_avant": 0.0025087029948667526
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.3332611111111193,
+     "apres": 0.3332277777777778,
+     "ic95_avant": 0.005108188777837939
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.3316111111111146,
+     "apres": 0.3315444444444444,
+     "ic95_avant": 0.005150487761279001
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.33462777777778385,
+     "apres": 0.3345944444444444,
+     "ic95_avant": 0.005171593243048699
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.3415277777777835,
+     "apres": 0.34149444444444443,
+     "ic95_avant": 0.005137960063426015
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.34351111111111876,
+     "apres": 0.3434611111111111,
+     "ic95_avant": 0.0051409933852424585
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.32629444444445094,
+     "apres": 0.3262611111111111,
+     "ic95_avant": 0.005146435049688584
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.3473611111111186,
+     "apres": 0.34731111111111107,
+     "ic95_avant": 0.005242891118597344
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.34251944444445065,
+     "apres": 0.34247777777777777,
+     "ic95_avant": 0.0025106070711264144
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.33349444444445253,
+     "apres": 0.3334611111111111,
+     "ic95_avant": 0.005107700487654013
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.33196111111111476,
+     "apres": 0.33194444444444443,
+     "ic95_avant": 0.00515097708186795
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.3342944444444505,
+     "apres": 0.33426111111111106,
+     "ic95_avant": 0.005168662491782844
+    }
+   ]
+  },
+  "exb_lent_0.05_4": {
+   "indicateurs": 76,
+   "differents": 21,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0063,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": [
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.2587895833333337,
+     "apres": 0.25876458333333335,
+     "ic95_avant": 0.004096036479005428
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.2551520833333335,
+     "apres": 0.25511458333333337,
+     "ic95_avant": 0.0041144541947896515
+    },
+    {
+     "indicateur": "c|joueur3",
+     "avant": 0.2562187500000003,
+     "apres": 0.25619375,
+     "ic95_avant": 0.004130077765769287
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.28050625000000073,
+     "apres": 0.28044375,
+     "ic95_avant": 0.004233455267569369
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.2439979166666667,
+     "apres": 0.24398541666666665,
+     "ic95_avant": 0.004022184920618968
+    },
+    {
+     "indicateur": "c|pos3",
+     "avant": 0.22421041666666633,
+     "apres": 0.22419791666666666,
+     "ic95_avant": 0.003880200974725672
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.2567201388888904,
+     "apres": 0.2566909722222222,
+     "ic95_avant": 0.0013232051833571021
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.25231041666666687,
+     "apres": 0.2522729166666666,
+     "ic95_avant": 0.004121905881763341
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.25153958333333354,
+     "apres": 0.25150208333333335,
+     "ic95_avant": 0.00416232554746624
+    },
+    {
+     "indicateur": "c|siege3",
+     "avant": 0.24691458333333335,
+     "apres": 0.24690208333333336,
+     "ic95_avant": 0.0041172096920941
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.25826250000000034,
+     "apres": 0.25825,
+     "ic95_avant": 0.004098116434958366
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.2550625000000002,
+     "apres": 0.2550125,
+     "ic95_avant": 0.004121030939998093
+    },
+    {
+     "indicateur": "t|joueur3",
+     "avant": 0.25559166666666694,
+     "apres": 0.25556666666666666,
+     "ic95_avant": 0.004126130487762984
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.25100833333333333,
+     "apres": 0.25098333333333334,
+     "ic95_avant": 0.004067856380356631
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.2804250000000007,
+     "apres": 0.2803875,
+     "ic95_avant": 0.004234205691651816
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.2441416666666667,
+     "apres": 0.24412916666666665,
+     "ic95_avant": 0.00401552594172281
+    },
+    {
+     "indicateur": "t|pos3",
+     "avant": 0.2242874999999997,
+     "apres": 0.224275,
+     "ic95_avant": 0.003881649976633197
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.25630555555555706,
+     "apres": 0.2562763888888889,
+     "ic95_avant": 0.0013258118236430339
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.25235416666666693,
+     "apres": 0.25231666666666663,
+     "ic95_avant": 0.004121295565094163
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.2514916666666669,
+     "apres": 0.25145416666666665,
+     "ic95_avant": 0.00416431686691138
+    },
+    {
+     "indicateur": "t|siege3",
+     "avant": 0.24757916666666668,
+     "apres": 0.24756666666666666,
+     "ic95_avant": 0.00411632527256941
+    }
+   ]
+  },
+  "exb_lent_0.1_2": {
+   "indicateurs": 64,
+   "differents": 12,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0925,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": [
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.540175,
+     "apres": 0.53925,
+     "ic95_avant": 0.006572314700860719
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.50505,
+     "apres": 0.5046,
+     "ic95_avant": 0.006630724968731189
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.4914,
+     "apres": 0.490925,
+     "ic95_avant": 0.006628234220008126
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.540175,
+     "apres": 0.53925,
+     "ic95_avant": 0.006572314700860719
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.50365,
+     "apres": 0.503325,
+     "ic95_avant": 0.0064923842410712865
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.4928,
+     "apres": 0.4922,
+     "ic95_avant": 0.006494942615108452
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.53465,
+     "apres": 0.5338,
+     "ic95_avant": 0.0066220244624435026
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.506175,
+     "apres": 0.505825,
+     "ic95_avant": 0.006664134888226271
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.49085,
+     "apres": 0.49035,
+     "ic95_avant": 0.0066615590368381
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.53465,
+     "apres": 0.5338,
+     "ic95_avant": 0.0066220244624435026
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.504275,
+     "apres": 0.504025,
+     "ic95_avant": 0.006545097865312056
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.49275,
+     "apres": 0.49215,
+     "ic95_avant": 0.006550143053964168
+    }
+   ]
+  },
+  "exb_lent_0.1_3": {
+   "indicateurs": 70,
+   "differents": 18,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0333,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": [
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.3575055555555617,
+     "apres": 0.3571722222222222,
+     "ic95_avant": 0.0051954339094218765
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.35705555555556306,
+     "apres": 0.3567388888888889,
+     "ic95_avant": 0.005175067420750999
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.3251888888888944,
+     "apres": 0.3250222222222222,
+     "ic95_avant": 0.00512866977065611
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.3477722222222294,
+     "apres": 0.34752222222222223,
+     "ic95_avant": 0.005241037108429153
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.3253888888888951,
+     "apres": 0.32515555555555553,
+     "ic95_avant": 0.005035624283495204
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.3572805555555629,
+     "apres": 0.3569555555555556,
+     "ic95_avant": 0.002444179567738404
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.3336555555555636,
+     "apres": 0.3334722222222222,
+     "ic95_avant": 0.0051100302235418385
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.32927222222222596,
+     "apres": 0.3290222222222222,
+     "ic95_avant": 0.0051498796173179906
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.33542222222222867,
+     "apres": 0.33520555555555553,
+     "ic95_avant": 0.005178195936341258
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.3534888888888946,
+     "apres": 0.3532222222222222,
+     "ic95_avant": 0.0051801866839333325
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.35345555555556263,
+     "apres": 0.3532222222222222,
+     "ic95_avant": 0.0051659328647265445
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.32507222222222715,
+     "apres": 0.3249055555555555,
+     "ic95_avant": 0.0051311985650143825
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.34800555555556206,
+     "apres": 0.34785555555555553,
+     "ic95_avant": 0.005249672747831932
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.32547222222222827,
+     "apres": 0.32528888888888885,
+     "ic95_avant": 0.005046436212152893
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.35347222222222924,
+     "apres": 0.3532222222222222,
+     "ic95_avant": 0.002463935837424418
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.33325555555556324,
+     "apres": 0.3330888888888889,
+     "ic95_avant": 0.005105437186660148
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.329738888888893,
+     "apres": 0.3295722222222222,
+     "ic95_avant": 0.005152498994205203
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.33555555555556177,
+     "apres": 0.33538888888888885,
+     "ic95_avant": 0.005173225865571135
+    }
+   ]
+  },
+  "exb_lent_0.1_4": {
+   "indicateurs": 76,
+   "differents": 24,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0213,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": [
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.26523125000000036,
+     "apres": 0.26509375,
+     "ic95_avant": 0.00411040441626853
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.26471041666666695,
+     "apres": 0.26451041666666664,
+     "ic95_avant": 0.004161838440201152
+    },
+    {
+     "indicateur": "c|joueur3",
+     "avant": 0.26236041666666704,
+     "apres": 0.26226041666666666,
+     "ic95_avant": 0.0041463954216609256
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.2513854166666666,
+     "apres": 0.2512979166666667,
+     "ic95_avant": 0.004083649356770206
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.27691041666666727,
+     "apres": 0.27672291666666665,
+     "ic95_avant": 0.004216691192064245
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.24466875000000005,
+     "apres": 0.24455625,
+     "ic95_avant": 0.004027411832070921
+    },
+    {
+     "indicateur": "c|pos3",
+     "avant": 0.22568541666666628,
+     "apres": 0.22563541666666664,
+     "ic95_avant": 0.003919833958139211
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.2641006944444465,
+     "apres": 0.2639548611111111,
+     "ic95_avant": 0.001271330924408206
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.25187291666666684,
+     "apres": 0.25168541666666666,
+     "ic95_avant": 0.004123584773086461
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.2517270833333335,
+     "apres": 0.25163958333333336,
+     "ic95_avant": 0.004182416209190171
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.24958125000000017,
+     "apres": 0.24953125,
+     "ic95_avant": 0.004104235474129526
+    },
+    {
+     "indicateur": "c|siege3",
+     "avant": 0.24546874999999987,
+     "apres": 0.24535625,
+     "ic95_avant": 0.00413062271449753
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.263791666666667,
+     "apres": 0.26369166666666666,
+     "ic95_avant": 0.004102753451102254
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.2628708333333336,
+     "apres": 0.2626583333333333,
+     "ic95_avant": 0.004166999895892313
+    },
+    {
+     "indicateur": "t|joueur3",
+     "avant": 0.2613250000000004,
+     "apres": 0.2611875,
+     "ic95_avant": 0.00414396974676095
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.2520541666666666,
+     "apres": 0.25192916666666665,
+     "ic95_avant": 0.004082334287875606
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.2772541666666673,
+     "apres": 0.2770916666666666,
+     "ic95_avant": 0.004217102481838915
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.24481666666666665,
+     "apres": 0.24471666666666664,
+     "ic95_avant": 0.004017904153770865
+    },
+    {
+     "indicateur": "t|pos3",
+     "avant": 0.22491249999999963,
+     "apres": 0.22485,
+     "ic95_avant": 0.003911302155080988
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.2626625000000019,
+     "apres": 0.2625125,
+     "ic95_avant": 0.0012795345764002861
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.2524291666666668,
+     "apres": 0.25226666666666664,
+     "ic95_avant": 0.00412295765015273
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.25184166666666685,
+     "apres": 0.25174166666666664,
+     "ic95_avant": 0.004189641539460136
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.24899166666666683,
+     "apres": 0.24894166666666664,
+     "ic95_avant": 0.004099091843790223
+    },
+    {
+     "indicateur": "t|siege3",
+     "avant": 0.24577499999999985,
+     "apres": 0.2456375,
+     "ic95_avant": 0.004126435817592569
+    }
+   ]
+  },
+  "exb_lent_0.2_2": {
+   "indicateurs": 64,
+   "differents": 12,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.285,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": [
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.59855,
+     "apres": 0.5961,
+     "ic95_avant": 0.006185977314469792
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.5001,
+     "apres": 0.49905,
+     "ic95_avant": 0.006543982925531921
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.486425,
+     "apres": 0.485025,
+     "ic95_avant": 0.00654866278361662
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.59855,
+     "apres": 0.5961,
+     "ic95_avant": 0.006185977314469792
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.50205,
+     "apres": 0.5009,
+     "ic95_avant": 0.0062056002542099
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.484475,
+     "apres": 0.483175,
+     "ic95_avant": 0.006208522623878501
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.588975,
+     "apres": 0.586125,
+     "ic95_avant": 0.006352266055535519
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.500175,
+     "apres": 0.499025,
+     "ic95_avant": 0.0066500847812532215
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.48525,
+     "apres": 0.48355,
+     "ic95_avant": 0.00665769837742506
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.588975,
+     "apres": 0.586125,
+     "ic95_avant": 0.006352266055535519
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.501525,
+     "apres": 0.500225,
+     "ic95_avant": 0.006371190688951424
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.4839,
+     "apres": 0.48235,
+     "ic95_avant": 0.006377198973928584
+    }
+   ]
+  },
+  "exb_lent_0.2_3": {
+   "indicateurs": 70,
+   "differents": 18,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.1183,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": [
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.3857666666666738,
+     "apres": 0.3846833333333333,
+     "ic95_avant": 0.005270535425779568
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.3911166666666726,
+     "apres": 0.3902,
+     "ic95_avant": 0.005244694334854938
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.32158333333333755,
+     "apres": 0.3209833333333333,
+     "ic95_avant": 0.005022351140428601
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.3454166666666743,
+     "apres": 0.3446666666666667,
+     "ic95_avant": 0.005165425849696685
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.32656666666667267,
+     "apres": 0.32591666666666663,
+     "ic95_avant": 0.005020107297456956
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.3884416666666762,
+     "apres": 0.38744166666666663,
+     "ic95_avant": 0.0022590680554583184
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.32948333333334046,
+     "apres": 0.32885,
+     "ic95_avant": 0.005075445335977216
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.3281333333333384,
+     "apres": 0.32745,
+     "ic95_avant": 0.005000235130826575
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.335950000000006,
+     "apres": 0.33526666666666666,
+     "ic95_avant": 0.005109068880451181
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.37683888888889455,
+     "apres": 0.3756555555555555,
+     "ic95_avant": 0.005273056111425656
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.38328888888889595,
+     "apres": 0.3821555555555555,
+     "ic95_avant": 0.005232079740005288
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.32182222222222645,
+     "apres": 0.32108888888888887,
+     "ic95_avant": 0.005064308701547159
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.3460555555555631,
+     "apres": 0.34528888888888887,
+     "ic95_avant": 0.005202296045588332
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.32553888888889476,
+     "apres": 0.3247222222222222,
+     "ic95_avant": 0.005024056485660258
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.38006388888889825,
+     "apres": 0.37890555555555555,
+     "ic95_avant": 0.002327294244993002
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.3286222222222288,
+     "apres": 0.3278055555555555,
+     "ic95_avant": 0.005070526289967047
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.3281888888888942,
+     "apres": 0.3274388888888889,
+     "ic95_avant": 0.0050345968000754015
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.33660555555556265,
+     "apres": 0.3358555555555555,
+     "ic95_avant": 0.005087595340745304
+    }
+   ]
+  },
+  "exb_lent_0.2_4": {
+   "indicateurs": 76,
+   "differents": 24,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0538,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": [
+    {
+     "indicateur": "c|joueur1",
+     "avant": 0.2820770833333341,
+     "apres": 0.28162708333333336,
+     "ic95_avant": 0.004196371264206787
+    },
+    {
+     "indicateur": "c|joueur2",
+     "avant": 0.2869354166666674,
+     "apres": 0.2865229166666666,
+     "ic95_avant": 0.004267453508267499
+    },
+    {
+     "indicateur": "c|joueur3",
+     "avant": 0.27411041666666736,
+     "apres": 0.27372291666666665,
+     "ic95_avant": 0.004190154371887752
+    },
+    {
+     "indicateur": "c|pos0",
+     "avant": 0.2505354166666667,
+     "apres": 0.25017291666666663,
+     "ic95_avant": 0.004081385730814037
+    },
+    {
+     "indicateur": "c|pos1",
+     "avant": 0.2749062500000005,
+     "apres": 0.27454375,
+     "ic95_avant": 0.004239232771385144
+    },
+    {
+     "indicateur": "c|pos2",
+     "avant": 0.24368125000000004,
+     "apres": 0.24341875,
+     "ic95_avant": 0.004001135601449808
+    },
+    {
+     "indicateur": "c|pos3",
+     "avant": 0.22716458333333303,
+     "apres": 0.22690208333333334,
+     "ic95_avant": 0.003947981826268646
+    },
+    {
+     "indicateur": "c|profil_H5s",
+     "avant": 0.2810409722222294,
+     "apres": 0.28062430555555556,
+     "ic95_avant": 0.0011494099817857034
+    },
+    {
+     "indicateur": "c|siege0",
+     "avant": 0.24977708333333343,
+     "apres": 0.24952708333333334,
+     "ic95_avant": 0.004059446790489749
+    },
+    {
+     "indicateur": "c|siege1",
+     "avant": 0.24776458333333348,
+     "apres": 0.24751458333333334,
+     "ic95_avant": 0.004118307545353341
+    },
+    {
+     "indicateur": "c|siege2",
+     "avant": 0.2504145833333335,
+     "apres": 0.25008958333333337,
+     "ic95_avant": 0.004066229595376019
+    },
+    {
+     "indicateur": "c|siege3",
+     "avant": 0.24833124999999992,
+     "apres": 0.24790625,
+     "ic95_avant": 0.0041201109521244
+    },
+    {
+     "indicateur": "t|joueur1",
+     "avant": 0.2779875000000007,
+     "apres": 0.27745,
+     "ic95_avant": 0.004160354764578363
+    },
+    {
+     "indicateur": "t|joueur2",
+     "avant": 0.2817041666666675,
+     "apres": 0.28121666666666667,
+     "ic95_avant": 0.004238431134493669
+    },
+    {
+     "indicateur": "t|joueur3",
+     "avant": 0.27259583333333415,
+     "apres": 0.27213333333333334,
+     "ic95_avant": 0.004202308178468254
+    },
+    {
+     "indicateur": "t|pos0",
+     "avant": 0.24981666666666674,
+     "apres": 0.24936666666666665,
+     "ic95_avant": 0.004071627304020723
+    },
+    {
+     "indicateur": "t|pos1",
+     "avant": 0.2766625000000007,
+     "apres": 0.2762125,
+     "ic95_avant": 0.004256678251599228
+    },
+    {
+     "indicateur": "t|pos2",
+     "avant": 0.2435125000000002,
+     "apres": 0.243225,
+     "ic95_avant": 0.003976238215632128
+    },
+    {
+     "indicateur": "t|pos3",
+     "avant": 0.2262708333333331,
+     "apres": 0.22597083333333334,
+     "ic95_avant": 0.0039300326343745156
+    },
+    {
+     "indicateur": "t|profil_H5s",
+     "avant": 0.2774291666666729,
+     "apres": 0.27693333333333336,
+     "ic95_avant": 0.0011755851317861762
+    },
+    {
+     "indicateur": "t|siege0",
+     "avant": 0.2509916666666669,
+     "apres": 0.2507041666666667,
+     "ic95_avant": 0.004072213155055946
+    },
+    {
+     "indicateur": "t|siege1",
+     "avant": 0.24757083333333363,
+     "apres": 0.24722083333333336,
+     "ic95_avant": 0.004134613584515161
+    },
+    {
+     "indicateur": "t|siege2",
+     "avant": 0.24993333333333362,
+     "apres": 0.24954583333333336,
+     "ic95_avant": 0.004059808345544961
+    },
+    {
+     "indicateur": "t|siege3",
+     "avant": 0.2477666666666667,
+     "apres": 0.24730416666666666,
+     "ic95_avant": 0.004105222897956278
+    }
+   ]
+  },
+  "exb_ref_2": {
+   "indicateurs": 30,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "exb_ref_3": {
+   "indicateurs": 33,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "exb_ref_4": {
+   "indicateurs": 36,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.45_0.25_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.45_0.25_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.45_0.25_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.45_0.25_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.45_0.25_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.45_0.25_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.45_0.25_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.6_0.15_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.6_0.15_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.6_0.15_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.6_0.15_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.6_0.15_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.6_0.15_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.6_0.15_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.8_0.1_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.8_0.1_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.8_0.1_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.8_0.1_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.8_0.1_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.8_0.1_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_0.5_0.8_0.1_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.45_0.25_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.45_0.25_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.45_0.25_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.45_0.25_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.45_0.25_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.45_0.25_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.45_0.25_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.6_0.15_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.6_0.15_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.6_0.15_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.6_0.15_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.6_0.15_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.6_0.15_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.6_0.15_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.8_0.1_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.8_0.1_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.8_0.1_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.8_0.1_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.8_0.1_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.8_0.1_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_1.0_0.8_0.1_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.45_0.25_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.45_0.25_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.45_0.25_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.45_0.25_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.45_0.25_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.45_0.25_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.45_0.25_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.6_0.15_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.6_0.15_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.6_0.15_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.6_0.15_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.6_0.15_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.6_0.15_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.6_0.15_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.8_0.1_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.8_0.1_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.8_0.1_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.8_0.1_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.8_0.1_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.8_0.1_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "h6p_3.0_0.8_0.1_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 2500,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_H1_2": {
+   "indicateurs": 28,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_H1_3": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_H1_4": {
+   "indicateurs": 34,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_H5_2": {
+   "indicateurs": 28,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_H5_3": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_H5_4": {
+   "indicateurs": 34,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_H5s_2": {
+   "indicateurs": 28,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_H5s_3": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_H5s_4": {
+   "indicateurs": 34,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_pop_2": {
+   "indicateurs": 34,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_pop_3": {
+   "indicateurs": 37,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "main_pop_4": {
+   "indicateurs": 40,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "ms_pop_2": {
+   "indicateurs": 195,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "ms_pop_3": {
+   "indicateurs": 207,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "ms_pop_4": {
+   "indicateurs": 219,
+   "differents": 0,
+   "absents": [],
+   "N": 20000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "mse_H0-H5s": {
+   "indicateurs": 103,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "mse_H1-H5s3": {
+   "indicateurs": 115,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "mse_H1-H5s4": {
+   "indicateurs": 127,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "mse_H5-H1": {
+   "indicateurs": 103,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "mse_H5s-H1": {
+   "indicateurs": 103,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "mse_H5s-pop": {
+   "indicateurs": 127,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "mse_H5s-pop3": {
+   "indicateurs": 139,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "mse_H5s-pop4": {
+   "indicateurs": 151,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "mse_P1-H5": {
+   "indicateurs": 103,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "mse_P2-H5s": {
+   "indicateurs": 103,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "mse_P4-H5s": {
+   "indicateurs": 103,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_agressifs_2": {
+   "indicateurs": 56,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_agressifs_3": {
+   "indicateurs": 62,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_agressifs_4": {
+   "indicateurs": 68,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_debutants_2": {
+   "indicateurs": 54,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_debutants_3": {
+   "indicateurs": 60,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_debutants_4": {
+   "indicateurs": 66,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_agressifs_2": {
+   "indicateurs": 29,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_agressifs_3": {
+   "indicateurs": 32,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_agressifs_4": {
+   "indicateurs": 35,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_debutants_2": {
+   "indicateurs": 28,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_debutants_3": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_debutants_4": {
+   "indicateurs": 34,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_experts_2": {
+   "indicateurs": 28,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_experts_3": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_experts_4": {
+   "indicateurs": 34,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_ref_2": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_ref_3": {
+   "indicateurs": 34,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_ref_4": {
+   "indicateurs": 37,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_uniforme_2": {
+   "indicateurs": 33,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_uniforme_3": {
+   "indicateurs": 36,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_exp_uniforme_4": {
+   "indicateurs": 39,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_experts_2": {
+   "indicateurs": 56,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_experts_3": {
+   "indicateurs": 62,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_experts_4": {
+   "indicateurs": 68,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_agressifs_2": {
+   "indicateurs": 29,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_agressifs_3": {
+   "indicateurs": 32,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_agressifs_4": {
+   "indicateurs": 35,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_debutants_2": {
+   "indicateurs": 28,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_debutants_3": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_debutants_4": {
+   "indicateurs": 34,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_experts_2": {
+   "indicateurs": 28,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_experts_3": {
+   "indicateurs": 31,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_experts_4": {
+   "indicateurs": 34,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_ref_2": {
+   "indicateurs": 30,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_ref_3": {
+   "indicateurs": 33,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_ref_4": {
+   "indicateurs": 36,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_uniforme_2": {
+   "indicateurs": 33,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_uniforme_3": {
+   "indicateurs": 36,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h5_uniforme_4": {
+   "indicateurs": 39,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_agressifs_2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_agressifs_3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_agressifs_4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_debutants_2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_debutants_3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_debutants_4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_experts_2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_experts_3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_experts_4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_ref_2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_ref_3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_ref_4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_uniforme_2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_uniforme_3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_h6_uniforme_4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_ref_2": {
+   "indicateurs": 60,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_ref_3": {
+   "indicateurs": 66,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_ref_4": {
+   "indicateurs": 72,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_uniforme_2": {
+   "indicateurs": 66,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_uniforme_3": {
+   "indicateurs": 72,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "popu_uniforme_4": {
+   "indicateurs": 78,
+   "differents": 0,
+   "absents": [],
+   "N": 10000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_H5_2_p0": {
+   "indicateurs": 24,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_H5_3_p0": {
+   "indicateurs": 27,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_H5_3_p1": {
+   "indicateurs": 27,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_H5_4_p0": {
+   "indicateurs": 30,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_H5s_2_p0": {
+   "indicateurs": 24,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_H5s_3_p0": {
+   "indicateurs": 27,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_H5s_3_p1": {
+   "indicateurs": 27,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_H5s_4_p0": {
+   "indicateurs": 30,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_pop_2_p0": {
+   "indicateurs": 30,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_pop_3_p0": {
+   "indicateurs": 33,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_pop_3_p1": {
+   "indicateurs": 33,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_B_pop_4_p0": {
+   "indicateurs": 36,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_H5_2_p0": {
+   "indicateurs": 24,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_H5_3_p0": {
+   "indicateurs": 27,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_H5_3_p1": {
+   "indicateurs": 27,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_H5_4_p0": {
+   "indicateurs": 30,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_H5s_2_p0": {
+   "indicateurs": 24,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_H5s_3_p0": {
+   "indicateurs": 27,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_H5s_3_p1": {
+   "indicateurs": 27,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_H5s_4_p0": {
+   "indicateurs": 30,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_pop_2_p0": {
+   "indicateurs": 30,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_pop_3_p0": {
+   "indicateurs": 33,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_pop_3_p1": {
+   "indicateurs": 33,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rot_D_pop_4_p0": {
+   "indicateurs": 36,
+   "differents": 0,
+   "absents": [],
+   "N": 50000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rotmix_B_3": {
+   "indicateurs": 37,
+   "differents": 0,
+   "absents": [],
+   "N": 25000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rotmix_B_4": {
+   "indicateurs": 47,
+   "differents": 0,
+   "absents": [],
+   "N": 25000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rotmix_D_3": {
+   "indicateurs": 37,
+   "differents": 0,
+   "absents": [],
+   "N": 25000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "rotmix_D_4": {
+   "indicateurs": 47,
+   "differents": 0,
+   "absents": [],
+   "N": 25000,
+   "type": "donnes",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": false,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_H1a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_H2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_H3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_H4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_H5a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_H5p": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_P2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_P4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_2_X1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "x_H5_2_X6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "x_H5_3_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_H1a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_H2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_H4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_P2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_P4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_3_pop": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_H1a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_H2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_H4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_P2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_P4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5_4_pop": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_H1a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_H2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_H3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_H4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_H5a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_H5p": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_P2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_P4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_2_X1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "x_H5s_2_X6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "x_H5s_3_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_H1a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_H2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_H4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_P2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_P4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_3_pop": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_H1a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_H2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_H4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_P2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_P4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H5s_4_pop": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_H1a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_H2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_H3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_H4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_H5a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_H5p": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_P2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_P4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_2_X1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "x_H6_2_X6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": true,
+   "differences": []
+  },
+  "x_H6_3_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_H1a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_H2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_H4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_P2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_P4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_3_pop": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_H0": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_H1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_H1a": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_H2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_H4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_H5": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_H5s": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_H6": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_P1": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_P2": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_P3": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_P4": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  },
+  "x_H6_4_pop": {
+   "indicateurs": 13,
+   "differents": 0,
+   "absents": [],
+   "N": 5000,
+   "type": "series",
+   "ecart_max_points": 0.0,
+   "hors_intervalle": 0,
+   "mort_subite": true,
+   "absences": false,
+   "expirations": false,
+   "differences": []
+  }
+ },
+ "non_rejouables": [
+  "economie_bis",
+  "economie_bis_complement"
+ ],
+ "_identiques": 342,
+ "_changes": 17,
+ "_python": "3.13.17",
+ "_ecart_max_points": 0.285,
+ "_hors_intervalle": 0,
+ "_duree_s": 364.9
+}

@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-16
+maj: 2026-12-17
 source: NOTES_IdeesFutures, DOC V2, note de reprise Sapphire Tactics, résumé de conversation (01/12/2026), noms des archives
 tags: [grand-casino, bug]
 ---
@@ -135,6 +135,15 @@ Retour : [[Accueil]] · Problèmes ouverts : [[Problèmes connus]] · Tests : [[
 |---|---|---|---|---|
 | B-98 | Bascule des ascenseurs : en mode d'origine, l'attribut `AscenseursSysteme` restait « cabines » (K-60) | `AscenseursCabines_Bascule.systeme()` activait et désactivait les scripts sans régler l'attribut ; seul le serveur des cabines l'écrivait, au démarrage | `systeme()` règle l'attribut (« cabines » ou « teleport ») ; archive `AscenseursCabines_Bascule_AvantK60`. Attribut purement informatif (aucun lecteur). Version 517 | ✅ Edit et Play : « teleport » après `retirer()`, « cabines » après `appliquer()` |
 | B-99 | Refus d'accès à un étage : deux bandeaux en même temps, 🔒 des zones (en haut) et message d'ascenseur (dessous) (K-59) | Le serveur des cabines appelait `Zones.Refus` **en plus** de son propre message, au choix, au départ et à l'arrivée | Les 3 appels `Zones.Refus` retirés de `AscenseursCabines` ; le message de l'ascenseur reprend le niveau requis (« (niveau 10 requis) »), lu dans `Zones.ParId`. `Zones`, `ClientZones` et règles d'accès inchangés ; archive `AscenseursCabines_AvantK59`. Version 517 | ✅ Play, 3 cas : 0 bandeau 🔒, 1 message, texte entier (16 à 19 px) ; capture. Bandeau 🔒 des barrières de zone : code inchangé, non réessayé |
+
+## Table de bluff : simulations hors du jeu (17/12/2026, D-100)
+
+> [!caution] Ces deux corrections ne touchent **aucun script du jeu**. Elles portent sur le simulateur Python, dans la copie de travail `Tests/Table de bluff/B1 ter/`. Les fichiers historiques de B1 bis ne sont pas modifiés. **Validation du propriétaire attendue** ; les entrées K-64 et K-65 restent dans [[Problèmes connus]] jusque-là.
+
+| N° | Symptôme | Cause | Correction | Test |
+|---|---|---|---|---|
+| B-100 | Simulations économiques : des complices qui se partagent la première place n'étaient jamais freinés par la protection contre les ententes (K-64) | Dans `bis_7_economie.py`, un partage ne recevait que la réduction de rythme : ni O4r, ni compteur de victoires | Modèle réécrit (`eco_ter.py`) : un partage compte comme une victoire de chaque premier contre chaque perdant, et reçoit la même réduction. Le modèle reproduit d'abord les chiffres de B1 bis, défaut compris. Économie V2 recopiée sans changement | ✅ `tests_k64.py` : 38 contrôles sur 38 ; partage à deux 7 650 → 1 530 Crédits bruts par heure (3 joueurs), 10 800 → 2 430 (4 joueurs). ⚠️ La manœuvre « juste sous le seuil » n'est pas arrêtée |
+| B-101 | Simulations : pendant la mort subite, un joueur qui n'est pas finaliste pouvait décider à la place d'un finaliste absent (K-65) | Dans `bluff.py`, le remplaçant était cherché parmi tous les joueurs non exclus ; le test portait sur la taille de la table, pas sur le nombre de finalistes | Moteur corrigé (`bluff.py` de la copie de travail) : annonce, décision et remplacement limités aux finalistes du tour ; « croire » s'il n'en reste qu'un autre ; dernier finaliste présent vainqueur seulement s'il est strictement en tête (lecture à confirmer) | ✅ `tests_k65.py` : 45 contrôles sur 45 (défaut reproduit sur l'ancien moteur, sept cas demandés, 2 000 parties aléatoires sans violation, non-régression) ; 359 études de B1 bis rejouées, 342 identiques |
 
 ## Économie V2 (01/12/2026)
 

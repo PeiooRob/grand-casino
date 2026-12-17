@@ -2,7 +2,7 @@
 type: game-design
 statut: propose
 maj: 2026-12-17
-source: Transmission-C1-C15-actualise-Mac § 16.12 ; RAPPORT_B1_bis § 16 ; verification/NOTE.txt ; lecture du code et contrôle rejoué sur le PC le 17/12/2026 ; B0-12
+source: Transmission-C1-C15-actualise-Mac § 16.12 ; RAPPORT_B1_bis § 16 ; verification/NOTE.txt ; lecture du code et contrôle rejoué sur le PC le 17/12/2026 ; B0-12 ; renvois vers l'étude B1 ter ajoutés le 17/12/2026 (D-100)
 tags: [grand-casino, game-design, decisions, systeme/cartes, statut/propose]
 ---
 
@@ -12,8 +12,9 @@ Retour : [[Table de bluff - B1 et B1 bis (simulations)]] · [[B1-02 Décisions C
 
 > [!important] Rien n'est décidé ici
 > - **Les neuf arbitrages ne sont pas validés** (consigne du propriétaire du 17/12/2026, D-99). Les « recommandations » sont celles du Mac.
-> - **Les deux défauts des simulations ne sont pas corrigés** (même consigne).
+> - ~~**Les deux défauts des simulations ne sont pas corrigés** (même consigne).~~ **17/12/2026 (D-100)** : corrigés **dans les simulations**, sur une copie de travail, par l'étude B1 ter. Validation du propriétaire attendue : [[Table de bluff - B1 ter (vérification et corrections)]].
 > - **B2 ne commence pas** avant ces arbitrages et l'accord explicite du propriétaire.
+> - Cette note garde le constat du 17/12/2026 **avant** correction. Les mesures après correction et les recommandations actualisées, non validées, sont dans [[RAPPORT_B1_ter]].
 
 ## 1. Les deux défauts des simulations
 
@@ -41,6 +42,7 @@ Ce sont des défauts du **simulateur**, pas du jeu : rien n'est programmé dans 
 - **Lecture.** La cible d'équilibrage de 6 500 Crédits bruts par heure est dépassée. Le plafond de 9 000 Crédits versés ne l'est pas. Ces chiffres ne disent rien de la fréquence réelle d'un tel abus.
 - **Cas voisin, déjà signalé par le Mac** (rapport B1 bis § 10.5) : un nourrissage réglé juste sous 90 % de victoires échappe aussi à O4r, pour environ 7 500 bruts et 6 760 versés par heure.
 - **Conséquence.** Les arbitrages 3 et 4 ne peuvent pas être figés tant que ce défaut n'est pas corrigé et rechiffré.
+- **Suite (17/12/2026, B1 ter, D-100).** Corrigé dans la copie de travail : O4r traite un partage comme une victoire. Partage à deux : 7 650 → 1 530 Crédits bruts par heure à 3 joueurs, 10 800 → 2 430 à 4. Le cas voisin ci-dessus (rester sous 90 %) **n'est pas arrêté** : 7 800 / 11 220 / 14 100 bruts par heure. Seul un plafond propre à la table tient la cible ; il n'est pas décidé.
 
 ### K-65 — En mort subite, un joueur éliminé peut prendre une décision
 
@@ -50,9 +52,10 @@ Ce sont des défauts du **simulateur**, pas du jeu : rien n'est programmé dans 
 - **Cas reproduit.** Graine 12, trois joueurs : finalistes 0 et 2 ; une décision de mort subite est prise par le joueur 1.
 - **Règle écrite.** La définition de la mort subite (rapport B1 bis § 6.1, point 8) dit le contraire : transmission à un autre **finaliste**, et « croire » s'il n'y a que 2 finalistes. **La règle est juste, le simulateur est faux.**
 - **Pourquoi les contrôles du Mac ne l'ont pas vu.** Ils plaçaient le même profil à chaque siège et ne simulaient pas de déconnexion.
-- **Conséquence.** Les chiffres de mort subite des parties avec un joueur absent sont à recalculer. L'effet sur les résultats déjà produits est probablement limité à ces parties, mais il **n'a pas été mesuré**.
+- **Conséquence.** Les chiffres de mort subite des parties avec un joueur absent sont à recalculer. L'effet sur les résultats déjà produits est probablement limité à ces parties, mais il ~~**n'a pas été mesuré**~~ a été mesuré le 17/12/2026.
+- **Suite (17/12/2026, B1 ter, D-100).** Corrigé dans la copie de travail : seuls les finalistes agissent pendant la mort subite. Le défaut touchait 0,65 à 4,65 % des parties à 3 et 4 joueurs avec un joueur instable. 342 des 359 études de B1 bis sont identiques après correction ; écart maximal 0,28 point.
 
-### Ce que la correction devra montrer (non commencée)
+### Ce que la correction devra montrer (~~non commencée~~ faite le 17/12/2026 dans l'étude B1 ter)
 
 D'après le message de travail du propriétaire pour le Mac (`01-CLAUDE-MAC.txt`, proposition) :
 - travailler sur une **copie** du simulateur, sur **une seule machine** ;
@@ -99,8 +102,8 @@ Les questions R1 à R6 sont dans [[B1-01 Réconciliation B0 et B1]], § 6.
 
 ## 4. Ordre proposé (à valider)
 
-1. Corriger K-64 et K-65 sur une copie, avec les résultats avant et après.
-2. Présenter les neuf arbitrages **un par un**, en attendant chaque réponse.
+1. ~~Corriger K-64 et K-65 sur une copie, avec les résultats avant et après.~~ Fait le 17/12/2026 (D-100) ; validation du propriétaire attendue.
+2. Présenter les neuf arbitrages **un par un**, en attendant chaque réponse. L'étude B1 ter y ajoute dix points (A à J) : [[Table de bluff - B1 ter (vérification et corrections)]], § 4.
 3. Présenter ensuite les décisions ouvertes de B0 (N2, N3, N5, N7) et les questions R1 à R6.
 4. Inscrire chaque réponse dans [[Décisions validées]].
 5. Commencer B2 seulement sur accord explicite.

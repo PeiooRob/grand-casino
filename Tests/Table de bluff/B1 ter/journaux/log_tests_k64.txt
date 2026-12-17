@@ -1,0 +1,40 @@
+﻿== Tests K-64 (modele corrige : eco_ter.py ; ancien modele : reference/bis_7_economie.py)
+OK      Economie V2 recopiee sans changement (6 000 a 100 %, 50 % jusqu'a 10 000, 25 % ensuite, plafond de versement 9 000) | verse(6 500 bruts) = 6250 ; verse(14 000 bruts) = 9000
+OK      K-64 reproduit sur l'ancien modele : 3 joueurs, rythme abus | 2000 partages sur 2000 ; brut 7647.61 (attendu 7647.61) ; verse 6823.81 (attendu 6823.81)
+OK        modele reecrit en mode « B1bis » : memes chiffres | brut [7647.61, 7647.61, 0.0]
+OK        partages proteges (O4r etendu) : l'abus reproduit ne depasse plus la cible | brut par compte [1530, 1530, 0] ; verse [1530, 1530, 0]
+OK      K-64 reproduit sur l'ancien modele : 3 joueurs, rythme typique | 2000 partages sur 2000 ; brut 3202.23 (attendu 3202.23) ; verse 3202.23 (attendu 3202.23)
+OK        modele reecrit en mode « B1bis » : memes chiffres | brut [3202.23, 3202.23, 0.0]
+OK        partages proteges (O4r etendu) : l'abus reproduit ne depasse plus la cible | brut par compte [1085, 1085, 0] ; verse [1085, 1085, 0]
+OK      K-64 reproduit sur l'ancien modele : 4 joueurs, rythme abus | 2000 partages sur 2000 ; brut 11066.46 (attendu 11066.46) ; verse 8266.62 (attendu 8266.62)
+OK        modele reecrit en mode « B1bis » : memes chiffres | brut [11066.46, 11066.46, 0.0, 0.0]
+OK        partages proteges (O4r etendu) : l'abus reproduit ne depasse plus la cible | brut par compte [2352, 2352, 0, 0] ; verse [2352, 2352, 0, 0]
+OK      K-64 reproduit sur l'ancien modele : 4 joueurs, rythme typique | 2000 partages sur 2000 ; brut 4608.00 (attendu 4608.00) ; verse 4608.00 (attendu 4608.00)
+OK        modele reecrit en mode « B1bis » : memes chiffres | brut [4608.0, 4608.0, 0.0, 0.0]
+OK        partages proteges (O4r etendu) : l'abus reproduit ne depasse plus la cible | brut par compte [1811, 1811, 0, 0] ; verse [1811, 1811, 0, 0]
+OK      fidelite du modele reecrit : S1 H5s-H5s, rythme typique | brut [2234.4, 2096.8] ; victoires [13.28, 12.28]
+OK      fidelite du modele reecrit : S1 H5s-H5s, rythme rapide | brut [3407.5, 3292.0] ; victoires [19.97, 19.15]
+OK      fidelite du modele reecrit : S2 H5s-H1, rythme typique | brut [2852.8, 1444.4] ; victoires [18.17, 8.35]
+OK      fidelite du modele reecrit : S2 H5s-H1, rythme rapide | brut [4372.9, 2225.6] ; victoires [27.91, 12.93]
+OK      fidelite du modele reecrit : S3 H5s + 3 H1, rythme typique | brut [4262.8, 2320.3, 1631.7, 1732.2] ; victoires [6.4, 3.29, 2.23, 2.3]
+OK      fidelite du modele reecrit : S3 H5s + 3 H1, rythme rapide | brut [6749.3, 3771.3, 2775.0, 2980.3] ; victoires [10.46, 5.38, 3.71, 4.08]
+OK      fidelite du modele reecrit : S6 X4 X4 + H5s, rythme typique | brut [3009.3, 2875.9, 1184.7] ; victoires [6.88, 6.63, 2.59]
+OK      fidelite du modele reecrit : S6 X4 X4 + H5s, rythme rapide | brut [4862.3, 4612.3, 1809.8] ; victoires [11.4, 10.73, 3.95]
+OK      fidelite du modele reecrit : S7 H2 H4 H5s, rythme typique | brut [2163.1, 2277.7, 2845.5] ; victoires [5.49, 5.62, 7.28]
+OK      fidelite du modele reecrit : S7 H2 H4 H5s, rythme rapide | brut [3464.1, 3722.0, 4553.1] ; victoires [8.87, 9.18, 11.57]
+OK      un partage isole entre joueurs sans historique est paye en entier | brut [170.0, 170.0, 0.0]
+OK      duel : le partage (aucun perdant) n'est jamais reduit par la protection anti-entente | 51 partages ; brut [3825.0, 3825.0]
+OK      partages repetes au detriment du meme joueur : pleins 5 fois, puis payes 10 % | 45 parties ; brut 1530 (attendu 1530)
+OK        l'ancien modele payait tous ces partages en entier (defaut K-64) | brut 7650
+OK      alternance de victoires et d'egalites : un seul compteur, chaque complice perd plus de la moitie de son gain | avant [6052, 3740, 0] ; apres [2686, 1139, 0]
+OK      egalites legitimes dans une table equilibree : aucune recompense reduite | partages [7.0, 7.0, 8.0] ; reduits [0.0, 0.0, 0.0]
+OK      total verse <= palier : 4 joueurs, ('partage', (0, 1, 2)) | base distribuee [200.0, 200.0, 200.0, 0.0] sur 600
+OK      total verse <= palier : 3 joueurs, ('partage', (0, 1)) | base distribuee [170.0, 170.0, 0.0] sur 340
+OK      total verse <= palier : 4 joueurs, ('seul', (2,)) | base distribuee [0.0, 0.0, 200.0, 0.0] sur 600
+OK      total verse <= palier : 3 joueurs, ('seul', (0,)) | base distribuee [170.0, 0.0, 0.0] sur 340
+OK      dernier finaliste sans avance stricte : sa part (170), pas une victoire | brut [170.0, 0.0, 0.0] ; victoires [0.0, 0.0, 0.0]
+OK      victoires reduites neutres : missions et series n'avancent que sur les victoires a plein tarif | 30 victoires ; 5 comptent pour les missions ; serie brute 30 ; serie neutre 5
+OK      fenetre glissante de 60 min : les victoires de plus d'une heure ne comptent plus | 6 victoires en 10 min : 6 comptees a 10 min, 4 a 61 min 40 s, 0 a 70 min
+OK      changement de serveur toutes les 5 parties : sans effet si les compteurs suivent le joueur, contournement complet sinon | compteurs dans le profil : brut 1425 ; dans la memoire du serveur : brut 7500
+OK      plafond horaire de la table (6 500 bruts, puis 10 %) : le compte ne depasse la cible que de 10 % de l'excedent | base gagnee 16200 ; brut 6966
+== Bilan : 38 controles, 38 reussis, 0 en echec

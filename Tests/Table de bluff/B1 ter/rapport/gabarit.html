@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAND CASINO — Table de bluff — Étude B1 ter</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --surface-2: #141414;
+  --encre: #efefef; --encre-2: #9c9c9c; --grille: #303030; --axe: #474747;
+  --bord: rgba(255,255,255,0.10);
+  --or: #c9a44c; --or-doux: rgba(201,164,76,0.14);
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+  --div-moins: #eb6263; --div-plus: #338ced; --div-milieu: #383838;
+  --seq-0: #191919; --seq-1: #257de0;
+  --bon: #0aac23; --alerte: #fbb315; --serieux: #f18a59; --critique: #dc3c3d;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --surface-2: #f4f4f4;
+  --encre: #191919; --encre-2: #666666; --grille: #e7e7e7; --axe: #c2c2c2;
+  --bord: rgba(11,11,11,0.10);
+  --or: #8c6a14; --or-doux: rgba(140,106,20,0.10);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+  --div-moins: #ec4647; --div-plus: #257de0; --div-milieu: #efefef;
+  --seq-0: #ffffff; --seq-1: #257de0;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--encre);
+  font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--or); }
+.cadre { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1440px; margin: 0 auto; }
+nav.plan { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 28px 14px 28px 22px;
+  border-right: 1px solid var(--bord); }
+nav.plan .marque { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--or); font-weight: 600; }
+nav.plan .sous { font-size: 12px; color: var(--encre-2); margin: 2px 0 18px; }
+nav.plan a { display: block; padding: 6px 10px; margin: 1px 0; border-left: 2px solid transparent; color: var(--encre-2);
+  text-decoration: none; font-size: 13px; line-height: 1.35; border-radius: 0 6px 6px 0; }
+nav.plan a:hover { color: var(--encre); background: var(--or-doux); }
+nav.plan a.actif { color: var(--encre); border-left-color: var(--or); background: var(--or-doux); }
+nav.plan button { margin-top: 18px; width: 100%; }
+main { padding: 0 44px 80px; min-width: 0; }
+header.tete { padding: 44px 0 26px; border-bottom: 1px solid var(--bord); margin-bottom: 8px; position: relative; }
+header.tete .filet { height: 6px; border-top: 1px solid var(--or); border-bottom: 1px solid var(--or); opacity: .8; margin-bottom: 22px; }
+header.tete .sur { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--or); font-weight: 600; }
+header.tete h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 10px; font-weight: 650; letter-spacing: .01em; }
+header.tete p { margin: 0; color: var(--encre-2); max-width: 78ch; }
+header.tete .pastilles { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.pastille { font-size: 12px; padding: 4px 10px; border: 1px solid var(--bord); border-radius: 999px; color: var(--encre-2); background: var(--surface); }
+.pastille b { color: var(--encre); font-weight: 600; }
+section { padding-top: 36px; }
+h2 { font-size: 22px; margin: 0 0 6px; font-weight: 650; display: flex; align-items: baseline; gap: 12px; }
+h2::before { content: ""; width: 9px; height: 9px; background: var(--or); transform: rotate(45deg) translateY(-2px); flex: none; }
+h2 + p.chapo, .chapo { color: var(--encre-2); margin-top: 0; max-width: 85ch; }
+h3 { font-size: 17px; margin: 30px 0 8px; font-weight: 650; }
+h4 { font-size: 13px; margin: 22px 0 6px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--or); }
+p, li { max-width: 92ch; }
+ul, ol { padding-left: 22px; }
+li { margin: 3px 0; }
+code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--surface); border: 1px solid var(--bord);
+  border-radius: 4px; padding: 1px 5px; }
+pre { background: var(--surface); border: 1px solid var(--bord); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+pre code { border: 0; padding: 0; background: none; }
+hr { border: 0; border-top: 1px solid var(--bord); margin: 28px 0; }
+button, .segments button { font: inherit; font-size: 13px; color: var(--encre); background: var(--surface); border: 1px solid var(--bord);
+  border-radius: 6px; padding: 5px 11px; cursor: pointer; }
+button:hover { border-color: var(--or); }
+button:focus-visible, [tabindex]:focus-visible, a:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+
+/* encadres */
+.encadre { border: 1px solid var(--bord); border-left: 3px solid var(--encre-2); background: var(--surface); border-radius: 8px;
+  padding: 12px 16px; margin: 14px 0; max-width: 100ch; }
+.encadre > .etiq { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--encre-2);
+  display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+.encadre p { margin: 6px 0; }
+.encadre.mesure { border-left-color: var(--s1); }
+.encadre.hypothese { border-left-color: var(--s5); }
+.encadre.arbitrage { border-left-color: var(--or); background: linear-gradient(0deg, var(--or-doux), var(--or-doux)), var(--surface); }
+.encadre.attention { border-left-color: var(--serieux); }
+.encadre.simple { border-left-color: var(--s3); }
+
+/* tuiles */
+.tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin: 16px 0; }
+.tuile { background: var(--surface); border: 1px solid var(--bord); border-radius: 10px; padding: 14px 16px; border-top: 2px solid var(--or); }
+.tuile .lib { font-size: 12.5px; color: var(--encre-2); line-height: 1.35; }
+.tuile .val { font-size: 28px; font-weight: 600; line-height: 1.2; margin: 4px 0 2px; }
+.tuile .ctx { font-size: 12.5px; color: var(--encre-2); line-height: 1.4; }
+
+/* tableaux */
+.defile { overflow-x: auto; margin: 12px 0; border: 1px solid var(--bord); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 7px 11px; text-align: left; border-bottom: 1px solid var(--grille); vertical-align: top; }
+th { font-weight: 600; color: var(--encre-2); font-size: 12.5px; background: var(--surface-2); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+th { vertical-align: bottom; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.n { white-space: nowrap; }
+th.n { min-width: 8ch; }
+td.court { white-space: nowrap; }
+td.long { min-width: 26ch; }
+.defile.haut { max-height: 620px; overflow-y: auto; margin-bottom: 4px; }
+.note-defile { font-size: 12px; color: var(--encre-2); margin: 0 0 12px 2px; }
+th.tri { cursor: pointer; user-select: none; }
+th.tri:hover { color: var(--encre); }
+.statut { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.statut i { font-style: normal; font-size: 13px; width: 16px; text-align: center; }
+.statut.bon i { color: var(--bon); } .statut.alerte i { color: var(--alerte); }
+.statut.serieux i { color: var(--serieux); } .statut.critique i { color: var(--critique); }
+.statut.neutre i { color: var(--encre-2); }
+
+/* graphiques */
+figure.g { margin: 18px 0 26px; background: var(--surface); border: 1px solid var(--bord); border-radius: 10px; padding: 16px 18px 12px; }
+figure.g .entete { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: flex-start; justify-content: space-between; }
+figure.g .titre { font-weight: 650; font-size: 15.5px; line-height: 1.3; }
+figure.g .st { color: var(--encre-2); font-size: 13px; margin-top: 2px; max-width: 90ch; }
+figure.g .outils { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.segments { display: inline-flex; border: 1px solid var(--bord); border-radius: 7px; overflow: hidden; flex-wrap: wrap; }
+.segments button { border: 0; border-radius: 0; border-right: 1px solid var(--bord); background: transparent; color: var(--encre-2); }
+.segments button:last-child { border-right: 0; }
+.segments button[aria-pressed="true"] { background: var(--or-doux); color: var(--encre); box-shadow: inset 0 -2px 0 var(--or); }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 2px; font-size: 12.5px; color: var(--encre-2); }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legende i.trait { height: 2px; width: 16px; border-radius: 1px; }
+.legende i.rond { border-radius: 50%; width: 10px; height: 10px; }
+.legende i.repere { height: 0; width: 18px; border-top: 1.5px dashed var(--encre-2); border-radius: 0; }
+.trace { position: relative; margin-top: 6px; }
+.trace svg { display: block; width: 100%; overflow: visible; }
+.trace text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--encre-2); }
+.trace text.axe { font-variant-numeric: tabular-nums; }
+.trace text.nom { fill: var(--encre); }
+.trace text.valeur { fill: var(--encre); font-size: 11.5px; }
+.trace .zone { fill: transparent; }
+.trace .rang:hover .fond, .trace .rang:focus .fond { fill: var(--or-doux); }
+.trace .rang { outline: none; }
+.trace .fond { fill: transparent; }
+figure.g .note { color: var(--encre-2); font-size: 12.5px; margin-top: 8px; max-width: 100ch; }
+figure.g .jumeau { margin-top: 10px; }
+figure.g .jumeau[hidden] { display: none; }
+table.matrice td { text-align: center; font-variant-numeric: tabular-nums; padding: 6px 4px; border: 2px solid var(--surface); font-size: 12.5px; min-width: 44px; }
+table.matrice th { text-align: center; position: static; background: none; }
+table.matrice th.lig { text-align: left; white-space: nowrap; }
+table.matrice td:hover { outline: 2px solid var(--encre); outline-offset: -2px; }
+.echelle { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--encre-2); margin: 8px 0 2px; }
+.echelle .barre { height: 10px; width: 180px; border-radius: 3px; }
+#bulle { position: fixed; z-index: 50; pointer-events: none; background: var(--surface-2); color: var(--encre); border: 1px solid var(--axe);
+  border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45; box-shadow: 0 6px 24px rgba(0,0,0,.35); max-width: 340px; display: none; }
+#bulle .t { font-weight: 600; margin-bottom: 3px; }
+#bulle .l { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+#bulle .l .k { display: inline-flex; gap: 6px; align-items: center; color: var(--encre-2); }
+#bulle .l .k i { width: 12px; height: 2px; display: inline-block; border-radius: 1px; }
+#bulle .l b { font-variant-numeric: tabular-nums; font-weight: 600; }
+#bulle .x { color: var(--encre-2); margin-top: 3px; }
+#erreurs { display: none; background: #5a1414; color: #fff; padding: 10px 16px; font: 13px ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--bord); color: var(--encre-2); font-size: 12.5px; }
+@media (max-width: 980px) {
+  .cadre { grid-template-columns: 1fr; }
+  nav.plan { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--bord); padding: 16px 18px; }
+  nav.plan .liens { display: flex; flex-wrap: wrap; gap: 2px 6px; }
+  nav.plan a { border-left: 0; border-radius: 6px; padding: 4px 8px; }
+  main { padding: 0 18px 60px; }
+  header.tete h1 { font-size: 26px; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; --page: #fff; --surface: #fff; --surface-2: #f4f4f4; --encre: #191919; --encre-2: #555;
+    --grille: #e7e7e7; --axe: #c2c2c2; --bord: rgba(11,11,11,.15); --or: #8c6a14; --or-doux: rgba(140,106,20,.08);
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --div-milieu: #efefef; --seq-0: #fff; }
+  nav.plan, figure.g .outils { display: none; }
+  .cadre { display: block; } main { padding: 0; }
+  figure.g, .encadre, .tuile { break-inside: avoid; }
+  figure.g .jumeau[hidden] { display: block; }
+  .defile, .defile.haut { max-height: none; overflow: visible; }
+  .note-defile { display: none; }
+  th { position: static; }
+}
+</style>
+</head>
+<body>
+<div id="erreurs"></div>
+<div class="cadre">
+<nav class="plan" aria-label="Plan du rapport">
+  <div class="marque">Grand Casino</div>
+  <div class="sous">Table de bluff · étude B1 ter</div>
+  <div class="liens" id="liens"></div>
+  <button id="theme" type="button" aria-label="Changer de thème">Thème clair</button>
+</nav>
+<main>
+<!--CORPS-->
+<footer><!--PIED--></footer>
+</main>
+</div>
+<div id="bulle" role="status" aria-live="polite"></div>
+<script type="application/json" id="donnees">/*DONNEES*/</script>
+<script>
+"use strict";
+window.addEventListener("error", function (e) {
+  var z = document.getElementById("erreurs"); z.style.display = "block";
+  z.textContent += "Erreur d'affichage : " + e.message + " (ligne " + e.lineno + ")\n";
+});
+(function () {
+var D = JSON.parse(document.getElementById("donnees").textContent);
+var SERIES = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6"];
+var NS = "http://www.w3.org/2000/svg";
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function el(tag, attrs, txt) {
+  var e = document.createElement(tag);
+  if (attrs) for (var k in attrs) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+  if (txt !== undefined && txt !== null) e.textContent = txt;
+  return e;
+}
+function sv(tag, attrs, txt) {
+  var e = document.createElementNS(NS, tag);
+  if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (txt !== undefined && txt !== null) e.textContent = txt;
+  return e;
+}
+function nb(x, dec) {
+  if (x === null || x === undefined || x !== x) return "—";
+  return Number(x).toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function fmt(x, spec) {
+  if (x === null || x === undefined || x !== x) return "—";
+  var d = spec.decimales === undefined ? 1 : spec.decimales;
+  var u = spec.unite || "";
+  return nb(x, d) + (u ? " " + u : "");
+}
+function couleur(i) { return "var(" + SERIES[i % SERIES.length] + ")"; }
+function jolis(min, max, n) {
+  var e = (max - min) || 1, pas0 = e / Math.max(1, n), p = Math.pow(10, Math.floor(Math.log10(pas0))), r = pas0 / p;
+  var pas = (r >= 5 ? 10 : r >= 2 ? 5 : r >= 1 ? 2 : 1) * p;
+  var a = Math.floor(min / pas) * pas, b = Math.ceil(max / pas) * pas, t = [];
+  for (var v = a; v <= b + pas * 1e-6; v += pas) t.push(Math.round(v / pas) * pas);
+  return t;
+}
+function largeurTexte(s, px) {
+  var c = largeurTexte.c || (largeurTexte.c = document.createElement("canvas").getContext("2d"));
+  c.font = (px || 12) + "px system-ui, -apple-system, 'Segoe UI', sans-serif";
+  return c.measureText(s).width;
+}
+
+/* ---------- bulle ---------- */
+var bulle = document.getElementById("bulle");
+function montrer(ev, titre, lignes, extra) {
+  bulle.textContent = "";
+  if (titre) bulle.appendChild(el("div", { "class": "t" }, titre));
+  (lignes || []).forEach(function (l) {
+    var d = el("div", { "class": "l" }), k = el("span", { "class": "k" });
+    if (l.c) { var i = el("i"); i.style.background = l.c; k.appendChild(i); }
+    k.appendChild(document.createTextNode(l.n)); d.appendChild(k); d.appendChild(el("b", null, l.v)); bulle.appendChild(d);
+  });
+  if (extra) bulle.appendChild(el("div", { "class": "x" }, extra));
+  bulle.style.display = "block";
+  var x, y;
+  if (ev && ev.clientX !== undefined && (ev.clientX || ev.clientY)) { x = ev.clientX + 14; y = ev.clientY + 14; }
+  else { var r = (ev.target || ev).getBoundingClientRect(); x = r.left + Math.min(r.width, 240); y = r.top + r.height + 6; }
+  var bw = bulle.offsetWidth, bh = bulle.offsetHeight;
+  if (x + bw > window.innerWidth - 8) x = Math.max(8, x - bw - 28);
+  if (y + bh > window.innerHeight - 8) y = Math.max(8, y - bh - 28);
+  bulle.style.left = x + "px"; bulle.style.top = y + "px";
+}
+function cacher() { bulle.style.display = "none"; }
+
+/* ---------- reperes (lignes de reference) ---------- */
+function reperesLegende(leg, refs, spec) {
+  (refs || []).forEach(function (r) {
+    var s = el("span"); s.appendChild(el("i", { "class": "repere" }));
+    s.appendChild(document.createTextNode(r.nom + " : " + fmt(r.v, spec))); leg.appendChild(s);
+  });
+}
+
+/* ---------- barres et points horizontaux ---------- */
+function tracerRangs(zone, spec, vue, mode) {
+  var W = Math.max(320, zone.clientWidth), series = spec.series, lignes = vue.lignes;
+  var noms = lignes.map(function (l) { return l.nom; });
+  var gauche = Math.min(W * 0.42, Math.max.apply(null, noms.map(function (s) { return largeurTexte(s, 12.5); })) + 16);
+  var droite = 64, haut = 8, bas = 26;
+  var hb = mode === "points" ? 0 : (series.length > 3 ? 9 : series.length > 1 ? 11 : 14), ecart = 2;
+  var hr = mode === "points" ? 26 : series.length * (hb + ecart) + 12;
+  var H = haut + lignes.length * hr + bas;
+  var maxi = vue.max, mini = vue.min === undefined ? 0 : vue.min;
+  if (maxi === undefined) {
+    maxi = 0;
+    lignes.forEach(function (l) { series.forEach(function (s) { var x = l.v[s.cle]; if (x !== null && x !== undefined) maxi = Math.max(maxi, x + ((l.ic || {})[s.cle] || 0)); }); });
+    (vue.refs || []).forEach(function (r) { maxi = Math.max(maxi, r.v); });
+    maxi *= 1.04;
+  }
+  var ticks = jolis(mini, maxi, 5); mini = ticks[0]; maxi = ticks[ticks.length - 1];
+  var X = function (v) { return gauche + (v - mini) / (maxi - mini) * (W - gauche - droite); };
+  var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": spec.titre + " — " + (vue.nom || "") });
+  ticks.forEach(function (t) {
+    svg.appendChild(sv("line", { x1: X(t), x2: X(t), y1: haut, y2: H - bas, stroke: t === 0 ? css("--axe") : css("--grille"), "stroke-width": 1 }));
+    svg.appendChild(sv("text", { x: X(t), y: H - bas + 16, "text-anchor": "middle", "class": "axe" }, nb(t, t % 1 ? 1 : 0)));
+  });
+  lignes.forEach(function (l, i) {
+    var y0 = haut + i * hr, g = sv("g", { "class": "rang", tabindex: 0 });
+    g.appendChild(sv("rect", { "class": "fond", x: 0, y: y0, width: W, height: hr, rx: 4 }));
+    var nomVu = l.nom, place = gauche - 16;
+    if (largeurTexte(nomVu, 12.5) > place) {  /* ecran etroit : le nom est abrege, le nom complet reste dans l'infobulle et le tableau */
+      var k = nomVu.length;
+      while (k > 4 && largeurTexte(nomVu.slice(0, k) + "…", 12.5) > place) k--;
+      nomVu = nomVu.slice(0, k).replace(/[\s·—,;:(]+$/, "") + "…";
+    }
+    var t = sv("text", { x: gauche - 10, y: y0 + hr / 2 + 4, "text-anchor": "end", "class": "nom" }, nomVu);
+    if (nomVu !== l.nom) t.appendChild(sv("title", null, l.nom));
+    g.appendChild(t);
+    if (mode === "points") {
+      var xs = series.map(function (s) { return l.v[s.cle]; }).filter(function (x) { return x !== null && x !== undefined; });
+      if (xs.length > 1) g.appendChild(sv("line", { x1: X(Math.min.apply(null, xs)), x2: X(Math.max.apply(null, xs)), y1: y0 + hr / 2, y2: y0 + hr / 2, stroke: css("--axe"), "stroke-width": 1 }));
+      series.forEach(function (s, k) {
+        var x = l.v[s.cle]; if (x === null || x === undefined) return;
+        var ic = (l.ic || {})[s.cle];
+        if (ic) g.appendChild(sv("line", { x1: X(x - ic), x2: X(x + ic), y1: y0 + hr / 2, y2: y0 + hr / 2, stroke: couleur(k), "stroke-width": 2, "stroke-linecap": "round", opacity: .55 }));
+        g.appendChild(sv("circle", { cx: X(x), cy: y0 + hr / 2, r: 5.5, fill: couleur(k), stroke: css("--surface"), "stroke-width": 2 }));
+      });
+    } else {
+      series.forEach(function (s, k) {
+        var x = l.v[s.cle]; if (x === null || x === undefined) return;
+        var yb = y0 + 6 + k * (hb + ecart), x0 = X(Math.max(mini, 0)), x1 = X(x), w = Math.max(0, x1 - x0), r = Math.min(4, w, hb / 2);
+        g.appendChild(sv("path", { d: "M" + x0 + "," + yb + "h" + (w - r) + "a" + r + "," + r + " 0 0 1 " + r + "," + r + "v" + (hb - 2 * r) + "a" + r + "," + r + " 0 0 1 -" + r + "," + r + "h-" + (w - r) + "z", fill: couleur(k) }));
+        var ic = (l.ic || {})[s.cle];
+        if (ic) g.appendChild(sv("line", { x1: X(x - ic), x2: X(x + ic), y1: yb + hb / 2, y2: yb + hb / 2, stroke: css("--encre"), "stroke-width": 1, opacity: .7 }));
+        if (series.length * lignes.length <= 36)
+          g.appendChild(sv("text", { x: X(x + (ic || 0)) + 6, y: yb + hb / 2 + 4, "class": "valeur" }, nb(x, spec.decimales === undefined ? 1 : spec.decimales)));
+      });
+    }
+    var info = function (ev) {
+      montrer(ev, l.nom, series.map(function (s, k) {
+        var x = l.v[s.cle], ic = (l.ic || {})[s.cle];
+        return { c: couleur(k), n: s.nom, v: fmt(x, spec) + (ic ? " ± " + nb(ic, spec.decimales === undefined ? 1 : spec.decimales) : "") };
+      }), l.info || ((vue.refs || []).map(function (r) { return r.nom + " : " + fmt(r.v, spec); }).join(" · ")));
+    };
+    g.addEventListener("pointermove", info); g.addEventListener("pointerleave", cacher);
+    g.addEventListener("focus", info); g.addEventListener("blur", cacher);
+    svg.appendChild(g);
+  });
+  (vue.refs || []).forEach(function (r) {
+    svg.appendChild(sv("line", { x1: X(r.v), x2: X(r.v), y1: haut - 4, y2: H - bas, stroke: css("--encre-2"), "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+  });
+  zone.textContent = ""; zone.appendChild(svg);
+}
+
+/* ---------- lignes ---------- */
+function tracerLignes(zone, spec, vue) {
+  var W = Math.max(320, zone.clientWidth), H = 300, gauche = 46, droite = 18, haut = 12, bas = 44;
+  var series = spec.series, xs = vue.x, n = xs.length, toutes = [];
+  series.forEach(function (s) { (vue.valeurs[s.cle] || []).forEach(function (v) { if (v !== null && v !== undefined) toutes.push(v); }); });
+  (vue.refs || []).forEach(function (r) { toutes.push(r.v); });
+  var mini = vue.min !== undefined ? vue.min : Math.min.apply(null, toutes), maxi = vue.max !== undefined ? vue.max : Math.max.apply(null, toutes);
+  var ticks = jolis(mini, maxi, 5); mini = ticks[0]; maxi = ticks[ticks.length - 1];
+  var X = function (i) { return gauche + (n === 1 ? 0.5 : i / (n - 1)) * (W - gauche - droite); };
+  var Y = function (v) { return haut + (1 - (v - mini) / (maxi - mini)) * (H - haut - bas); };
+  var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": spec.titre + " — " + (vue.nom || "") });
+  ticks.forEach(function (t) {
+    svg.appendChild(sv("line", { x1: gauche, x2: W - droite, y1: Y(t), y2: Y(t), stroke: css("--grille"), "stroke-width": 1 }));
+    svg.appendChild(sv("text", { x: gauche - 8, y: Y(t) + 4, "text-anchor": "end", "class": "axe" }, nb(t, t % 1 ? 1 : 0)));
+  });
+  var pasx = Math.ceil(n / Math.max(2, Math.floor((W - gauche - droite) / 46)));
+  xs.forEach(function (x, i) { if (i % pasx === 0 || i === n - 1) svg.appendChild(sv("text", { x: X(i), y: H - bas + 16, "text-anchor": "middle", "class": "axe" }, x)); });
+  if (vue.axe_x) svg.appendChild(sv("text", { x: (gauche + W - droite) / 2, y: H - 6, "text-anchor": "middle" }, vue.axe_x));
+  (vue.refs || []).forEach(function (r) {
+    svg.appendChild(sv("line", { x1: gauche, x2: W - droite, y1: Y(r.v), y2: Y(r.v), stroke: css("--encre-2"), "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+  });
+  series.forEach(function (s, k) {
+    var vals = vue.valeurs[s.cle] || [], d = "", dernier = null;
+    vals.forEach(function (v, i) { if (v === null || v === undefined) return; d += (d ? "L" : "M") + X(i) + "," + Y(v); dernier = i; });
+    svg.appendChild(sv("path", { d: d, fill: "none", stroke: couleur(k), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    if (dernier !== null) svg.appendChild(sv("circle", { cx: X(dernier), cy: Y(vals[dernier]), r: 4.5, fill: couleur(k), stroke: css("--surface"), "stroke-width": 2 }));
+  });
+  var fil = sv("line", { y1: haut, y2: H - bas, stroke: css("--axe"), "stroke-width": 1, visibility: "hidden" }); svg.appendChild(fil);
+  var marques = series.map(function (s, k) { var c = sv("circle", { r: 4.5, fill: couleur(k), stroke: css("--surface"), "stroke-width": 2, visibility: "hidden" }); svg.appendChild(c); return c; });
+  var capte = sv("rect", { x: gauche - 6, y: haut, width: W - gauche - droite + 12, height: H - haut - bas, fill: "transparent", tabindex: 0 });
+  var courant = n - 1;
+  function viser(i, ev) {
+    courant = i; fil.setAttribute("x1", X(i)); fil.setAttribute("x2", X(i)); fil.setAttribute("visibility", "visible");
+    series.forEach(function (s, k) {
+      var v = (vue.valeurs[s.cle] || [])[i];
+      if (v === null || v === undefined) { marques[k].setAttribute("visibility", "hidden"); return; }
+      marques[k].setAttribute("cx", X(i)); marques[k].setAttribute("cy", Y(v)); marques[k].setAttribute("visibility", "visible");
+    });
+    montrer(ev, (vue.prefixe_x || "") + xs[i], series.map(function (s, k) { return { c: couleur(k), n: s.nom, v: fmt((vue.valeurs[s.cle] || [])[i], spec) }; }),
+      (vue.refs || []).map(function (r) { return r.nom + " : " + fmt(r.v, spec); }).join(" · "));
+  }
+  function quitter() { fil.setAttribute("visibility", "hidden"); marques.forEach(function (m) { m.setAttribute("visibility", "hidden"); }); cacher(); }
+  capte.addEventListener("pointermove", function (ev) {
+    var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
+    viser(Math.max(0, Math.min(n - 1, Math.round((px - gauche) / (W - gauche - droite) * (n - 1)))), ev);
+  });
+  capte.addEventListener("pointerleave", quitter);
+  capte.addEventListener("focus", function (ev) { viser(courant, ev); });
+  capte.addEventListener("blur", quitter);
+  capte.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowRight") { viser(Math.min(n - 1, courant + 1), ev); ev.preventDefault(); }
+    if (ev.key === "ArrowLeft") { viser(Math.max(0, courant - 1), ev); ev.preventDefault(); }
+  });
+  svg.appendChild(capte);
+  zone.textContent = ""; zone.appendChild(svg);
+}
+
+/* ---------- matrice coloree ---------- */
+function hex(c) { c = c.replace("#", ""); return [parseInt(c.substr(0, 2), 16), parseInt(c.substr(2, 2), 16), parseInt(c.substr(4, 2), 16)]; }
+function melange(a, b, t) { var A = hex(a), B = hex(b); return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(A[i] + (B[i] - A[i]) * t); }).join(",") + ")"; }
+function lum(rgb) { var m = rgb.match(/\d+/g).map(Number).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; }
+function tracerMatrice(zone, spec, vue) {
+  zone.textContent = "";
+  var div = vue.mode !== "sequentiel", mi = vue.milieu === undefined ? 50 : vue.milieu;
+  var vmin = vue.min === undefined ? 0 : vue.min, vmax = vue.max === undefined ? 100 : vue.max;
+  var ech = el("div", { "class": "echelle" }), barre = el("span", { "class": "barre" });
+  if (div) {
+    barre.style.background = "linear-gradient(90deg," + css("--div-moins") + "," + css("--div-milieu") + "," + css("--div-plus") + ")";
+    ech.appendChild(document.createTextNode(vue.legende_min || fmt(vmin, spec))); ech.appendChild(barre); ech.appendChild(document.createTextNode(vue.legende_max || fmt(vmax, spec)));
+  } else {
+    barre.style.background = "linear-gradient(90deg," + css("--seq-0") + "," + css("--seq-1") + ")";
+    ech.appendChild(document.createTextNode(vue.legende_min || fmt(vmin, spec))); ech.appendChild(barre); ech.appendChild(document.createTextNode(vue.legende_max || fmt(vmax, spec)));
+  }
+  zone.appendChild(ech);
+  var enr = el("div", { "class": "defile" }), t = el("table", { "class": "matrice" }), th = el("tr");
+  th.appendChild(el("th", { "class": "lig" }, vue.coin || ""));
+  vue.colonnes.forEach(function (c) { th.appendChild(el("th", { title: (vue.infos || {})[c] || "" }, c)); });
+  var thead = el("thead"); thead.appendChild(th); t.appendChild(thead);
+  var tb = el("tbody");
+  vue.lignes.forEach(function (l, i) {
+    var tr = el("tr"); tr.appendChild(el("th", { "class": "lig", title: (vue.infos || {})[l] || "" }, l));
+    vue.colonnes.forEach(function (c, j) {
+      var v = vue.valeurs[i][j], td = el("td", { tabindex: 0 }, v === null || v === undefined ? "—" : nb(v, spec.decimales === undefined ? 0 : spec.decimales));
+      if (v !== null && v !== undefined) {
+        var fond;
+        if (div) { var tt = v >= mi ? Math.min(1, (v - mi) / (vmax - mi)) : Math.min(1, (mi - v) / (mi - vmin)); fond = melange(css("--div-milieu"), v >= mi ? css("--div-plus") : css("--div-moins"), tt); }
+        else fond = melange(css("--seq-0"), css("--seq-1"), Math.max(0, Math.min(1, (v - vmin) / (vmax - vmin))));
+        td.style.background = fond; td.style.color = lum(fond) > 0.36 ? "#0b0b0b" : "#ffffff";
+      }
+      var info = function (ev) { montrer(ev, (vue.gabarit_bulle || "{l} / {c}").replace("{l}", (vue.infos || {})[l] ? l + " (" + vue.infos[l] + ")" : l).replace("{c}", (vue.infos || {})[c] ? c + " (" + vue.infos[c] + ")" : c), [{ n: vue.mesure || "Valeur", v: fmt(v, spec) }]); };
+      td.addEventListener("pointermove", info); td.addEventListener("pointerleave", cacher); td.addEventListener("focus", info); td.addEventListener("blur", cacher);
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); enr.appendChild(t); zone.appendChild(enr);
+}
+
+/* ---------- tableaux ---------- */
+var ICONES = { bon: "✔", alerte: "▲", serieux: "◆", critique: "✖", neutre: "○" };
+function cellule(td, c, col) {
+  if (c !== null && typeof c === "object") {
+    var s = el("span", { "class": "statut " + c.s }); s.appendChild(el("i", null, ICONES[c.s] || "")); s.appendChild(document.createTextNode(c.t)); td.appendChild(s); return;
+  }
+  if (typeof c === "number") { td.className = "n"; td.textContent = nb(c, col && col.dec !== undefined ? col.dec : (c % 1 ? 1 : 0)) + (col && col.unite ? " " + col.unite : ""); return; }
+  td.textContent = c === null || c === undefined ? "—" : c;
+  if (col && col.n) td.className = "n";
+  else if (typeof c === "string") td.className = c.length <= 30 ? "court" : (c.length > 44 ? "long" : "");
+}
+function tableau(colonnes, lignes, triable) {
+  var enr = el("div", { "class": "defile" }), t = el("table"), thead = el("thead"), tr = el("tr"), tb = el("tbody");
+  colonnes.forEach(function (c, j) {
+    var th = el("th", { "class": (c.n ? "n " : "") + (triable ? "tri" : "") }, c.nom);
+    if (triable) th.addEventListener("click", function () {
+      var sens = th.dataset.sens === "1" ? -1 : 1; th.dataset.sens = sens === 1 ? "1" : "0";
+      var cle = function (r) { var x = r[j]; return x !== null && typeof x === "object" ? x.t : x; };
+      lignes.sort(function (a, b) { var x = cle(a), y = cle(b); if (x === null || x === undefined) return 1; if (y === null || y === undefined) return -1; return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "fr")) * sens; });
+      remplir();
+    });
+    tr.appendChild(th);
+  });
+  function remplir() {
+    tb.textContent = "";
+    lignes.forEach(function (r) { var l = el("tr"); r.forEach(function (c, j) { var td = el("td"); cellule(td, c, colonnes[j]); l.appendChild(td); }); tb.appendChild(l); });
+  }
+  remplir(); thead.appendChild(tr); t.appendChild(thead); t.appendChild(tb); enr.appendChild(t);
+  if (lignes.length <= 16) return enr;
+  enr.classList.add("haut"); enr.tabIndex = 0;
+  var boite = el("div"); boite.appendChild(enr);
+  boite.appendChild(el("div", { "class": "note-defile" }, lignes.length + " lignes — faire défiler le tableau pour tout voir"));
+  return boite;
+}
+function jumeau(spec, vue) {
+  var d = spec.decimales === undefined ? 1 : spec.decimales, u = spec.unite || "";
+  if (spec.type === "lignes") {
+    var cols = [{ nom: vue.axe_x || "" }].concat(spec.series.map(function (s) { return { nom: s.nom + (u ? " (" + u + ")" : ""), n: 1, dec: d }; }));
+    return tableau(cols, vue.x.map(function (x, i) { return [String(x)].concat(spec.series.map(function (s) { var v = (vue.valeurs[s.cle] || [])[i]; return v === undefined ? null : v; })); }), false);
+  }
+  var cols2 = [{ nom: spec.colonne_lignes || "" }];
+  spec.series.forEach(function (s) { cols2.push({ nom: s.nom + (u ? " (" + u + ")" : ""), n: 1, dec: d }); });
+  var avecIc = vue.lignes.some(function (l) { return l.ic; });
+  if (avecIc) spec.series.forEach(function (s) { cols2.push({ nom: "± " + s.nom, n: 1, dec: d }); });
+  return tableau(cols2, vue.lignes.map(function (l) {
+    var r = [l.nom]; spec.series.forEach(function (s) { var v = l.v[s.cle]; r.push(v === undefined ? null : v); });
+    if (avecIc) spec.series.forEach(function (s) { var v = (l.ic || {})[s.cle]; r.push(v === undefined ? null : v); });
+    return r;
+  }), true);
+}
+
+/* ---------- montage d'une figure ---------- */
+function monter(fig, spec) {
+  if (!spec) { fig.textContent = "Graphique introuvable : " + fig.dataset.g; return; }
+  var courante = 0;
+  var entete = el("div", { "class": "entete" }), gauche = el("div"), outils = el("div", { "class": "outils" });
+  gauche.appendChild(el("div", { "class": "titre" }, spec.titre));
+  if (spec.sous_titre) gauche.appendChild(el("div", { "class": "st" }, spec.sous_titre));
+  entete.appendChild(gauche); entete.appendChild(outils); fig.appendChild(entete);
+  var seg = null;
+  if (spec.vues.length > 1) {
+    seg = el("div", { "class": "segments", role: "group", "aria-label": "Choix de la vue" });
+    spec.vues.forEach(function (v, i) {
+      var b = el("button", { type: "button", "aria-pressed": i === 0 ? "true" : "false" }, v.nom);
+      b.addEventListener("click", function () { courante = i; Array.prototype.forEach.call(seg.children, function (x, k) { x.setAttribute("aria-pressed", k === i ? "true" : "false"); }); rendre(); });
+      seg.appendChild(b);
+    });
+    outils.appendChild(seg);
+  }
+  var leg = el("div", { "class": "legende" }), zone = el("div", { "class": "trace" }), jum = el("div", { "class": "jumeau" });
+  var estTable = spec.type === "table" || spec.type === "matrice";
+  var bt = null;
+  if (!estTable) {
+    jum.hidden = true;
+    bt = el("button", { type: "button", "aria-expanded": "false" }, "Voir le tableau");
+    bt.addEventListener("click", function () { jum.hidden = !jum.hidden; bt.textContent = jum.hidden ? "Voir le tableau" : "Masquer le tableau"; bt.setAttribute("aria-expanded", jum.hidden ? "false" : "true"); });
+    outils.appendChild(bt);
+  }
+  fig.appendChild(leg); fig.appendChild(zone); fig.appendChild(jum);
+  var note = el("div", { "class": "note" }); fig.appendChild(note);
+  function rendre() {
+    var vue = spec.vues[courante];
+    leg.textContent = "";
+    if (!estTable) {
+      if (spec.series.length > 1) spec.series.forEach(function (s, k) {
+        var sp = el("span"), i = el("i", { "class": spec.type === "lignes" ? "trait" : spec.type === "points" ? "rond" : "" }); i.style.background = couleur(k);
+        sp.appendChild(i); sp.appendChild(document.createTextNode(s.nom)); leg.appendChild(sp);
+      });
+      reperesLegende(leg, vue.refs, spec);
+    }
+    if (spec.type === "barres") tracerRangs(zone, spec, vue, "barres");
+    else if (spec.type === "points") tracerRangs(zone, spec, vue, "points");
+    else if (spec.type === "lignes") tracerLignes(zone, spec, vue);
+    else if (spec.type === "matrice") tracerMatrice(zone, spec, vue);
+    else { zone.textContent = ""; zone.appendChild(tableau(vue.colonnes, vue.lignes.slice(), spec.triable !== false)); }
+    if (!estTable) { jum.textContent = ""; jum.appendChild(jumeau(spec, vue)); }
+    note.textContent = [vue.note, spec.note].filter(Boolean).join(" ");
+  }
+  rendre();
+  if (!estTable || spec.type === "matrice") {
+    var t = null;
+    new ResizeObserver(function () { clearTimeout(t); t = setTimeout(rendre, 120); }).observe(zone);
+  }
+  fig._rendre = rendre;
+}
+var figures = Array.prototype.slice.call(document.querySelectorAll("figure.g[data-g]"));
+figures.forEach(function (f) { monter(f, D.g[f.dataset.g]); });
+
+/* ---------- plan et theme ---------- */
+var liens = document.getElementById("liens"), cibles = [];
+Array.prototype.forEach.call(document.querySelectorAll("main section[id]"), function (s) {
+  var h = s.querySelector("h2"); if (!h) return;
+  var a = el("a", { href: "#" + s.id }, h.textContent); liens.appendChild(a); cibles.push([s, a]);
+});
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) cibles.forEach(function (c) { c[1].classList.toggle("actif", c[0] === e.target); }); });
+  }, { rootMargin: "-10% 0px -80% 0px" });
+  cibles.forEach(function (c) { io.observe(c[0]); });
+}
+var bth = document.getElementById("theme");
+bth.addEventListener("click", function () {
+  var r = document.documentElement, clair = r.getAttribute("data-theme") !== "light";
+  r.setAttribute("data-theme", clair ? "light" : "dark"); bth.textContent = clair ? "Thème sombre" : "Thème clair";
+  figures.forEach(function (f) { if (f._rendre) f._rendre(); });
+});
+if (/[?&]theme=clair/.test(location.search)) bth.click();
+})();
+</script>
+</body>
+</html>

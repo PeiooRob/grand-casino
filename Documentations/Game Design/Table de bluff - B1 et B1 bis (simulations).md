@@ -15,6 +15,7 @@ Retour : [[Feuille de route]] · [[Table de bluff - B0 (dossier de conception)]]
 > - Ce sont des **simulations Python** : joueurs à règles simples, durées issues d'un modèle. **Aucune partie réelle, aucun test dans Studio.**
 > - Les fichiers ont été copiés dans le dépôt le 17/12/2026 (D-99) : `Tests/Table de bluff/B1/`.
 > - **B2 n'est pas commencé.** Il attend les arbitrages du propriétaire ([[B1-03 Arbitrages avant B2 et défauts des simulations]]) et son accord explicite.
+> - **Suite du 17/12/2026 (D-100)** : étude B1 ter faite sur le PC, dans une copie de travail distincte. Ce dossier-ci reste l'historique, **non modifié** : [[Table de bluff - B1 ter (vérification et corrections)]].
 
 ## 1. Les documents
 
@@ -45,7 +46,8 @@ Le propriétaire a demandé de **conserver la numérotation du Mac** (D-99). L'a
 |---|---|---|---|
 | B0 | Dossier de conception : audits, premières simulations, 20 maquettes, plan technique | PC | ✅ fait (D-81) |
 | B1 | Simulations et calculs ; rapport chiffré avec intervalles | Mac, hors Studio | ✅ fait |
-| B1 bis | Compléments : experts, rotation, mort subite, expirations, ententes, forfait, économie | Mac, hors Studio | ✅ fait ; deux défauts à corriger |
+| B1 bis | Compléments : experts, rotation, mort subite, expirations, ententes, forfait, économie | Mac, hors Studio | ✅ fait ; ~~deux défauts à corriger~~ deux défauts corrigés dans l'étude B1 ter |
+| B1 ter (nom de travail) | Vérification des décisions, correction de K-64 et K-65 dans les simulations, nouvelle campagne, rapport : [[Table de bluff - B1 ter (vérification et corrections)]] | PC, hors Studio | ✅ fait le 17/12/2026 (D-100) ; **validation du propriétaire attendue** |
 | **B2** | Règles définitives ; spécification ; maquettes HTML ; propositions visuelles de Victoria ; pré-examen de conformité du bluff | Documents et maquettes | 🔒 **non commencé** : arbitrages, puis accord |
 | B3 | Architecture et dossier d'autorisations (moteur, réseau, confidentialité, stockages, `Profils`, `Statistiques`, accès) ; plan d'essais | Documents | 🔒 après B2 |
 | B4 | Moteur `TablesCroupier` et règles côté serveur, sans décor ; clients simulés ; audit des fuites ; premiers essais de sauvegarde sur profils isolés | Studio | 🔒 après les autorisations de B3 |
@@ -70,8 +72,8 @@ Chiffres simulés, donnés pour 2, 3 et 4 joueurs. Détail et intervalles : [[RA
 
 ## 4. Ce qui reste à faire avant B2
 
-1. **Corriger les deux défauts des simulations**, sur une copie, avec les résultats avant et après. Voir [[B1-03 Arbitrages avant B2 et défauts des simulations]] et [[Problèmes connus]] (K-64, K-65). **Non corrigés à ce jour**, à la demande du propriétaire.
-2. **Trancher les neuf arbitrages**, un par un. **Aucun n'est validé définitivement.**
+1. ~~**Corriger les deux défauts des simulations**, sur une copie, avec les résultats avant et après.~~ Voir [[B1-03 Arbitrages avant B2 et défauts des simulations]] et [[Problèmes connus]] (K-64, K-65). ~~**Non corrigés à ce jour**, à la demande du propriétaire.~~ **Fait le 17/12/2026 (D-100)** dans l'étude B1 ter, sur une copie de travail : [[Table de bluff - B1 ter (vérification et corrections)]]. **Validation du propriétaire attendue.**
+2. **Trancher les neuf arbitrages**, un par un. **Aucun n'est validé définitivement.** L'étude B1 ter y ajoute dix points d'arbitrage (A à J).
 3. **Trancher les décisions de B0 encore ouvertes** : N2, N3, N5, N7 et N8, plus les points nés de la réconciliation.
 4. **Accord explicite du propriétaire pour B2.**
 
@@ -88,4 +90,4 @@ Chiffres simulés, donnés pour 2, 3 et 4 joueurs. Détail et intervalles : [[RA
   - aucune vraie partie, aucune durée mesurée, rien dans Studio ;
   - les mots exacts du propriétaire dans la conversation du Mac ne sont pas disponibles sur le PC : les décisions sont inscrites d'après la transmission ;
   - l'empreinte du ZIP d'origine du Mac (ce ZIP n'est pas sur le PC) ;
-  - l'effet chiffré des deux défauts sur les résultats déjà produits.
+  - ~~l'effet chiffré des deux défauts sur les résultats déjà produits.~~ Mesuré le 17/12/2026 par l'étude B1 ter : 342 études de B1 bis sur 359 identiques après correction de K-65, écart maximal 0,28 point ; partie économique rechiffrée après correction de K-64.
