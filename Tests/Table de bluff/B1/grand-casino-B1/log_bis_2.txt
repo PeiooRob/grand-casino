@@ -1,0 +1,70 @@
+== 2. Partie isolee : part selon la position (0 = premier annonceur de la partie), joueurs identiques, 50000 parties
+mort subite D | H5   2j parite 0 | positions 50.73 49.27 | ecart max 0.73 pt (ic ±0.39)
+mort subite D | H5   3j parite 0 | positions 34.15 32.91 32.94 | ecart max 0.82 pt (ic ±0.39)
+mort subite D | H5   3j parite 1 | positions 30.42 33.33 36.25 | ecart max 2.92 pt (ic ±0.36)
+mort subite D | H5   4j parite 0 | positions 22.59 27.12 24.19 26.10 | ecart max 2.41 pt (ic ±0.33)
+mort subite D | H5s  2j parite 0 | positions 48.80 51.20 | ecart max 1.20 pt (ic ±0.36)
+mort subite D | H5s  3j parite 0 | positions 35.10 34.25 30.64 | ecart max 2.69 pt (ic ±0.36)
+mort subite D | H5s  3j parite 1 | positions 33.67 34.61 31.71 | ecart max 1.62 pt (ic ±0.34)
+mort subite D | H5s  4j parite 0 | positions 25.43 27.30 23.62 23.64 | ecart max 2.30 pt (ic ±0.32)
+mort subite D | pop  2j parite 0 | positions 50.27 49.73 | ecart max 0.27 pt (ic ±0.39)
+mort subite D | pop  3j parite 0 | positions 33.52 33.23 33.25 | ecart max 0.18 pt (ic ±0.37)
+mort subite D | pop  3j parite 1 | positions 32.98 33.57 33.45 | ecart max 0.35 pt (ic ±0.37)
+mort subite D | pop  4j parite 0 | positions 25.04 25.00 24.87 25.09 | ecart max 0.13 pt (ic ±0.34)
+mort subite B | H5   2j parite 0 | positions 50.56 49.45 | ecart max 0.56 pt (ic ±0.43)
+mort subite B | H5   3j parite 0 | positions 34.15 32.96 32.89 | ecart max 0.81 pt (ic ±0.41)
+mort subite B | H5   3j parite 1 | positions 30.17 33.31 36.52 | ecart max 3.19 pt (ic ±0.39)
+mort subite B | H5   4j parite 0 | positions 22.51 27.30 24.43 25.76 | ecart max 2.49 pt (ic ±0.36)
+mort subite B | H5s  2j parite 0 | positions 50.27 49.73 | ecart max 0.27 pt (ic ±0.42)
+mort subite B | H5s  3j parite 0 | positions 33.72 34.48 31.80 | ecart max 1.53 pt (ic ±0.40)
+mort subite B | H5s  3j parite 1 | positions 32.16 34.79 33.05 | ecart max 1.46 pt (ic ±0.39)
+mort subite B | H5s  4j parite 0 | positions 25.31 27.87 24.69 22.13 | ecart max 2.87 pt (ic ±0.37)
+mort subite B | pop  2j parite 0 | positions 50.31 49.69 | ecart max 0.31 pt (ic ±0.42)
+mort subite B | pop  3j parite 0 | positions 33.50 33.19 33.32 | ecart max 0.16 pt (ic ±0.40)
+mort subite B | pop  3j parite 1 | positions 32.80 33.74 33.46 | ecart max 0.53 pt (ic ±0.40)
+mort subite B | pop  4j parite 0 | positions 24.97 25.00 25.05 24.98 | ecart max 0.05 pt (ic ±0.37)
+   cycle complet (n parties, 6 a 3 joueurs) : chaque joueur occupe chaque position une fois -> part = moyenne des positions = 1/n exactement (somme des parts = 1)
+== 2. Table mixte (1 debutant H1 + experts H5s) : partie isolee selon la position du debutant / cycle
+mort subite D 3j debutant en position 0 : H1 22.9 | experts 39.1 38.0 | ecart entre experts 1.1 pt
+mort subite D 3j debutant en position 1 : H1 20.4 | experts 41.1 38.5 | ecart entre experts 2.5 pt
+mort subite D 3j debutant en position 2 : H1 21.2 | experts 38.4 40.4 | ecart entre experts 2.0 pt
+   cycle : H1 21.5 ± 0.3 | experts 38.7 ± 0.3 39.8 ± 0.3
+mort subite D 4j debutant en position 0 : H1 15.3 | experts 29.3 27.7 27.8 | ecart entre experts 1.6 pt
+mort subite D 4j debutant en position 1 : H1 15.8 | experts 29.5 25.4 29.3 | ecart entre experts 4.1 pt
+mort subite D 4j debutant en position 2 : H1 16.5 | experts 28.3 28.6 26.6 | ecart entre experts 2.0 pt
+mort subite D 4j debutant en position 3 : H1 15.0 | experts 28.0 29.7 27.3 | ecart entre experts 2.3 pt
+   cycle : H1 15.6 ± 0.2 | experts 27.3 ± 0.2 28.7 ± 0.2 28.3 ± 0.2
+mort subite B 3j debutant en position 0 : H1 20.2 | experts 39.5 40.4 | ecart entre experts 0.9 pt
+mort subite B 3j debutant en position 1 : H1 18.4 | experts 40.7 40.9 | ecart entre experts 0.2 pt
+mort subite B 3j debutant en position 2 : H1 19.5 | experts 38.0 42.4 | ecart entre experts 4.4 pt
+   cycle : H1 19.4 ± 0.3 | experts 39.5 ± 0.3 41.2 ± 0.3
+mort subite B 4j debutant en position 0 : H1 13.7 | experts 30.2 29.4 26.7 | ecart entre experts 3.5 pt
+mort subite B 4j debutant en position 1 : H1 14.3 | experts 30.1 27.3 28.3 | ecart entre experts 2.8 pt
+mort subite B 4j debutant en position 2 : H1 15.2 | experts 29.0 29.9 26.0 | ecart entre experts 3.9 pt
+mort subite B 4j debutant en position 3 : H1 13.5 | experts 27.3 30.2 28.9 | ecart entre experts 2.9 pt
+   cycle : H1 14.2 ± 0.2 | experts 27.7 ± 0.3 29.2 ± 0.3 28.9 ± 0.3
+== 3. Mort subite : population, variantes appariees sur les memes donnes (20000 donnes, miroir)
+2j D | egal. 16.5 ± 0.4 | mort subite jouee 0.0 ± 0.0 (2 tours 0.0 ± 0.0) | partage final 0.0 ± 0.0 | annonces sup 0.00 | duree typique moy 102 med 101 p90 116 p95 121 | rapide p95 73 | lent moy 127 p95 146
+2j A | egal. 7.6 ± 0.3 | mort subite jouee 16.5 ± 0.4 (2 tours 0.0 ± 0.0) | partage final 7.6 ± 0.3 | annonces sup 0.33 | duree typique moy 108 med 104 p90 136 p95 146 | rapide p95 92 | lent moy 135 p95 181
+2j B | egal. 3.6 ± 0.2 | mort subite jouee 16.5 ± 0.4 (2 tours 7.6 ± 0.3) | partage final 3.6 ± 0.2 | annonces sup 0.48 | duree typique moy 110 med 104 p90 146 p95 165 | rapide p95 104 | lent moy 138 p95 207
+2j C | egal. 16.5 ± 0.4 | mort subite jouee 0.0 ± 0.0 (2 tours 0.0 ± 0.0) | partage final 0.0 ± 0.0 | annonces sup 0.00 | duree typique moy 102 med 101 p90 116 p95 121 | rapide p95 73 | lent moy 127 p95 146
+3j D | egal. 24.0 ± 0.3 | mort subite jouee 0.0 ± 0.0 (2 tours 0.0 ± 0.0) | partage final 0.0 ± 0.0 | annonces sup 0.00 | duree typique moy 143 med 143 p90 161 p95 167 | rapide p95 98 | lent moy 182 p95 205
+3j A | egal. 11.3 ± 0.3 | mort subite jouee 24.0 ± 0.3 (2 tours 0.0 ± 0.0) | partage final 11.3 ± 0.3 | annonces sup 0.53 | duree typique moy 154 med 149 p90 187 p95 198 | rapide p95 119 | lent moy 194 p95 246
+3j B | egal. 5.3 ± 0.2 | mort subite jouee 24.0 ± 0.3 (2 tours 11.3 ± 0.3) | partage final 5.3 ± 0.2 | annonces sup 0.77 | duree typique moy 157 med 149 p90 203 p95 219 | rapide p95 133 | lent moy 199 p95 275
+3j C | egal. 5.3 ± 0.2 | mort subite jouee 24.0 ± 0.3 (2 tours 11.3 ± 0.3) | partage final 5.3 ± 0.2 | annonces sup 0.77 | duree typique moy 157 med 149 p90 203 p95 219 | rapide p95 133 | lent moy 199 p95 275
+4j D | egal. 26.1 ± 0.3 | mort subite jouee 0.0 ± 0.0 (2 tours 0.0 ± 0.0) | partage final 0.0 ± 0.0 | annonces sup 0.00 | duree typique moy 185 med 185 p90 206 p95 212 | rapide p95 122 | lent moy 237 p95 263
+4j A | egal. 12.3 ± 0.2 | mort subite jouee 26.1 ± 0.3 (2 tours 0.0 ± 0.0) | partage final 12.3 ± 0.2 | annonces sup 0.62 | duree typique moy 197 med 192 p90 234 p95 245 | rapide p95 145 | lent moy 251 p95 307
+4j B | egal. 5.6 ± 0.2 | mort subite jouee 26.1 ± 0.3 (2 tours 12.3 ± 0.2) | partage final 5.6 ± 0.2 | annonces sup 0.89 | duree typique moy 201 med 192 p90 251 p95 268 | rapide p95 159 | lent moy 256 p95 337
+4j C | egal. 5.6 ± 0.2 | mort subite jouee 26.1 ± 0.3 (2 tours 12.3 ± 0.2) | partage final 5.6 ± 0.2 | annonces sup 0.89 | duree typique moy 201 med 192 p90 251 p95 268 | rapide p95 159 | lent moy 256 p95 338
+== 3. Effets de la mort subite sur l'habilete, l'expert face a la population, les exploitants
+H5s-H1    D 64.6 ± 0.6 | A 66.5 ± 0.6 | B 66.9 ± 0.6 | C 64.6 ± 0.6
+H5-H1     D 50.3 ± 0.7 | A 50.8 ± 0.7 | B 50.6 ± 0.7 | C 50.3 ± 0.7
+H5s-pop   D 55.5 ± 0.6 | A 56.5 ± 0.7 | B 56.9 ± 0.7 | C 55.5 ± 0.6
+H5s-pop3  D 34.9 ± 0.5 | A 35.8 ± 0.5 | B 36.1 ± 0.6 | C 36.1 ± 0.6
+H5s-pop4  D 24.6 ± 0.4 | A 25.5 ± 0.4 | B 25.8 ± 0.4 | C 25.8 ± 0.4
+P2-H5s    D 40.2 ± 0.7 | A 40.2 ± 0.7 | B 40.2 ± 0.7 | C 40.2 ± 0.7
+P4-H5s    D 68.3 ± 0.4 | A 73.0 ± 0.5 | B 75.5 ± 0.5 | C 68.3 ± 0.4
+H0-H5s    D 71.5 ± 0.6 | A 74.1 ± 0.6 | B 75.4 ± 0.6 | C 71.5 ± 0.6
+P1-H5     D 61.9 ± 0.7 | A 61.8 ± 0.7 | B 62.6 ± 0.7 | C 61.9 ± 0.7
+H1-H5s3   D 21.8 ± 0.4 | A 20.1 ± 0.4 | B 19.7 ± 0.4 | C 19.7 ± 0.4
+H1-H5s4   D 15.4 ± 0.3 | A 14.2 ± 0.3 | B 13.9 ± 0.3 | C 13.9 ± 0.3

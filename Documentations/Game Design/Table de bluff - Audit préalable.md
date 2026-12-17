@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: Dossier d'instructions du propriétaire (GRAND-CASINO.md, sections 04, 05, 08, 11 et 13) ; Décisions validées (D-01, D-02, D-79, D-80) ; Feuille de route ; Scripts/ (CartesMulti, Recompenses, Statistiques, EconomieConfig) ; relevé en lecture seule dans Studio (version 517)
 tags: [grand-casino, game-design, systeme/cartes, zone/casino, statut/propose]
 ---
@@ -9,6 +9,13 @@ tags: [grand-casino, game-design, systeme/cartes, zone/casino, statut/propose]
 # Table de bluff — Audit préalable
 
 Retour : [[Feuille de route]] · [[Jeux de cartes]] · [[Décisions validées]].
+
+> [!warning] Mise à jour du 17/12/2026 — audit conservé comme historique
+> - Depuis cet audit, le propriétaire a pris des décisions qui **remplacent plusieurs règles du dossier d'origine** transcrites ici : décideur tournant (D-97), points secrets (D-89), aucun ordinateur à la place d'un absent (D-93), maîtres de jeu (D-92), exemple « 8 annoncé Roi » (D-95).
+> - Le découpage en lots du § 12 est remplacé par la numérotation du Mac (D-99).
+> - Trois inexactitudes ont été relevées : § 7, point 4, et § 11, C8 (la fuite de fin de tour existe à toutes les tailles de table) ; § 4 (Vincent et Alfred existent) ; § 11, C2 (formulation ambiguë sur les tables solo).
+>
+> Détail : [[B1-01 Réconciliation B0 et B1]], § 2, § 3 et § 7.
 
 > [!caution] Statut 💡 — proposition, rien n'est programmé
 > Audit **en lecture seule** demandé le 16/12/2026 (D-80). **Conclusions générales validées le 16/12/2026 (D-81)** ; suite : [[Table de bluff - B0 (dossier de conception)]]. Aucun script, aucun objet, aucun profil n'a été modifié pour l'écrire.

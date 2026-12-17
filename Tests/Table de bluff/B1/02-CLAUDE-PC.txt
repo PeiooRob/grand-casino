@@ -1,0 +1,8 @@
+Je reprends Grand Casino sur mon PC Windows. Les simulations B1 et B1 bis ont été faites sur Mac hors du dépôt. Le dossier extrait de la reprise est à l’emplacement que je te donne. Commence en lecture seule. La consigne suivante remplace le début du § 14 de la transmission du Mac.
+
+1. Lis CLAUDE.md, relève la branche, le dernier commit et l’état local, y compris les fichiers non suivis et les éventuels conflits. N’effectue aucune synchronisation, aucun Fetch, Pull, commit, push, nettoyage, restauration ou fusion.
+2. Recherche le B0 existant sur le Bureau Windows et dans le projet, dont Grand-Casino-Bluff-B0.zip, les maquettes, les simulations et les notes. Ne déplace, ne recrée, ne supprime et n’écrase rien.
+3. Lis la transmission actualisée, les rapports B1 et B1 bis et verification/NOTE.txt. Vérifie ce que le PC contient déjà. Compare les choix, les variantes dont F, les maquettes et les règles. Distingue les décisions confirmées, les propositions et les résultats de simulation. Le message Mac ne vaut pas preuve que B2 a été lancé.
+4. Donne-moi dans la conversation les chemins trouvés, les éléments manquants, les fichiers locaux à sauvegarder en priorité et un plan pour réunir les travaux sans perte. Si B0 manque en partie, poursuis avec les éléments disponibles.
+
+Aucune modification de fichier, aucun lancement de scripts de simulation, de Studio ou de Graphify. Ne touche à aucun profil ni à aucune donnée réelle. Arrête-toi après cet inventaire et attends mon accord.

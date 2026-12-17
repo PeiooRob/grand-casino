@@ -1,0 +1,174 @@
+
+== ETAPE 4 : enumeration complete des departs (dernier restant) ; violations par option
+   etats : 2 a 4 joueurs ; gel apres 0, 1 ou 2 tours complets ; totaux 0 a 3 par joueur (secrets inclus) ; restant = chaque siege
+   option A : inv.2  198 | inv.3 0 | inv.4 0 | inv.9    0   (sur 3744 etats)
+   option B : inv.2    0 | inv.3 0 | inv.4 0 | inv.9 1050   (sur 3744 etats)
+   option C : inv.2    0 | inv.3 0 | inv.4 0 | inv.9    0   (sur 3744 etats)
+   option C + prorata : inv.2    0 | inv.3 0 | inv.4 0 | inv.9    0   (sur 3744 etats)
+   option D + prorata : inv.2  198 | inv.3 0 | inv.4 0 | inv.9    0   (sur 3744 etats)
+   inv.1 (partir ne rapporte jamais plus au partant) : respecte par construction (partant : 0 Credit, 0 XP ; rester passivement : XP de participation >= 0)
+   inv.9 (meneur deconnecte) : respecte par construction (seul un present peut gagner)
+
+== ETAPE 4 : methodes de palier quand au moins 2 joueurs restent (inv.4 et exemples)
+   200/300/400  | exemple 4 joueurs, 2 partent apres 2 annonces : m1 200, 2a 300, 2b 333, 3 300 | max palier/G(n0) = 0.92 (inv.4 respecte)
+   200/400/600  | exemple 4 joueurs, 2 partent apres 2 annonces : m1 200, 2a 400, 2b 467, 3 400 | max palier/G(n0) = 0.89 (inv.4 respecte)
+   150/340/600  | exemple 4 joueurs, 2 partent apres 2 annonces : m1 150, 2a 340, 2b 427, 3 340 | max palier/G(n0) = 0.86 (inv.4 respecte)
+   120/300/600  | exemple 4 joueurs, 2 partent apres 2 annonces : m1 120, 2a 300, 2b 400, 3 300 | max palier/G(n0) = 0.83 (inv.4 respecte)
+
+== ETAPE 4 / § 5.4 : gain par minute d'une partie ecourtee (tous les comptes de la table sont complices)
+   rapport = (Credits du vainqueur / duree de la partie) / (meme chose pour une partie complete au meme nombre de joueurs) ; puis par compte / duel legitime complet par compte ; meme rythme
+   -- rythme typique, grille 120/300/600
+      2j B                                      | x1.42 partie complete | x1.42 duel legitime par compte | 49 Credits/min par compte
+      2j C                                      | x1.42 partie complete | x1.42 duel legitime par compte | 49 Credits/min par compte
+      2j C+prorata                              | x0.95 partie complete | x0.95 duel legitime par compte | 32 Credits/min par compte
+      2j D+prorata                              | x0.95 partie complete | x0.95 duel legitime par compte | 32 Credits/min par compte
+      3j B                                      | x0.58 partie complete | x0.68 duel legitime par compte | 23 Credits/min par compte
+      3j C                                      | x0.58 partie complete | x0.68 duel legitime par compte | 23 Credits/min par compte
+      3j C+prorata                              | x0.38 partie complete | x0.45 duel legitime par compte | 16 Credits/min par compte
+      3j D+prorata                              | x0.38 partie complete | x0.45 duel legitime par compte | 16 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 1   | x0.44 partie complete | x0.52 duel legitime par compte | 18 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 2a  | x0.44 partie complete | x0.52 duel legitime par compte | 18 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 2b  | x0.89 partie complete | x1.04 duel legitime par compte | 36 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 3   | x0.89 partie complete | x1.04 duel legitime par compte | 36 Credits/min par compte
+      4j B                                      | x0.29 partie complete | x0.40 duel legitime par compte | 14 Credits/min par compte
+      4j C                                      | x0.29 partie complete | x0.40 duel legitime par compte | 14 Credits/min par compte
+      4j C+prorata                              | x0.19 partie complete | x0.27 duel legitime par compte | 9 Credits/min par compte
+      4j D+prorata                              | x0.19 partie complete | x0.27 duel legitime par compte | 9 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 1   | x0.54 partie complete | x0.74 duel legitime par compte | 25 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 2a  | x0.54 partie complete | x0.74 duel legitime par compte | 25 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 2b  | x0.90 partie complete | x1.23 duel legitime par compte | 42 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 3   | x0.90 partie complete | x1.23 duel legitime par compte | 42 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 1   | x0.24 partie complete | x0.32 duel legitime par compte | 11 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 2a  | x0.59 partie complete | x0.81 duel legitime par compte | 28 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 2b  | x0.79 partie complete | x1.07 duel legitime par compte | 37 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 3   | x0.59 partie complete | x0.81 duel legitime par compte | 28 Credits/min par compte
+   -- rythme typique, grille 200/400/600
+      2j B                                      | x1.42 partie complete | x1.42 duel legitime par compte | 81 Credits/min par compte
+      2j C                                      | x1.42 partie complete | x1.42 duel legitime par compte | 81 Credits/min par compte
+      2j C+prorata                              | x0.95 partie complete | x0.95 duel legitime par compte | 54 Credits/min par compte
+      2j D+prorata                              | x0.95 partie complete | x0.95 duel legitime par compte | 54 Credits/min par compte
+      3j B                                      | x0.72 partie complete | x0.68 duel legitime par compte | 39 Credits/min par compte
+      3j C                                      | x0.72 partie complete | x0.68 duel legitime par compte | 39 Credits/min par compte
+      3j C+prorata                              | x0.48 partie complete | x0.45 duel legitime par compte | 26 Credits/min par compte
+      3j D+prorata                              | x0.48 partie complete | x0.45 duel legitime par compte | 26 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 1   | x0.55 partie complete | x0.52 duel legitime par compte | 30 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 2a  | x0.55 partie complete | x0.52 duel legitime par compte | 30 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 2b  | x0.92 partie complete | x0.87 duel legitime par compte | 50 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 3   | x0.92 partie complete | x0.87 duel legitime par compte | 50 Credits/min par compte
+      4j B                                      | x0.48 partie complete | x0.40 duel legitime par compte | 23 Credits/min par compte
+      4j C                                      | x0.48 partie complete | x0.40 duel legitime par compte | 23 Credits/min par compte
+      4j C+prorata                              | x0.32 partie complete | x0.27 duel legitime par compte | 15 Credits/min par compte
+      4j D+prorata                              | x0.32 partie complete | x0.27 duel legitime par compte | 15 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 1   | x0.72 partie complete | x0.59 duel legitime par compte | 34 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 2a  | x0.72 partie complete | x0.59 duel legitime par compte | 34 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 2b  | x0.96 partie complete | x0.79 duel legitime par compte | 45 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 3   | x0.96 partie complete | x0.79 duel legitime par compte | 45 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 1   | x0.39 partie complete | x0.32 duel legitime par compte | 18 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 2a  | x0.79 partie complete | x0.64 duel legitime par compte | 37 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 2b  | x0.92 partie complete | x0.75 duel legitime par compte | 43 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 3   | x0.79 partie complete | x0.64 duel legitime par compte | 37 Credits/min par compte
+   -- rythme abus (vitesse max), grille 120/300/600
+      2j B                                      | x1.31 partie complete | x1.31 duel legitime par compte | 112 Credits/min par compte
+      2j C                                      | x1.31 partie complete | x1.31 duel legitime par compte | 112 Credits/min par compte
+      2j C+prorata                              | x0.88 partie complete | x0.88 duel legitime par compte | 75 Credits/min par compte
+      2j D+prorata                              | x0.88 partie complete | x0.88 duel legitime par compte | 75 Credits/min par compte
+      3j B                                      | x0.54 partie complete | x0.70 duel legitime par compte | 60 Credits/min par compte
+      3j C                                      | x0.54 partie complete | x0.70 duel legitime par compte | 60 Credits/min par compte
+      3j C+prorata                              | x0.36 partie complete | x0.47 duel legitime par compte | 40 Credits/min par compte
+      3j D+prorata                              | x0.36 partie complete | x0.47 duel legitime par compte | 40 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 1   | x0.43 partie complete | x0.56 duel legitime par compte | 48 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 2a  | x0.43 partie complete | x0.56 duel legitime par compte | 48 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 2b  | x0.86 partie complete | x1.12 duel legitime par compte | 96 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 3   | x0.86 partie complete | x1.12 duel legitime par compte | 96 Credits/min par compte
+      4j B                                      | x0.27 partie complete | x0.44 duel legitime par compte | 38 Credits/min par compte
+      4j C                                      | x0.27 partie complete | x0.44 duel legitime par compte | 38 Credits/min par compte
+      4j C+prorata                              | x0.18 partie complete | x0.29 duel legitime par compte | 25 Credits/min par compte
+      4j D+prorata                              | x0.18 partie complete | x0.29 duel legitime par compte | 25 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 1   | x0.53 partie complete | x0.85 duel legitime par compte | 73 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 2a  | x0.53 partie complete | x0.85 duel legitime par compte | 73 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 2b  | x0.89 partie complete | x1.41 duel legitime par compte | 121 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 3   | x0.89 partie complete | x1.41 duel legitime par compte | 121 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 1   | x0.23 partie complete | x0.36 duel legitime par compte | 31 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 2a  | x0.57 partie complete | x0.91 duel legitime par compte | 78 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 2b  | x0.76 partie complete | x1.21 duel legitime par compte | 103 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 3   | x0.57 partie complete | x0.91 duel legitime par compte | 78 Credits/min par compte
+   -- rythme abus (vitesse max), grille 200/400/600
+      2j B                                      | x1.31 partie complete | x1.31 duel legitime par compte | 188 Credits/min par compte
+      2j C                                      | x1.31 partie complete | x1.31 duel legitime par compte | 188 Credits/min par compte
+      2j C+prorata                              | x0.87 partie complete | x0.87 duel legitime par compte | 125 Credits/min par compte
+      2j D+prorata                              | x0.87 partie complete | x0.87 duel legitime par compte | 125 Credits/min par compte
+      3j B                                      | x0.68 partie complete | x0.70 duel legitime par compte | 100 Credits/min par compte
+      3j C                                      | x0.68 partie complete | x0.70 duel legitime par compte | 100 Credits/min par compte
+      3j C+prorata                              | x0.45 partie complete | x0.47 duel legitime par compte | 67 Credits/min par compte
+      3j D+prorata                              | x0.45 partie complete | x0.47 duel legitime par compte | 67 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 1   | x0.54 partie complete | x0.56 duel legitime par compte | 80 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 2a  | x0.54 partie complete | x0.56 duel legitime par compte | 80 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 2b  | x0.90 partie complete | x0.93 duel legitime par compte | 133 Credits/min par compte
+      3j 1 part(ent) apres 2 tours, methode 3   | x0.90 partie complete | x0.93 duel legitime par compte | 133 Credits/min par compte
+      4j B                                      | x0.46 partie complete | x0.44 duel legitime par compte | 63 Credits/min par compte
+      4j C                                      | x0.46 partie complete | x0.44 duel legitime par compte | 63 Credits/min par compte
+      4j C+prorata                              | x0.31 partie complete | x0.29 duel legitime par compte | 42 Credits/min par compte
+      4j D+prorata                              | x0.31 partie complete | x0.29 duel legitime par compte | 42 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 1   | x0.71 partie complete | x0.68 duel legitime par compte | 97 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 2a  | x0.71 partie complete | x0.68 duel legitime par compte | 97 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 2b  | x0.95 partie complete | x0.90 duel legitime par compte | 129 Credits/min par compte
+      4j 1 part(ent) apres 2 tours, methode 3   | x0.95 partie complete | x0.90 duel legitime par compte | 129 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 1   | x0.38 partie complete | x0.36 duel legitime par compte | 52 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 2a  | x0.76 partie complete | x0.72 duel legitime par compte | 103 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 2b  | x0.89 partie complete | x0.84 duel legitime par compte | 121 Credits/min par compte
+      4j 2 part(ent) apres 2 tours, methode 3   | x0.76 partie complete | x0.72 duel legitime par compte | 103 Credits/min par compte
+
+== ETAPE 8 : economie (modele de duree par phases ; parts de victoire issues des simulations)
+   duree typique                : duel 105 s, 3 joueurs 149 s, 4 joueurs 192 s (+10 s entre deux parties)
+   duree lent (delais pleins)   : duel 183 s, 3 joueurs 266 s, 4 joueurs 348 s (+10 s entre deux parties)
+   duree abus (vitesse max)     : duel 42 s, 3 joueurs 54 s, 4 joueurs 66 s (+10 s entre deux parties)
+   seuils de duree : <= 120 s a deux, <= 210 s a quatre (rythme typique)
+   XP cumulee pour atteindre les niveaux 10/25/35/50 : {10: 1800, 25: 9300, 35: 17425, 50: 34300}
+   -- grille 200/300/400
+      2j : 31.3 parties/h | joueur moyen 2992 Cr/h | experimente (part 55.8 %) 3492 Cr/h | XP/h moyen 900 (bareme 4 tranches) ou 898 (limite 12) | heures pour niv. 10/25/35/50 : 2.0/10.3/19.4/38.1
+      3j : 22.7 parties/h | joueur moyen 2249 Cr/h | experimente (part 34.9 %) 2375 Cr/h | XP/h moyen 752 (bareme 4 tranches) ou 750 (limite 12) | heures pour niv. 10/25/35/50 : 2.4/12.4/23.2/45.6
+      4j : 17.8 parties/h | joueur moyen 1778 Cr/h | experimente (part 24.6 %) 1752 Cr/h | XP/h moyen 643 (bareme 4 tranches) ou 656 (limite 12) | heures pour niv. 10/25/35/50 : 2.8/14.5/27.1/53.4
+      duel / moyenne des tables a 3 et 4 = 149 % (seuil <= 110 %) -> DEPASSE
+      abus : duel alterne, vitesse max (2 comptes)                      | brut principal   6923/h (verse  6462) | par compte   6923/h | x1.98 l'experimente legitime | AU-DELA DES SEUILS
+      abus : defaite volontaire a sens unique (compte principal)        | brut principal  13846/h (verse  8962) | par compte   6923/h | x1.98 l'experimente legitime | AU-DELA DES SEUILS
+      abus : table de 4 comptes d'appoint, vitesse max (principal)      | brut principal  18947/h (verse  9000) | par compte   4737/h | x2.70 l'experimente legitime | AU-DELA DES SEUILS
+      abus : paire X4 contre 1 inconnu (3j, rythme typique, par compte) | brut principal   2622/h (verse  2622) | par compte   2622/h | x1.10 l'experimente legitime | OK
+      abus : 3 complices X4 contre 1 inconnu (4j, typique, par compte)  | brut principal   1827/h (verse  1827) | par compte   1827/h | x1.04 l'experimente legitime | OK
+      duree minimale d'un duel pour que le duel alterne reste <= 1,25 x l'experimente : 82 s (entre-deux compris)
+      parties nulles eclair : 0 Credit ; XP plafonnee par le bareme a 302/h (limite 12 : 300/h)
+   -- grille 200/400/600
+      2j : 31.3 parties/h | joueur moyen 2992 Cr/h | experimente (part 55.8 %) 3492 Cr/h | XP/h moyen 900 (bareme 4 tranches) ou 898 (limite 12) | heures pour niv. 10/25/35/50 : 2.0/10.3/19.4/38.1
+      3j : 22.7 parties/h | joueur moyen 2999 Cr/h | experimente (part 34.9 %) 3167 Cr/h | XP/h moyen 902 (bareme 4 tranches) ou 900 (limite 12) | heures pour niv. 10/25/35/50 : 2.0/10.3/19.3/38.0
+      4j : 17.8 parties/h | joueur moyen 2668 Cr/h | experimente (part 24.6 %) 2627 Cr/h | XP/h moyen 821 (bareme 4 tranches) ou 834 (limite 12) | heures pour niv. 10/25/35/50 : 2.2/11.3/21.2/41.8
+      duel / moyenne des tables a 3 et 4 = 106 % (seuil <= 110 %) -> respecte
+      abus : duel alterne, vitesse max (2 comptes)                      | brut principal   6923/h (verse  6462) | par compte   6923/h | x1.98 l'experimente legitime | AU-DELA DES SEUILS
+      abus : defaite volontaire a sens unique (compte principal)        | brut principal  13846/h (verse  8962) | par compte   6923/h | x1.98 l'experimente legitime | AU-DELA DES SEUILS
+      abus : table de 4 comptes d'appoint, vitesse max (principal)      | brut principal  28421/h (verse  9000) | par compte   7105/h | x2.70 l'experimente legitime | AU-DELA DES SEUILS
+      abus : paire X4 contre 1 inconnu (3j, rythme typique, par compte) | brut principal   3497/h (verse  3497) | par compte   3497/h | x1.10 l'experimente legitime | OK
+      abus : 3 complices X4 contre 1 inconnu (4j, typique, par compte)  | brut principal   2740/h (verse  2740) | par compte   2740/h | x1.04 l'experimente legitime | OK
+      duree minimale d'un duel pour que le duel alterne reste <= 1,25 x l'experimente : 82 s (entre-deux compris)
+      parties nulles eclair : 0 Credit ; XP plafonnee par le bareme a 302/h (limite 12 : 300/h)
+   -- grille 150/340/600
+      2j : 31.3 parties/h | joueur moyen 2244 Cr/h | experimente (part 55.8 %) 2619 Cr/h | XP/h moyen 751 (bareme 4 tranches) ou 749 (limite 12) | heures pour niv. 10/25/35/50 : 2.4/12.4/23.2/45.7
+      3j : 22.7 parties/h | joueur moyen 2549 Cr/h | experimente (part 34.9 %) 2692 Cr/h | XP/h moyen 812 (bareme 4 tranches) ou 810 (limite 12) | heures pour niv. 10/25/35/50 : 2.2/11.5/21.5/42.2
+      4j : 17.8 parties/h | joueur moyen 2668 Cr/h | experimente (part 24.6 %) 2627 Cr/h | XP/h moyen 821 (bareme 4 tranches) ou 834 (limite 12) | heures pour niv. 10/25/35/50 : 2.2/11.3/21.2/41.8
+      duel / moyenne des tables a 3 et 4 = 86 % (seuil <= 110 %) -> respecte
+      abus : duel alterne, vitesse max (2 comptes)                      | brut principal   5192/h (verse  5192) | par compte   5192/h | x1.98 l'experimente legitime | AU-DELA DES SEUILS
+      abus : defaite volontaire a sens unique (compte principal)        | brut principal  10385/h (verse  8096) | par compte   5192/h | x1.98 l'experimente legitime | AU-DELA DES SEUILS
+      abus : table de 4 comptes d'appoint, vitesse max (principal)      | brut principal  28421/h (verse  9000) | par compte   7105/h | x2.70 l'experimente legitime | AU-DELA DES SEUILS
+      abus : paire X4 contre 1 inconnu (3j, rythme typique, par compte) | brut principal   2972/h (verse  2972) | par compte   2972/h | x1.10 l'experimente legitime | OK
+      abus : 3 complices X4 contre 1 inconnu (4j, typique, par compte)  | brut principal   2740/h (verse  2740) | par compte   2740/h | x1.04 l'experimente legitime | OK
+      duree minimale d'un duel pour que le duel alterne reste <= 1,25 x l'experimente : 82 s (entre-deux compris)
+      parties nulles eclair : 0 Credit ; XP plafonnee par le bareme a 302/h (limite 12 : 300/h)
+   -- grille 120/300/600
+      2j : 31.3 parties/h | joueur moyen 1795 Cr/h | experimente (part 55.8 %) 2095 Cr/h | XP/h moyen 661 (bareme 4 tranches) ou 659 (limite 12) | heures pour niv. 10/25/35/50 : 2.7/14.1/26.4/51.9
+      3j : 22.7 parties/h | joueur moyen 2249 Cr/h | experimente (part 34.9 %) 2375 Cr/h | XP/h moyen 752 (bareme 4 tranches) ou 750 (limite 12) | heures pour niv. 10/25/35/50 : 2.4/12.4/23.2/45.6
+      4j : 17.8 parties/h | joueur moyen 2668 Cr/h | experimente (part 24.6 %) 2627 Cr/h | XP/h moyen 821 (bareme 4 tranches) ou 834 (limite 12) | heures pour niv. 10/25/35/50 : 2.2/11.3/21.2/41.8
+      duel / moyenne des tables a 3 et 4 = 73 % (seuil <= 110 %) -> respecte
+      abus : duel alterne, vitesse max (2 comptes)                      | brut principal   4154/h (verse  4154) | par compte   4154/h | x1.98 l'experimente legitime | AU-DELA DES SEUILS
+      abus : defaite volontaire a sens unique (compte principal)        | brut principal   8308/h (verse  7154) | par compte   4154/h | x1.98 l'experimente legitime | AU-DELA DES SEUILS
+      abus : table de 4 comptes d'appoint, vitesse max (principal)      | brut principal  28421/h (verse  9000) | par compte   7105/h | x2.70 l'experimente legitime | AU-DELA DES SEUILS
+      abus : paire X4 contre 1 inconnu (3j, rythme typique, par compte) | brut principal   2622/h (verse  2622) | par compte   2622/h | x1.10 l'experimente legitime | OK
+      abus : 3 complices X4 contre 1 inconnu (4j, typique, par compte)  | brut principal   2740/h (verse  2740) | par compte   2740/h | x1.04 l'experimente legitime | OK
+      duree minimale d'un duel pour que le duel alterne reste <= 1,25 x l'experimente : 82 s (entre-deux compris)
+      parties nulles eclair : 0 Credit ; XP plafonnee par le bareme a 302/h (limite 12 : 300/h)

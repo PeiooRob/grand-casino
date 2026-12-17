@@ -1,7 +1,7 @@
 ---
 type: idee
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: NOTES_IdeesFutures, EconomieConfig (propositions), comptes rendus
 tags: [grand-casino, idee, statut/propose]
 ---
@@ -47,7 +47,19 @@ Retour : [[Accueil]].
 
   Voir [[Hall - Section 03 bis (finitions et identité)]].
 
-- **Casino principal : table de bluff multijoueur** (16/12/2026, D-80 : **audit en lecture seule, rien de programmé, non validé** ; D-81 : audit validé dans ses conclusions générales, option B validée en principe, **lot B0 fait** — propositions détaillées, variante de règles « deux valeurs + départage », montants, 4 tables, mode Apprentissage, effets de victoire cosmétiques : **non validées**, voir [[Table de bluff - B0 (dossier de conception)]] et [[B0-12 Décisions à prendre]]) : moteur commun `TablesCroupier` distinct de `CartesMulti` (recommandé), emplacement au 2e étage, table sans ordinateur, paquet de 32 cartes, scores publics différés, traitement du 0–0, des ex æquo et des séries, délais et coups automatiques, panneau « Tables ouvertes », croupier animé ; choix C1 à C14 et lots B0 à B7. Voir [[Table de bluff - Audit préalable]].
+- **Casino principal : table de bluff multijoueur** (16/12/2026, D-80 : **audit en lecture seule, rien de programmé, non validé** ; D-81 : audit validé dans ses conclusions générales, option B validée en principe, **lot B0 fait** — propositions détaillées, ~~variante de règles « deux valeurs + départage »~~ (écartée, D-96, D-99 ; archivée comme comparaison historique), montants, 4 tables, ~~mode Apprentissage~~ (remplacé par l'entraînement contre Victoria, D-84), effets de victoire cosmétiques : **non validées**, voir [[Table de bluff - B0 (dossier de conception)]] et [[B0-12 Décisions à prendre]]) : moteur commun `TablesCroupier` distinct de `CartesMulti` (recommandé), emplacement au 2e étage, table sans ordinateur, paquet de 32 cartes, scores publics différés, traitement du 0–0, des ex æquo et des séries, délais et coups automatiques, panneau « Tables ouvertes », croupier animé ; choix C1 à C14 et lots B0 à B7. Voir [[Table de bluff - Audit préalable]].
+  - **17/12/2026 (D-99)** : une grande partie de ces idées est **devenue décision** sur le Mac (D-82 à D-98 : moteur, salon des cartes, 32 cartes, points secrets, maîtres de jeu, déconnexions, huit valeurs libres, décideur tournant…). Elles ne sont plus des idées : voir [[Décisions validées]] et [[B1-02 Décisions C1 à C15 et statuts]].
+  - **Restent des propositions non validées** (études du Mac, B1 bis) :
+    - (a) mort subite d'un tour entre premiers ex æquo, avec sa mise en scène (Victoria, halo doré, mini-révélation) ;
+    - (b) exclusion après 3 expirations cumulées ;
+    - (c) protections économiques : récompense proportionnelle à la durée d'une partie anormalement rapide (B) et réduction contre les victoires répétées sur le même adversaire (O4r) ;
+    - (d) victoires réduites comptées comme neutres ;
+    - (e) joker de défi, en option, plutôt à 3 joueurs ;
+    - (f) grille de Crédits 150 / 340 / 600 et 25 XP de participation ;
+    - (g) identifiant de partie écrit dans le profil ;
+    - (h) vente d'effets de victoire cosmétiques **hors de la table** (aucune offre en Robux à la table, D-94).
+
+    Voir [[B1-03 Arbitrages avant B2 et défauts des simulations]] et [[B1-01 Réconciliation B0 et B1]], § 6.
 
 - **Azure Network, Sapphire Control, Cœur de Saphir** : configurations prêtes, mais **ne pas commencer** sans demande (D-21). Voir [[Salon Saphir]].
 - **Progression obligatoire des difficultés dans tous les jeux de l'Aile** (14/12/2026) : règle validée pour Azure Network seulement (D-58), programmée le 14/12/2026 (D-59) avec un module réutilisable (`ProgressionDifficultes` : il suffira d'ajouter `CONFIG.PROGRESSION` à un jeu) ; sa généralisation (Ruby Pulse, Ruby Prism, Crimson Code, Sapphire Tactics, puis Sapphire Control) est **à étudier**. Points ouverts : définition d'une « victoire » propre à chaque jeu, préservation des acquis par lecture des records existants, protection du Salon Rubis. Voir [[Azure Network]], section 7 bis.

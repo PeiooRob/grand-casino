@@ -1,0 +1,10 @@
+inconnu H5   | ref 22.4 ± 0.3 (67 % de la part equitable) | joker 26.1 ± 0.3 (78 % de la part equitable) | double 75.7 ± 0.3 (227 % de la part equitable)
+inconnu H5s  | ref 14.4 ± 0.3 (43 % de la part equitable) | joker 17.3 ± 0.3 (52 % de la part equitable) | double 35.9 ± 0.4 (108 % de la part equitable)
+inconnu H4   | ref 14.0 ± 0.3 (42 % de la part equitable) | joker 14.0 ± 0.3 (42 % de la part equitable) | double 24.2 ± 0.3 (73 % de la part equitable)
+population 3j ref    | egal. 5.3 ± 0.2 | defi 25.5 ± 0.2 | jokers/partie 0.00 | duree moy 157 p95 218
+population 3j joker  | egal. 5.3 ± 0.2 | defi 25.8 ± 0.2 | jokers/partie 0.02 | duree moy 157 p95 219
+population 3j double | egal. 4.4 ± 0.2 | defi 43.5 ± 0.3 | jokers/partie 0.00 | duree moy 158 p95 218
+H5s+2H1  joueur0 : ref 52.0 ± 0.6 | joker 52.2 ± 0.6 | double 45.6 ± 0.5
+H1+2H5s  joueur0 : ref 19.7 ± 0.4 | joker 19.6 ± 0.4 | double 24.8 ± 0.5
+P3+2H5s  joueur0 : ref 74.2 ± 0.5 | joker 72.0 ± 0.5 | double 52.9 ± 0.6
+H0+2H5s  joueur0 : ref 71.6 ± 0.5 | joker 70.0 ± 0.5 | double 66.0 ± 0.5

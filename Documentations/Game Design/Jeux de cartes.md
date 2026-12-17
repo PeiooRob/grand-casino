@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: verifie
-maj: 2026-12-16
+maj: 2026-12-17
 source: En-têtes JeuxCartes, CartesRegles, CartesMulti et modules de jeux ; EconomieConfig.PARTIES ; NOTES_IdeesFutures
 tags: [grand-casino, game-design, systeme/cartes, zone/casino, statut/verifie]
 ---
@@ -51,4 +51,5 @@ Captures de travail du 23/11/2026 (non copiées dans le dépôt) : salle d'atten
 Voir aussi : [[Jeux d'arcade et mode Défi]].
 
 > [!note] Table de bluff (proposition 💡, 16/12/2026)
-> Audit en lecture seule de la future table de bluff du 2e étage (dossier du propriétaire, section 05) : [[Table de bluff - Audit préalable]]. Lot B0 (D-81) : [[Table de bluff - B0 (dossier de conception)]] ; nouveau moteur indépendant, **`CartesMulti` et les jeux du 3e étage ne changent pas**. Il relève les écarts entre `CartesMulti` et les règles prévues (ordinateur, départ, récompense au vainqueur seul, séries). **Rien n'est programmé ni validé.**
+> Audit en lecture seule de la future table de bluff du 2e étage (dossier du propriétaire, section 05) : [[Table de bluff - Audit préalable]]. Lot B0 (D-81) : [[Table de bluff - B0 (dossier de conception)]] ; nouveau moteur indépendant, **`CartesMulti` et les jeux du 3e étage ne changent pas**. Il relève les écarts entre `CartesMulti` et les règles prévues (ordinateur, départ, récompense au vainqueur seul, séries). **Rien n'est programmé** ~~ni validé~~.
+> **17/12/2026 :** simulations B1 et B1 bis intégrées et décisions D-82 à D-98 inscrites : [[Table de bluff - B1 et B1 bis (simulations)]]. Le moteur `TablesCroupier` est validé (D-82) ; **`CartesMulti` n'est pas modifié** (D-88). B2 n'est pas commencé.

@@ -1,0 +1,39 @@
+== Decisions successives (enumeration des sequences, regle retenue, sans mort subite)
+2j : joueurs ayant au moins deux decisions de suite (sans annonce entre) : 8 / 8 situations ; paires D-D par partie et par joueur : 1.00 ; meme decideur sur deux annonces consecutives : 8 sur 4 parties
+3j : joueurs ayant au moins deux decisions de suite (sans annonce entre) : 12 / 18 situations ; paires D-D par partie et par joueur : 0.67 ; meme decideur sur deux annonces consecutives : 6 sur 6 parties
+4j : joueurs ayant au moins deux decisions de suite (sans annonce entre) : 16 / 32 situations ; paires D-D par partie et par joueur : 0.50 ; meme decideur sur deux annonces consecutives : 0 sur 8 parties
+== Joueur honnete perturbe (base H5s) contre H5s : exclusion, part de victoire, duree (regle 2c3t = 2 consecutives ou 3 cumulees ; 3t = 3 cumulees)
+2j reference : part 50.0 ± 0.7 | duree moy 115 s p95 173 s
+2j lent        2 % | exclu 2c3t 0.3 ± 0.1 / 3t 0.0 ± 0.0 | part 2c3t 49.4 ± 0.7 / 3t 49.5 ± 0.7 (equitable 50.0) | duree p95 174 s
+2j lent        5 % | exclu 2c3t 1.6 ± 0.2 / 3t 0.4 ± 0.1 | part 2c3t 47.9 ± 0.7 / 3t 48.2 ± 0.7 (equitable 50.0) | duree p95 175 s
+2j lent       10 % | exclu 2c3t 5.9 ± 0.3 / 3t 2.5 ± 0.2 | part 2c3t 45.6 ± 0.7 / 3t 46.2 ± 0.7 (equitable 50.0) | duree p95 175 s
+2j lent       20 % | exclu 2c3t 22.6 ± 0.6 / 3t 14.6 ± 0.5 | part 2c3t 38.8 ± 0.6 / 3t 39.6 ± 0.6 (equitable 50.0) | duree p95 173 s
+2j instable    2 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 49.5 ± 0.7 / 3t 49.5 ± 0.7 (equitable 50.0) | duree p95 176 s
+2j instable    5 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 48.3 ± 0.7 / 3t 48.3 ± 0.7 (equitable 50.0) | duree p95 180 s
+2j instable   10 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 46.9 ± 0.7 / 3t 46.9 ± 0.7 (equitable 50.0) | duree p95 186 s
+2j instable   20 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 43.2 ± 0.7 / 3t 43.2 ± 0.7 (equitable 50.0) | duree p95 198 s
+3j reference : part 33.5 ± 0.5 | duree moy 161 s p95 226 s
+3j lent        2 % | exclu 2c3t 0.2 ± 0.1 / 3t 0.0 ± 0.0 | part 2c3t 32.6 ± 0.5 / 3t 32.7 ± 0.5 (equitable 33.3) | duree p95 227 s
+3j lent        5 % | exclu 2c3t 1.5 ± 0.1 / 3t 0.4 ± 0.1 | part 2c3t 31.2 ± 0.5 / 3t 31.5 ± 0.5 (equitable 33.3) | duree p95 228 s
+3j lent       10 % | exclu 2c3t 5.9 ± 0.3 / 3t 2.4 ± 0.2 | part 2c3t 28.4 ± 0.5 / 3t 29.2 ± 0.5 (equitable 33.3) | duree p95 228 s
+3j lent       20 % | exclu 2c3t 21.5 ± 0.5 / 3t 13.5 ± 0.4 | part 2c3t 21.7 ± 0.5 / 3t 23.3 ± 0.5 (equitable 33.3) | duree p95 228 s
+3j instable    2 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 32.6 ± 0.5 / 3t 32.6 ± 0.5 (equitable 33.3) | duree p95 229 s
+3j instable    5 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 31.3 ± 0.5 / 3t 31.3 ± 0.5 (equitable 33.3) | duree p95 232 s
+3j instable   10 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 29.3 ± 0.5 / 3t 29.3 ± 0.5 (equitable 33.3) | duree p95 238 s
+3j instable   20 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 25.4 ± 0.5 / 3t 25.4 ± 0.5 (equitable 33.3) | duree p95 249 s
+4j reference : part 25.1 ± 0.4 | duree moy 206 s p95 276 s
+4j lent        2 % | exclu 2c3t 0.2 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 24.3 ± 0.4 / 3t 24.3 ± 0.4 (equitable 25.0) | duree p95 277 s
+4j lent        5 % | exclu 2c3t 1.4 ± 0.1 / 3t 0.4 ± 0.1 | part 2c3t 22.9 ± 0.4 / 3t 23.1 ± 0.4 (equitable 25.0) | duree p95 277 s
+4j lent       10 % | exclu 2c3t 5.9 ± 0.2 / 3t 2.4 ± 0.2 | part 2c3t 20.6 ± 0.4 / 3t 21.1 ± 0.4 (equitable 25.0) | duree p95 278 s
+4j lent       20 % | exclu 2c3t 20.7 ± 0.4 / 3t 12.8 ± 0.3 | part 2c3t 15.3 ± 0.3 / 3t 16.4 ± 0.4 (equitable 25.0) | duree p95 277 s
+4j instable    2 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 24.2 ± 0.4 / 3t 24.2 ± 0.4 (equitable 25.0) | duree p95 279 s
+4j instable    5 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 22.9 ± 0.4 / 3t 22.9 ± 0.4 (equitable 25.0) | duree p95 282 s
+4j instable   10 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 21.1 ± 0.4 / 3t 21.1 ± 0.4 (equitable 25.0) | duree p95 287 s
+4j instable   20 % | exclu 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | part 2c3t 17.5 ± 0.4 / 3t 17.5 ± 0.4 (equitable 25.0) | duree p95 296 s
+== Abus : X1 (laisse expirer ses 2 premieres decisions) et X6 (inactif), regle 2c3t contre 3t
+2j X1 | part 2c3t 36.9 ± 0.6 / 3t 52.2 ± 0.7 | exclusion 50.0 ± 1.0 / 0.0 ± 0.0 | expirations par partie 2.00 / 2.00 | duree moy 97 / 125 s
+2j X6 | part 2c3t 33.4 ± 0.3 / 3t 27.8 ± 0.4 | exclusion 100.0 ± 0.0 / 100.0 ± 0.0 | expirations par partie 2.00 / 3.00 | duree moy 52 / 69 s
+3j X1 | part 2c3t 24.1 ± 0.4 / 3t 36.6 ± 0.5 | exclusion 33.3 ± 0.0 / 0.0 ± 0.0 | expirations par partie 2.00 / 2.00 | duree moy 160 / 171 s
+3j X6 | part 2c3t 0.6 ± 0.0 / 3t 0.6 ± 0.0 | exclusion 100.0 ± 0.0 / 100.0 ± 0.0 | expirations par partie 2.00 / 3.00 | duree moy 135 / 146 s
+4j X1 | part 2c3t 20.8 ± 0.4 / 3t 28.0 ± 0.4 | exclusion 25.0 ± 0.5 / 0.0 ± 0.0 | expirations par partie 2.00 / 2.00 | duree moy 208 / 216 s
+4j X6 | part 2c3t 0.0 ± 0.0 / 3t 0.0 ± 0.0 | exclusion 100.0 ± 0.0 / 100.0 ± 0.0 | expirations par partie 2.00 / 3.00 | duree moy 183 / 193 s

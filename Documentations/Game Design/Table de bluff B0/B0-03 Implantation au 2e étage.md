@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: relevé en lecture seule dans Studio (version 517) et 8 captures en mode Édition (Tests/Table de bluff/B0/captures/) ; skills grand-casino-ajout-decor, premium-world-builder (principes)
 tags: [grand-casino, game-design, zone/casino, decor, statut/propose]
 ---
@@ -9,6 +9,13 @@ tags: [grand-casino, game-design, zone/casino, decor, statut/propose]
 # B0-03 — Implantation au 2e étage (High Roller Lounge)
 
 Retour : [[Table de bluff - B0 (dossier de conception)]].
+
+> [!warning] Mise à jour du 17/12/2026 — relevé valable, plan des tables à revoir
+> - Le relevé, le plan et les captures restent valables. L'emplacement P1 (salon des cartes) est **validé** (D-83).
+> - D-83 prévoit de **ranger les 4 tables solo du salon** dans `ServerStorage` (sur autorisation séparée) et de **garder les 20 tables de la salle de jeux**. Cette note proposait l'inverse pour les tables suivantes.
+> - Le nombre et la place des tables de bluff restent à décider (questions R1 et R2).
+>
+> Détail : [[B1-01 Réconciliation B0 et B1]], § 2 (ligne 11) et § 6.
 
 > [!important] Statut
 > **Étude seulement. Aucune installation dans Studio pendant B0** (D-81). Rien n'a été déplacé ; les captures ont été prises en mode Édition, caméra seulement.

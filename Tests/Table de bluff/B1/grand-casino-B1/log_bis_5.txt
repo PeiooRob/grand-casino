@@ -1,0 +1,32 @@
+== Poids de la main : part de victoire selon la main de depart (joueurs identiques, 20000 donnes, miroir)
+H5   2j | brelan+ 47.0 ± 1.4 | deux_paires 50.4 ± 1.0 | une_paire 50.1 ± 0.4 | cinq_valeurs 50.4 ± 0.6 (equitable 50.0)
+H5   3j | brelan+ 26.9 ± 0.9 | deux_paires 30.9 ± 0.6 | une_paire 33.2 ± 0.3 | cinq_valeurs 36.3 ± 0.4 (equitable 33.3)
+H5   4j | brelan+ 18.2 ± 0.5 | deux_paires 22.4 ± 0.4 | une_paire 25.1 ± 0.2 | cinq_valeurs 27.9 ± 0.3 (equitable 25.0)
+H5s  2j | brelan+ 48.1 ± 1.4 | deux_paires 50.3 ± 1.0 | une_paire 50.0 ± 0.4 | cinq_valeurs 50.3 ± 0.6 (equitable 50.0)
+H5s  3j | brelan+ 30.2 ± 0.8 | deux_paires 34.0 ± 0.6 | une_paire 33.9 ± 0.3 | cinq_valeurs 33.1 ± 0.4 (equitable 33.3)
+H5s  4j | brelan+ 22.1 ± 0.6 | deux_paires 26.7 ± 0.4 | une_paire 25.4 ± 0.2 | cinq_valeurs 24.3 ± 0.3 (equitable 25.0)
+H1   2j | brelan+ 49.7 ± 1.3 | deux_paires 49.8 ± 0.9 | une_paire 50.0 ± 0.4 | cinq_valeurs 50.2 ± 0.6 (equitable 50.0)
+H1   3j | brelan+ 32.9 ± 0.8 | deux_paires 33.8 ± 0.6 | une_paire 33.4 ± 0.3 | cinq_valeurs 33.3 ± 0.4 (equitable 33.3)
+H1   4j | brelan+ 24.2 ± 0.6 | deux_paires 24.4 ± 0.4 | une_paire 25.3 ± 0.2 | cinq_valeurs 25.2 ± 0.3 (equitable 25.0)
+pop  2j | brelan+ 50.9 ± 1.3 | deux_paires 50.4 ± 0.9 | une_paire 49.8 ± 0.4 | cinq_valeurs 49.9 ± 0.6 (equitable 50.0)
+pop  3j | brelan+ 33.3 ± 0.8 | deux_paires 33.6 ± 0.6 | une_paire 33.2 ± 0.3 | cinq_valeurs 33.5 ± 0.4 (equitable 33.3)
+pop  4j | brelan+ 25.6 ± 0.6 | deux_paires 24.9 ± 0.4 | une_paire 24.9 ± 0.2 | cinq_valeurs 24.9 ± 0.3 (equitable 25.0)
+== Stabilite avec d'autres populations (10000 donnes)
+ref       2j | egal. sans MS 16.4 ± 0.5 / avec MS B 3.5 ± 0.3 | H5 54.7 ± 0.7 | H5s 56.9 ± 0.7 | H6 (10 revanches) 63.8 ± 0.5 | equitable 50.0
+ref       3j | egal. sans MS 24.0 ± 0.5 / avec MS B 5.4 ± 0.3 | H5 42.3 ± 0.6 | H5s 36.1 ± 0.6 | H6 (10 revanches) 47.3 ± 0.5 | equitable 33.3
+ref       4j | egal. sans MS 26.2 ± 0.4 / avec MS B 5.6 ± 0.2 | H5 34.1 ± 0.5 | H5s 25.8 ± 0.4 | H6 (10 revanches) 37.0 ± 0.5 | equitable 25.0
+debutants 2j | egal. sans MS 17.8 ± 0.5 / avec MS B 4.0 ± 0.3 | H5 57.0 ± 0.7 | H5s 56.2 ± 0.7 | H6 (10 revanches) 66.2 ± 0.5 | equitable 50.0
+debutants 3j | egal. sans MS 23.0 ± 0.5 / avec MS B 5.2 ± 0.3 | H5 42.6 ± 0.6 | H5s 34.5 ± 0.6 | H6 (10 revanches) 51.4 ± 0.5 | equitable 33.3
+debutants 4j | egal. sans MS 23.6 ± 0.4 / avec MS B 5.2 ± 0.2 | H5 33.5 ± 0.5 | H5s 22.9 ± 0.4 | H6 (10 revanches) 41.1 ± 0.5 | equitable 25.0
+experts   2j | egal. sans MS 18.7 ± 0.6 / avec MS B 3.6 ± 0.3 | H5 51.8 ± 0.7 | H5s 49.6 ± 0.7 | H6 (10 revanches) 63.4 ± 0.5 | equitable 50.0
+experts   3j | egal. sans MS 22.9 ± 0.5 / avec MS B 5.0 ± 0.3 | H5 38.4 ± 0.6 | H5s 28.8 ± 0.5 | H6 (10 revanches) 43.0 ± 0.6 | equitable 33.3
+experts   4j | egal. sans MS 26.5 ± 0.4 / avec MS B 5.9 ± 0.2 | H5 29.7 ± 0.5 | H5s 19.2 ± 0.4 | H6 (10 revanches) 32.8 ± 0.5 | equitable 25.0
+agressifs 2j | egal. sans MS 16.3 ± 0.5 / avec MS B 4.1 ± 0.3 | H5 59.6 ± 0.7 | H5s 43.6 ± 0.7 | H6 (10 revanches) 70.4 ± 0.6 | equitable 50.0
+agressifs 3j | egal. sans MS 14.4 ± 0.4 / avec MS B 2.6 ± 0.2 | H5 33.3 ± 0.5 | H5s 17.4 ± 0.4 | H6 (10 revanches) 51.8 ± 0.6 | equitable 33.3
+agressifs 4j | egal. sans MS 16.8 ± 0.4 / avec MS B 2.9 ± 0.2 | H5 21.3 ± 0.4 | H5s 7.5 ± 0.3 | H6 (10 revanches) 39.6 ± 0.6 | equitable 25.0
+uniforme  2j | egal. sans MS 16.0 ± 0.5 / avec MS B 3.0 ± 0.2 | H5 55.4 ± 0.7 | H5s 50.2 ± 0.7 | H6 (10 revanches) 66.6 ± 0.5 | equitable 50.0
+uniforme  3j | egal. sans MS 20.5 ± 0.5 / avec MS B 4.1 ± 0.2 | H5 40.4 ± 0.6 | H5s 28.4 ± 0.5 | H6 (10 revanches) 48.3 ± 0.6 | equitable 33.3
+uniforme  4j | egal. sans MS 21.8 ± 0.4 / avec MS B 4.2 ± 0.2 | H5 29.9 ± 0.5 | H5s 17.1 ± 0.4 | H6 (10 revanches) 37.8 ± 0.5 | equitable 25.0
+== Intervalles de confiance : miroir et series
+duel H5s-H1, 2 parties en miroir par donne : moyenne 67.11 % | intervalle naif (parties independantes) ±0.62 | par unite (methode B1) ±0.63 | bootstrap des unites [66.50 ; 67.76] (demi-largeur 0.63)
+series de 10 revanches H6-H1 : moyenne 65.89 % | intervalle naif (parties independantes) ±0.46 | par unite (methode B1) ±0.42 | bootstrap des unites [65.48 ; 66.32] (demi-largeur 0.42)

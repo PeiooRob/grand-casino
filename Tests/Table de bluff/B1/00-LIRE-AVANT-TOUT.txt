@@ -1,0 +1,22 @@
+GRAND CASINO  |  Table de bluff  |  17 décembre 2026
+Transfert du Mac au PC • Études B1 et B1 bis
+
+Sur ton PC
+1. Extrais tout le ZIP dans un nouveau dossier court, par exemple C:\GC-Reprise, en dehors du dépôt grand-casino. Garde une deuxième copie du ZIP.
+2. Pour lire le bilan, ouvre grand-casino-B1\Rapport-B1-bis.html dans un navigateur. Aucun logiciel de simulation n’est nécessaire pour le lire.
+3. Envoie à Claude le contenu de 02-CLAUDE-PC.txt dans le dossier du projet Windows. Donne-lui le chemin réel du dossier extrait.
+4. Attends son inventaire. Protège les fichiers B0 locaux avant toute synchronisation. Cette consigne remplace la première étape du § 14 de la transmission Mac qui proposait un Pull immédiat.
+
+Sur le Mac
+Le message 01-CLAUDE-MAC.txt est une proposition à envoyer si tu souhaites poursuivre. Il limite les travaux aux simulations et maquettes locales. Si tu continues sur Mac, transfère aussi les nouveaux travaux au PC plus tard.
+
+Contenu
+• grand-casino-B1 contient les 776 fichiers d’origine, dont les rapports, la transmission C1 à C15, les simulations et les résultats.
+• verification contient les contrôles complémentaires et une explication des deux problèmes reproduits.
+• Les deux messages sont des propositions. Aucune décision supplémentaire n’est enregistrée dans le jeu.
+
+Portée
+Cette archive couvre le travail B1 et B1 bis fourni. B0 doit être recherché sur le PC. L’archive ne contient ni la place Roblox, ni une sauvegarde du dépôt Git, ni B2. Certains documents d’origine contiennent un chemin local du Mac. Garde ce dossier privé.
+
+Empreinte SHA-256 du ZIP Mac d’origine
+c9c29289ee247b3bfac3709c13bb2b01589ddd4b1c561d6970a5d0a584361eec

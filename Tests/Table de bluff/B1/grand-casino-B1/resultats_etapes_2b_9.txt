@@ -1,0 +1,120 @@
+== ETAPE 2 (complements) : sieges avec joueurs identiques, 50000 donnes, sans miroir
+H5   2j premier fixe  | sieges 47.6 52.4 | ecart max 2.42 pt (ic ~ ±0.39)
+H5   2j premier tours | sieges 50.7 49.3 | ecart max 0.74 pt (ic ~ ±0.39)
+H5   3j premier fixe  | sieges 29.8 34.3 35.9 | ecart max 3.50 pt (ic ~ ±0.36)
+H5   3j premier tours | sieges 32.3 33.2 34.5 | ecart max 1.16 pt (ic ~ ±0.37)
+H5   4j premier fixe  | sieges 22.6 22.4 27.2 27.8 | ecart max 2.78 pt (ic ~ ±0.33)
+H5   4j premier tours | sieges 22.6 27.1 24.2 26.1 | ecart max 2.41 pt (ic ~ ±0.33)
+H5s  2j premier fixe  | sieges 49.1 50.9 | ecart max 0.92 pt (ic ~ ±0.36)
+H5s  2j premier tours | sieges 48.8 51.2 | ecart max 1.20 pt (ic ~ ±0.36)
+H5s  3j premier fixe  | sieges 30.9 34.3 34.8 | ecart max 2.44 pt (ic ~ ±0.34)
+H5s  3j premier tours | sieges 34.5 34.2 31.3 | ecart max 2.05 pt (ic ~ ±0.35)
+H5s  4j premier fixe  | sieges 23.5 24.0 25.6 26.9 | ecart max 1.93 pt (ic ~ ±0.31)
+H5s  4j premier tours | sieges 25.4 27.3 23.6 23.6 | ecart max 2.30 pt (ic ~ ±0.32)
+pop  2j premier fixe  | sieges 49.6 50.4 | ecart max 0.36 pt (ic ~ ±0.39)
+pop  2j premier tours | sieges 50.3 49.7 | ecart max 0.27 pt (ic ~ ±0.39)
+pop  3j premier fixe  | sieges 33.2 33.5 33.3 | ecart max 0.18 pt (ic ~ ±0.37)
+pop  3j premier tours | sieges 33.5 33.1 33.3 | ecart max 0.19 pt (ic ~ ±0.37)
+pop  4j premier fixe  | sieges 24.8 24.5 25.2 25.4 | ecart max 0.49 pt (ic ~ ±0.34)
+pop  4j premier tours | sieges 25.0 25.0 24.9 25.1 | ecart max 0.13 pt (ic ~ ±0.34)
+
+== ETAPE 2 : debutant H1 + experimentes H5s (decideur tournant, premier tours)
+3j | H1 21.3 ± 0.4 | H5s : 39.3 39.3 | ecart entre H5s 0.0 pt
+4j | H1 15.7 ± 0.3 | H5s : 27.1 28.7 28.6 | ecart entre H5s 1.6 pt
+
+== ETAPE 2 : paires complices X4 (regle retenue : tournant + premier tours)
+3j X4X4H5 | inconnu 23.0 % = 69 % de sa part equitable
+4j X4X4H5H5 | inconnu 23.0 % = 92 % de sa part equitable
+4j X4H5X4H5 | inconnu 23.4 % = 94 % de sa part equitable
+4j X4X4X4H5 | inconnu 23.1 % = 92 % de sa part equitable
+
+== ETAPE 5 : egalites (population), regle de reference = tournant + premier tours + expiration croire
+2j | egal. avant 21.4 ± 0.6 | apres (2 criteres) 16.0 ± 0.5 | sans 2e critere 21.4 ± 0.6 | mort subite 3.6 ± 0.3 (annonces sup. 0.63) | nul 4.4 ± 0.3 | defi 25.2 ± 0.4 | bluff 28.2 ± 0.3
+     effet du 2e critere -5.4 ± 0.3 ; effet de la mort subite -12.3 ± 0.5 ; retour du mene apres 2 tours 15.1 ± 0.6 ; meneur seul apres 2 tours gagne 90.1 ± 0.5
+3j | egal. avant 34.8 ± 0.5 | apres (2 criteres) 23.8 ± 0.5 | sans 2e critere 34.8 ± 0.5 | mort subite 5.7 ± 0.3 (annonces sup. 1.12) | nul 0.9 ± 0.1 | defi 25.3 ± 0.3 | bluff 28.7 ± 0.2
+     effet du 2e critere -11.1 ± 0.4 ; effet de la mort subite -18.1 ± 0.4 ; retour du mene apres 2 tours 12.6 ± 0.3 ; meneur seul apres 2 tours gagne 84.3 ± 0.5
+4j | egal. avant 40.6 ± 0.5 | apres (2 criteres) 26.2 ± 0.4 | sans 2e critere 40.6 ± 0.5 | mort subite 6.3 ± 0.2 (annonces sup. 1.42) | nul 0.2 ± 0.0 | defi 24.9 ± 0.2 | bluff 28.9 ± 0.2
+     effet du 2e critere -14.4 ± 0.3 ; effet de la mort subite -19.9 ± 0.4 ; retour du mene apres 2 tours 10.3 ± 0.2 ; meneur seul apres 2 tours gagne 80.9 ± 0.5
+H1 contre H1 | nul 14.4 ± 0.5 (mort subite 14.4 ± 0.5) | egal. apres 17.8 ± 0.5
+P2 contre H5s | avec 2e critere 40.7 ± 0.7 | sans 37.3 ± 0.6
+P4 contre H5s | avec 2e critere 68.0 ± 0.4 | sans 68.0 ± 0.4
+H1 contre H5s | avec 2e critere 35.7 ± 0.6 | sans 34.6 ± 0.6
+
+== ETAPE 6 : valeur a l'honneur (population ; differences appariees sur les memes donnes)
+2j
+   des egalites 16.0 ± 0.5 (diff 0.0 ± 0.0)
+   Dr  egalites 15.2 ± 0.5 (diff -0.7 ± 0.4) | avantage detenteur (vs designation sans bonus) 2.7 ± 2.1 | parties modifiees 3.8 ± 0.3
+   Dt  egalites 15.6 ± 0.5 (diff -0.4 ± 0.4) | avantage detenteur (vs designation sans bonus) -0.4 ± 8.1 | parties modifiees 3.7 ± 0.3
+   E   egalites 15.5 ± 0.5 (diff -0.4 ± 0.2) | avantage detenteur (vs designation sans bonus) 3.2 ± 6.5 | parties modifiees 1.3 ± 0.2
+   B   egalites 13.0 ± 0.5 (diff -3.0 ± 0.5) | avantage detenteur (vs designation sans bonus) 4.9 ± 2.9 | parties modifiees 12.5 ± 0.5
+   C   egalites 13.8 ± 0.5 (diff -2.2 ± 0.4) | avantage detenteur (vs designation sans bonus) 3.3 ± 2.6 | parties modifiees 10.3 ± 0.4
+   G   egalites 16.7 ± 0.5 (diff 0.8 ± 0.5) | bluffs forces/partie 0.420
+3j
+   des egalites 23.8 ± 0.5 (diff 0.0 ± 0.0)
+   Dr  egalites 22.5 ± 0.5 (diff -1.3 ± 0.4) | avantage detenteur (vs designation sans bonus) 2.3 ± 1.2 | parties modifiees 7.4 ± 0.3
+   Dt  egalites 22.5 ± 0.5 (diff -1.2 ± 0.4) | avantage detenteur (vs designation sans bonus) 2.7 ± 2.8 | parties modifiees 7.5 ± 0.3
+   E   egalites 23.3 ± 0.5 (diff -0.5 ± 0.3) | avantage detenteur (vs designation sans bonus) 2.8 ± 2.6 | parties modifiees 2.6 ± 0.2
+   B   egalites 19.0 ± 0.4 (diff -4.7 ± 0.5) | avantage detenteur (vs designation sans bonus) 3.4 ± 1.6 | parties modifiees 22.8 ± 0.5
+   C   egalites 19.5 ± 0.4 (diff -4.3 ± 0.4) | avantage detenteur (vs designation sans bonus) 1.1 ± 1.4 | parties modifiees 17.5 ± 0.5
+   G   egalites 22.5 ± 0.5 (diff -1.2 ± 0.5) | bluffs forces/partie 0.614
+4j
+   des egalites 26.2 ± 0.4 (diff 0.0 ± 0.0)
+   Dr  egalites 24.4 ± 0.4 (diff -1.8 ± 0.4) | avantage detenteur (vs designation sans bonus) 2.1 ± 0.8 | parties modifiees 10.0 ± 0.3
+   Dt  egalites 24.7 ± 0.4 (diff -1.5 ± 0.4) | avantage detenteur (vs designation sans bonus) 2.0 ± 1.5 | parties modifiees 9.8 ± 0.3
+   E   egalites 25.5 ± 0.4 (diff -0.7 ± 0.3) | avantage detenteur (vs designation sans bonus) 1.7 ± 1.4 | parties modifiees 3.7 ± 0.2
+   B   egalites 20.2 ± 0.4 (diff -6.0 ± 0.5) | avantage detenteur (vs designation sans bonus) 2.8 ± 1.0 | parties modifiees 29.2 ± 0.5
+   C   egalites 20.8 ± 0.4 (diff -5.4 ± 0.4) | avantage detenteur (vs designation sans bonus) 0.2 ± 0.9 | parties modifiees 22.7 ± 0.4
+   G   egalites 23.8 ± 0.4 (diff -2.4 ± 0.5) | bluffs forces/partie 0.818
+habilete H5s-H1  ref 64.8 des 64.8 Dr 66.5 Dt 65.9 E 65.3 B 74.7 C 72.9 G 63.2   (diff Dr 1.8 ± 0.6, E 0.5 ± 0.4)
+X2-H5            ref 49.6 des 31.1 Dr 71.2 Dt 73.5 E 56.4 B 63.8 C 37.1 G 50.1   (diff Dr 21.6 ± 0.8, E 6.8 ± 0.7)
+X3-H5            ref 49.6 des 50.1 Dr 28.5 Dt 29.5 E 40.7 B 60.2 C 55.7 G 50.1   (diff Dr -21.1 ± 0.8, E -8.9 ± 0.6)
+X2-H5s           ref 53.2 des 52.9 Dr 73.5 Dt 75.5 E 59.6 B 70.6 C 64.7 G 59.5   (diff Dr 20.2 ± 0.8, E 6.4 ± 0.7)
+X3-H5s           ref 53.2 des 53.2 Dr 31.7 Dt 32.2 E 44.5 B 59.2 C 66.0 G 59.5   (diff Dr -21.5 ± 0.8, E -8.7 ± 0.6)
+
+== ETAPE 7 : paquet de 24, donne encadree, mains echangees, poids de la main (duel)
+pop      p32  | joueur0 50.2 ± 0.6 | egal. apres 16.0 ± 0.5 | nul 4.4 ± 0.3 | meme main gagnante 50.1 ± 1.3 | serie de 2 a mains echangees : joueur0 49.5 ± 0.9, egal. 12.5 ± 0.6
+pop      p24  | joueur0 50.1 ± 0.6 | egal. apres 16.1 ± 0.5 | nul 4.5 ± 0.3 | meme main gagnante 50.1 ± 1.4 | serie de 2 a mains echangees : joueur0 49.8 ± 0.9, egal. 12.2 ± 0.6
+pop      enc  | joueur0 50.2 ± 0.6 | egal. apres 16.0 ± 0.5 | nul 4.4 ± 0.3 | meme main gagnante 49.9 ± 1.3 | serie de 2 a mains echangees : joueur0 49.6 ± 0.9, egal. 12.6 ± 0.6
+H5s-H1   p32  | joueur0 64.8 ± 0.6 | egal. apres 17.1 ± 0.5 | nul 4.3 ± 0.3 | meme main gagnante 49.9 ± 1.4 | serie de 2 a mains echangees : joueur0 69.3 ± 0.8, egal. 12.1 ± 0.6
+H5s-H1   p24  | joueur0 66.1 ± 0.6 | egal. apres 17.1 ± 0.5 | nul 4.9 ± 0.3 | meme main gagnante 49.4 ± 1.4 | serie de 2 a mains echangees : joueur0 70.8 ± 0.8, egal. 11.1 ± 0.6
+H5s-H1   enc  | joueur0 64.4 ± 0.6 | egal. apres 17.2 ± 0.5 | nul 4.2 ± 0.3 | meme main gagnante 49.6 ± 1.4 | serie de 2 a mains echangees : joueur0 68.8 ± 0.8, egal. 12.2 ± 0.6
+H5-H5    p32  | joueur0 49.6 ± 0.6 | egal. apres 21.6 ± 0.6 | nul 0.0 ± 0.0 | meme main gagnante 50.5 ± 1.2 | serie de 2 a mains echangees : joueur0 47.8 ± 0.9, egal. 11.2 ± 0.6
+H5-H5    p24  | joueur0 50.0 ± 0.6 | egal. apres 22.4 ± 0.6 | nul 0.0 ± 0.0 | meme main gagnante 50.5 ± 1.3 | serie de 2 a mains echangees : joueur0 47.9 ± 0.9, egal. 11.4 ± 0.6
+H5-H5    enc  | joueur0 49.8 ± 0.6 | egal. apres 21.5 ± 0.6 | nul 0.0 ± 0.0 | meme main gagnante 50.6 ± 1.2 | serie de 2 a mains echangees : joueur0 48.0 ± 0.9, egal. 10.8 ± 0.6
+H5s-H5s  p32  | joueur0 49.6 ± 0.6 | egal. apres 29.0 ± 0.6 | nul 1.6 ± 0.2 | meme main gagnante 49.9 ± 1.4 | serie de 2 a mains echangees : joueur0 47.2 ± 0.9, egal. 19.8 ± 0.8
+H5s-H5s  p24  | joueur0 49.6 ± 0.6 | egal. apres 29.4 ± 0.6 | nul 1.8 ± 0.2 | meme main gagnante 49.4 ± 1.4 | serie de 2 a mains echangees : joueur0 47.7 ± 0.9, egal. 20.2 ± 0.8
+H5s-H5s  enc  | joueur0 49.5 ± 0.6 | egal. apres 29.2 ± 0.6 | nul 1.5 ± 0.2 | meme main gagnante 49.6 ± 1.4 | serie de 2 a mains echangees : joueur0 47.1 ± 0.9, egal. 19.5 ± 0.8
+H1-H1    p32  | joueur0 50.0 ± 0.6 | egal. apres 17.8 ± 0.5 | nul 14.4 ± 0.5 | meme main gagnante 49.2 ± 1.4 | serie de 2 a mains echangees : joueur0 49.7 ± 0.9, egal. 20.2 ± 0.8
+H1-H1    p24  | joueur0 50.0 ± 0.6 | egal. apres 17.8 ± 0.5 | nul 14.4 ± 0.5 | meme main gagnante 49.2 ± 1.4 | serie de 2 a mains echangees : joueur0 49.7 ± 0.9, egal. 20.2 ± 0.8
+H1-H1    enc  | joueur0 50.0 ± 0.6 | egal. apres 17.8 ± 0.5 | nul 14.4 ± 0.5 | meme main gagnante 49.2 ± 1.4 | serie de 2 a mains echangees : joueur0 49.7 ± 0.9, egal. 20.2 ± 0.8
+
+== ETAPE 9 : robustesse (regle de reference) 
+2j X1 contre H5s | part 36.3 ± 0.5 (equitable 50.0) | exp/partie 2.00 | arret 50.0 ± 0.0
+2j X6 contre H5s | part 33.4 ± 0.3 (equitable 50.0) | exp/partie 2.00 | arret 100.0 ± 0.0
+2j P1 contre H5s | part 23.0 ± 0.5 (equitable 50.0) | exp/partie 0.00 | arret 0.0 ± 0.0
+2j P2 contre H5s | part 40.7 ± 0.7 (equitable 50.0) | exp/partie 0.00 | arret 0.0 ± 0.0
+2j P3 contre H5s | part 83.0 ± 0.5 (equitable 50.0) | exp/partie 0.00 | arret 0.0 ± 0.0
+2j P4 contre H5s | part 68.0 ± 0.4 (equitable 50.0) | exp/partie 0.00 | arret 0.0 ± 0.0
+2j H0 contre H5s | part 71.8 ± 0.6 (equitable 50.0) | exp/partie 0.00 | arret 0.0 ± 0.0
+3j X1 contre H5s | part 23.5 ± 0.4 (equitable 33.3) | exp/partie 2.00 | arret 0.0 ± 0.0
+3j X6 contre H5s | part 0.6 ± 0.0 (equitable 33.3) | exp/partie 2.00 | arret 0.0 ± 0.0
+3j P1 contre H5s | part 7.9 ± 0.2 (equitable 33.3) | exp/partie 0.00 | arret 0.0 ± 0.0
+3j P2 contre H5s | part 38.9 ± 0.5 (equitable 33.3) | exp/partie 0.00 | arret 0.0 ± 0.0
+3j P3 contre H5s | part 71.5 ± 0.5 (equitable 33.3) | exp/partie 0.00 | arret 0.0 ± 0.0
+3j P4 contre H5s | part 77.7 ± 0.4 (equitable 33.3) | exp/partie 0.00 | arret 0.0 ± 0.0
+3j H0 contre H5s | part 67.7 ± 0.5 (equitable 33.3) | exp/partie 0.00 | arret 0.0 ± 0.0
+4j X1 contre H5s | part 19.8 ± 0.3 (equitable 25.0) | exp/partie 2.00 | arret 0.0 ± 0.0
+4j X6 contre H5s | part 0.0 ± 0.0 (equitable 25.0) | exp/partie 2.00 | arret 0.0 ± 0.0
+4j P1 contre H5s | part 4.1 ± 0.1 (equitable 25.0) | exp/partie 0.00 | arret 0.0 ± 0.0
+4j P2 contre H5s | part 36.0 ± 0.5 (equitable 25.0) | exp/partie 0.00 | arret 0.0 ± 0.0
+4j P3 contre H5s | part 69.3 ± 0.4 (equitable 25.0) | exp/partie 0.00 | arret 0.0 ± 0.0
+4j P4 contre H5s | part 84.1 ± 0.3 (equitable 25.0) | exp/partie 0.00 | arret 0.0 ± 0.0
+4j H0 contre H5s | part 67.7 ± 0.4 (equitable 25.0) | exp/partie 0.00 | arret 0.0 ± 0.0
+H6 (series de 5) contre H0   88.7 ± 0.3
+H6 (series de 5) contre H1   60.2 ± 0.4
+H6 (series de 5) contre H5   49.5 ± 0.4
+H6 (series de 5) contre H5s  60.6 ± 0.4
+H6 (series de 5) contre P1   77.9 ± 0.3
+H6 (series de 5) contre P2   76.1 ± 0.3
+H6 (series de 5) contre P3   93.2 ± 0.2
+H6 (series de 5) contre P4   91.6 ± 0.2

@@ -1,0 +1,27 @@
+== 2a (arrondi inferieur) contre 3 (K = un palier) : m partants apres a annonces chacun (departs tardifs simultanes)
+   colonnes : palier verse au vainqueur [x gain par minute / partie complete]. Un seul restant : option C (prorata des tours termines, 0 avant 2 tours).
+-- grille 150/340/600
+   3j, 1 partant(s) -> 2 restant(s) : 0 ann. : 2a 150 [x0.62] / 3 150 [x0.62] | 1 ann. : 2a 150 [x0.55] / 3 213 [x0.78] | 2 ann. : 2a 150 [x0.49] / 3 277 [x0.90] | 3 ann. : 2a 340 [x1.00] / 3 340 [x1.00] 
+   3j, 2 partant(s) -> 1 restant(s) : 0 ann. : 2a   0 [x0.00] / 3   0 [x0.00] | 1 ann. : 2a   0 [x0.00] / 3   0 [x0.00] | 2 ann. : 2a 100 [x0.42] / 3 184 [x0.78] | 3 ann. : 2a 340 [x1.00] / 3 340 [x1.00] 
+   4j, 1 partant(s) -> 3 restant(s) : 0 ann. : 2a 340 [x0.73] / 3 340 [x0.73] | 1 ann. : 2a 340 [x0.67] / 3 427 [x0.84] | 2 ann. : 2a 340 [x0.61] / 3 513 [x0.93] | 3 ann. : 2a 600 [x1.00] / 3 600 [x1.00] 
+   4j, 2 partant(s) -> 2 restant(s) : 0 ann. : 2a 150 [x0.46] / 3 150 [x0.46] | 1 ann. : 2a 150 [x0.36] / 3 300 [x0.72] | 2 ann. : 2a 340 [x0.67] / 3 340 [x0.67] | 3 ann. : 2a 600 [x1.00] / 3 340 [x0.57] 
+   4j, 3 partant(s) -> 1 restant(s) : 0 ann. : 2a   0 [x0.00] / 3   0 [x0.00] | 1 ann. : 2a   0 [x0.00] / 3   0 [x0.00] | 2 ann. : 2a 100 [x0.24] / 3 227 [x0.55] | 3 ann. : 2a 600 [x1.00] / 3 340 [x0.57] 
+-- grille 120/300/600
+   3j, 1 partant(s) -> 2 restant(s) : 0 ann. : 2a 120 [x0.57] / 3 120 [x0.57] | 1 ann. : 2a 120 [x0.50] / 3 180 [x0.75] | 2 ann. : 2a 120 [x0.44] / 3 240 [x0.89] | 3 ann. : 2a 300 [x1.00] / 3 300 [x1.00] 
+   3j, 2 partant(s) -> 1 restant(s) : 0 ann. : 2a   0 [x0.00] / 3   0 [x0.00] | 1 ann. : 2a   0 [x0.00] / 3   0 [x0.00] | 2 ann. : 2a  80 [x0.38] / 3 160 [x0.77] | 3 ann. : 2a 300 [x1.00] / 3 300 [x1.00] 
+   4j, 1 partant(s) -> 3 restant(s) : 0 ann. : 2a 300 [x0.65] / 3 300 [x0.65] | 1 ann. : 2a 300 [x0.59] / 3 400 [x0.79] | 2 ann. : 2a 300 [x0.54] / 3 500 [x0.90] | 3 ann. : 2a 600 [x1.00] / 3 600 [x1.00] 
+   4j, 2 partant(s) -> 2 restant(s) : 0 ann. : 2a 120 [x0.37] / 3 120 [x0.37] | 1 ann. : 2a 120 [x0.29] / 3 280 [x0.67] | 2 ann. : 2a 300 [x0.59] / 3 300 [x0.59] | 3 ann. : 2a 600 [x1.00] / 3 300 [x0.50] 
+   4j, 3 partant(s) -> 1 restant(s) : 0 ann. : 2a   0 [x0.00] / 3   0 [x0.00] | 1 ann. : 2a   0 [x0.00] / 3   0 [x0.00] | 2 ann. : 2a  80 [x0.19] / 3 200 [x0.48] | 3 ann. : 2a 600 [x1.00] / 3 300 [x0.50] 
+   Palier d'un seul restant : les grilles commencent a 2 -> borne inferieure 2 (G(2) au minimum), puis prorata des tours termines.
+== Invariants (methode de verification entre crochets)
+[enumeration, 93600 etats ; option C + prorata ; 2a et 3 ; 2 grilles]
+   inv.2 : 0 violation (apres 2 tours) ; 4080 etats ou un meneur perd la victoire parce que l'adversaire part AVANT 2 tours (subordonne a l'inv.3, voulu)
+   inv.3 : 0 violation ; inv.4 : 0 violation ; inv.9 : 0 violation
+   inv.4 (plusieurs restants, partage a l'arrondi inferieur) : 0 violation sur 236 etats [enumeration]
+   inv.1 : 0 violation sur 48 cas [enumeration sur les regles C7/C12 : partant 0 Credit ; XP partielle seulement pour une deconnexion protegee apres 2 tours, <= 25]
+   inv.9 (meneur deconnecte) : [construction] seul un present peut gagner ; [enumeration] 0 victoire attribuee a un absent (ci-dessus)
+   inv.5 : [construction : definition T4] ratio actions/occasions offertes = 1 pour un joueur sans expiration ; [simulation] voir bis_3 : aucun joueur sans expiration exclu ni prive d'occasion (sans_decision = 0 a 3 et 4 joueurs) ; [implementation] compteur reel a verifier en B4
+   inv.6 : 0 cas sans statut unique sur 64 combinaisons [enumeration de la table de decision ; implementation a verifier en B4]
+   inv.7 : 0 violation sur 7458 sequences [enumeration d'un modele de la regle C12 ; stockage reel a verifier en B4]
+   inv.8 [modele] conception 'id_dans_profil' : 0 sequence(s) avec double versement sur 14 (rejeux et pannes entre deux ecritures)
+   inv.8 [modele] conception 'marque_dans_la_file' : 6 sequence(s) avec double versement sur 14 (rejeux et pannes entre deux ecritures)

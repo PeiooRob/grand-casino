@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: D-81 ; copie Scripts/ (index du 16/12/2026) ; relevé en lecture seule dans Studio (version 517)
 tags: [grand-casino, game-design, zone/casino, systeme/zones, statut/propose]
 ---
@@ -9,6 +9,10 @@ tags: [grand-casino, game-design, zone/casino, systeme/zones, statut/propose]
 # B0-02 — Accès aux étages : audit et plan
 
 Retour : [[Table de bluff - B0 (dossier de conception)]] · [[Décisions validées]] (D-81).
+
+> [!note] Mise à jour du 17/12/2026 (D-99) — plan toujours valable, toujours non appliqué
+> Le propriétaire a confirmé la règle : « Le RDC et les étages 1 à 3 doivent être accessibles dès la première connexion. Seuls le VIP et le toit restent soumis aux restrictions prévues. La modification technique des accès reste soumise à une autorisation séparée. »
+> Ce plan reste le lot séparé **A1**. Il attend une **autorisation technique distincte** ([[B1-02 Décisions C1 à C15 et statuts]], § 4). Le bluff n'exigera plus le niveau 10 (D-83).
 
 > [!important] Statut
 > **Décision de conception validée (D-81)** : rez-de-chaussée, 1er (Arcades), 2e (High Roller Lounge) et 3e (Diamond Club) accessibles dès la première connexion ; 4e (VIP Lounge) et toit inchangés.

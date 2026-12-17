@@ -14,3 +14,19 @@ Tests/**/*.png
 Tests/**/*.jpg
 Tests/**/*.jpeg
 Tests/**/*.webp
+
+# Table de bluff (ajout du 17/12/2026, D-99) : résultats bruts des simulations.
+# Les rapports, la transmission et les notes en Markdown restent analysés.
+# 1) Résultats JSON de B0, B1 et B1 bis (728 fichiers, environ 2 Mo).
+Tests/Table de bluff/**/*.json
+# 2) Journaux et sorties texte brutes des scripts : les valeurs utiles sont
+#    reprises dans RAPPORT_B1.md et RAPPORT_B1_bis.md.
+Tests/Table de bluff/B1/grand-casino-B1/log_*.txt
+Tests/Table de bluff/B1/grand-casino-B1/resultats_etapes_*.txt
+# 3) Rapport HTML : même texte que RAPPORT_B1_bis.md et RAPPORT_B1.md, plus les journaux.
+Tests/Table de bluff/B1/grand-casino-B1/Rapport-B1-bis.html
+# 4) Versions intermédiaires de la transmission : tout leur contenu figure dans
+#    Transmission-C1-C15-actualise-Mac.md, qui reste analysée.
+Tests/Table de bluff/B1/grand-casino-B1/outils/transmission_*.md
+# 5) Manifeste des empreintes SHA-256 (liste de fichiers, sans contenu utile au graphe).
+Tests/Table de bluff/B1/EMPREINTES.md

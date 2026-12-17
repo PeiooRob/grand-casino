@@ -1,7 +1,7 @@
 ---
 type: reference
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: pages officielles Roblox lues le 16/12/2026 (liste § 1)
 tags: [grand-casino, conformite, monetisation, statut/propose]
 ---
@@ -9,6 +9,13 @@ tags: [grand-casino, conformite, monetisation, statut/propose]
 # B0-13 — Conformité aux règles officielles de Roblox
 
 Retour : [[Table de bluff - B0 (dossier de conception)]].
+
+> [!note] Mise à jour du 17/12/2026 — constats concordants avec le Mac
+> - Le Mac a lu les mêmes pages et garde les mêmes incertitudes.
+> - Décision prise depuis (D-94) : **aucune offre en Robux à la table ni dans les résultats** ; la conformité repose sur les mécaniques, jamais sur le vocabulaire. La ligne « effets de victoire en Robux » du § 3 ne vaut donc plus pour la table.
+> - Un pré-examen de conformité du bluff est prévu dès B2, et un audit du casino complet avant publication (D-98).
+>
+> Détail : [[B1-01 Réconciliation B0 et B1]].
 
 > [!caution] Portée
 > Lecture des règles publiques **au 16/12/2026**, pas un avis juridique. Les règles de Roblox changent : à relire avant toute publication ([[Checklist avant publication]]).

@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: simulations B0 (Tests/Table de bluff/B0/simulation_bluff.py, 6 000 parties par cas, graine fixe) ; dossier § 05
 tags: [grand-casino, game-design, systeme/cartes, equilibrage, statut/propose]
 ---
@@ -9,6 +9,13 @@ tags: [grand-casino, game-design, systeme/cartes, equilibrage, statut/propose]
 # B0-05 — Équilibrage, profondeur et propositions
 
 Retour : [[Table de bluff - B0 (dossier de conception)]].
+
+> [!warning] Mise à jour du 17/12/2026 — recommandation écartée, chiffres d'historique
+> - La recommandation « deux valeurs proposées + départage » (V2b) est **écartée** : elle peut forcer un bluff. Le propriétaire a confirmé « les huit valeurs librement annonçables, sans bluff forcé » (D-96, D-99).
+> - Elle reste **archivée comme comparaison historique** (variante F). Aucune nouvelle simulation n'est prévue.
+> - Ces simulations utilisent le décideur fixe, remplacé par le décideur tournant (D-97) : leurs chiffres **ne se comparent pas** à ceux de B1 et B1 bis.
+>
+> Détail : [[B1-01 Réconciliation B0 et B1]], § 5. Résultats du Mac : [[Table de bluff - B1 et B1 bis (simulations)]].
 
 > [!caution] Nature des chiffres
 > **Simulations**, pas des parties réelles. Les joueurs sont des profils programmés (§ 1). Les durées sont **modélisées** (temps de réflexion tirés au hasard, délais d'animation estimés), pas chronométrées. Les règles ne sont **pas modifiées** : les variantes sont des propositions à valider.

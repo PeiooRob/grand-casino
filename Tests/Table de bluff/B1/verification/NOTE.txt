@@ -1,0 +1,22 @@
+Contrôles du 17 décembre 2026 • Simulations uniquement
+
+Les contrôles fournis et relancés ici couvrent 2 400 comparaisons de non-régression, 60 000 scénarios dont 14 445 avec mort subite et 27 000 parties de test de confidentialité par substitution de données. Tous passent dans leur périmètre. Les tests de mort subite fournis utilisent le même profil à chaque siège d’une donne et ne simulent pas la déconnexion testée ici.
+
+1. Partages répétés
+Dans bis_7_economie.py, fonction heure, la branche « seul » applique la protection de rythme et le multiplicateur anti-entente. La branche « partage » applique seulement la protection de rythme. Les ex æquo ne sont pas inclus dans le compteur des victoires contre le même adversaire.
+
+Avec mort subite A, trois expirations cumulées, grille 150/340/600, B + O4r à 10 % et les seuils de durée du rapport, le scénario extrême de partages systématiques donne les moyennes suivantes par premier ex æquo, sur 300 heures simulées par configuration et 2 000 parties sources par taille de table.
+
+• À trois, 7 648 Crédits bruts par heure et 6 824 versés.
+• À quatre, 11 066 bruts et 8 267 versés.
+• À quatre avec le rythme typique, 4 608 bruts et versés.
+
+Il s’agit de profils artificiels et de durées modélisées. Ces résultats montrent qu’on peut dépasser la cible de 6 500 bruts. Ils ne mesurent ni la fréquence de l’abus en pratique, ni un dépassement du plafond de 9 000 versés. Le rapport d’origine mentionne aussi une autre limite à 85 % de victoires au § 10.5.
+
+2. Mort subite
+À la graine 12, la partie sans mort subite donne les premiers 0 et 2. La même partie avec un tour de mort subite confie une décision au joueur 1, hors finale. Dans bluff.py, la fonction coup recherche un autre décideur parmi tous les joueurs encore actifs lorsque le décideur est absent. Le test vérifie l’identité de l’historique avant le départage.
+
+Reproduction facultative sur une copie décompressée, avec Python 3.9 ou supérieur. Depuis la racine du dossier extrait, sous Windows, exécuter
+py -3 -B verification/verification.py
+
+Les résultats attendus sur la version d’origine figurent dans resultats.txt. Le script importe le moteur Python fourni et ne modifie aucun fichier du jeu. Contrôles effectués sous Linux. L’exécution native Windows reste à vérifier.

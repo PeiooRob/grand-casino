@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: [[Table de bluff - Audit préalable]] ; copie Scripts/ (index du 16/12/2026) ; dossier GRAND-CASINO.md § 04, 05, 08, 11, 13 ; D-01, D-02, D-79 à D-81
 tags: [grand-casino, architecture, systeme/cartes, statut/propose]
 ---
@@ -9,6 +9,14 @@ tags: [grand-casino, architecture, systeme/cartes, statut/propose]
 # B0-01 — Audit technique complet
 
 Retour : [[Table de bluff - B0 (dossier de conception)]].
+
+> [!warning] Mise à jour du 17/12/2026 — note conservée comme historique
+> Le relevé technique reste valable. Trois points sont dépassés ou inexacts :
+> - § 3, point 6 : il existe déjà deux personnages non joueurs, Vincent (`BoutiquePNJ`) et Alfred (`LoungeVIP`) ; il n'existe toujours aucun croupier ;
+> - § 4, ligne 9 : le croupier ne reprend plus la main d'un joueur parti. Le siège est réservé 30 s et **aucun ordinateur ne joue à sa place** (D-93) ;
+> - les numéros de lots cités (A1, B2, B4…) sont ceux de l'ancien découpage : la numérotation du Mac est retenue (D-99).
+>
+> Détail : [[B1-01 Réconciliation B0 et B1]].
 
 > [!note] Base
 > Cet audit **complète** [[Table de bluff - Audit préalable]] (validé dans ses conclusions générales, D-81). Il n'en reprend que l'essentiel et ajoute ce qui a été vérifié pendant B0. Lecture seule : aucun script, objet ou profil modifié.

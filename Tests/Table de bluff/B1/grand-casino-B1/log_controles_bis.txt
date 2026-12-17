@@ -1,0 +1,3 @@
+mort subite : 20000 parties x 3 variantes ; 14445 avec mort subite ; erreurs 0
+test de bruit : 27000 parties (series de 6 revanches, H5 / H5s / H6) ; parties differentes : 0
+python3 controles_bis.py  57.88s user 0.31s system 98% cpu 58.784 total

@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: verifie
-maj: 2026-12-16
+maj: 2026-12-17
 source: NOTES_IdeesFutures, DOC_ dans Studio, noms des archives, dates des fichiers de travail et des captures (22/11 → 01/12/2026), résumé de conversation
 tags: [grand-casino, historique]
 ---
@@ -20,6 +20,26 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 ---
 
 ## Décembre 2026
+
+### 17/12/2026 — Table de bluff : intégration de B1 et B1 bis (Mac) et réconciliation avec B0 (D-99), sans modification du jeu (PC)
+- **Contexte** : B0 a été fait sur le PC pendant que B1 et B1 bis se faisaient sur le Mac, hors du dépôt. Le propriétaire a d'abord demandé un audit de reprise en lecture seule, puis sauvegardé B0 (commit `7e57775`) et autorisé l'intégration et la réconciliation.
+- **Vérifié avant d'agir** : `main` local, `origin/main` et GitHub sur le même commit ; dépôt propre ; aucun conflit.
+- **Intégré** : `Tests/Table de bluff/B1/`, copie du dossier de reprise du Mac (783 fichiers : 776 de B1 et B1 bis, 4 de contrôle complémentaire, 3 messages), plus `LISEZ-MOI.md` et `EMPREINTES.md`. Originaux du bureau non touchés. Chemin personnel du Mac masqué dans 3 fichiers ; 780 empreintes SHA-256 identiques, 3 différences expliquées.
+- **Contrôlé** sur une copie de travail hors du dépôt : 30 scripts sans erreur de syntaxe ; rapport HTML et transmission régénérés à l'identique (aux fins de ligne près) ; non-régression 2 400 sur 2 400 ; contrôle complémentaire rejoué, sortie identique. **Les études elles-mêmes n'ont pas été refaites sur le PC.**
+- **Deux défauts des simulations reproduits, non corrigés sur consigne** : K-64 (les partages échappent à la protection contre les ententes) et K-65 (en mort subite, un joueur éliminé peut décider).
+- **`.graphifyignore`** : résultats bruts, journaux, rapport HTML, versions intermédiaires et manifeste exclus ; rapports, transmission et notes conservés. Motifs contrôlés sans lancer d'analyse.
+- **Décisions inscrites** : D-82 à D-98 (décisions prises sur le Mac, d'après la transmission) et D-99 (reprise sur le PC, confirmations et limites du propriétaire).
+- **Réconciliation** : [[Table de bluff - B1 et B1 bis (simulations)]], [[B1-01 Réconciliation B0 et B1]] (18 contradictions, éléments de B0 dépassés), [[B1-02 Décisions C1 à C15 et statuts]] (définitif, provisoire, recommandé), [[B1-03 Arbitrages avant B2 et défauts des simulations]]. B0 conservé comme historique : renvois ajoutés, recommandations dépassées barrées. Numérotation des lots du Mac retenue.
+- **Corrigé dans mes propres comptes rendus** : l'audit de reprise appelait « erreurs de B0 » deux règles qui venaient en fait du dossier d'instructions d'origine, et décalait d'un rang quatre numéros de maquettes ([[B1-01 Réconciliation B0 et B1]], § 8).
+- **Non fait, sur consigne** : correction de K-64 et K-65 ; validation des neuf arbitrages ; lot B2.
+- **Studio** : non ouvert. **Aucune sauvegarde de la place** (version 517 inchangée), aucun profil touché, Graphify non relancé, aucun commit.
+
+### 16 et 17/12/2026 — Table de bluff : lots B1 et B1 bis, simulations (Mac, hors dépôt et hors Studio)
+- Entrée écrite **sur le PC le 17/12/2026**, d'après les documents transmis par le Mac ; le PC n'a pas la conversation correspondante.
+- **B1** (16/12/2026) : simulateur Python des règles, étapes 0 à 9 ; rapport [[RAPPORT_B1]].
+- **B1 bis** (16 et 17/12/2026) : joueurs experts, rotation du décideur, mort subite, expirations, ententes, forfait, économie ; rapport [[RAPPORT_B1_bis]] et sa version HTML.
+- **Décisions prises par le propriétaire pendant ces lots** : C1 à C15, règles du jeu et rotation, méthode ([[Transmission-C1-C15-actualise-Mac]]) ; inscrites en D-82 à D-98.
+- **Simulé, jamais réel** : aucune partie entre joueurs, aucune durée mesurée, rien dans Roblox Studio.
 
 ### 16/12/2026 — Table de bluff : lot B0, dossier de conception (D-81), sans modification du jeu (PC)
 - Le propriétaire **valide** la clôture du hall en version 517, les conclusions générales de l'audit, le principe de l'option B (moteur indépendant) et une **nouvelle règle d'accès** : étages 0 à 3 libres dès la première connexion, VIP et toit inchangés (conception validée, scripts inchangés jusqu'à son accord). Il autorise **B0 seulement**.

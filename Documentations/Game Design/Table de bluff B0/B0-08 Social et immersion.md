@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: dossier § 04, 05, 13 ; D-81 ; bonnes pratiques Roblox (get_best_practices, 16/12/2026)
 tags: [grand-casino, game-design, multijoueur, animation, statut/propose]
 ---
@@ -9,6 +9,13 @@ tags: [grand-casino, game-design, multijoueur, animation, statut/propose]
 # B0-08 — Social, immersion, croupier, caméra et sons
 
 Retour : [[Table de bluff - B0 (dossier de conception)]].
+
+> [!warning] Mise à jour du 17/12/2026 — les croupiers deviennent des maîtres de jeu
+> - Les prénoms proposés ici (un croupier par table) sont remplacés par un personnage attitré **par jeu** : **Victoria — Maîtresse de jeu** pour le bluff ; Édouard, Céleste et Alexander pour les autres (D-92).
+> - **Aucune offre en Robux à la table ni dans les résultats** (D-94).
+> - Le reste de la note reste une base pour B2 et B5.
+>
+> Détail : [[B1-01 Réconciliation B0 et B1]].
 
 > [!important] Lecture
 > Chaque ligne indique son origine : **📘 prévu** (dossier d'instructions ou D-81) ou **💡 nouvelle idée** (soumise à validation). Rien n'est construit.

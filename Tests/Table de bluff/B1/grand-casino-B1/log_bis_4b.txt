@@ -1,0 +1,10 @@
+== Part de l'inconnu : avec paire complice X4 / sans entente (deux H5) ; rapport = effet propre de l'entente
+3j inconnu H5   ref   | avec entente 22.4 % | sans entente 33.5 % | equitable 33.3 % | litteral 67 % | effet propre 67 %
+3j inconnu H5   joker | avec entente 26.1 % | sans entente 33.5 % | equitable 33.3 % | litteral 78 % | effet propre 78 %
+3j inconnu H5s  ref   | avec entente 14.4 % | sans entente 24.0 % | equitable 33.3 % | litteral 43 % | effet propre 60 %
+3j inconnu H5s  joker | avec entente 17.3 % | sans entente 23.8 % | equitable 33.3 % | litteral 52 % | effet propre 72 %
+3j inconnu H4   ref   | avec entente 14.0 % | sans entente 20.7 % | equitable 33.3 % | litteral 42 % | effet propre 68 %
+3j inconnu H4   joker | avec entente 14.0 % | sans entente 20.4 % | equitable 33.3 % | litteral 42 % | effet propre 69 %
+4j inconnu H5   ref   | avec entente 22.9 % | sans entente 24.9 % | equitable 25.0 % | litteral 92 % | effet propre 92 %
+4j inconnu H5s  ref   | avec entente 14.8 % | sans entente 17.7 % | equitable 25.0 % | litteral 59 % | effet propre 84 %
+4j inconnu H4   ref   | avec entente 12.7 % | sans entente 15.8 % | equitable 25.0 % | litteral 51 % | effet propre 81 %

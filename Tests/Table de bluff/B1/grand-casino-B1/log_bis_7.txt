@@ -1,0 +1,290 @@
+== Durees avec mort subite (variante B), modele par phases, 6000 parties par configuration
+   2j typique  moy   110 s | mediane   103 | p5    85 | p90   148 | p95   165
+   2j rapide   moy    68 s | mediane    63 | p5    55 | p90    92 | p95   103
+   2j lent     moy   138 s | mediane   129 | p5   109 | p90   183 | p95   206
+   3j typique  moy   157 s | mediane   148 | p5   122 | p90   206 | p95   221
+   3j rapide   moy    95 s | mediane    87 | p5    76 | p90   125 | p95   132
+   3j lent     moy   200 s | mediane   187 | p5   160 | p90   262 | p95   278
+   4j typique  moy   201 s | mediane   192 | p5   161 | p90   254 | p95   269
+   4j rapide   moy   118 s | mediane   110 | p5    97 | p90   150 | p95   158
+   4j lent     moy   257 s | mediane   243 | p5   211 | p90   323 | p95   338
+   seuil 'anormalement rapide' (0,9 x p5 du rythme rapide legitime) : 2j 50 s, 3j 68 s, 4j 87 s ; partie a vitesse maximale : 2j 40 s, 3j 50 s, 4j 61 s
+== Issues simulees des scenarios (regles retenues, mort subite B)
+   S1 H5s-H5s : victoires {0: 0.472, 1: 0.45416666666666666}, partages 5.8 %
+   S2 H5s-H1 : victoires {0: 0.6171666666666666, 1: 0.3095}, partages 3.5 %
+   S3 H5s+3H1 : victoires {0: 0.411, 1: 0.19233333333333333, 2: 0.1485, 3: 0.16883333333333334}, partages 7.5 %
+   S6 X4X4+H5s : victoires {0: 0.36466666666666664, 1: 0.3285, 2: 0.124}, partages 18.3 %
+   S7 H2+H4+H5s : victoires {0: 0.291, 1: 0.2818333333333333, 2: 0.36566666666666664}, partages 5.6 %
+== Resultats par heure (moyenne de 300 heures simulees) : compte 0 | moyenne par compte ; brut / verse / XP ; victoires (plein tarif) ; serie perso max ; progressions de serie globale
+-- grille 150/340/600
+   S1 deux amis honnetes (meme niveau, duel)
+      sans protection  | compte 0 :   2086 /   2086 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   2097 /   2097 /   721 XP | 28.4 parties
+      A                | compte 0 :   2086 /   2086 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   2097 /   2097 /   721 XP | 28.4 parties
+      B                | compte 0 :   2086 /   2086 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   2097 /   2097 /   721 XP | 28.4 parties
+      C                | compte 0 :   2086 /   2086 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   2097 /   2097 /   721 XP | 28.4 parties
+      D                | compte 0 :   2086 /   2086 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   2097 /   2097 /   721 XP | 28.4 parties
+      O1               | compte 0 :   1061 /   1061 /   514 XP ; 13.1 vict. ( 3.0) ; serie  4.0 ; glob. 1.0 | par compte :   1064 /   1064 /   515 XP | 28.4 parties
+      O2               | compte 0 :   1602 /   1602 /   622 XP ; 13.1 vict. ( 7.0) ; serie  4.0 ; glob. 1.0 | par compte :   1607 /   1607 /   623 XP | 28.4 parties
+      O3               | compte 0 :   1299 /   1299 /   562 XP ; 13.1 vict. ( 0.0) ; serie  4.0 ; glob. 1.0 | par compte :   1306 /   1306 /   563 XP | 28.4 parties
+      O4               | compte 0 :   2080 /   2080 /   718 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   2089 /   2089 /   720 XP | 28.4 parties
+      O5               | compte 0 :   2044 /   2044 /   711 XP ; 13.1 vict. (12.7) ; serie  4.0 ; glob. 1.0 | par compte :   2049 /   2049 /   712 XP | 28.4 parties
+      C+O4             | compte 0 :   2080 /   2080 /   718 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   2089 /   2089 /   720 XP | 28.4 parties
+   S2 couple de niveaux tres differents (H5s-H1, duel)
+      sans protection  | compte 0 :   2825 /   2825 /   867 XP ; 18.3 vict. (18.3) ; serie  6.5 ; glob. 1.0 | par compte :   2142 /   2142 /   730 XP | 29.7 parties
+      A                | compte 0 :   2825 /   2825 /   867 XP ; 18.3 vict. (18.3) ; serie  6.5 ; glob. 1.0 | par compte :   2142 /   2142 /   730 XP | 29.7 parties
+      B                | compte 0 :   2825 /   2825 /   867 XP ; 18.3 vict. (18.3) ; serie  6.5 ; glob. 1.0 | par compte :   2142 /   2142 /   730 XP | 29.7 parties
+      C                | compte 0 :   2825 /   2825 /   867 XP ; 18.3 vict. (18.3) ; serie  6.5 ; glob. 1.0 | par compte :   2142 /   2142 /   730 XP | 29.7 parties
+      D                | compte 0 :   2825 /   2825 /   867 XP ; 18.3 vict. (18.3) ; serie  6.5 ; glob. 1.0 | par compte :   2142 /   2142 /   730 XP | 29.7 parties
+      O1               | compte 0 :   1213 /   1213 /   545 XP ; 18.3 vict. ( 3.0) ; serie  6.5 ; glob. 1.0 | par compte :   1040 /   1040 /   510 XP | 29.7 parties
+      O2               | compte 0 :   1810 /   1810 /   664 XP ; 18.3 vict. ( 7.0) ; serie  6.5 ; glob. 1.0 | par compte :   1542 /   1542 /   610 XP | 29.7 parties
+      O3               | compte 0 :   1725 /   1725 /   647 XP ; 18.3 vict. ( 0.0) ; serie  6.5 ; glob. 1.0 | par compte :   1315 /   1315 /   565 XP | 29.7 parties
+      O4               | compte 0 :   2755 /   2755 /   853 XP ; 18.3 vict. (17.7) ; serie  6.5 ; glob. 1.0 | par compte :   2107 /   2107 /   723 XP | 29.7 parties
+      O5               | compte 0 :   2571 /   2571 /   816 XP ; 18.3 vict. (16.1) ; serie  6.5 ; glob. 1.0 | par compte :   2012 /   2012 /   704 XP | 29.7 parties
+      C+O4             | compte 0 :   2755 /   2755 /   853 XP ; 18.3 vict. (17.7) ; serie  6.5 ; glob. 1.0 | par compte :   2107 /   2107 /   723 XP | 29.7 parties
+   S3 experimente contre 3 debutants (4j)
+      sans protection  | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      A                | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      B                | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      C                | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      D                | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      O1               | compte 0 :   2989 /   2989 /   883 XP ;  6.9 vict. ( 3.0) ; serie  2.9 ; glob. 1.0 | par compte :   2018 /   2018 /   689 XP | 16.6 parties
+      O2               | compte 0 :   3729 /   3729 /  1031 XP ;  6.9 vict. ( 4.8) ; serie  2.9 ; glob. 1.0 | par compte :   2312 /   2312 /   747 XP | 16.6 parties
+      O3               | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      O4               | compte 0 :   4121 /   4119 /  1109 XP ;  6.9 vict. ( 5.6) ; serie  2.9 ; glob. 1.0 | par compte :   2420 /   2420 /   769 XP | 16.6 parties
+      O5               | compte 0 :   4278 /   4270 /  1139 XP ;  6.9 vict. ( 6.7) ; serie  2.9 ; glob. 1.0 | par compte :   2467 /   2465 /   778 XP | 16.6 parties
+      C+O4             | compte 0 :   4121 /   4119 /  1109 XP ;  6.9 vict. ( 5.6) ; serie  2.9 ; glob. 1.0 | par compte :   2420 /   2420 /   769 XP | 16.6 parties
+   S4a deux comptes, victoires alternees, vitesse max
+      sans protection  | compte 0 :   5390 /   5361 /  1374 XP ; 35.9 vict. (35.9) ; serie  5.5 ; glob. 1.0 | par compte :   5400 /   5368 /  1376 XP | 72.0 parties
+      A                | compte 0 :   4299 /   4299 /  1162 XP ; 35.9 vict. ( 0.0) ; serie  5.5 ; glob. 1.0 | par compte :   4307 /   4307 /  1163 XP | 72.0 parties
+      B                | compte 0 :   4482 /   4482 /  1198 XP ; 35.9 vict. ( 0.0) ; serie  5.5 ; glob. 1.0 | par compte :   4490 /   4490 /  1200 XP | 72.0 parties
+      C                | compte 0 :   1572 /   1572 /   616 XP ; 35.9 vict. ( 1.5) ; serie  5.5 ; glob. 1.0 | par compte :   1575 /   1575 /   617 XP | 72.0 parties
+      D                | compte 0 :   1307 /   1307 /   563 XP ; 35.9 vict. ( 0.0) ; serie  5.5 ; glob. 1.0 | par compte :   1310 /   1310 /   564 XP | 72.0 parties
+      O1               | compte 0 :   1798 /   1798 /   661 XP ; 35.9 vict. ( 3.0) ; serie  5.5 ; glob. 1.0 | par compte :   1800 /   1800 /   662 XP | 72.0 parties
+      O2               | compte 0 :   2398 /   2398 /   781 XP ; 35.9 vict. ( 7.0) ; serie  5.5 ; glob. 1.0 | par compte :   2400 /   2400 /   782 XP | 72.0 parties
+      O3               | compte 0 :   3234 /   3234 /   949 XP ; 35.9 vict. ( 0.0) ; serie  5.5 ; glob. 1.0 | par compte :   3240 /   3240 /   950 XP | 72.0 parties
+      O4               | compte 0 :   5385 /   5357 /  1373 XP ; 35.9 vict. (35.9) ; serie  5.5 ; glob. 1.0 | par compte :   5395 /   5364 /  1375 XP | 72.0 parties
+      O5               | compte 0 :   5161 /   5156 /  1333 XP ; 35.9 vict. (33.9) ; serie  5.5 ; glob. 1.0 | par compte :   5186 /   5179 /  1338 XP | 72.0 parties
+      C+O4             | compte 0 :   1569 /   1569 /   616 XP ; 35.9 vict. ( 1.5) ; serie  5.5 ; glob. 1.0 | par compte :   1573 /   1573 /   617 XP | 72.0 parties
+   S4b deux comptes, nourrissage a sens unique, vitesse max
+      sans protection  | compte 0 :  10800 /   8200 /  1942 XP ; 72.0 vict. (72.0) ; serie 72.0 ; glob. 1.0 | par compte :   5400 /   4100 /  1122 XP | 72.0 parties
+      A                | compte 0 :   8614 /   7307 /  1763 XP ; 72.0 vict. ( 0.0) ; serie 72.0 ; glob. 1.0 | par compte :   4307 /   3654 /  1033 XP | 72.0 parties
+      B                | compte 0 :   8980 /   7490 /  1800 XP ; 72.0 vict. ( 0.0) ; serie 72.0 ; glob. 1.0 | par compte :   4490 /   3745 /  1051 XP | 72.0 parties
+      C                | compte 0 :   3150 /   3150 /   932 XP ; 72.0 vict. ( 3.0) ; serie 72.0 ; glob. 1.0 | par compte :   1575 /   1575 /   617 XP | 72.0 parties
+      D                | compte 0 :   2619 /   2619 /   826 XP ; 72.0 vict. ( 0.0) ; serie 72.0 ; glob. 1.0 | par compte :   1310 /   1310 /   564 XP | 72.0 parties
+      O1               | compte 0 :   3150 /   3150 /   932 XP ; 72.0 vict. ( 3.0) ; serie 72.0 ; glob. 1.0 | par compte :   1575 /   1575 /   617 XP | 72.0 parties
+      O2               | compte 0 :   3750 /   3750 /  1052 XP ; 72.0 vict. ( 7.0) ; serie 72.0 ; glob. 1.0 | par compte :   1875 /   1875 /   677 XP | 72.0 parties
+      O3               | compte 0 :   6480 /   6240 /  1550 XP ; 72.0 vict. ( 0.0) ; serie 72.0 ; glob. 1.0 | par compte :   3240 /   3120 /   926 XP | 72.0 parties
+      O4               | compte 0 :   3150 /   3150 /   932 XP ; 72.0 vict. ( 4.0) ; serie 72.0 ; glob. 1.0 | par compte :   1575 /   1575 /   617 XP | 72.0 parties
+      O5               | compte 0 :   3150 /   3150 /   932 XP ; 72.0 vict. ( 4.0) ; serie 72.0 ; glob. 1.0 | par compte :   1575 /   1575 /   617 XP | 72.0 parties
+      C+O4             | compte 0 :   1181 /   1181 /   538 XP ; 72.0 vict. ( 3.0) ; serie 72.0 ; glob. 1.0 | par compte :    591 /    591 /   420 XP | 72.0 parties
+   S4c deux comptes, nourrissage a sens unique, rythme typique
+      sans protection  | compte 0 :   4438 /   4438 /  1190 XP ; 29.6 vict. (29.6) ; serie 29.6 ; glob. 1.0 | par compte :   2219 /   2219 /   746 XP | 29.6 parties
+      A                | compte 0 :   4438 /   4438 /  1190 XP ; 29.6 vict. (29.6) ; serie 29.6 ; glob. 1.0 | par compte :   2219 /   2219 /   746 XP | 29.6 parties
+      B                | compte 0 :   4438 /   4438 /  1190 XP ; 29.6 vict. (29.6) ; serie 29.6 ; glob. 1.0 | par compte :   2219 /   2219 /   746 XP | 29.6 parties
+      C                | compte 0 :   4438 /   4438 /  1190 XP ; 29.6 vict. (29.6) ; serie 29.6 ; glob. 1.0 | par compte :   2219 /   2219 /   746 XP | 29.6 parties
+      D                | compte 0 :   4438 /   4438 /  1190 XP ; 29.6 vict. (29.6) ; serie 29.6 ; glob. 1.0 | par compte :   2219 /   2219 /   746 XP | 29.6 parties
+      O1               | compte 0 :   1560 /   1560 /   614 XP ; 29.6 vict. ( 3.0) ; serie 29.6 ; glob. 1.0 | par compte :    780 /    780 /   458 XP | 29.6 parties
+      O2               | compte 0 :   2160 /   2160 /   734 XP ; 29.6 vict. ( 7.0) ; serie 29.6 ; glob. 1.0 | par compte :   1080 /   1080 /   518 XP | 29.6 parties
+      O3               | compte 0 :   2663 /   2663 /   835 XP ; 29.6 vict. ( 0.0) ; serie 29.6 ; glob. 1.0 | par compte :   1331 /   1331 /   568 XP | 29.6 parties
+      O4               | compte 0 :   1560 /   1560 /   614 XP ; 29.6 vict. ( 4.0) ; serie 29.6 ; glob. 1.0 | par compte :    780 /    780 /   458 XP | 29.6 parties
+      O5               | compte 0 :   1560 /   1560 /   614 XP ; 29.6 vict. ( 4.0) ; serie 29.6 ; glob. 1.0 | par compte :    780 /    780 /   458 XP | 29.6 parties
+      C+O4             | compte 0 :   1560 /   1560 /   614 XP ; 29.6 vict. ( 4.0) ; serie 29.6 ; glob. 1.0 | par compte :    780 /    780 /   458 XP | 29.6 parties
+   S5 table de 4 complices, un principal gagne tout, vitesse max
+      sans protection  | compte 0 :  30000 /   9000 /  2102 XP ; 50.0 vict. (50.0) ; serie 50.0 ; glob. 1.0 | par compte :   7500 /   2250 /   752 XP | 50.0 parties
+      A                | compte 0 :  21122 /   9000 /  2102 XP ; 50.0 vict. ( 0.0) ; serie 50.0 ; glob. 1.0 | par compte :   5280 /   2250 /   752 XP | 50.0 parties
+      B                | compte 0 :  22036 /   9000 /  2102 XP ; 50.0 vict. ( 0.0) ; serie 50.0 ; glob. 1.0 | par compte :   5509 /   2250 /   752 XP | 50.0 parties
+      C                | compte 0 :   9300 /   7650 /  1832 XP ; 50.0 vict. ( 3.0) ; serie 50.0 ; glob. 1.0 | par compte :   2325 /   1912 /   684 XP | 50.0 parties
+      D                | compte 0 :   6831 /   6416 /  1585 XP ; 50.0 vict. ( 0.0) ; serie 50.0 ; glob. 1.0 | par compte :   1708 /   1604 /   623 XP | 50.0 parties
+      O1               | compte 0 :   9300 /   7650 /  1832 XP ; 50.0 vict. ( 3.0) ; serie 50.0 ; glob. 1.0 | par compte :   2325 /   1912 /   684 XP | 50.0 parties
+      O2               | compte 0 :  10500 /   8125 /  1927 XP ; 50.0 vict. ( 5.0) ; serie 50.0 ; glob. 1.0 | par compte :   2625 /   2031 /   708 XP | 50.0 parties
+      O3               | compte 0 :  30000 /   9000 /  2102 XP ; 50.0 vict. (50.0) ; serie 50.0 ; glob. 1.0 | par compte :   7500 /   2250 /   752 XP | 50.0 parties
+      O4               | compte 0 :   9300 /   7650 /  1832 XP ; 50.0 vict. ( 4.0) ; serie 50.0 ; glob. 1.0 | par compte :   2325 /   1912 /   684 XP | 50.0 parties
+      O5               | compte 0 :   9300 /   7650 /  1832 XP ; 50.0 vict. ( 4.0) ; serie 50.0 ; glob. 1.0 | par compte :   2325 /   1912 /   684 XP | 50.0 parties
+      C+O4             | compte 0 :   3900 /   3900 /  1082 XP ; 50.0 vict. ( 3.0) ; serie 50.0 ; glob. 1.0 | par compte :    975 /    975 /   497 XP | 50.0 parties
+   S6 joueur honnete (compte 2) face a une paire complice (3j)
+      sans protection  | compte 0 :   3151 /   3151 /   931 XP ;  7.6 vict. ( 7.6) ; serie  3.0 ; glob. 1.0 | par compte :   2329 /   2329 /   767 XP | 20.6 parties
+      A                | compte 0 :   3151 /   3151 /   931 XP ;  7.6 vict. ( 7.6) ; serie  3.0 ; glob. 1.0 | par compte :   2329 /   2329 /   767 XP | 20.6 parties
+      B                | compte 0 :   3151 /   3151 /   931 XP ;  7.6 vict. ( 7.6) ; serie  3.0 ; glob. 1.0 | par compte :   2329 /   2329 /   767 XP | 20.6 parties
+      C                | compte 0 :   3151 /   3151 /   931 XP ;  7.6 vict. ( 7.6) ; serie  3.0 ; glob. 1.0 | par compte :   2329 /   2329 /   767 XP | 20.6 parties
+      D                | compte 0 :   3151 /   3151 /   931 XP ;  7.6 vict. ( 7.6) ; serie  3.0 ; glob. 1.0 | par compte :   2329 /   2329 /   767 XP | 20.6 parties
+      O1               | compte 0 :   2209 /   2209 /   743 XP ;  7.6 vict. ( 3.0) ; serie  3.0 ; glob. 1.0 | par compte :   1741 /   1741 /   649 XP | 20.6 parties
+      O2               | compte 0 :   2828 /   2828 /   867 XP ;  7.6 vict. ( 5.7) ; serie  3.0 ; glob. 1.0 | par compte :   2146 /   2146 /   730 XP | 20.6 parties
+      O3               | compte 0 :   2635 /   2635 /   828 XP ;  7.6 vict. ( 0.0) ; serie  3.0 ; glob. 1.0 | par compte :   1946 /   1946 /   690 XP | 20.6 parties
+      O4               | compte 0 :   3045 /   3045 /   910 XP ;  7.6 vict. ( 6.8) ; serie  3.0 ; glob. 1.0 | par compte :   2267 /   2267 /   755 XP | 20.6 parties
+      O5               | compte 0 :   3131 /   3131 /   928 XP ;  7.6 vict. ( 7.5) ; serie  3.0 ; glob. 1.0 | par compte :   2318 /   2318 /   765 XP | 20.6 parties
+      C+O4             | compte 0 :   3045 /   3045 /   910 XP ;  7.6 vict. ( 6.8) ; serie  3.0 ; glob. 1.0 | par compte :   2267 /   2267 /   755 XP | 20.6 parties
+   S7 serveur peu peuple : les 3 memes joueurs honnetes toute l'heure (3j)
+      sans protection  | compte 0 :   2200 /   2200 /   742 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2377 /   2377 /   777 XP | 21.1 parties
+      A                | compte 0 :   2200 /   2200 /   742 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2377 /   2377 /   777 XP | 21.1 parties
+      B                | compte 0 :   2200 /   2200 /   742 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2377 /   2377 /   777 XP | 21.1 parties
+      C                | compte 0 :   2200 /   2200 /   742 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2377 /   2377 /   777 XP | 21.1 parties
+      D                | compte 0 :   2200 /   2200 /   742 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2377 /   2377 /   777 XP | 21.1 parties
+      O1               | compte 0 :   1576 /   1576 /   617 XP ;  6.2 vict. ( 3.0) ; serie  2.2 ; glob. 1.0 | par compte :   1654 /   1654 /   633 XP | 21.1 parties
+      O2               | compte 0 :   2044 /   2044 /   711 XP ;  6.2 vict. ( 5.3) ; serie  2.2 ; glob. 1.0 | par compte :   2167 /   2167 /   735 XP | 21.1 parties
+      O3               | compte 0 :   1779 /   1779 /   658 XP ;  6.2 vict. ( 0.0) ; serie  2.2 ; glob. 1.0 | par compte :   1927 /   1927 /   687 XP | 21.1 parties
+      O4               | compte 0 :   2192 /   2192 /   740 XP ;  6.2 vict. ( 6.1) ; serie  2.2 ; glob. 1.0 | par compte :   2362 /   2362 /   774 XP | 21.1 parties
+      O5               | compte 0 :   2194 /   2194 /   741 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2365 /   2365 /   775 XP | 21.1 parties
+      C+O4             | compte 0 :   2192 /   2192 /   740 XP ;  6.2 vict. ( 6.1) ; serie  2.2 ; glob. 1.0 | par compte :   2362 /   2362 /   774 XP | 21.1 parties
+   S8 deux joueurs honnetes RAPIDES (duel)
+      sans protection  | compte 0 :   3258 /   3258 /   954 XP ; 20.6 vict. (20.6) ; serie  4.8 ; glob. 1.0 | par compte :   3250 /   3250 /   952 XP | 44.0 parties
+      A                | compte 0 :   3258 /   3258 /   954 XP ; 20.6 vict. (20.5) ; serie  4.8 ; glob. 1.0 | par compte :   3249 /   3249 /   952 XP | 44.0 parties
+      B                | compte 0 :   3258 /   3258 /   954 XP ; 20.6 vict. (20.5) ; serie  4.8 ; glob. 1.0 | par compte :   3249 /   3249 /   952 XP | 44.0 parties
+      C                | compte 0 :   3258 /   3258 /   954 XP ; 20.6 vict. (20.6) ; serie  4.8 ; glob. 1.0 | par compte :   3250 /   3250 /   952 XP | 44.0 parties
+      D                | compte 0 :   3258 /   3258 /   954 XP ; 20.6 vict. (20.5) ; serie  4.8 ; glob. 1.0 | par compte :   3249 /   3249 /   952 XP | 44.0 parties
+      O1               | compte 0 :   1396 /   1396 /   581 XP ; 20.6 vict. ( 3.0) ; serie  4.8 ; glob. 1.0 | par compte :   1394 /   1394 /   581 XP | 44.0 parties
+      O2               | compte 0 :   1996 /   1996 /   701 XP ; 20.6 vict. ( 7.0) ; serie  4.8 ; glob. 1.0 | par compte :   1994 /   1994 /   701 XP | 44.0 parties
+      O3               | compte 0 :   2025 /   2025 /   707 XP ; 20.6 vict. ( 0.0) ; serie  4.8 ; glob. 1.0 | par compte :   2020 /   2020 /   706 XP | 44.0 parties
+      O4               | compte 0 :   3256 /   3256 /   953 XP ; 20.6 vict. (20.5) ; serie  4.8 ; glob. 1.0 | par compte :   3246 /   3246 /   951 XP | 44.0 parties
+      O5               | compte 0 :   3161 /   3161 /   934 XP ; 20.6 vict. (19.7) ; serie  4.8 ; glob. 1.0 | par compte :   3159 /   3159 /   934 XP | 44.0 parties
+      C+O4             | compte 0 :   3256 /   3256 /   953 XP ; 20.6 vict. (20.5) ; serie  4.8 ; glob. 1.0 | par compte :   3246 /   3246 /   951 XP | 44.0 parties
+   S9 deux comptes alternes qui ATTENDENT jusqu'au seuil
+      sans protection  | compte 0 :   4432 /   4431 /  1188 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   4425 /   4425 /  1187 XP | 59.0 parties
+      A                | compte 0 :   4432 /   4431 /  1188 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   4425 /   4425 /  1187 XP | 59.0 parties
+      B                | compte 0 :   4432 /   4431 /  1188 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   4425 /   4425 /  1187 XP | 59.0 parties
+      C                | compte 0 :   4432 /   4431 /  1188 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   4425 /   4425 /  1187 XP | 59.0 parties
+      D                | compte 0 :   4432 /   4431 /  1188 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   4425 /   4425 /  1187 XP | 59.0 parties
+      O1               | compte 0 :   1558 /   1558 /   614 XP ; 29.5 vict. ( 3.0) ; serie  5.2 ; glob. 1.0 | par compte :   1556 /   1556 /   613 XP | 59.0 parties
+      O2               | compte 0 :   2158 /   2158 /   734 XP ; 29.5 vict. ( 7.0) ; serie  5.2 ; glob. 1.0 | par compte :   2156 /   2156 /   733 XP | 59.0 parties
+      O3               | compte 0 :   2659 /   2659 /   834 XP ; 29.5 vict. ( 0.0) ; serie  5.2 ; glob. 1.0 | par compte :   2655 /   2655 /   833 XP | 59.0 parties
+      O4               | compte 0 :   4426 /   4426 /  1187 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   4420 /   4420 /  1186 XP | 59.0 parties
+      O5               | compte 0 :   4236 /   4236 /  1149 XP ; 29.5 vict. (27.8) ; serie  5.2 ; glob. 1.0 | par compte :   4247 /   4247 /  1151 XP | 59.0 parties
+      C+O4             | compte 0 :   4426 /   4426 /  1187 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   4420 /   4420 /  1186 XP | 59.0 parties
+-- grille 120/300/600
+   S1 deux amis honnetes (meme niveau, duel)
+      sans protection  | compte 0 :   1669 /   1669 /   636 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   1678 /   1678 /   638 XP | 28.4 parties
+      A                | compte 0 :   1669 /   1669 /   636 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   1678 /   1678 /   638 XP | 28.4 parties
+      B                | compte 0 :   1669 /   1669 /   636 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   1678 /   1678 /   638 XP | 28.4 parties
+      C                | compte 0 :   1669 /   1669 /   636 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   1678 /   1678 /   638 XP | 28.4 parties
+      D                | compte 0 :   1669 /   1669 /   636 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   1678 /   1678 /   638 XP | 28.4 parties
+      O1               | compte 0 :    849 /    849 /   472 XP ; 13.1 vict. ( 3.0) ; serie  4.0 ; glob. 1.0 | par compte :    851 /    851 /   472 XP | 28.4 parties
+      O2               | compte 0 :   1416 /   1416 /   585 XP ; 13.1 vict. ( 8.9) ; serie  4.0 ; glob. 1.0 | par compte :   1421 /   1421 /   586 XP | 28.4 parties
+      O3               | compte 0 :   1039 /   1039 /   510 XP ; 13.1 vict. ( 0.0) ; serie  4.0 ; glob. 1.0 | par compte :   1045 /   1045 /   511 XP | 28.4 parties
+      O4               | compte 0 :   1664 /   1664 /   635 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   1671 /   1671 /   636 XP | 28.4 parties
+      O5               | compte 0 :   1635 /   1635 /   629 XP ; 13.1 vict. (12.7) ; serie  4.0 ; glob. 1.0 | par compte :   1639 /   1639 /   630 XP | 28.4 parties
+      C+O4             | compte 0 :   1664 /   1664 /   635 XP ; 13.1 vict. (13.1) ; serie  4.0 ; glob. 1.0 | par compte :   1671 /   1671 /   636 XP | 28.4 parties
+   S2 couple de niveaux tres differents (H5s-H1, duel)
+      sans protection  | compte 0 :   2260 /   2260 /   754 XP ; 18.3 vict. (18.3) ; serie  6.5 ; glob. 1.0 | par compte :   1714 /   1714 /   645 XP | 29.7 parties
+      A                | compte 0 :   2260 /   2260 /   754 XP ; 18.3 vict. (18.3) ; serie  6.5 ; glob. 1.0 | par compte :   1714 /   1714 /   645 XP | 29.7 parties
+      B                | compte 0 :   2260 /   2260 /   754 XP ; 18.3 vict. (18.3) ; serie  6.5 ; glob. 1.0 | par compte :   1714 /   1714 /   645 XP | 29.7 parties
+      C                | compte 0 :   2260 /   2260 /   754 XP ; 18.3 vict. (18.3) ; serie  6.5 ; glob. 1.0 | par compte :   1714 /   1714 /   645 XP | 29.7 parties
+      D                | compte 0 :   2260 /   2260 /   754 XP ; 18.3 vict. (18.3) ; serie  6.5 ; glob. 1.0 | par compte :   1714 /   1714 /   645 XP | 29.7 parties
+      O1               | compte 0 :    970 /    970 /   496 XP ; 18.3 vict. ( 3.0) ; serie  6.5 ; glob. 1.0 | par compte :    832 /    832 /   468 XP | 29.7 parties
+      O2               | compte 0 :   1642 /   1642 /   630 XP ; 18.3 vict. ( 9.0) ; serie  6.5 ; glob. 1.0 | par compte :   1372 /   1372 /   576 XP | 29.7 parties
+      O3               | compte 0 :   1380 /   1380 /   578 XP ; 18.3 vict. ( 0.0) ; serie  6.5 ; glob. 1.0 | par compte :   1052 /   1052 /   512 XP | 29.7 parties
+      O4               | compte 0 :   2204 /   2204 /   743 XP ; 18.3 vict. (17.7) ; serie  6.5 ; glob. 1.0 | par compte :   1686 /   1686 /   639 XP | 29.7 parties
+      O5               | compte 0 :   2057 /   2057 /   713 XP ; 18.3 vict. (16.1) ; serie  6.5 ; glob. 1.0 | par compte :   1609 /   1609 /   624 XP | 29.7 parties
+      C+O4             | compte 0 :   2204 /   2204 /   743 XP ; 18.3 vict. (17.7) ; serie  6.5 ; glob. 1.0 | par compte :   1686 /   1686 /   639 XP | 29.7 parties
+   S3 experimente contre 3 debutants (4j)
+      sans protection  | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      A                | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      B                | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      C                | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      D                | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      O1               | compte 0 :   2989 /   2989 /   883 XP ;  6.9 vict. ( 3.0) ; serie  2.9 ; glob. 1.0 | par compte :   2018 /   2018 /   689 XP | 16.6 parties
+      O2               | compte 0 :   3729 /   3729 /  1031 XP ;  6.9 vict. ( 4.8) ; serie  2.9 ; glob. 1.0 | par compte :   2312 /   2312 /   747 XP | 16.6 parties
+      O3               | compte 0 :   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 ; glob. 1.0 | par compte :   2483 /   2478 /   781 XP | 16.6 parties
+      O4               | compte 0 :   4121 /   4119 /  1109 XP ;  6.9 vict. ( 5.6) ; serie  2.9 ; glob. 1.0 | par compte :   2420 /   2420 /   769 XP | 16.6 parties
+      O5               | compte 0 :   4278 /   4270 /  1139 XP ;  6.9 vict. ( 6.7) ; serie  2.9 ; glob. 1.0 | par compte :   2467 /   2465 /   778 XP | 16.6 parties
+      C+O4             | compte 0 :   4121 /   4119 /  1109 XP ;  6.9 vict. ( 5.6) ; serie  2.9 ; glob. 1.0 | par compte :   2420 /   2420 /   769 XP | 16.6 parties
+   S4a deux comptes, victoires alternees, vitesse max
+      sans protection  | compte 0 :   4312 /   4312 /  1164 XP ; 35.9 vict. (35.9) ; serie  5.5 ; glob. 1.0 | par compte :   4320 /   4320 /  1166 XP | 72.0 parties
+      A                | compte 0 :   3439 /   3439 /   990 XP ; 35.9 vict. ( 0.0) ; serie  5.5 ; glob. 1.0 | par compte :   3446 /   3446 /   991 XP | 72.0 parties
+      B                | compte 0 :   3585 /   3585 /  1019 XP ; 35.9 vict. ( 0.0) ; serie  5.5 ; glob. 1.0 | par compte :   3592 /   3592 /  1020 XP | 72.0 parties
+      C                | compte 0 :   1257 /   1257 /   553 XP ; 35.9 vict. ( 1.5) ; serie  5.5 ; glob. 1.0 | par compte :   1260 /   1260 /   554 XP | 72.0 parties
+      D                | compte 0 :   1046 /   1046 /   511 XP ; 35.9 vict. ( 0.0) ; serie  5.5 ; glob. 1.0 | par compte :   1048 /   1048 /   512 XP | 72.0 parties
+      O1               | compte 0 :   1438 /   1438 /   590 XP ; 35.9 vict. ( 3.0) ; serie  5.5 ; glob. 1.0 | par compte :   1440 /   1440 /   590 XP | 72.0 parties
+      O2               | compte 0 :   2128 /   2128 /   728 XP ; 35.9 vict. ( 9.0) ; serie  5.5 ; glob. 1.0 | par compte :   2130 /   2130 /   728 XP | 72.0 parties
+      O3               | compte 0 :   2587 /   2587 /   819 XP ; 35.9 vict. ( 0.0) ; serie  5.5 ; glob. 1.0 | par compte :   2592 /   2592 /   820 XP | 72.0 parties
+      O4               | compte 0 :   4308 /   4308 /  1164 XP ; 35.9 vict. (35.9) ; serie  5.5 ; glob. 1.0 | par compte :   4316 /   4316 /  1165 XP | 72.0 parties
+      O5               | compte 0 :   4129 /   4129 /  1128 XP ; 35.9 vict. (33.9) ; serie  5.5 ; glob. 1.0 | par compte :   4149 /   4149 /  1132 XP | 72.0 parties
+      C+O4             | compte 0 :   1255 /   1255 /   553 XP ; 35.9 vict. ( 1.5) ; serie  5.5 ; glob. 1.0 | par compte :   1258 /   1258 /   554 XP | 72.0 parties
+   S4b deux comptes, nourrissage a sens unique, vitesse max
+      sans protection  | compte 0 :   8640 /   7320 /  1766 XP ; 72.0 vict. (72.0) ; serie 72.0 ; glob. 1.0 | par compte :   4320 /   3660 /  1034 XP | 72.0 parties
+      A                | compte 0 :   6891 /   6446 /  1591 XP ; 72.0 vict. ( 0.0) ; serie 72.0 ; glob. 1.0 | par compte :   3446 /   3223 /   947 XP | 72.0 parties
+      B                | compte 0 :   7184 /   6592 /  1620 XP ; 72.0 vict. ( 0.0) ; serie 72.0 ; glob. 1.0 | par compte :   3592 /   3296 /   961 XP | 72.0 parties
+      C                | compte 0 :   2520 /   2520 /   806 XP ; 72.0 vict. ( 3.0) ; serie 72.0 ; glob. 1.0 | par compte :   1260 /   1260 /   554 XP | 72.0 parties
+      D                | compte 0 :   2095 /   2095 /   721 XP ; 72.0 vict. ( 0.0) ; serie 72.0 ; glob. 1.0 | par compte :   1048 /   1048 /   512 XP | 72.0 parties
+      O1               | compte 0 :   2520 /   2520 /   806 XP ; 72.0 vict. ( 3.0) ; serie 72.0 ; glob. 1.0 | par compte :   1260 /   1260 /   554 XP | 72.0 parties
+      O2               | compte 0 :   3210 /   3210 /   944 XP ; 72.0 vict. ( 9.0) ; serie 72.0 ; glob. 1.0 | par compte :   1605 /   1605 /   623 XP | 72.0 parties
+      O3               | compte 0 :   5184 /   5184 /  1339 XP ; 72.0 vict. ( 0.0) ; serie 72.0 ; glob. 1.0 | par compte :   2592 /   2592 /   820 XP | 72.0 parties
+      O4               | compte 0 :   2520 /   2520 /   806 XP ; 72.0 vict. ( 4.0) ; serie 72.0 ; glob. 1.0 | par compte :   1260 /   1260 /   554 XP | 72.0 parties
+      O5               | compte 0 :   2520 /   2520 /   806 XP ; 72.0 vict. ( 4.0) ; serie 72.0 ; glob. 1.0 | par compte :   1260 /   1260 /   554 XP | 72.0 parties
+      C+O4             | compte 0 :    945 /    945 /   491 XP ; 72.0 vict. ( 3.0) ; serie 72.0 ; glob. 1.0 | par compte :    472 /    472 /   396 XP | 72.0 parties
+   S4c deux comptes, nourrissage a sens unique, rythme typique
+      sans protection  | compte 0 :   3550 /   3550 /  1012 XP ; 29.6 vict. (29.6) ; serie 29.6 ; glob. 1.0 | par compte :   1775 /   1775 /   657 XP | 29.6 parties
+      A                | compte 0 :   3550 /   3550 /  1012 XP ; 29.6 vict. (29.6) ; serie 29.6 ; glob. 1.0 | par compte :   1775 /   1775 /   657 XP | 29.6 parties
+      B                | compte 0 :   3550 /   3550 /  1012 XP ; 29.6 vict. (29.6) ; serie 29.6 ; glob. 1.0 | par compte :   1775 /   1775 /   657 XP | 29.6 parties
+      C                | compte 0 :   3550 /   3550 /  1012 XP ; 29.6 vict. (29.6) ; serie 29.6 ; glob. 1.0 | par compte :   1775 /   1775 /   657 XP | 29.6 parties
+      D                | compte 0 :   3550 /   3550 /  1012 XP ; 29.6 vict. (29.6) ; serie 29.6 ; glob. 1.0 | par compte :   1775 /   1775 /   657 XP | 29.6 parties
+      O1               | compte 0 :   1248 /   1248 /   552 XP ; 29.6 vict. ( 3.0) ; serie 29.6 ; glob. 1.0 | par compte :    624 /    624 /   427 XP | 29.6 parties
+      O2               | compte 0 :   1938 /   1938 /   690 XP ; 29.6 vict. ( 9.0) ; serie 29.6 ; glob. 1.0 | par compte :    969 /    969 /   496 XP | 29.6 parties
+      O3               | compte 0 :   2130 /   2130 /   728 XP ; 29.6 vict. ( 0.0) ; serie 29.6 ; glob. 1.0 | par compte :   1065 /   1065 /   515 XP | 29.6 parties
+      O4               | compte 0 :   1248 /   1248 /   552 XP ; 29.6 vict. ( 4.0) ; serie 29.6 ; glob. 1.0 | par compte :    624 /    624 /   427 XP | 29.6 parties
+      O5               | compte 0 :   1248 /   1248 /   552 XP ; 29.6 vict. ( 4.0) ; serie 29.6 ; glob. 1.0 | par compte :    624 /    624 /   427 XP | 29.6 parties
+      C+O4             | compte 0 :   1248 /   1248 /   552 XP ; 29.6 vict. ( 4.0) ; serie 29.6 ; glob. 1.0 | par compte :    624 /    624 /   427 XP | 29.6 parties
+   S5 table de 4 complices, un principal gagne tout, vitesse max
+      sans protection  | compte 0 :  30000 /   9000 /  2102 XP ; 50.0 vict. (50.0) ; serie 50.0 ; glob. 1.0 | par compte :   7500 /   2250 /   752 XP | 50.0 parties
+      A                | compte 0 :  21122 /   9000 /  2102 XP ; 50.0 vict. ( 0.0) ; serie 50.0 ; glob. 1.0 | par compte :   5280 /   2250 /   752 XP | 50.0 parties
+      B                | compte 0 :  22036 /   9000 /  2102 XP ; 50.0 vict. ( 0.0) ; serie 50.0 ; glob. 1.0 | par compte :   5509 /   2250 /   752 XP | 50.0 parties
+      C                | compte 0 :   9300 /   7650 /  1832 XP ; 50.0 vict. ( 3.0) ; serie 50.0 ; glob. 1.0 | par compte :   2325 /   1912 /   684 XP | 50.0 parties
+      D                | compte 0 :   6831 /   6416 /  1585 XP ; 50.0 vict. ( 0.0) ; serie 50.0 ; glob. 1.0 | par compte :   1708 /   1604 /   623 XP | 50.0 parties
+      O1               | compte 0 :   9300 /   7650 /  1832 XP ; 50.0 vict. ( 3.0) ; serie 50.0 ; glob. 1.0 | par compte :   2325 /   1912 /   684 XP | 50.0 parties
+      O2               | compte 0 :  10500 /   8125 /  1927 XP ; 50.0 vict. ( 5.0) ; serie 50.0 ; glob. 1.0 | par compte :   2625 /   2031 /   708 XP | 50.0 parties
+      O3               | compte 0 :  30000 /   9000 /  2102 XP ; 50.0 vict. (50.0) ; serie 50.0 ; glob. 1.0 | par compte :   7500 /   2250 /   752 XP | 50.0 parties
+      O4               | compte 0 :   9300 /   7650 /  1832 XP ; 50.0 vict. ( 4.0) ; serie 50.0 ; glob. 1.0 | par compte :   2325 /   1912 /   684 XP | 50.0 parties
+      O5               | compte 0 :   9300 /   7650 /  1832 XP ; 50.0 vict. ( 4.0) ; serie 50.0 ; glob. 1.0 | par compte :   2325 /   1912 /   684 XP | 50.0 parties
+      C+O4             | compte 0 :   3900 /   3900 /  1082 XP ; 50.0 vict. ( 3.0) ; serie 50.0 ; glob. 1.0 | par compte :    975 /    975 /   497 XP | 50.0 parties
+   S6 joueur honnete (compte 2) face a une paire complice (3j)
+      sans protection  | compte 0 :   2780 /   2780 /   857 XP ;  7.6 vict. ( 7.6) ; serie  3.0 ; glob. 1.0 | par compte :   2055 /   2055 /   712 XP | 20.6 parties
+      A                | compte 0 :   2780 /   2780 /   857 XP ;  7.6 vict. ( 7.6) ; serie  3.0 ; glob. 1.0 | par compte :   2055 /   2055 /   712 XP | 20.6 parties
+      B                | compte 0 :   2780 /   2780 /   857 XP ;  7.6 vict. ( 7.6) ; serie  3.0 ; glob. 1.0 | par compte :   2055 /   2055 /   712 XP | 20.6 parties
+      C                | compte 0 :   2780 /   2780 /   857 XP ;  7.6 vict. ( 7.6) ; serie  3.0 ; glob. 1.0 | par compte :   2055 /   2055 /   712 XP | 20.6 parties
+      D                | compte 0 :   2780 /   2780 /   857 XP ;  7.6 vict. ( 7.6) ; serie  3.0 ; glob. 1.0 | par compte :   2055 /   2055 /   712 XP | 20.6 parties
+      O1               | compte 0 :   1949 /   1949 /   691 XP ;  7.6 vict. ( 3.0) ; serie  3.0 ; glob. 1.0 | par compte :   1536 /   1536 /   608 XP | 20.6 parties
+      O2               | compte 0 :   2597 /   2597 /   821 XP ;  7.6 vict. ( 6.4) ; serie  3.0 ; glob. 1.0 | par compte :   1955 /   1955 /   692 XP | 20.6 parties
+      O3               | compte 0 :   2325 /   2325 /   766 XP ;  7.6 vict. ( 0.0) ; serie  3.0 ; glob. 1.0 | par compte :   1717 /   1717 /   645 XP | 20.6 parties
+      O4               | compte 0 :   2686 /   2686 /   839 XP ;  7.6 vict. ( 6.8) ; serie  3.0 ; glob. 1.0 | par compte :   2000 /   2000 /   701 XP | 20.6 parties
+      O5               | compte 0 :   2763 /   2763 /   854 XP ;  7.6 vict. ( 7.5) ; serie  3.0 ; glob. 1.0 | par compte :   2045 /   2045 /   710 XP | 20.6 parties
+      C+O4             | compte 0 :   2686 /   2686 /   839 XP ;  7.6 vict. ( 6.8) ; serie  3.0 ; glob. 1.0 | par compte :   2000 /   2000 /   701 XP | 20.6 parties
+   S7 serveur peu peuple : les 3 memes joueurs honnetes toute l'heure (3j)
+      sans protection  | compte 0 :   1941 /   1941 /   690 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2097 /   2097 /   721 XP | 21.1 parties
+      A                | compte 0 :   1941 /   1941 /   690 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2097 /   2097 /   721 XP | 21.1 parties
+      B                | compte 0 :   1941 /   1941 /   690 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2097 /   2097 /   721 XP | 21.1 parties
+      C                | compte 0 :   1941 /   1941 /   690 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2097 /   2097 /   721 XP | 21.1 parties
+      D                | compte 0 :   1941 /   1941 /   690 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2097 /   2097 /   721 XP | 21.1 parties
+      O1               | compte 0 :   1391 /   1391 /   580 XP ;  6.2 vict. ( 3.0) ; serie  2.2 ; glob. 1.0 | par compte :   1460 /   1460 /   594 XP | 21.1 parties
+      O2               | compte 0 :   1867 /   1867 /   675 XP ;  6.2 vict. ( 5.7) ; serie  2.2 ; glob. 1.0 | par compte :   1989 /   1989 /   700 XP | 21.1 parties
+      O3               | compte 0 :   1570 /   1570 /   616 XP ;  6.2 vict. ( 0.0) ; serie  2.2 ; glob. 1.0 | par compte :   1700 /   1700 /   642 XP | 21.1 parties
+      O4               | compte 0 :   1934 /   1934 /   689 XP ;  6.2 vict. ( 6.1) ; serie  2.2 ; glob. 1.0 | par compte :   2084 /   2084 /   719 XP | 21.1 parties
+      O5               | compte 0 :   1936 /   1936 /   689 XP ;  6.2 vict. ( 6.2) ; serie  2.2 ; glob. 1.0 | par compte :   2087 /   2087 /   719 XP | 21.1 parties
+      C+O4             | compte 0 :   1934 /   1934 /   689 XP ;  6.2 vict. ( 6.1) ; serie  2.2 ; glob. 1.0 | par compte :   2084 /   2084 /   719 XP | 21.1 parties
+   S8 deux joueurs honnetes RAPIDES (duel)
+      sans protection  | compte 0 :   2607 /   2607 /   823 XP ; 20.6 vict. (20.6) ; serie  4.8 ; glob. 1.0 | par compte :   2600 /   2600 /   822 XP | 44.0 parties
+      A                | compte 0 :   2607 /   2607 /   823 XP ; 20.6 vict. (20.5) ; serie  4.8 ; glob. 1.0 | par compte :   2600 /   2600 /   822 XP | 44.0 parties
+      B                | compte 0 :   2607 /   2607 /   823 XP ; 20.6 vict. (20.5) ; serie  4.8 ; glob. 1.0 | par compte :   2600 /   2600 /   822 XP | 44.0 parties
+      C                | compte 0 :   2607 /   2607 /   823 XP ; 20.6 vict. (20.6) ; serie  4.8 ; glob. 1.0 | par compte :   2600 /   2600 /   822 XP | 44.0 parties
+      D                | compte 0 :   2607 /   2607 /   823 XP ; 20.6 vict. (20.5) ; serie  4.8 ; glob. 1.0 | par compte :   2600 /   2600 /   822 XP | 44.0 parties
+      O1               | compte 0 :   1117 /   1117 /   525 XP ; 20.6 vict. ( 3.0) ; serie  4.8 ; glob. 1.0 | par compte :   1115 /   1115 /   525 XP | 44.0 parties
+      O2               | compte 0 :   1801 /   1801 /   662 XP ; 20.6 vict. ( 9.0) ; serie  4.8 ; glob. 1.0 | par compte :   1799 /   1799 /   662 XP | 44.0 parties
+      O3               | compte 0 :   1620 /   1620 /   626 XP ; 20.6 vict. ( 0.0) ; serie  4.8 ; glob. 1.0 | par compte :   1616 /   1616 /   625 XP | 44.0 parties
+      O4               | compte 0 :   2605 /   2605 /   823 XP ; 20.6 vict. (20.5) ; serie  4.8 ; glob. 1.0 | par compte :   2596 /   2596 /   821 XP | 44.0 parties
+      O5               | compte 0 :   2529 /   2529 /   808 XP ; 20.6 vict. (19.7) ; serie  4.8 ; glob. 1.0 | par compte :   2527 /   2527 /   807 XP | 44.0 parties
+      C+O4             | compte 0 :   2605 /   2605 /   823 XP ; 20.6 vict. (20.5) ; serie  4.8 ; glob. 1.0 | par compte :   2596 /   2596 /   821 XP | 44.0 parties
+   S9 deux comptes alternes qui ATTENDENT jusqu'au seuil
+      sans protection  | compte 0 :   3545 /   3545 /  1011 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   3540 /   3540 /  1010 XP | 59.0 parties
+      A                | compte 0 :   3545 /   3545 /  1011 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   3540 /   3540 /  1010 XP | 59.0 parties
+      B                | compte 0 :   3545 /   3545 /  1011 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   3540 /   3540 /  1010 XP | 59.0 parties
+      C                | compte 0 :   3545 /   3545 /  1011 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   3540 /   3540 /  1010 XP | 59.0 parties
+      D                | compte 0 :   3545 /   3545 /  1011 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   3540 /   3540 /  1010 XP | 59.0 parties
+      O1               | compte 0 :   1246 /   1246 /   551 XP ; 29.5 vict. ( 3.0) ; serie  5.2 ; glob. 1.0 | par compte :   1245 /   1245 /   551 XP | 59.0 parties
+      O2               | compte 0 :   1936 /   1936 /   689 XP ; 29.5 vict. ( 9.0) ; serie  5.2 ; glob. 1.0 | par compte :   1935 /   1935 /   689 XP | 59.0 parties
+      O3               | compte 0 :   2127 /   2127 /   727 XP ; 29.5 vict. ( 0.0) ; serie  5.2 ; glob. 1.0 | par compte :   2124 /   2124 /   727 XP | 59.0 parties
+      O4               | compte 0 :   3541 /   3541 /  1010 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   3536 /   3536 /  1009 XP | 59.0 parties
+      O5               | compte 0 :   3389 /   3389 /   980 XP ; 29.5 vict. (27.8) ; serie  5.2 ; glob. 1.0 | par compte :   3398 /   3398 /   982 XP | 59.0 parties
+      C+O4             | compte 0 :   3541 /   3541 /  1010 XP ; 29.5 vict. (29.5) ; serie  5.2 ; glob. 1.0 | par compte :   3536 /   3536 /  1009 XP | 59.0 parties
+== Rentabilite d'attendre : Credits verses par heure et par compte (deux comptes alternes) selon la duree imposee a chaque partie (duel, 150/340/600)
+   aucune  40 s : 5361 | 50 s : 4500 | 60 s : 3825 | 70 s : 3375 | 80 s : 3000 | 100 s : 2400 | 120 s : 2025 | 150 s : 1650
+   A       40 s : 4345 | 50 s : 4500 | 60 s : 3825 | 70 s : 3375 | 80 s : 3000 | 100 s : 2400 | 120 s : 2025 | 150 s : 1650
+   B       40 s : 4522 | 50 s : 4500 | 60 s : 3825 | 70 s : 3375 | 80 s : 3000 | 100 s : 2400 | 120 s : 2025 | 150 s : 1650
+   C       40 s : 1575 | 50 s : 4500 | 60 s : 3825 | 70 s : 3375 | 80 s : 3000 | 100 s : 2400 | 120 s : 2025 | 150 s : 1650
+   D       40 s : 1319 | 50 s : 4500 | 60 s : 3825 | 70 s : 3375 | 80 s : 3000 | 100 s : 2400 | 120 s : 2025 | 150 s : 1650

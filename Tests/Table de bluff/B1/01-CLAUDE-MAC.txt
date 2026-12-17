@@ -1,0 +1,19 @@
+Je souhaite avancer sur le Mac. Je t’autorise à faire les vérifications ciblées ci-dessous puis les maquettes HTML locales de B2 et une spécification provisoire. Travaille dans un nouveau dossier indépendant du dépôt et de B1. Garde les originaux intacts. Aucun changement dans Git, Roblox Studio, les profils ou les scripts du jeu. Aucun envoi externe. Ne recrée pas B0, garde ses dépendances en attente de comparaison sur le PC.
+
+Commence par reproduire deux écarts dans une copie du simulateur. Si disponible, utilise le dossier verification du ZIP de reprise.
+
+• Dans bis_7_economie.py, le partage ne tient pas compte d’O4r. Les premiers ex æquo répétés peuvent dépasser l’objectif de 6 500 Crédits bruts par heure et par compte. Vérifie aussi le cas à 85 % cité au § 10.5. Propose une protection pour les partages répétés qui préserve les égalités légitimes et la neutralité des séries. Compare avant et après avec des joueurs honnêtes et des comptes complices. Présente les montants bruts et versés séparément. Distingue une cible d’équilibrage d’un plafond garanti.
+• Dans bluff.py, en mort subite, une déconnexion peut transmettre la décision à un joueur hors finale. Graine 12, trois joueurs, finalistes 0 et 2, décideur 1. Limite tous les remplacements aux finalistes encore admissibles. Vérifie les cas avec un seul finaliste connecté selon C12, les exclusions, la reprise, l’avance stricte et le partage. Ajoute ces cas aux tests avec des profils différents à chaque siège.
+
+Mes choix de travail pour les neuf points
+1. Mort subite A, un seul tour supplémentaire.
+2. Exclusion après trois expirations cumulées, avec avertissements. Distinguer une déconnexion reconnue de l’inactivité.
+3. Tester B + O4r avec 10 % du gain sur la part concernée, sous réserve des vérifications économiques. Ne pas figer la règle.
+4. Victoire réduite par O4r sans progression de mission de victoire, de bonus du jour ni de série. Conserver les séries du gagnant. Vérifier ce comportement dans le simulateur et le cas des réductions partielles.
+5. Maquetter le joker de défi en option à trois joueurs seulement, hors mort subite, avec comparaison sans joker. Pas d’activation par défaut.
+6. H5s pour l’habileté, H6 pour l’adaptation des parties 6 à 10. Conserver H5 en comparaison et les seuils existants.
+7. Grille provisoire de 150, 340 et 600 Crédits à deux, trois et quatre. Recalculer avec la mort subite A et trois expirations cumulées dans la même configuration.
+8. Prévoir un identifiant unique de partie enregistré avec la récompense pour éviter les doubles versements. Aucune modification du profil autorisée à ce stade.
+9. Tolérer les écarts de siège et de main pour le prototype. Garder l’entente à trois ouverte pour les tests humains avant de valider la version jouable.
+
+Rends un bilan court avec les preuves avant et après, les limites et les maquettes accessibles hors ligne. Prépare une nouvelle archive de transfert ne remplaçant aucun ZIP existant. Arrête-toi avant toute intégration, validation définitive ou démarrage de B3.

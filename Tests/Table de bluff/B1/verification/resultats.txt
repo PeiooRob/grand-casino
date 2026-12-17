@@ -1,0 +1,15 @@
+3 joueurs, 2000 partages sur 2000
+abus duree moyenne s 68.7
+brut [7647.61, 7647.61, 0.0]
+verse [6823.81, 6823.81, 0.0]
+typique duree moyenne s 176.9
+brut [3202.23, 3202.23, 0.0]
+verse [3202.23, 3202.23, 0.0]
+4 joueurs, 2000 partages sur 2000
+abus duree moyenne s 79.52
+brut [11066.46, 11066.46, 0.0, 0.0]
+verse [8266.62, 8266.62, 0.0, 0.0]
+typique duree moyenne s 217.28
+brut [4608.0, 4608.0, 0.0, 0.0]
+verse [4608.0, 4608.0, 0.0, 0.0]
+Finalistes [0, 2] decideurs hors finale [1]

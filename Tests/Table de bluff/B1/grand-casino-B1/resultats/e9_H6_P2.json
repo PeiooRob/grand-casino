@@ -1,0 +1,26 @@
+{
+ "H6_serie5": {
+  "moy": 0.7610900000000875,
+  "ic95": 0.003092175714051148,
+  "N": 10000
+ },
+ "_duree_s": 2.1,
+ "_N_donnes": 10000,
+ "_cfg": {
+  "joueurs": [
+   "H6",
+   "P2"
+  ],
+  "variantes": [
+   [
+    "r",
+    {
+     "decideur": "tournant",
+     "premier": "tours",
+     "expiration": "croire",
+     "n": 2
+    }
+   ]
+  ]
+ }
+}

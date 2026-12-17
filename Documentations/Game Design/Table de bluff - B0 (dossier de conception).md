@@ -1,8 +1,8 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-16
-source: D-81 (16/12/2026) ; lot B0 (audits, simulations, maquettes) ; aucune modification du jeu
+maj: 2026-12-17
+source: D-81 (16/12/2026) ; lot B0 (audits, simulations, maquettes) ; aucune modification du jeu ; états ajoutés le 17/12/2026 (D-82 à D-99)
 tags: [grand-casino, game-design, systeme/cartes, multijoueur, statut/propose]
 ---
 
@@ -14,6 +14,13 @@ Retour : [[Feuille de route]] · [[Table de bluff - Audit préalable]] · [[Déc
 > Lot **B0** autorisé le 16/12/2026 (D-81). **Aucun script, objet, profil ni donnée réelle n'a été modifié.** Les chiffres viennent de **simulations** (pas de parties réelles). Toutes les recommandations attendent l'accord du propriétaire, **un choix à la fois**. B1 ne commence pas sans son accord.
 > Livrable : `Grand-Casino-Bluff-B0.zip` sur le bureau (pages HTML hors ligne, maquettes interactives, simulations).
 
+> [!warning] Mise à jour du 17/12/2026 — B0 est conservé comme historique
+> - Pendant que B0 se faisait sur le PC, le propriétaire a fait faire **B1 et B1 bis sur le Mac**, et y a pris les décisions C1 à C15. Elles sont inscrites en **D-82 à D-98** ; la reprise sur le PC est D-99.
+> - B0 a suivi le **dossier d'instructions d'origine**. Plusieurs de ses règles sont remplacées : décideur tournant, points secrets, maîtres de jeu, déconnexions, liberté d'annonce.
+> - Ce dossier n'est **pas réécrit**. Le tableau du § 2 porte une colonne « État au 17/12/2026 » ; chaque note concernée porte un renvoi.
+> - ~~B1 ne commence pas sans son accord~~ : B1 et B1 bis sont faits. **B2 n'est pas commencé** et attend les arbitrages du propriétaire, puis son accord.
+> - Suite : [[Table de bluff - B1 et B1 bis (simulations)]] · [[B1-01 Réconciliation B0 et B1]] · [[B1-02 Décisions C1 à C15 et statuts]] · [[B1-03 Arbitrages avant B2 et défauts des simulations]].
+
 ## 1. Ce que le propriétaire a validé (D-81)
 
 - Clôture de la rénovation du hall en version 517 ; essais multijoueurs et matériels gardés dans la [[Checklist avant publication]] ; K-63 documenté pour plus tard.
@@ -24,20 +31,20 @@ Retour : [[Feuille de route]] · [[Table de bluff - Audit préalable]] · [[Déc
 
 ## 2. Principales recommandations
 
-| # | Sujet | Recommandation 💡 | Détail |
-|---|---|---|---|
-| 1 | Accès aux étages | Marque `libre = true` dans `CasinoConfig.ZONES` (réversible, aucun profil modifié), en lot séparé A1 ; ne pas oublier la boucle de position de `Zones` | [[B0-02 Accès aux étages]] |
-| 2 | Règles | Garder le cœur du dossier ; **essayer en B1 la variante « deux valeurs proposées » + départage** : égalités 13 / 8,5 / 7,3 % au lieu de 24 / 30 / 35 %, et le clic au hasard passe sous sa part équitable | [[B0-05 Équilibrage et profondeur]] |
-| 3 | Hypothèse des 33 % | Juste à 2 joueurs, fausse à 3 et 4 (bluff 20-25 %, défi 40-43 %) | [[B0-05 Équilibrage et profondeur]] |
-| 4 | Scores publics | Fin de tour à 3-4 joueurs, **fin de partie à 2** (sinon le bluff accepté se devine) | C8 |
-| 5 | Récompense | **150 crédits × nombre de joueurs** au vainqueur (300 / 450 / 600, dans la catégorie `cartes`) ; 10 XP par annonce résolue pour tous ; aucun crédit si le meilleur total est 0 | [[B0-06 Économie de la table]] |
-| 6 | Ententes | Durée minimale payante (90 s à 2, +30 s par joueur) ; série comptée seulement si un adversaire change | [[B0-06 Économie de la table]] |
-| 7 | Tables | 4 tables au total ; « tables occupées d'abord » + appel discret ; mode Apprentissage séparé, sans crédits, pour les serveurs peu peuplés | [[B0-07 Fréquentation et nombre de tables]] |
-| 8 | Emplacement | 1re table au **centre du Salon des cartes** ; tables suivantes dans l'aile ouest ; aile est gardée pour le Contrat secret et le Pli d'or | [[B0-03 Implantation au 2e étage]] |
-| 9 | Architecture | Moteur `TablesCroupier` : règles pures, partie, sièges, diffusion, croupier, récompenses, statistiques, diagnostic ; client séparé | [[B0-10 Plan technique]] |
-| 10 | Confidentialité | Aucune donnée secrète envoyée hors de son propriétaire ; « croire » identique en tout point pour vérité et bluff | [[B0-09 Sécurité et informations]] |
-| 11 | Présentation | « Jeu de cartes de déduction, sans mise » ; ni jetons, ni pot, ni « mise » ; questionnaire de maturité : thème casino → 13 ans et plus | [[B0-13 Conformité Roblox]] |
-| 12 | Immersion | Croupier nommé et animé, cartes physiques, réflexion et révélation sans fuite, réactions prédéfinies, effets de victoire cosmétiques sans tirage | [[B0-08 Social et immersion]] |
+| # | Sujet | Recommandation de B0 💡 | Détail | État au 17/12/2026 |
+|---|---|---|---|---|
+| 1 | Accès aux étages | Marque `libre = true` dans `CasinoConfig.ZONES` (réversible, aucun profil modifié), en lot séparé A1 ; ne pas oublier la boucle de position de `Zones` | [[B0-02 Accès aux étages]] | Règle ✅ confirmée (D-81, D-99). Application 🔒 : autorisation technique séparée ; rien de modifié |
+| 2 | Règles | Garder le cœur du dossier ; ~~**essayer en B1 la variante « deux valeurs proposées » + départage** : égalités 13 / 8,5 / 7,3 % au lieu de 24 / 30 / 35 %, et le clic au hasard passe sous sa part équitable~~ | [[B0-05 Équilibrage et profondeur]] | Variante **écartée** : huit valeurs libres, sans bluff forcé (✅ D-96, D-99). Décideur tournant (✅ D-97). Mort subite ⏳ (arbitrage 1) |
+| 3 | Hypothèse des 33 % | Juste à 2 joueurs, fausse à 3 et 4 (bluff 20-25 %, défi 40-43 %) | [[B0-05 Équilibrage et profondeur]] | Constat concordant avec le Mac |
+| 4 | Scores publics | ~~Fin de tour à 3-4 joueurs, **fin de partie à 2** (sinon le bluff accepté se devine)~~ | C8 | Remplacée (✅ D-89) : points secrets connus de leur seul propriétaire ; la fuite existait à toutes les tailles de table |
+| 5 | Récompense | ~~**150 crédits × nombre de joueurs** au vainqueur (300 / 450 / 600, dans la catégorie `cartes`) ; 10 XP par annonce résolue pour tous~~ ; aucun crédit si le meilleur total est 0 | [[B0-06 Économie de la table]] | Cadre ✅ D-86 ; score nul ✅ D-87. Montants ⏳ **non tranchés** (arbitrage 7) |
+| 6 | Ententes | ~~Durée minimale payante (90 s à 2, +30 s par joueur) ; série comptée seulement si un adversaire change~~ | [[B0-06 Économie de la table]] | Séries : ✅ D-88. Protections : 💡 arbitrage 3, non validé (défaut K-64 à corriger d'abord) |
+| 7 | Tables | 4 tables au total ; « tables occupées d'abord » + appel discret ; ~~mode Apprentissage séparé, sans crédits, pour les serveurs peu peuplés~~ | [[B0-07 Fréquentation et nombre de tables]] | Nombre de tables : **ouvert** (R1, R2). Joueur seul : entraînement facultatif contre Victoria (✅ D-84) |
+| 8 | Emplacement | 1re table au **centre du Salon des cartes** ; ~~tables suivantes dans l'aile ouest~~ ; aile est gardée pour le Contrat secret et le Pli d'or | [[B0-03 Implantation au 2e étage]] | Salon des cartes ✅ D-83 ; les 20 tables de la salle de jeux restent ; suite à revoir (R2) |
+| 9 | Architecture | Moteur `TablesCroupier` : règles pures, partie, sièges, diffusion, croupier, récompenses, statistiques, diagnostic ; client séparé | [[B0-10 Plan technique]] | ✅ D-82 ; base pour le lot B3 |
+| 10 | Confidentialité | Aucune donnée secrète envoyée hors de son propriétaire ; « croire » identique en tout point pour vérité et bluff | [[B0-09 Sécurité et informations]] | ✅ D-89, D-96 (règle anti-fuite) |
+| 11 | Présentation | « Jeu de cartes de déduction, sans mise » ; ni jetons, ni pot, ni « mise » ; questionnaire de maturité : thème casino → 13 ans et plus | [[B0-13 Conformité Roblox]] | Principe ✅ D-94 (les mécaniques priment sur le vocabulaire). Mots à choisir en B2 (R5) |
+| 12 | Immersion | ~~Croupier nommé~~ et animé, cartes physiques, réflexion et révélation sans fuite, réactions prédéfinies, effets de victoire cosmétiques sans tirage | [[B0-08 Social et immersion]] | Victoria, maîtresse de jeu (✅ D-92). Aucune offre en Robux à la table (✅ D-94) |
 
 ## 3. Les documents du dossier
 

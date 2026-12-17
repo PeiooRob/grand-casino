@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: dossier § 04, 05, 08, 13 ; CartesMulti, Recompenses, Statistiques (copie Scripts/, index du 16/12/2026) ; skills roblox-security-economy et roblox-social-systems (consignes compatibles)
 tags: [grand-casino, game-design, securite, multijoueur, statut/propose]
 ---
@@ -9,6 +9,15 @@ tags: [grand-casino, game-design, securite, multijoueur, statut/propose]
 # B0-09 — Sécurité et confidentialité des informations
 
 Retour : [[Table de bluff - B0 (dossier de conception)]].
+
+> [!warning] Mise à jour du 17/12/2026 — quatre éléments dépassés
+> Le tableau « qui voit quoi » et la liste des menaces **restent valables**. Quatre éléments sont dépassés :
+> - la ligne « valeurs proposées » : les huit valeurs sont libres (D-96) ;
+> - les délais de 20 s et 15 s : non tranchés (question R3) ;
+> - le siège libéré tout de suite : il est réservé 30 s (D-93) ;
+> - le coup automatique : aucun ordinateur ne joue pour un absent (D-90, D-93).
+>
+> Détail : [[B1-01 Réconciliation B0 et B1]], § 3.
 
 > [!important] Principe
 > **Le serveur décide de tout.** Le client n'envoie que des intentions : s'asseoir, prêt, annoncer (index de carte + valeur choisie dans une liste), croire, défier, réagir, quitter. **Un bluff accepté doit rester secret** : rien de ce qu'envoie le serveur aux autres ne doit permettre de le deviner.

@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-16
+maj: 2026-12-17
 source: DOC V2 sections E et F, NOTES_IdeesFutures (audit Rubis), référence de test du 01/12/2026, note de reprise Sapphire Tactics
 tags: [grand-casino, bug, systeme/tests]
 ---
@@ -173,6 +173,36 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 - Ascenseurs en Play : seul le contrôle géométrique des 10 arrivées est fait (audit).
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
+
+## Table de bluff, lots B1 et B1 bis (16 et 17/12/2026) et leur intégration au dépôt (17/12/2026, D-99) — hors du jeu
+
+> [!caution] Nature
+> **Aucun test dans Roblox Studio, aucun profil chargé.** B1 et B1 bis sont des **simulations Python faites sur le Mac**. Le PC n'a contrôlé que la **copie** des fichiers et rejoué trois scripts sur une copie de travail hors du dépôt. Rien n'est présenté comme une partie réelle.
+
+### Réalisés ✅ sur le PC (17/12/2026, contrôles d'intégration)
+- **GitHub, en lecture seule** : `main` local, `origin/main` et la branche distante sur le même commit `7e57775` (B0) ; dépôt propre ; aucun conflit.
+- **Copie** du dossier de reprise vers `Tests/Table de bluff/B1/` : 783 fichiers à la source, 783 à l'arrivée. Empreintes SHA-256 avant masquage : 783 identiques.
+- **Masquage** du chemin personnel du Mac : 3 fichiers modifiés, une occurrence chacun, 11 octets en moins chacun (`RAPPORT_B1.md`, `Transmission-C1-C15-actualise-Mac.md`, `outils/actualiser_transmission.py`). Après masquage : 780 empreintes identiques, 3 différentes et expliquées. Manifeste : `Tests/Table de bluff/B1/EMPREINTES.md`.
+- **Recherche de chemins personnels** dans la copie : il ne reste que l'expression de masquage de `rapport/generer_rapport.py`, qui ne contient aucun nom de compte.
+- **Syntaxe** des 30 scripts Python (analyse sans exécution) : 0 erreur. Aucun chemin absolu ni appel dangereux ; tous les chemins partent de l'emplacement du script.
+- **Rejoués sur une copie de travail hors du dépôt** (Python 3.13, Windows) :
+  - `rapport/generer_rapport.py` : le rapport HTML obtenu est identique à celui du dépôt, aux fins de ligne près ;
+  - `outils/actualiser_transmission.py` : « 39 remplacements », résultat identique à la transmission masquée, aux fins de ligne près ;
+  - `outils/nonregression_B1.py` : 2 400 parties sur 2 400 identiques, comme dans le journal du Mac ;
+  - `verification/verification.py` : sortie identique ligne à ligne à `resultats.txt` → les défauts **K-64** et **K-65** sont **reproduits**.
+- **`.graphifyignore`** : motifs contrôlés avec les fonctions de filtrage de Graphify, **sans lancer d'analyse** (`graphify-out/` inchangé). Sous `Tests/Table de bluff` : 728 JSON, 14 fichiers texte, 3 Markdown et 1 HTML exclus ; 34 scripts, 15 Markdown, 6 fichiers texte et 1 image vectorielle conservés. Les 2 JSON des autres dossiers de `Tests/` ne sont pas touchés.
+- **Documentation** : numéros D-82 à D-99 et K-64, K-65 vérifiés libres avant inscription ; 534 liens internes des notes nouvelles et modifiées contrôlés, aucun cassé, aucun nom de note ambigu ; statuts de D-82 à D-98 relus contre la transmission (C5 resserré aux seuls éléments marqués définitifs).
+- **Contrôle final** : empreintes recalculées en fin d'intervention (780 identiques, 3 masquées) ; manifeste cohérent avec la copie (783 lignes) ; `graphify-out/` inchangé depuis le 10/12/2026 ; originaux du bureau non modifiés.
+
+### Simulés sur le Mac 🧮 (non refaits sur le PC)
+- Toutes les études de B1 (étapes 0 à 9) et de B1 bis (`bis_1` à `bis_7b`) : environ 30 minutes de calcul, 726 fichiers de résultats. Chiffres et intervalles : [[RAPPORT_B1]] et [[RAPPORT_B1_bis]] ; résumé dans [[Table de bluff - B1 et B1 bis (simulations)]].
+- Le PC s'appuie sur ces résultats **tels que fournis** ; seule la non-régression (2 400 parties) a été rejouée.
+
+### Non testés ⚠️
+- Aucune vraie partie, aucun client Roblox, aucune durée chronométrée, rien dans Studio.
+- Effet des défauts K-64 et K-65 sur les résultats déjà produits : **non mesuré** (correction suspendue, D-99).
+- Empreinte du ZIP d'origine du Mac : ce ZIP n'est pas sur le PC ; seule la copie du bureau a servi de référence.
+- Fins de ligne : la copie garde celles du Mac. Git peut les convertir lors d'une prochaine récupération ; les empreintes changeraient alors sans que le texte change.
 
 ## Table de bluff, lot B0 (16/12/2026, D-81) — simulations hors du jeu
 

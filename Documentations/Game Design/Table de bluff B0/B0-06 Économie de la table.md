@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: simulations B0 (Tests/Table de bluff/B0/simulation_economie.py, 400 sessions par case) ; EconomieConfig (copie Scripts/, index du 16/12/2026) ; dossier § 08 ; [[Économie V2]]
 tags: [grand-casino, game-design, economie, systeme/cartes, statut/propose]
 ---
@@ -9,6 +9,14 @@ tags: [grand-casino, game-design, economie, systeme/cartes, statut/propose]
 # B0-06 — Économie de la table de bluff
 
 Retour : [[Table de bluff - B0 (dossier de conception)]] · [[Économie V2]].
+
+> [!warning] Mise à jour du 17/12/2026 — montants non tranchés
+> - Seul le **cadre** des récompenses est validé (D-86 : Économie V2 inchangée, principes des cas limites, résultat en quatre étapes). **Les montants ne le sont pas**, ni la règle « au seul vainqueur », encore provisoire.
+> - Les options de cette note (150 × joueurs, 10 XP par annonce, durée minimale payante) sont dépassées par les études du Mac, **sans décision définitive** : grille 150/340/600 préférée (arbitrage 7), protections contre les ententes (arbitrage 3).
+> - L'étude du Mac écarte la durée minimale payante : elle rend l'attente rentable.
+> - La partie économique du Mac contient un défaut non corrigé (K-64).
+>
+> Détail : [[B1-03 Arbitrages avant B2 et défauts des simulations]].
 
 > [!caution] Nature des chiffres
 > **Simulations** de sessions, avec les vraies règles de rendement de `EconomieConfig` (tranches 100 / 50 / 25 / 10 %, fenêtre de 60 min, plafond de sécurité 9 000) et les durées modélisées de [[B0-05 Équilibrage et profondeur]]. **Aucun paramètre de l'économie V2 n'est modifié.** Les montants ci-dessous sont des options à choisir (C5).

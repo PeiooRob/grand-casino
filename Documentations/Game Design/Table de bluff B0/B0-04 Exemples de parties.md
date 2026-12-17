@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: simulations B0 (exemples tirés de simulation_bluff.py, graine fixe) ; règles du dossier § 05
 tags: [grand-casino, game-design, systeme/cartes, statut/propose]
 ---
@@ -9,6 +9,9 @@ tags: [grand-casino, game-design, systeme/cartes, statut/propose]
 # B0-04 — Exemples de parties complètes
 
 Retour : [[Table de bluff - B0 (dossier de conception)]].
+
+> [!warning] Mise à jour du 17/12/2026 — exemples d'historique
+> Ces parties suivent les règles du dossier d'origine : **seul le joueur suivant décide**. Depuis, le propriétaire a validé le **décideur tournant** (D-97) et les points secrets connus de leur seul propriétaire (D-89). Ces exemples **ne décrivent plus les règles retenues**. De nouveaux exemples seront écrits en B2. Voir [[B1-01 Réconciliation B0 et B1]].
 
 > [!note] Nature
 > Parties **simulées** avec les règles du dossier (V0), entre profils programmés. Elles illustrent le déroulé, pas un résultat réel. Durées modélisées.

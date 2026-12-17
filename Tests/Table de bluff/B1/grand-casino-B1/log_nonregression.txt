@@ -1,0 +1,2 @@
+non-regression B1 : parties identiques 2400 / 2400
+python3 outils/nonregression_B1.py  1.27s user 0.04s system 90% cpu 1.438 total

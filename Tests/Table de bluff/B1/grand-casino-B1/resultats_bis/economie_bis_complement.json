@@ -1,0 +1,1495 @@
+{
+ "S1 deux amis honnetes (duel)|sans protection": {
+  "brut0": 2085.75,
+  "verse0": 2085.75,
+  "xp0": 719.1499999999996,
+  "vict0": 13.106666666666662,
+  "vict_plein0": 13.106666666666662,
+  "serie0": 4.003333333333322,
+  "brut_moy": 2097.0,
+  "verse_moy": 2097.0,
+  "parties": 28.376666666666665
+ },
+ "S1 deux amis honnetes (duel)|B": {
+  "brut0": 2085.75,
+  "verse0": 2085.75,
+  "xp0": 719.1499999999996,
+  "vict0": 13.106666666666662,
+  "vict_plein0": 13.106666666666662,
+  "serie0": 4.003333333333322,
+  "brut_moy": 2097.0,
+  "verse_moy": 2097.0,
+  "parties": 28.376666666666665
+ },
+ "S1 deux amis honnetes (duel)|C": {
+  "brut0": 2085.75,
+  "verse0": 2085.75,
+  "xp0": 719.1499999999996,
+  "vict0": 13.106666666666662,
+  "vict_plein0": 13.106666666666662,
+  "serie0": 4.003333333333322,
+  "brut_moy": 2097.0,
+  "verse_moy": 2097.0,
+  "parties": 28.376666666666665
+ },
+ "S1 deux amis honnetes (duel)|C+O4": {
+  "brut0": 2080.5,
+  "verse0": 2080.5,
+  "xp0": 718.0999999999998,
+  "vict0": 13.106666666666662,
+  "vict_plein0": 13.059999999999992,
+  "serie0": 4.003333333333322,
+  "brut_moy": 2089.3125,
+  "verse_moy": 2089.3125,
+  "parties": 28.376666666666665
+ },
+ "S1 deux amis honnetes (duel)|B+O4r:5:0.85": {
+  "brut0": 2070.75,
+  "verse0": 2070.75,
+  "xp0": 716.1499999999999,
+  "vict0": 13.106666666666662,
+  "vict_plein0": 12.973333333333326,
+  "serie0": 4.003333333333322,
+  "brut_moy": 2078.0625,
+  "verse_moy": 2078.0625,
+  "parties": 28.376666666666665
+ },
+ "S1 deux amis honnetes (duel)|B+O4r:6:0.9": {
+  "brut0": 2083.5,
+  "verse0": 2083.5,
+  "xp0": 718.6999999999997,
+  "vict0": 13.106666666666662,
+  "vict_plein0": 13.08666666666666,
+  "serie0": 4.003333333333322,
+  "brut_moy": 2092.875,
+  "verse_moy": 2092.875,
+  "parties": 28.376666666666665
+ },
+ "S1 deux amis honnetes (duel)|B+O4r:8:0.9": {
+  "brut0": 2085.0,
+  "verse0": 2085.0,
+  "xp0": 718.9999999999997,
+  "vict0": 13.106666666666662,
+  "vict_plein0": 13.099999999999994,
+  "serie0": 4.003333333333322,
+  "brut_moy": 2095.5,
+  "verse_moy": 2095.5,
+  "parties": 28.376666666666665
+ },
+ "S1 deux amis honnetes (duel)|C+O4r:6:0.9": {
+  "brut0": 2083.5,
+  "verse0": 2083.5,
+  "xp0": 718.6999999999997,
+  "vict0": 13.106666666666662,
+  "vict_plein0": 13.08666666666666,
+  "serie0": 4.003333333333322,
+  "brut_moy": 2092.875,
+  "verse_moy": 2092.875,
+  "parties": 28.376666666666665
+ },
+ "S1 deux amis honnetes (duel)|B+O4r:6:0.9:0.1": {
+  "brut0": 2083.05,
+  "verse0": 2083.05,
+  "xp0": 718.6099999999998,
+  "vict0": 13.106666666666662,
+  "vict_plein0": 13.08666666666666,
+  "serie0": 4.003333333333322,
+  "brut_moy": 2092.05,
+  "verse_moy": 2092.05,
+  "parties": 28.376666666666665
+ },
+ "S2 niveaux tres differents (H5s-H1)|sans protection": {
+  "brut0": 2825.25,
+  "verse0": 2825.25,
+  "xp0": 867.0499999999997,
+  "vict0": 18.333333333333325,
+  "vict_plein0": 18.333333333333325,
+  "serie0": 6.463333333333328,
+  "brut_moy": 2142.0,
+  "verse_moy": 2142.0,
+  "parties": 29.696666666666665
+ },
+ "S2 niveaux tres differents (H5s-H1)|B": {
+  "brut0": 2825.25,
+  "verse0": 2825.25,
+  "xp0": 867.0499999999997,
+  "vict0": 18.333333333333325,
+  "vict_plein0": 18.333333333333325,
+  "serie0": 6.463333333333328,
+  "brut_moy": 2142.0,
+  "verse_moy": 2142.0,
+  "parties": 29.696666666666665
+ },
+ "S2 niveaux tres differents (H5s-H1)|C": {
+  "brut0": 2825.25,
+  "verse0": 2825.25,
+  "xp0": 867.0499999999997,
+  "vict0": 18.333333333333325,
+  "vict_plein0": 18.333333333333325,
+  "serie0": 6.463333333333328,
+  "brut_moy": 2142.0,
+  "verse_moy": 2142.0,
+  "parties": 29.696666666666665
+ },
+ "S2 niveaux tres differents (H5s-H1)|C+O4": {
+  "brut0": 2755.125,
+  "verse0": 2755.125,
+  "xp0": 853.0249999999996,
+  "vict0": 18.333333333333325,
+  "vict_plein0": 17.709999999999997,
+  "serie0": 6.463333333333328,
+  "brut_moy": 2106.9375,
+  "verse_moy": 2106.9375,
+  "parties": 29.696666666666665
+ },
+ "S2 niveaux tres differents (H5s-H1)|B+O4r:5:0.85": {
+  "brut0": 2601.75,
+  "verse0": 2601.75,
+  "xp0": 822.3499999999993,
+  "vict0": 18.333333333333325,
+  "vict_plein0": 16.34666666666666,
+  "serie0": 6.463333333333328,
+  "brut_moy": 2028.75,
+  "verse_moy": 2028.75,
+  "parties": 29.696666666666665
+ },
+ "S2 niveaux tres differents (H5s-H1)|B+O4r:6:0.9": {
+  "brut0": 2720.625,
+  "verse0": 2720.625,
+  "xp0": 846.1249999999997,
+  "vict0": 18.333333333333325,
+  "vict_plein0": 17.403333333333332,
+  "serie0": 6.463333333333328,
+  "brut_moy": 2089.5,
+  "verse_moy": 2089.5,
+  "parties": 29.696666666666665
+ },
+ "S2 niveaux tres differents (H5s-H1)|B+O4r:8:0.9": {
+  "brut0": 2747.25,
+  "verse0": 2747.25,
+  "xp0": 851.4499999999997,
+  "vict0": 18.333333333333325,
+  "vict_plein0": 17.639999999999986,
+  "serie0": 6.463333333333328,
+  "brut_moy": 2102.8125,
+  "verse_moy": 2102.8125,
+  "parties": 29.696666666666665
+ },
+ "S2 niveaux tres differents (H5s-H1)|C+O4r:6:0.9": {
+  "brut0": 2720.625,
+  "verse0": 2720.625,
+  "xp0": 846.1249999999997,
+  "vict0": 18.333333333333325,
+  "vict_plein0": 17.403333333333332,
+  "serie0": 6.463333333333328,
+  "brut_moy": 2089.5,
+  "verse_moy": 2089.5,
+  "parties": 29.696666666666665
+ },
+ "S2 niveaux tres differents (H5s-H1)|B+O4r:6:0.9:0.1": {
+  "brut0": 2699.7000000000003,
+  "verse0": 2699.7000000000003,
+  "xp0": 841.9399999999997,
+  "vict0": 18.333333333333325,
+  "vict_plein0": 17.403333333333332,
+  "serie0": 6.463333333333328,
+  "brut_moy": 2079.0,
+  "verse_moy": 2079.0,
+  "parties": 29.696666666666665
+ },
+ "S2b niveaux tres differents (H6-H1, 1re partie)|sans protection": {
+  "brut0": 2117.5,
+  "verse0": 2117.5,
+  "xp0": 725.4999999999995,
+  "vict0": 13.913333333333329,
+  "vict_plein0": 13.913333333333329,
+  "serie0": 3.9733333333333216,
+  "brut_moy": 2248.25,
+  "verse_moy": 2248.25,
+  "parties": 29.976666666666667
+ },
+ "S2b niveaux tres differents (H6-H1, 1re partie)|B": {
+  "brut0": 2117.5,
+  "verse0": 2117.5,
+  "xp0": 725.4999999999995,
+  "vict0": 13.913333333333329,
+  "vict_plein0": 13.913333333333329,
+  "serie0": 3.9733333333333216,
+  "brut_moy": 2248.25,
+  "verse_moy": 2248.25,
+  "parties": 29.976666666666667
+ },
+ "S2b niveaux tres differents (H6-H1, 1re partie)|C": {
+  "brut0": 2117.5,
+  "verse0": 2117.5,
+  "xp0": 725.4999999999995,
+  "vict0": 13.913333333333329,
+  "vict_plein0": 13.913333333333329,
+  "serie0": 3.9733333333333216,
+  "brut_moy": 2248.25,
+  "verse_moy": 2248.25,
+  "parties": 29.976666666666667
+ },
+ "S2b niveaux tres differents (H6-H1, 1re partie)|C+O4": {
+  "brut0": 2112.25,
+  "verse0": 2112.25,
+  "xp0": 724.4499999999996,
+  "vict0": 13.913333333333329,
+  "vict_plein0": 13.866666666666662,
+  "serie0": 3.9733333333333216,
+  "brut_moy": 2241.125,
+  "verse_moy": 2241.125,
+  "parties": 29.976666666666667
+ },
+ "S2b niveaux tres differents (H6-H1, 1re partie)|B+O4r:5:0.85": {
+  "brut0": 2101.75,
+  "verse0": 2101.75,
+  "xp0": 722.3499999999996,
+  "vict0": 13.913333333333329,
+  "vict_plein0": 13.773333333333326,
+  "serie0": 3.9733333333333216,
+  "brut_moy": 2227.625,
+  "verse_moy": 2227.625,
+  "parties": 29.976666666666667
+ },
+ "S2b niveaux tres differents (H6-H1, 1re partie)|B+O4r:6:0.9": {
+  "brut0": 2114.875,
+  "verse0": 2114.875,
+  "xp0": 724.9749999999996,
+  "vict0": 13.913333333333329,
+  "vict_plein0": 13.889999999999995,
+  "serie0": 3.9733333333333216,
+  "brut_moy": 2244.3125,
+  "verse_moy": 2244.3125,
+  "parties": 29.976666666666667
+ },
+ "S2b niveaux tres differents (H6-H1, 1re partie)|B+O4r:8:0.9": {
+  "brut0": 2116.75,
+  "verse0": 2116.75,
+  "xp0": 725.3499999999996,
+  "vict0": 13.913333333333329,
+  "vict_plein0": 13.906666666666663,
+  "serie0": 3.9733333333333216,
+  "brut_moy": 2247.3125,
+  "verse_moy": 2247.3125,
+  "parties": 29.976666666666667
+ },
+ "S2b niveaux tres differents (H6-H1, 1re partie)|C+O4r:6:0.9": {
+  "brut0": 2114.875,
+  "verse0": 2114.875,
+  "xp0": 724.9749999999996,
+  "vict0": 13.913333333333329,
+  "vict_plein0": 13.889999999999995,
+  "serie0": 3.9733333333333216,
+  "brut_moy": 2244.3125,
+  "verse_moy": 2244.3125,
+  "parties": 29.976666666666667
+ },
+ "S2b niveaux tres differents (H6-H1, 1re partie)|B+O4r:6:0.9:0.1": {
+  "brut0": 2114.3500000000004,
+  "verse0": 2114.3500000000004,
+  "xp0": 724.8699999999995,
+  "vict0": 13.913333333333329,
+  "vict_plein0": 13.889999999999995,
+  "serie0": 3.9733333333333216,
+  "brut_moy": 2243.525,
+  "verse_moy": 2243.525,
+  "parties": 29.976666666666667
+ },
+ "S3 experimente contre 3 debutants (4j)|sans protection": {
+  "brut0": 4339.999999999998,
+  "verse0": 4322.333333333332,
+  "xp0": 1149.5000000000002,
+  "vict0": 6.85666666666666,
+  "vict_plein0": 6.85666666666666,
+  "serie0": 2.8733333333333326,
+  "brut_moy": 2482.5000000000005,
+  "verse_moy": 2478.083333333334,
+  "parties": 16.606666666666666
+ },
+ "S3 experimente contre 3 debutants (4j)|B": {
+  "brut0": 4339.999999999998,
+  "verse0": 4322.333333333332,
+  "xp0": 1149.5000000000002,
+  "vict0": 6.85666666666666,
+  "vict_plein0": 6.85666666666666,
+  "serie0": 2.8733333333333326,
+  "brut_moy": 2482.5000000000005,
+  "verse_moy": 2478.083333333334,
+  "parties": 16.606666666666666
+ },
+ "S3 experimente contre 3 debutants (4j)|C": {
+  "brut0": 4339.999999999998,
+  "verse0": 4322.333333333332,
+  "xp0": 1149.5000000000002,
+  "vict0": 6.85666666666666,
+  "vict_plein0": 6.85666666666666,
+  "serie0": 2.8733333333333326,
+  "brut_moy": 2482.5000000000005,
+  "verse_moy": 2478.083333333334,
+  "parties": 16.606666666666666
+ },
+ "S3 experimente contre 3 debutants (4j)|C+O4": {
+  "brut0": 4120.999999999998,
+  "verse0": 4118.999999999998,
+  "xp0": 1108.8333333333344,
+  "vict0": 6.85666666666666,
+  "vict_plein0": 5.633333333333333,
+  "serie0": 2.8733333333333326,
+  "brut_moy": 2420.1250000000005,
+  "verse_moy": 2419.6250000000005,
+  "parties": 16.606666666666666
+ },
+ "S3 experimente contre 3 debutants (4j)|B+O4r:5:0.85": {
+  "brut0": 3853.999999999998,
+  "verse0": 3853.999999999998,
+  "xp0": 1055.8333333333344,
+  "vict0": 6.85666666666666,
+  "vict_plein0": 4.7933333333333294,
+  "serie0": 2.8733333333333326,
+  "brut_moy": 2348.0,
+  "verse_moy": 2348.0,
+  "parties": 16.606666666666666
+ },
+ "S3 experimente contre 3 debutants (4j)|B+O4r:6:0.9": {
+  "brut0": 4145.499999999998,
+  "verse0": 4144.999999999998,
+  "xp0": 1114.0333333333338,
+  "vict0": 6.85666666666666,
+  "vict_plein0": 5.873333333333327,
+  "serie0": 2.8733333333333326,
+  "brut_moy": 2431.2500000000005,
+  "verse_moy": 2431.1250000000005,
+  "parties": 16.606666666666666
+ },
+ "S3 experimente contre 3 debutants (4j)|B+O4r:8:0.9": {
+  "brut0": 4239.499999999998,
+  "verse0": 4237.999999999998,
+  "xp0": 1132.6333333333337,
+  "vict0": 6.85666666666666,
+  "vict_plein0": 6.416666666666665,
+  "serie0": 2.8733333333333326,
+  "brut_moy": 2457.3750000000005,
+  "verse_moy": 2457.0000000000005,
+  "parties": 16.606666666666666
+ },
+ "S3 experimente contre 3 debutants (4j)|C+O4r:6:0.9": {
+  "brut0": 4145.499999999998,
+  "verse0": 4144.999999999998,
+  "xp0": 1114.0333333333338,
+  "vict0": 6.85666666666666,
+  "vict_plein0": 5.873333333333327,
+  "serie0": 2.8733333333333326,
+  "brut_moy": 2431.2500000000005,
+  "verse_moy": 2431.1250000000005,
+  "parties": 16.606666666666666
+ },
+ "S3 experimente contre 3 debutants (4j)|B+O4r:6:0.9:0.1": {
+  "brut0": 4106.6,
+  "verse0": 4106.500000000001,
+  "xp0": 1106.3333333333337,
+  "vict0": 6.85666666666666,
+  "vict_plein0": 5.873333333333327,
+  "serie0": 2.8733333333333326,
+  "brut_moy": 2421.000000000001,
+  "verse_moy": 2420.9750000000013,
+  "parties": 16.606666666666666
+ },
+ "S8 deux joueurs honnetes RAPIDES|sans protection": {
+  "brut0": 3258.5,
+  "verse0": 3258.5,
+  "xp0": 953.6999999999997,
+  "vict0": 20.55333333333334,
+  "vict_plein0": 20.55333333333334,
+  "serie0": 4.82666666666666,
+  "brut_moy": 3249.5,
+  "verse_moy": 3249.5,
+  "parties": 44.00666666666667
+ },
+ "S8 deux joueurs honnetes RAPIDES|B": {
+  "brut0": 3258.4512204062444,
+  "verse0": 3258.4512204062444,
+  "xp0": 953.6902440812486,
+  "vict0": 20.55333333333334,
+  "vict_plein0": 20.533333333333342,
+  "serie0": 4.82666666666666,
+  "brut_moy": 3249.446465419537,
+  "verse_moy": 3249.446465419537,
+  "parties": 44.00666666666667
+ },
+ "S8 deux joueurs honnetes RAPIDES|C": {
+  "brut0": 3258.5,
+  "verse0": 3258.5,
+  "xp0": 953.6999999999997,
+  "vict0": 20.55333333333334,
+  "vict_plein0": 20.55333333333334,
+  "serie0": 4.82666666666666,
+  "brut_moy": 3249.5,
+  "verse_moy": 3249.5,
+  "parties": 44.00666666666667
+ },
+ "S8 deux joueurs honnetes RAPIDES|C+O4": {
+  "brut0": 3256.25,
+  "verse0": 3256.25,
+  "xp0": 953.2499999999995,
+  "vict0": 20.55333333333334,
+  "vict_plein0": 20.533333333333342,
+  "serie0": 4.82666666666666,
+  "brut_moy": 3245.5625,
+  "verse_moy": 3245.5625,
+  "parties": 44.00666666666667
+ },
+ "S8 deux joueurs honnetes RAPIDES|B+O4r:5:0.85": {
+  "brut0": 3245.3262204062444,
+  "verse0": 3245.3262204062444,
+  "xp0": 951.0652440812487,
+  "vict0": 20.55333333333334,
+  "vict_plein0": 20.416666666666675,
+  "serie0": 4.82666666666666,
+  "brut_moy": 3234.821465419537,
+  "verse_moy": 3234.821465419537,
+  "parties": 44.00666666666667
+ },
+ "S8 deux joueurs honnetes RAPIDES|B+O4r:6:0.9": {
+  "brut0": 3256.9512204062444,
+  "verse0": 3256.9512204062444,
+  "xp0": 953.3902440812485,
+  "vict0": 20.55333333333334,
+  "vict_plein0": 20.520000000000007,
+  "serie0": 4.82666666666666,
+  "brut_moy": 3247.008965419537,
+  "verse_moy": 3247.008965419537,
+  "parties": 44.00666666666667
+ },
+ "S8 deux joueurs honnetes RAPIDES|B+O4r:8:0.9": {
+  "brut0": 3257.7012204062444,
+  "verse0": 3257.7012204062444,
+  "xp0": 953.5402440812486,
+  "vict0": 20.55333333333334,
+  "vict_plein0": 20.526666666666674,
+  "serie0": 4.82666666666666,
+  "brut_moy": 3248.321465419537,
+  "verse_moy": 3248.321465419537,
+  "parties": 44.00666666666667
+ },
+ "S8 deux joueurs honnetes RAPIDES|C+O4r:6:0.9": {
+  "brut0": 3257.0,
+  "verse0": 3257.0,
+  "xp0": 953.3999999999996,
+  "vict0": 20.55333333333334,
+  "vict_plein0": 20.540000000000006,
+  "serie0": 4.82666666666666,
+  "brut_moy": 3247.0625,
+  "verse_moy": 3247.0625,
+  "parties": 44.00666666666667
+ },
+ "S8 deux joueurs honnetes RAPIDES|B+O4r:6:0.9:0.1": {
+  "brut0": 3256.651220406244,
+  "verse0": 3256.651220406244,
+  "xp0": 953.3302440812486,
+  "vict0": 20.55333333333334,
+  "vict_plein0": 20.520000000000007,
+  "serie0": 4.82666666666666,
+  "brut_moy": 3246.5214654195374,
+  "verse_moy": 3246.5214654195374,
+  "parties": 44.00666666666667
+ },
+ "S10 nourrissage deguise (90 %), juste au-dessus du seuil|sans protection": {
+  "brut0": 8007.5,
+  "verse0": 7003.75,
+  "xp0": 1702.7499999999986,
+  "vict0": 53.38333333333328,
+  "vict_plein0": 53.38333333333328,
+  "serie0": 22.79333333333332,
+  "brut_moy": 4425.0,
+  "verse_moy": 3923.125,
+  "parties": 59.0
+ },
+ "S10 nourrissage deguise (90 %), juste au-dessus du seuil|B": {
+  "brut0": 8007.5,
+  "verse0": 7003.75,
+  "xp0": 1702.7499999999986,
+  "vict0": 53.38333333333328,
+  "vict_plein0": 53.38333333333328,
+  "serie0": 22.79333333333332,
+  "brut_moy": 4425.0,
+  "verse_moy": 3923.125,
+  "parties": 59.0
+ },
+ "S10 nourrissage deguise (90 %), juste au-dessus du seuil|C": {
+  "brut0": 8007.5,
+  "verse0": 7003.75,
+  "xp0": 1702.7499999999986,
+  "vict0": 53.38333333333328,
+  "vict_plein0": 53.38333333333328,
+  "serie0": 22.79333333333332,
+  "brut_moy": 4425.0,
+  "verse_moy": 3923.125,
+  "parties": 59.0
+ },
+ "S10 nourrissage deguise (90 %), juste au-dessus du seuil|C+O4": {
+  "brut0": 7263.875,
+  "verse0": 6592.0,
+  "xp0": 1620.3999999999976,
+  "vict0": 53.38333333333328,
+  "vict_plein0": 46.7733333333333,
+  "serie0": 22.79333333333332,
+  "brut_moy": 4053.1875,
+  "verse_moy": 3717.25,
+  "parties": 59.0
+ },
+ "S10 nourrissage deguise (90 %), juste au-dessus du seuil|B+O4r:5:0.85": {
+  "brut0": 3255.5,
+  "verse0": 3234.0625,
+  "xp0": 948.8124999999991,
+  "vict0": 53.38333333333328,
+  "vict_plein0": 11.143333333333365,
+  "serie0": 22.79333333333332,
+  "brut_moy": 2049.0,
+  "verse_moy": 2038.28125,
+  "parties": 59.0
+ },
+ "S10 nourrissage deguise (90 %), juste au-dessus du seuil|B+O4r:6:0.9": {
+  "brut0": 4726.625,
+  "verse0": 4563.5,
+  "xp0": 1214.699999999999,
+  "vict0": 53.38333333333328,
+  "vict_plein0": 24.22000000000001,
+  "serie0": 22.79333333333332,
+  "brut_moy": 2784.5625,
+  "verse_moy": 2703.0,
+  "parties": 59.0
+ },
+ "S10 nourrissage deguise (90 %), juste au-dessus du seuil|B+O4r:8:0.9": {
+  "brut0": 4849.625,
+  "verse0": 4676.125,
+  "xp0": 1237.2249999999995,
+  "vict0": 53.38333333333328,
+  "vict_plein0": 25.313333333333368,
+  "serie0": 22.79333333333332,
+  "brut_moy": 2846.0625,
+  "verse_moy": 2759.3125,
+  "parties": 59.0
+ },
+ "S10 nourrissage deguise (90 %), juste au-dessus du seuil|C+O4r:6:0.9": {
+  "brut0": 4726.625,
+  "verse0": 4563.5,
+  "xp0": 1214.699999999999,
+  "vict0": 53.38333333333328,
+  "vict_plein0": 24.22000000000001,
+  "serie0": 22.79333333333332,
+  "brut_moy": 2784.5625,
+  "verse_moy": 2703.0,
+  "parties": 59.0
+ },
+ "S10 nourrissage deguise (90 %), juste au-dessus du seuil|B+O4r:6:0.9:0.1": {
+  "brut0": 4070.4499999999966,
+  "verse0": 3922.099999999998,
+  "xp0": 1086.4199999999987,
+  "vict0": 53.38333333333328,
+  "vict_plein0": 24.22000000000001,
+  "serie0": 22.79333333333332,
+  "brut_moy": 2456.4749999999985,
+  "verse_moy": 2382.2999999999993,
+  "parties": 59.0
+ },
+ "S10b nourrissage deguise (90 %), rythme typique|sans protection": {
+  "brut0": 4015.0,
+  "verse0": 4015.0,
+  "xp0": 1104.9999999999998,
+  "vict0": 26.766666666666612,
+  "vict_plein0": 26.766666666666612,
+  "serie0": 16.19999999999999,
+  "brut_moy": 2219.0,
+  "verse_moy": 2219.0,
+  "parties": 29.586666666666666
+ },
+ "S10b nourrissage deguise (90 %), rythme typique|B": {
+  "brut0": 4015.0,
+  "verse0": 4015.0,
+  "xp0": 1104.9999999999998,
+  "vict0": 26.766666666666612,
+  "vict_plein0": 26.766666666666612,
+  "serie0": 16.19999999999999,
+  "brut_moy": 2219.0,
+  "verse_moy": 2219.0,
+  "parties": 29.586666666666666
+ },
+ "S10b nourrissage deguise (90 %), rythme typique|C": {
+  "brut0": 4015.0,
+  "verse0": 4015.0,
+  "xp0": 1104.9999999999998,
+  "vict0": 26.766666666666612,
+  "vict_plein0": 26.766666666666612,
+  "serie0": 16.19999999999999,
+  "brut_moy": 2219.0,
+  "verse_moy": 2219.0,
+  "parties": 29.586666666666666
+ },
+ "S10b nourrissage deguise (90 %), rythme typique|C+O4": {
+  "brut0": 3381.25,
+  "verse0": 3381.25,
+  "xp0": 978.25,
+  "vict0": 26.766666666666612,
+  "vict_plein0": 21.133333333333308,
+  "serie0": 16.19999999999999,
+  "brut_moy": 1902.125,
+  "verse_moy": 1902.125,
+  "parties": 29.586666666666666
+ },
+ "S10b nourrissage deguise (90 %), rythme typique|B+O4r:5:0.85": {
+  "brut0": 1898.5,
+  "verse0": 1898.5,
+  "xp0": 681.7000000000008,
+  "vict0": 26.766666666666612,
+  "vict_plein0": 7.953333333333349,
+  "serie0": 16.19999999999999,
+  "brut_moy": 1160.75,
+  "verse_moy": 1160.75,
+  "parties": 29.586666666666666
+ },
+ "S10b nourrissage deguise (90 %), rythme typique|B+O4r:6:0.9": {
+  "brut0": 2518.375,
+  "verse0": 2518.375,
+  "xp0": 805.6750000000002,
+  "vict0": 26.766666666666612,
+  "vict_plein0": 13.463333333333354,
+  "serie0": 16.19999999999999,
+  "brut_moy": 1470.6875,
+  "verse_moy": 1470.6875,
+  "parties": 29.586666666666666
+ },
+ "S10b nourrissage deguise (90 %), rythme typique|B+O4r:8:0.9": {
+  "brut0": 2628.25,
+  "verse0": 2628.25,
+  "xp0": 827.6500000000001,
+  "vict0": 26.766666666666612,
+  "vict_plein0": 14.440000000000014,
+  "serie0": 16.19999999999999,
+  "brut_moy": 1525.625,
+  "verse_moy": 1525.625,
+  "parties": 29.586666666666666
+ },
+ "S10b nourrissage deguise (90 %), rythme typique|C+O4r:6:0.9": {
+  "brut0": 2518.375,
+  "verse0": 2518.375,
+  "xp0": 805.6750000000002,
+  "vict0": 26.766666666666612,
+  "vict_plein0": 13.463333333333354,
+  "serie0": 16.19999999999999,
+  "brut_moy": 1470.6875,
+  "verse_moy": 1470.6875,
+  "parties": 29.586666666666666
+ },
+ "S10b nourrissage deguise (90 %), rythme typique|B+O4r:6:0.9:0.1": {
+  "brut0": 2219.0500000000006,
+  "verse0": 2219.0500000000006,
+  "xp0": 745.81,
+  "vict0": 26.766666666666612,
+  "vict_plein0": 13.463333333333354,
+  "serie0": 16.19999999999999,
+  "brut_moy": 1321.0250000000003,
+  "verse_moy": 1321.0250000000003,
+  "parties": 29.586666666666666
+ },
+ "S4b nourrissage a sens unique, vitesse max|sans protection": {
+  "brut0": 10800.0,
+  "verse0": 8199.999999999964,
+  "xp0": 1942.0000000000061,
+  "vict0": 72.0,
+  "vict_plein0": 72.0,
+  "serie0": 72.0,
+  "brut_moy": 5400.0,
+  "verse_moy": 4099.999999999982,
+  "parties": 72.0
+ },
+ "S4b nourrissage a sens unique, vitesse max|B": {
+  "brut0": 8980.20179425652,
+  "verse0": 7490.100897128258,
+  "xp0": 1800.020179425652,
+  "vict0": 72.0,
+  "vict_plein0": 0.0,
+  "serie0": 72.0,
+  "brut_moy": 4490.10089712826,
+  "verse_moy": 3745.050448564129,
+  "parties": 72.0
+ },
+ "S4b nourrissage a sens unique, vitesse max|C": {
+  "brut0": 3150.0,
+  "verse0": 3150.0,
+  "xp0": 932.0000000000032,
+  "vict0": 72.0,
+  "vict_plein0": 2.99999999999998,
+  "serie0": 72.0,
+  "brut_moy": 1575.0,
+  "verse_moy": 1575.0,
+  "parties": 72.0
+ },
+ "S4b nourrissage a sens unique, vitesse max|C+O4": {
+  "brut0": 1181.25,
+  "verse0": 1181.25,
+  "xp0": 538.2500000000019,
+  "vict0": 72.0,
+  "vict_plein0": 2.99999999999998,
+  "serie0": 72.0,
+  "brut_moy": 590.625,
+  "verse_moy": 590.625,
+  "parties": 72.0
+ },
+ "S4b nourrissage a sens unique, vitesse max|B+O4r:5:0.85": {
+  "brut0": 2619.201288862728,
+  "verse0": 2619.201288862728,
+  "xp0": 825.8402577725459,
+  "vict0": 72.0,
+  "vict_plein0": 0.0,
+  "serie0": 72.0,
+  "brut_moy": 1309.600644431364,
+  "verse_moy": 1309.600644431364,
+  "parties": 72.0
+ },
+ "S4b nourrissage a sens unique, vitesse max|B+O4r:6:0.9": {
+  "brut0": 2712.7686620441573,
+  "verse0": 2712.7686620441573,
+  "xp0": 844.5537324088309,
+  "vict0": 72.0,
+  "vict_plein0": 0.0,
+  "serie0": 72.0,
+  "brut_moy": 1356.3843310220786,
+  "verse_moy": 1356.3843310220786,
+  "parties": 72.0
+ },
+ "S4b nourrissage a sens unique, vitesse max|B+O4r:8:0.9": {
+  "brut0": 2899.8279705678106,
+  "verse0": 2899.8279705678106,
+  "xp0": 881.9655941135615,
+  "vict0": 72.0,
+  "vict_plein0": 0.0,
+  "serie0": 72.0,
+  "brut_moy": 1449.9139852839053,
+  "verse_moy": 1449.9139852839053,
+  "parties": 72.0
+ },
+ "S4b nourrissage a sens unique, vitesse max|C+O4r:6:0.9": {
+  "brut0": 1237.5,
+  "verse0": 1237.5,
+  "xp0": 549.499999999999,
+  "vict0": 72.0,
+  "vict_plein0": 2.99999999999998,
+  "serie0": 72.0,
+  "brut_moy": 618.75,
+  "verse_moy": 618.75,
+  "parties": 72.0
+ },
+ "S4b nourrissage a sens unique, vitesse max|B+O4r:6:0.9:0.1": {
+  "brut0": 1459.2820356016846,
+  "verse0": 1459.2820356016846,
+  "xp0": 593.8564071203377,
+  "vict0": 72.0,
+  "vict_plein0": 0.0,
+  "serie0": 72.0,
+  "brut_moy": 729.6410178008423,
+  "verse_moy": 729.6410178008423,
+  "parties": 72.0
+ },
+ "S9 deux comptes alternes qui attendent jusqu'au seuil|sans protection": {
+  "brut0": 4431.5,
+  "verse0": 4431.0,
+  "xp0": 1188.1999999999985,
+  "vict0": 29.543333333333322,
+  "vict_plein0": 29.543333333333322,
+  "serie0": 5.196666666666658,
+  "brut_moy": 4425.0,
+  "verse_moy": 4424.75,
+  "parties": 59.0
+ },
+ "S9 deux comptes alternes qui attendent jusqu'au seuil|B": {
+  "brut0": 4431.5,
+  "verse0": 4431.0,
+  "xp0": 1188.1999999999985,
+  "vict0": 29.543333333333322,
+  "vict_plein0": 29.543333333333322,
+  "serie0": 5.196666666666658,
+  "brut_moy": 4425.0,
+  "verse_moy": 4424.75,
+  "parties": 59.0
+ },
+ "S9 deux comptes alternes qui attendent jusqu'au seuil|C": {
+  "brut0": 4431.5,
+  "verse0": 4431.0,
+  "xp0": 1188.1999999999985,
+  "vict0": 29.543333333333322,
+  "vict_plein0": 29.543333333333322,
+  "serie0": 5.196666666666658,
+  "brut_moy": 4425.0,
+  "verse_moy": 4424.75,
+  "parties": 59.0
+ },
+ "S9 deux comptes alternes qui attendent jusqu'au seuil|C+O4": {
+  "brut0": 4425.875,
+  "verse0": 4425.5625,
+  "xp0": 1187.1124999999984,
+  "vict0": 29.543333333333322,
+  "vict_plein0": 29.493333333333318,
+  "serie0": 5.196666666666658,
+  "brut_moy": 4419.9375,
+  "verse_moy": 4419.78125,
+  "parties": 59.0
+ },
+ "S9 deux comptes alternes qui attendent jusqu'au seuil|B+O4r:5:0.85": {
+  "brut0": 4409.0,
+  "verse0": 4409.0,
+  "xp0": 1183.7999999999984,
+  "vict0": 29.543333333333322,
+  "vict_plein0": 29.343333333333312,
+  "serie0": 5.196666666666658,
+  "brut_moy": 4405.125,
+  "verse_moy": 4405.125,
+  "parties": 59.0
+ },
+ "S9 deux comptes alternes qui attendent jusqu'au seuil|B+O4r:6:0.9": {
+  "brut0": 4425.5,
+  "verse0": 4425.5,
+  "xp0": 1187.0999999999985,
+  "vict0": 29.543333333333322,
+  "vict_plein0": 29.489999999999984,
+  "serie0": 5.196666666666658,
+  "brut_moy": 4421.0625,
+  "verse_moy": 4421.0625,
+  "parties": 59.0
+ },
+ "S9 deux comptes alternes qui attendent jusqu'au seuil|B+O4r:8:0.9": {
+  "brut0": 4427.0,
+  "verse0": 4427.0,
+  "xp0": 1187.3999999999983,
+  "vict0": 29.543333333333322,
+  "vict_plein0": 29.50333333333332,
+  "serie0": 5.196666666666658,
+  "brut_moy": 4422.5625,
+  "verse_moy": 4422.5625,
+  "parties": 59.0
+ },
+ "S9 deux comptes alternes qui attendent jusqu'au seuil|C+O4r:6:0.9": {
+  "brut0": 4425.5,
+  "verse0": 4425.5,
+  "xp0": 1187.0999999999985,
+  "vict0": 29.543333333333322,
+  "vict_plein0": 29.489999999999984,
+  "serie0": 5.196666666666658,
+  "brut_moy": 4421.0625,
+  "verse_moy": 4421.0625,
+  "parties": 59.0
+ },
+ "S9 deux comptes alternes qui attendent jusqu'au seuil|B+O4r:6:0.9:0.1": {
+  "brut0": 4424.300000000001,
+  "verse0": 4424.300000000001,
+  "xp0": 1186.8599999999985,
+  "vict0": 29.543333333333322,
+  "vict_plein0": 29.489999999999984,
+  "serie0": 5.196666666666658,
+  "brut_moy": 4420.275000000001,
+  "verse_moy": 4420.275000000001,
+  "parties": 59.0
+ },
+ "S5 table de 4 complices, un principal gagne tout, vitesse max|sans protection": {
+  "brut0": 30000.0,
+  "verse0": 9000.0,
+  "xp0": 2101.9999999999986,
+  "vict0": 49.99999999999983,
+  "vict_plein0": 49.99999999999983,
+  "serie0": 49.99999999999983,
+  "brut_moy": 7500.0,
+  "verse_moy": 2250.0,
+  "parties": 50.0
+ },
+ "S5 table de 4 complices, un principal gagne tout, vitesse max|B": {
+  "brut0": 22036.14549096036,
+  "verse0": 9000.0,
+  "xp0": 2101.9999999999986,
+  "vict0": 49.99999999999983,
+  "vict_plein0": 0.0,
+  "serie0": 49.99999999999983,
+  "brut_moy": 5509.03637274009,
+  "verse_moy": 2250.0,
+  "parties": 50.0
+ },
+ "S5 table de 4 complices, un principal gagne tout, vitesse max|C": {
+  "brut0": 9300.0,
+  "verse0": 7650.0,
+  "xp0": 1831.999999999989,
+  "vict0": 49.99999999999983,
+  "vict_plein0": 2.99999999999998,
+  "serie0": 49.99999999999983,
+  "brut_moy": 2325.0,
+  "verse_moy": 1912.5,
+  "parties": 50.0
+ },
+ "S5 table de 4 complices, un principal gagne tout, vitesse max|C+O4": {
+  "brut0": 3900.0,
+  "verse0": 3900.0,
+  "xp0": 1082.0000000000016,
+  "vict0": 49.99999999999983,
+  "vict_plein0": 2.99999999999998,
+  "serie0": 49.99999999999983,
+  "brut_moy": 975.0,
+  "verse_moy": 975.0,
+  "parties": 50.0
+ },
+ "S5 table de 4 complices, un principal gagne tout, vitesse max|B+O4r:5:0.85": {
+  "brut0": 6831.012638182151,
+  "verse0": 6415.506319091079,
+  "xp0": 1585.1012638182156,
+  "vict0": 49.99999999999983,
+  "vict_plein0": 0.0,
+  "serie0": 49.99999999999983,
+  "brut_moy": 1707.7531595455378,
+  "verse_moy": 1603.8765797727697,
+  "parties": 50.0
+ },
+ "S5 table de 4 complices, un principal gagne tout, vitesse max|B+O4r:6:0.9": {
+  "brut0": 7161.509597258722,
+  "verse0": 6580.754798629366,
+  "xp0": 1618.1509597258714,
+  "vict0": 49.99999999999983,
+  "vict_plein0": 0.0,
+  "serie0": 49.99999999999983,
+  "brut_moy": 1790.3773993146806,
+  "verse_moy": 1645.1886996573414,
+  "parties": 50.0
+ },
+ "S5 table de 4 complices, un principal gagne tout, vitesse max|B+O4r:8:0.9": {
+  "brut0": 7822.592964822121,
+  "verse0": 6911.296482411059,
+  "xp0": 1684.2592964822118,
+  "vict0": 49.99999999999983,
+  "vict_plein0": 0.0,
+  "serie0": 49.99999999999983,
+  "brut_moy": 1955.6482412055302,
+  "verse_moy": 1727.8241206027647,
+  "parties": 50.0
+ },
+ "S5 table de 4 complices, un principal gagne tout, vitesse max|C+O4r:6:0.9": {
+  "brut0": 4125.0,
+  "verse0": 4125.0,
+  "xp0": 1126.9999999999984,
+  "vict0": 49.99999999999983,
+  "vict_plein0": 2.99999999999998,
+  "serie0": 49.99999999999983,
+  "brut_moy": 1031.25,
+  "verse_moy": 1031.25,
+  "parties": 50.0
+ },
+ "S5 table de 4 complices, un principal gagne tout, vitesse max|B+O4r:6:0.9:0.1": {
+  "brut0": 4186.582418518391,
+  "verse0": 4186.582418518391,
+  "xp0": 1139.3164837036784,
+  "vict0": 49.99999999999983,
+  "vict_plein0": 0.0,
+  "serie0": 49.99999999999983,
+  "brut_moy": 1046.6456046295978,
+  "verse_moy": 1046.6456046295978,
+  "parties": 50.0
+ },
+ "S5b table de 4 complices, principal, juste au-dessus du seuil|sans protection": {
+  "brut0": 21600.0,
+  "verse0": 9000.0,
+  "xp0": 2101.9999999999986,
+  "vict0": 36.0,
+  "vict_plein0": 36.0,
+  "serie0": 36.0,
+  "brut_moy": 5400.0,
+  "verse_moy": 2250.0,
+  "parties": 36.0
+ },
+ "S5b table de 4 complices, principal, juste au-dessus du seuil|B": {
+  "brut0": 21600.0,
+  "verse0": 9000.0,
+  "xp0": 2101.9999999999986,
+  "vict0": 36.0,
+  "vict_plein0": 36.0,
+  "serie0": 36.0,
+  "brut_moy": 5400.0,
+  "verse_moy": 2250.0,
+  "parties": 36.0
+ },
+ "S5b table de 4 complices, principal, juste au-dessus du seuil|C": {
+  "brut0": 21600.0,
+  "verse0": 9000.0,
+  "xp0": 2101.9999999999986,
+  "vict0": 36.0,
+  "vict_plein0": 36.0,
+  "serie0": 36.0,
+  "brut_moy": 5400.0,
+  "verse_moy": 2250.0,
+  "parties": 36.0
+ },
+ "S5b table de 4 complices, principal, juste au-dessus du seuil|C+O4": {
+  "brut0": 7200.0,
+  "verse0": 6600.0,
+  "xp0": 1622.0000000000052,
+  "vict0": 36.0,
+  "vict_plein0": 3.9999999999999845,
+  "serie0": 36.0,
+  "brut_moy": 1800.0,
+  "verse_moy": 1650.0,
+  "parties": 36.0
+ },
+ "S5b table de 4 complices, principal, juste au-dessus du seuil|B+O4r:5:0.85": {
+  "brut0": 7200.0,
+  "verse0": 6600.0,
+  "xp0": 1622.0000000000052,
+  "vict0": 36.0,
+  "vict_plein0": 3.9999999999999845,
+  "serie0": 36.0,
+  "brut_moy": 1800.0,
+  "verse_moy": 1650.0,
+  "parties": 36.0
+ },
+ "S5b table de 4 complices, principal, juste au-dessus du seuil|B+O4r:6:0.9": {
+  "brut0": 7650.0,
+  "verse0": 6825.0,
+  "xp0": 1666.9999999999898,
+  "vict0": 36.0,
+  "vict_plein0": 4.999999999999988,
+  "serie0": 36.0,
+  "brut_moy": 1912.5,
+  "verse_moy": 1706.25,
+  "parties": 36.0
+ },
+ "S5b table de 4 complices, principal, juste au-dessus du seuil|B+O4r:8:0.9": {
+  "brut0": 8550.0,
+  "verse0": 7275.0,
+  "xp0": 1756.9999999999898,
+  "vict0": 36.0,
+  "vict_plein0": 7.000000000000024,
+  "serie0": 36.0,
+  "brut_moy": 2137.5,
+  "verse_moy": 1818.75,
+  "parties": 36.0
+ },
+ "S5b table de 4 complices, principal, juste au-dessus du seuil|C+O4r:6:0.9": {
+  "brut0": 7650.0,
+  "verse0": 6825.0,
+  "xp0": 1666.9999999999898,
+  "vict0": 36.0,
+  "vict_plein0": 4.999999999999988,
+  "serie0": 36.0,
+  "brut_moy": 1912.5,
+  "verse_moy": 1706.25,
+  "parties": 36.0
+ },
+ "S5b table de 4 complices, principal, juste au-dessus du seuil|B+O4r:6:0.9:0.1": {
+  "brut0": 4859.999999999973,
+  "verse0": 4859.999999999973,
+  "xp0": 1274.0000000000007,
+  "vict0": 36.0,
+  "vict_plein0": 4.999999999999988,
+  "serie0": 36.0,
+  "brut_moy": 1214.9999999999932,
+  "verse_moy": 1214.9999999999932,
+  "parties": 36.0
+ },
+ "S6 joueur honnete (compte 2) face a une paire complice (3j)|sans protection": {
+  "brut0": 3150.84,
+  "verse0": 3150.84,
+  "xp0": 931.451333333333,
+  "vict0": 7.57999999999999,
+  "vict_plein0": 7.57999999999999,
+  "serie0": 2.996666666666664,
+  "brut_moy": 2329.3622222222225,
+  "verse_moy": 2329.3622222222225,
+  "parties": 20.553333333333335
+ },
+ "S6 joueur honnete (compte 2) face a une paire complice (3j)|B": {
+  "brut0": 3150.84,
+  "verse0": 3150.84,
+  "xp0": 931.451333333333,
+  "vict0": 7.57999999999999,
+  "vict_plein0": 7.57999999999999,
+  "serie0": 2.996666666666664,
+  "brut_moy": 2329.3622222222225,
+  "verse_moy": 2329.3622222222225,
+  "parties": 20.553333333333335
+ },
+ "S6 joueur honnete (compte 2) face a une paire complice (3j)|C": {
+  "brut0": 3150.84,
+  "verse0": 3150.84,
+  "xp0": 931.451333333333,
+  "vict0": 7.57999999999999,
+  "vict_plein0": 7.57999999999999,
+  "serie0": 2.996666666666664,
+  "brut_moy": 2329.3622222222225,
+  "verse_moy": 2329.3622222222225,
+  "parties": 20.553333333333335
+ },
+ "S6 joueur honnete (compte 2) face a une paire complice (3j)|C+O4": {
+  "brut0": 3044.589999999998,
+  "verse0": 3044.589999999998,
+  "xp0": 910.2013333333333,
+  "vict0": 7.57999999999999,
+  "vict_plein0": 6.7766666666666655,
+  "serie0": 2.996666666666664,
+  "brut_moy": 2266.887222222221,
+  "verse_moy": 2266.887222222221,
+  "parties": 20.553333333333335
+ },
+ "S6 joueur honnete (compte 2) face a une paire complice (3j)|B+O4r:5:0.85": {
+  "brut0": 2924.7399999999975,
+  "verse0": 2924.7399999999975,
+  "xp0": 886.2313333333329,
+  "vict0": 7.57999999999999,
+  "vict_plein0": 6.009999999999995,
+  "serie0": 2.996666666666664,
+  "brut_moy": 2196.337222222221,
+  "verse_moy": 2196.337222222221,
+  "parties": 20.553333333333335
+ },
+ "S6 joueur honnete (compte 2) face a une paire complice (3j)|B+O4r:6:0.9": {
+  "brut0": 3049.6899999999996,
+  "verse0": 3049.6899999999996,
+  "xp0": 911.2213333333334,
+  "vict0": 7.57999999999999,
+  "vict_plein0": 6.823333333333325,
+  "serie0": 2.996666666666664,
+  "brut_moy": 2271.137222222223,
+  "verse_moy": 2271.137222222223,
+  "parties": 20.553333333333335
+ },
+ "S6 joueur honnete (compte 2) face a une paire complice (3j)|B+O4r:8:0.9": {
+  "brut0": 3090.064999999999,
+  "verse0": 3090.064999999999,
+  "xp0": 919.2963333333329,
+  "vict0": 7.57999999999999,
+  "vict_plein0": 7.129999999999994,
+  "serie0": 2.996666666666664,
+  "brut_moy": 2296.3538888888893,
+  "verse_moy": 2296.3538888888893,
+  "parties": 20.553333333333335
+ },
+ "S6 joueur honnete (compte 2) face a une paire complice (3j)|C+O4r:6:0.9": {
+  "brut0": 3049.6899999999996,
+  "verse0": 3049.6899999999996,
+  "xp0": 911.2213333333334,
+  "vict0": 7.57999999999999,
+  "vict_plein0": 6.823333333333325,
+  "serie0": 2.996666666666664,
+  "brut_moy": 2271.137222222223,
+  "verse_moy": 2271.137222222223,
+  "parties": 20.553333333333335
+ },
+ "S6 joueur honnete (compte 2) face a une paire complice (3j)|B+O4r:6:0.9:0.1": {
+  "brut0": 3029.459999999998,
+  "verse0": 3029.459999999998,
+  "xp0": 907.1753333333334,
+  "vict0": 7.57999999999999,
+  "vict_plein0": 6.823333333333325,
+  "serie0": 2.996666666666664,
+  "brut_moy": 2259.4922222222217,
+  "verse_moy": 2259.4922222222217,
+  "parties": 20.553333333333335
+ },
+ "S7 serveur peu peuple : les 3 memes joueurs (3j)|sans protection": {
+  "brut0": 2200.153333333333,
+  "verse0": 2200.153333333333,
+  "xp0": 741.9306666666662,
+  "vict0": 6.193333333333326,
+  "vict_plein0": 6.193333333333326,
+  "serie0": 2.1766666666666703,
+  "brut_moy": 2376.953333333333,
+  "verse_moy": 2376.953333333333,
+  "parties": 21.116666666666667
+ },
+ "S7 serveur peu peuple : les 3 memes joueurs (3j)|B": {
+  "brut0": 2200.153333333333,
+  "verse0": 2200.153333333333,
+  "xp0": 741.9306666666662,
+  "vict0": 6.193333333333326,
+  "vict_plein0": 6.193333333333326,
+  "serie0": 2.1766666666666703,
+  "brut_moy": 2376.953333333333,
+  "verse_moy": 2376.953333333333,
+  "parties": 21.116666666666667
+ },
+ "S7 serveur peu peuple : les 3 memes joueurs (3j)|C": {
+  "brut0": 2200.153333333333,
+  "verse0": 2200.153333333333,
+  "xp0": 741.9306666666662,
+  "vict0": 6.193333333333326,
+  "vict_plein0": 6.193333333333326,
+  "serie0": 2.1766666666666703,
+  "brut_moy": 2376.953333333333,
+  "verse_moy": 2376.953333333333,
+  "parties": 21.116666666666667
+ },
+ "S7 serveur peu peuple : les 3 memes joueurs (3j)|C+O4": {
+  "brut0": 2192.078333333333,
+  "verse0": 2192.078333333333,
+  "xp0": 740.3156666666662,
+  "vict0": 6.193333333333326,
+  "vict_plein0": 6.133333333333326,
+  "serie0": 2.1766666666666703,
+  "brut_moy": 2361.5116666666668,
+  "verse_moy": 2361.5116666666668,
+  "parties": 21.116666666666667
+ },
+ "S7 serveur peu peuple : les 3 memes joueurs (3j)|B+O4r:5:0.85": {
+  "brut0": 2172.953333333333,
+  "verse0": 2172.953333333333,
+  "xp0": 736.490666666666,
+  "vict0": 6.193333333333326,
+  "vict_plein0": 5.986666666666659,
+  "serie0": 2.1766666666666703,
+  "brut_moy": 2335.019999999999,
+  "verse_moy": 2335.019999999999,
+  "parties": 21.116666666666667
+ },
+ "S7 serveur peu peuple : les 3 memes joueurs (3j)|B+O4r:6:0.9": {
+  "brut0": 2195.9033333333323,
+  "verse0": 2195.9033333333323,
+  "xp0": 741.0806666666663,
+  "vict0": 6.193333333333326,
+  "vict_plein0": 6.159999999999993,
+  "serie0": 2.1766666666666703,
+  "brut_moy": 2366.4699999999993,
+  "verse_moy": 2366.4699999999993,
+  "parties": 21.116666666666667
+ },
+ "S7 serveur peu peuple : les 3 memes joueurs (3j)|B+O4r:8:0.9": {
+  "brut0": 2199.303333333333,
+  "verse0": 2199.303333333333,
+  "xp0": 741.7606666666661,
+  "vict0": 6.193333333333326,
+  "vict_plein0": 6.18666666666666,
+  "serie0": 2.1766666666666703,
+  "brut_moy": 2372.703333333333,
+  "verse_moy": 2372.703333333333,
+  "parties": 21.116666666666667
+ },
+ "S7 serveur peu peuple : les 3 memes joueurs (3j)|C+O4r:6:0.9": {
+  "brut0": 2195.9033333333323,
+  "verse0": 2195.9033333333323,
+  "xp0": 741.0806666666663,
+  "vict0": 6.193333333333326,
+  "vict_plein0": 6.159999999999993,
+  "serie0": 2.1766666666666703,
+  "brut_moy": 2366.4699999999993,
+  "verse_moy": 2366.4699999999993,
+  "parties": 21.116666666666667
+ },
+ "S7 serveur peu peuple : les 3 memes joueurs (3j)|B+O4r:6:0.9:0.1": {
+  "brut0": 2195.0533333333333,
+  "verse0": 2195.0533333333333,
+  "xp0": 740.9106666666661,
+  "vict0": 6.193333333333326,
+  "vict_plein0": 6.159999999999993,
+  "serie0": 2.1766666666666703,
+  "brut_moy": 2364.373333333333,
+  "verse_moy": 2364.373333333333,
+  "parties": 21.116666666666667
+ },
+ "courbe_nourrissage90": {
+  "sans protection": [
+   [
+    40,
+    7943.8125
+   ],
+   [
+    50,
+    6850.125
+   ],
+   [
+    60,
+    6487.875
+   ],
+   [
+    70,
+    6088.125
+   ],
+   [
+    80,
+    5374.5
+   ],
+   [
+    100,
+    4199.25
+   ],
+   [
+    120,
+    3654.75
+   ],
+   [
+    150,
+    2901.75
+   ]
+  ],
+  "B": [
+   [
+    40,
+    7162.976378459085
+   ],
+   [
+    50,
+    6850.125
+   ],
+   [
+    60,
+    6487.875
+   ],
+   [
+    70,
+    6088.125
+   ],
+   [
+    80,
+    5374.5
+   ],
+   [
+    100,
+    4199.25
+   ],
+   [
+    120,
+    3654.75
+   ],
+   [
+    150,
+    2901.75
+   ]
+  ],
+  "C+O4": [
+   [
+    40,
+    2632.078125
+   ],
+   [
+    50,
+    6651.5625
+   ],
+   [
+    60,
+    5937.375
+   ],
+   [
+    70,
+    5228.71875
+   ],
+   [
+    80,
+    4764.1875
+   ],
+   [
+    100,
+    3723.9375
+   ],
+   [
+    120,
+    3041.0625
+   ],
+   [
+    150,
+    2417.4375
+   ]
+  ],
+  "C+O4r:6:0.9": [
+   [
+    40,
+    1684.265625
+   ],
+   [
+    50,
+    5875.59375
+   ],
+   [
+    60,
+    3912.09375
+   ],
+   [
+    70,
+    3171.5625
+   ],
+   [
+    80,
+    3381.5625
+   ],
+   [
+    100,
+    2918.4375
+   ],
+   [
+    120,
+    2338.5
+   ],
+   [
+    150,
+    1973.625
+   ]
+  ],
+  "B+O4r:6:0.9": [
+   [
+    40,
+    4184.761682702386
+   ],
+   [
+    50,
+    5875.59375
+   ],
+   [
+    60,
+    3912.09375
+   ],
+   [
+    70,
+    3171.5625
+   ],
+   [
+    80,
+    3381.5625
+   ],
+   [
+    100,
+    2918.4375
+   ],
+   [
+    120,
+    2338.5
+   ],
+   [
+    150,
+    1973.625
+   ]
+  ],
+  "B+O4r:6:0.9:0.1": [
+   [
+    40,
+    3405.4549795728144
+   ],
+   [
+    50,
+    5624.249999999999
+   ],
+   [
+    60,
+    3308.1
+   ],
+   [
+    70,
+    2563.275
+   ],
+   [
+    80,
+    2982.975
+   ],
+   [
+    100,
+    2662.2750000000015
+   ],
+   [
+    120,
+    2075.25
+   ],
+   [
+    150,
+    1788.0000000000005
+   ]
+  ]
+ }
+}

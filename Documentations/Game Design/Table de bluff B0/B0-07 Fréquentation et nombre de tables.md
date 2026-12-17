@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: simulation d'affluence B0 (Tests/Table de bluff/B0/simulation_economie.py, fonction frequentation, 8 h simulées par case)
 tags: [grand-casino, game-design, multijoueur, systeme/cartes, statut/propose]
 ---
@@ -9,6 +9,13 @@ tags: [grand-casino, game-design, multijoueur, systeme/cartes, statut/propose]
 # B0-07 — Fréquentation, nombre de tables et remplissage
 
 Retour : [[Table de bluff - B0 (dossier de conception)]].
+
+> [!note] Mise à jour du 17/12/2026 — étude toujours utile
+> Ce modèle de fréquentation reste la seule étude sur le sujet. Deux points ont changé :
+> - les notifications suivent D-84 : après 30 s d'attente, au plus une toutes les 5 min par joueur et toutes les 2 min par table, désactivables ;
+> - le mode Apprentissage séparé devient l'**entraînement facultatif contre Victoria**, sans aucune récompense (D-84).
+>
+> Le **nombre de tables reste à décider** (questions R1 et R2 de [[B1-01 Réconciliation B0 et B1]]).
 
 > [!caution] Nature des chiffres
 > Modèle simplifié, **pas des mesures** : chaque joueur du serveur décide de temps en temps de venir au bluff ; il attend en moyenne 2 min avant de repartir ; il se déclare prêt après 4 à 15 s ; deux fois sur trois, il rejoue. Deux hypothèses d'intérêt : **10 %** et **25 %** du temps de jeu passé au bluff. Tableaux complets : `Tests/Table de bluff/B0/resultats/frequentation.md`.

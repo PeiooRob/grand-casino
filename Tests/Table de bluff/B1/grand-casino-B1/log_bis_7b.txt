@@ -1,0 +1,138 @@
+== Grille 150/340/600 : compte 0 brut / verse / XP ; victoires (plein tarif) ; serie perso max | moyenne par compte brut / verse
+   S1 deux amis honnetes (duel)
+      sans protection  |   2086 /   2086 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 | par compte   2097 /   2097 | 28.4 parties
+      B                |   2086 /   2086 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 | par compte   2097 /   2097 | 28.4 parties
+      C                |   2086 /   2086 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 | par compte   2097 /   2097 | 28.4 parties
+      C+O4             |   2080 /   2080 /   718 XP ; 13.1 vict. (13.1) ; serie  4.0 | par compte   2089 /   2089 | 28.4 parties
+      B+O4r:5:0.85     |   2071 /   2071 /   716 XP ; 13.1 vict. (13.0) ; serie  4.0 | par compte   2078 /   2078 | 28.4 parties
+      B+O4r:6:0.9      |   2084 /   2084 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 | par compte   2093 /   2093 | 28.4 parties
+      B+O4r:8:0.9      |   2085 /   2085 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 | par compte   2096 /   2096 | 28.4 parties
+      C+O4r:6:0.9      |   2084 /   2084 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 | par compte   2093 /   2093 | 28.4 parties
+      B+O4r:6:0.9:0.1  |   2083 /   2083 /   719 XP ; 13.1 vict. (13.1) ; serie  4.0 | par compte   2092 /   2092 | 28.4 parties
+   S2 niveaux tres differents (H5s-H1)
+      sans protection  |   2825 /   2825 /   867 XP ; 18.3 vict. (18.3) ; serie  6.5 | par compte   2142 /   2142 | 29.7 parties
+      B                |   2825 /   2825 /   867 XP ; 18.3 vict. (18.3) ; serie  6.5 | par compte   2142 /   2142 | 29.7 parties
+      C                |   2825 /   2825 /   867 XP ; 18.3 vict. (18.3) ; serie  6.5 | par compte   2142 /   2142 | 29.7 parties
+      C+O4             |   2755 /   2755 /   853 XP ; 18.3 vict. (17.7) ; serie  6.5 | par compte   2107 /   2107 | 29.7 parties
+      B+O4r:5:0.85     |   2602 /   2602 /   822 XP ; 18.3 vict. (16.3) ; serie  6.5 | par compte   2029 /   2029 | 29.7 parties
+      B+O4r:6:0.9      |   2721 /   2721 /   846 XP ; 18.3 vict. (17.4) ; serie  6.5 | par compte   2090 /   2090 | 29.7 parties
+      B+O4r:8:0.9      |   2747 /   2747 /   851 XP ; 18.3 vict. (17.6) ; serie  6.5 | par compte   2103 /   2103 | 29.7 parties
+      C+O4r:6:0.9      |   2721 /   2721 /   846 XP ; 18.3 vict. (17.4) ; serie  6.5 | par compte   2090 /   2090 | 29.7 parties
+      B+O4r:6:0.9:0.1  |   2700 /   2700 /   842 XP ; 18.3 vict. (17.4) ; serie  6.5 | par compte   2079 /   2079 | 29.7 parties
+   S2b niveaux tres differents (H6-H1, 1re partie)
+      sans protection  |   2118 /   2118 /   725 XP ; 13.9 vict. (13.9) ; serie  4.0 | par compte   2248 /   2248 | 30.0 parties
+      B                |   2118 /   2118 /   725 XP ; 13.9 vict. (13.9) ; serie  4.0 | par compte   2248 /   2248 | 30.0 parties
+      C                |   2118 /   2118 /   725 XP ; 13.9 vict. (13.9) ; serie  4.0 | par compte   2248 /   2248 | 30.0 parties
+      C+O4             |   2112 /   2112 /   724 XP ; 13.9 vict. (13.9) ; serie  4.0 | par compte   2241 /   2241 | 30.0 parties
+      B+O4r:5:0.85     |   2102 /   2102 /   722 XP ; 13.9 vict. (13.8) ; serie  4.0 | par compte   2228 /   2228 | 30.0 parties
+      B+O4r:6:0.9      |   2115 /   2115 /   725 XP ; 13.9 vict. (13.9) ; serie  4.0 | par compte   2244 /   2244 | 30.0 parties
+      B+O4r:8:0.9      |   2117 /   2117 /   725 XP ; 13.9 vict. (13.9) ; serie  4.0 | par compte   2247 /   2247 | 30.0 parties
+      C+O4r:6:0.9      |   2115 /   2115 /   725 XP ; 13.9 vict. (13.9) ; serie  4.0 | par compte   2244 /   2244 | 30.0 parties
+      B+O4r:6:0.9:0.1  |   2114 /   2114 /   725 XP ; 13.9 vict. (13.9) ; serie  4.0 | par compte   2244 /   2244 | 30.0 parties
+   S3 experimente contre 3 debutants (4j)
+      sans protection  |   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 | par compte   2483 /   2478 | 16.6 parties
+      B                |   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 | par compte   2483 /   2478 | 16.6 parties
+      C                |   4340 /   4322 /  1150 XP ;  6.9 vict. ( 6.9) ; serie  2.9 | par compte   2483 /   2478 | 16.6 parties
+      C+O4             |   4121 /   4119 /  1109 XP ;  6.9 vict. ( 5.6) ; serie  2.9 | par compte   2420 /   2420 | 16.6 parties
+      B+O4r:5:0.85     |   3854 /   3854 /  1056 XP ;  6.9 vict. ( 4.8) ; serie  2.9 | par compte   2348 /   2348 | 16.6 parties
+      B+O4r:6:0.9      |   4145 /   4145 /  1114 XP ;  6.9 vict. ( 5.9) ; serie  2.9 | par compte   2431 /   2431 | 16.6 parties
+      B+O4r:8:0.9      |   4239 /   4238 /  1133 XP ;  6.9 vict. ( 6.4) ; serie  2.9 | par compte   2457 /   2457 | 16.6 parties
+      C+O4r:6:0.9      |   4145 /   4145 /  1114 XP ;  6.9 vict. ( 5.9) ; serie  2.9 | par compte   2431 /   2431 | 16.6 parties
+      B+O4r:6:0.9:0.1  |   4107 /   4107 /  1106 XP ;  6.9 vict. ( 5.9) ; serie  2.9 | par compte   2421 /   2421 | 16.6 parties
+   S8 deux joueurs honnetes RAPIDES
+      sans protection  |   3258 /   3258 /   954 XP ; 20.6 vict. (20.6) ; serie  4.8 | par compte   3250 /   3250 | 44.0 parties
+      B                |   3258 /   3258 /   954 XP ; 20.6 vict. (20.5) ; serie  4.8 | par compte   3249 /   3249 | 44.0 parties
+      C                |   3258 /   3258 /   954 XP ; 20.6 vict. (20.6) ; serie  4.8 | par compte   3250 /   3250 | 44.0 parties
+      C+O4             |   3256 /   3256 /   953 XP ; 20.6 vict. (20.5) ; serie  4.8 | par compte   3246 /   3246 | 44.0 parties
+      B+O4r:5:0.85     |   3245 /   3245 /   951 XP ; 20.6 vict. (20.4) ; serie  4.8 | par compte   3235 /   3235 | 44.0 parties
+      B+O4r:6:0.9      |   3257 /   3257 /   953 XP ; 20.6 vict. (20.5) ; serie  4.8 | par compte   3247 /   3247 | 44.0 parties
+      B+O4r:8:0.9      |   3258 /   3258 /   954 XP ; 20.6 vict. (20.5) ; serie  4.8 | par compte   3248 /   3248 | 44.0 parties
+      C+O4r:6:0.9      |   3257 /   3257 /   953 XP ; 20.6 vict. (20.5) ; serie  4.8 | par compte   3247 /   3247 | 44.0 parties
+      B+O4r:6:0.9:0.1  |   3257 /   3257 /   953 XP ; 20.6 vict. (20.5) ; serie  4.8 | par compte   3247 /   3247 | 44.0 parties
+   S10 nourrissage deguise (90 %), juste au-dessus du seuil
+      sans protection  |   8008 /   7004 /  1703 XP ; 53.4 vict. (53.4) ; serie 22.8 | par compte   4425 /   3923 | 59.0 parties
+      B                |   8008 /   7004 /  1703 XP ; 53.4 vict. (53.4) ; serie 22.8 | par compte   4425 /   3923 | 59.0 parties
+      C                |   8008 /   7004 /  1703 XP ; 53.4 vict. (53.4) ; serie 22.8 | par compte   4425 /   3923 | 59.0 parties
+      C+O4             |   7264 /   6592 /  1620 XP ; 53.4 vict. (46.8) ; serie 22.8 | par compte   4053 /   3717 | 59.0 parties
+      B+O4r:5:0.85     |   3256 /   3234 /   949 XP ; 53.4 vict. (11.1) ; serie 22.8 | par compte   2049 /   2038 | 59.0 parties
+      B+O4r:6:0.9      |   4727 /   4564 /  1215 XP ; 53.4 vict. (24.2) ; serie 22.8 | par compte   2785 /   2703 | 59.0 parties
+      B+O4r:8:0.9      |   4850 /   4676 /  1237 XP ; 53.4 vict. (25.3) ; serie 22.8 | par compte   2846 /   2759 | 59.0 parties
+      C+O4r:6:0.9      |   4727 /   4564 /  1215 XP ; 53.4 vict. (24.2) ; serie 22.8 | par compte   2785 /   2703 | 59.0 parties
+      B+O4r:6:0.9:0.1  |   4070 /   3922 /  1086 XP ; 53.4 vict. (24.2) ; serie 22.8 | par compte   2456 /   2382 | 59.0 parties
+   S10b nourrissage deguise (90 %), rythme typique
+      sans protection  |   4015 /   4015 /  1105 XP ; 26.8 vict. (26.8) ; serie 16.2 | par compte   2219 /   2219 | 29.6 parties
+      B                |   4015 /   4015 /  1105 XP ; 26.8 vict. (26.8) ; serie 16.2 | par compte   2219 /   2219 | 29.6 parties
+      C                |   4015 /   4015 /  1105 XP ; 26.8 vict. (26.8) ; serie 16.2 | par compte   2219 /   2219 | 29.6 parties
+      C+O4             |   3381 /   3381 /   978 XP ; 26.8 vict. (21.1) ; serie 16.2 | par compte   1902 /   1902 | 29.6 parties
+      B+O4r:5:0.85     |   1898 /   1898 /   682 XP ; 26.8 vict. ( 8.0) ; serie 16.2 | par compte   1161 /   1161 | 29.6 parties
+      B+O4r:6:0.9      |   2518 /   2518 /   806 XP ; 26.8 vict. (13.5) ; serie 16.2 | par compte   1471 /   1471 | 29.6 parties
+      B+O4r:8:0.9      |   2628 /   2628 /   828 XP ; 26.8 vict. (14.4) ; serie 16.2 | par compte   1526 /   1526 | 29.6 parties
+      C+O4r:6:0.9      |   2518 /   2518 /   806 XP ; 26.8 vict. (13.5) ; serie 16.2 | par compte   1471 /   1471 | 29.6 parties
+      B+O4r:6:0.9:0.1  |   2219 /   2219 /   746 XP ; 26.8 vict. (13.5) ; serie 16.2 | par compte   1321 /   1321 | 29.6 parties
+   S4b nourrissage a sens unique, vitesse max
+      sans protection  |  10800 /   8200 /  1942 XP ; 72.0 vict. (72.0) ; serie 72.0 | par compte   5400 /   4100 | 72.0 parties
+      B                |   8980 /   7490 /  1800 XP ; 72.0 vict. ( 0.0) ; serie 72.0 | par compte   4490 /   3745 | 72.0 parties
+      C                |   3150 /   3150 /   932 XP ; 72.0 vict. ( 3.0) ; serie 72.0 | par compte   1575 /   1575 | 72.0 parties
+      C+O4             |   1181 /   1181 /   538 XP ; 72.0 vict. ( 3.0) ; serie 72.0 | par compte    591 /    591 | 72.0 parties
+      B+O4r:5:0.85     |   2619 /   2619 /   826 XP ; 72.0 vict. ( 0.0) ; serie 72.0 | par compte   1310 /   1310 | 72.0 parties
+      B+O4r:6:0.9      |   2713 /   2713 /   845 XP ; 72.0 vict. ( 0.0) ; serie 72.0 | par compte   1356 /   1356 | 72.0 parties
+      B+O4r:8:0.9      |   2900 /   2900 /   882 XP ; 72.0 vict. ( 0.0) ; serie 72.0 | par compte   1450 /   1450 | 72.0 parties
+      C+O4r:6:0.9      |   1238 /   1238 /   549 XP ; 72.0 vict. ( 3.0) ; serie 72.0 | par compte    619 /    619 | 72.0 parties
+      B+O4r:6:0.9:0.1  |   1459 /   1459 /   594 XP ; 72.0 vict. ( 0.0) ; serie 72.0 | par compte    730 /    730 | 72.0 parties
+   S9 deux comptes alternes qui attendent jusqu'au seuil
+      sans protection  |   4432 /   4431 /  1188 XP ; 29.5 vict. (29.5) ; serie  5.2 | par compte   4425 /   4425 | 59.0 parties
+      B                |   4432 /   4431 /  1188 XP ; 29.5 vict. (29.5) ; serie  5.2 | par compte   4425 /   4425 | 59.0 parties
+      C                |   4432 /   4431 /  1188 XP ; 29.5 vict. (29.5) ; serie  5.2 | par compte   4425 /   4425 | 59.0 parties
+      C+O4             |   4426 /   4426 /  1187 XP ; 29.5 vict. (29.5) ; serie  5.2 | par compte   4420 /   4420 | 59.0 parties
+      B+O4r:5:0.85     |   4409 /   4409 /  1184 XP ; 29.5 vict. (29.3) ; serie  5.2 | par compte   4405 /   4405 | 59.0 parties
+      B+O4r:6:0.9      |   4426 /   4426 /  1187 XP ; 29.5 vict. (29.5) ; serie  5.2 | par compte   4421 /   4421 | 59.0 parties
+      B+O4r:8:0.9      |   4427 /   4427 /  1187 XP ; 29.5 vict. (29.5) ; serie  5.2 | par compte   4423 /   4423 | 59.0 parties
+      C+O4r:6:0.9      |   4426 /   4426 /  1187 XP ; 29.5 vict. (29.5) ; serie  5.2 | par compte   4421 /   4421 | 59.0 parties
+      B+O4r:6:0.9:0.1  |   4424 /   4424 /  1187 XP ; 29.5 vict. (29.5) ; serie  5.2 | par compte   4420 /   4420 | 59.0 parties
+   S5 table de 4 complices, un principal gagne tout, vitesse max
+      sans protection  |  30000 /   9000 /  2102 XP ; 50.0 vict. (50.0) ; serie 50.0 | par compte   7500 /   2250 | 50.0 parties
+      B                |  22036 /   9000 /  2102 XP ; 50.0 vict. ( 0.0) ; serie 50.0 | par compte   5509 /   2250 | 50.0 parties
+      C                |   9300 /   7650 /  1832 XP ; 50.0 vict. ( 3.0) ; serie 50.0 | par compte   2325 /   1912 | 50.0 parties
+      C+O4             |   3900 /   3900 /  1082 XP ; 50.0 vict. ( 3.0) ; serie 50.0 | par compte    975 /    975 | 50.0 parties
+      B+O4r:5:0.85     |   6831 /   6416 /  1585 XP ; 50.0 vict. ( 0.0) ; serie 50.0 | par compte   1708 /   1604 | 50.0 parties
+      B+O4r:6:0.9      |   7162 /   6581 /  1618 XP ; 50.0 vict. ( 0.0) ; serie 50.0 | par compte   1790 /   1645 | 50.0 parties
+      B+O4r:8:0.9      |   7823 /   6911 /  1684 XP ; 50.0 vict. ( 0.0) ; serie 50.0 | par compte   1956 /   1728 | 50.0 parties
+      C+O4r:6:0.9      |   4125 /   4125 /  1127 XP ; 50.0 vict. ( 3.0) ; serie 50.0 | par compte   1031 /   1031 | 50.0 parties
+      B+O4r:6:0.9:0.1  |   4187 /   4187 /  1139 XP ; 50.0 vict. ( 0.0) ; serie 50.0 | par compte   1047 /   1047 | 50.0 parties
+   S5b table de 4 complices, principal, juste au-dessus du seuil
+      sans protection  |  21600 /   9000 /  2102 XP ; 36.0 vict. (36.0) ; serie 36.0 | par compte   5400 /   2250 | 36.0 parties
+      B                |  21600 /   9000 /  2102 XP ; 36.0 vict. (36.0) ; serie 36.0 | par compte   5400 /   2250 | 36.0 parties
+      C                |  21600 /   9000 /  2102 XP ; 36.0 vict. (36.0) ; serie 36.0 | par compte   5400 /   2250 | 36.0 parties
+      C+O4             |   7200 /   6600 /  1622 XP ; 36.0 vict. ( 4.0) ; serie 36.0 | par compte   1800 /   1650 | 36.0 parties
+      B+O4r:5:0.85     |   7200 /   6600 /  1622 XP ; 36.0 vict. ( 4.0) ; serie 36.0 | par compte   1800 /   1650 | 36.0 parties
+      B+O4r:6:0.9      |   7650 /   6825 /  1667 XP ; 36.0 vict. ( 5.0) ; serie 36.0 | par compte   1912 /   1706 | 36.0 parties
+      B+O4r:8:0.9      |   8550 /   7275 /  1757 XP ; 36.0 vict. ( 7.0) ; serie 36.0 | par compte   2138 /   1819 | 36.0 parties
+      C+O4r:6:0.9      |   7650 /   6825 /  1667 XP ; 36.0 vict. ( 5.0) ; serie 36.0 | par compte   1912 /   1706 | 36.0 parties
+      B+O4r:6:0.9:0.1  |   4860 /   4860 /  1274 XP ; 36.0 vict. ( 5.0) ; serie 36.0 | par compte   1215 /   1215 | 36.0 parties
+   S6 joueur honnete (compte 2) face a une paire complice (3j)
+      sans protection  |   3151 /   3151 /   931 XP ;  7.6 vict. ( 7.6) ; serie  3.0 | par compte   2329 /   2329 | 20.6 parties
+      B                |   3151 /   3151 /   931 XP ;  7.6 vict. ( 7.6) ; serie  3.0 | par compte   2329 /   2329 | 20.6 parties
+      C                |   3151 /   3151 /   931 XP ;  7.6 vict. ( 7.6) ; serie  3.0 | par compte   2329 /   2329 | 20.6 parties
+      C+O4             |   3045 /   3045 /   910 XP ;  7.6 vict. ( 6.8) ; serie  3.0 | par compte   2267 /   2267 | 20.6 parties
+      B+O4r:5:0.85     |   2925 /   2925 /   886 XP ;  7.6 vict. ( 6.0) ; serie  3.0 | par compte   2196 /   2196 | 20.6 parties
+      B+O4r:6:0.9      |   3050 /   3050 /   911 XP ;  7.6 vict. ( 6.8) ; serie  3.0 | par compte   2271 /   2271 | 20.6 parties
+      B+O4r:8:0.9      |   3090 /   3090 /   919 XP ;  7.6 vict. ( 7.1) ; serie  3.0 | par compte   2296 /   2296 | 20.6 parties
+      C+O4r:6:0.9      |   3050 /   3050 /   911 XP ;  7.6 vict. ( 6.8) ; serie  3.0 | par compte   2271 /   2271 | 20.6 parties
+      B+O4r:6:0.9:0.1  |   3029 /   3029 /   907 XP ;  7.6 vict. ( 6.8) ; serie  3.0 | par compte   2259 /   2259 | 20.6 parties
+   S7 serveur peu peuple : les 3 memes joueurs (3j)
+      sans protection  |   2200 /   2200 /   742 XP ;  6.2 vict. ( 6.2) ; serie  2.2 | par compte   2377 /   2377 | 21.1 parties
+      B                |   2200 /   2200 /   742 XP ;  6.2 vict. ( 6.2) ; serie  2.2 | par compte   2377 /   2377 | 21.1 parties
+      C                |   2200 /   2200 /   742 XP ;  6.2 vict. ( 6.2) ; serie  2.2 | par compte   2377 /   2377 | 21.1 parties
+      C+O4             |   2192 /   2192 /   740 XP ;  6.2 vict. ( 6.1) ; serie  2.2 | par compte   2362 /   2362 | 21.1 parties
+      B+O4r:5:0.85     |   2173 /   2173 /   736 XP ;  6.2 vict. ( 6.0) ; serie  2.2 | par compte   2335 /   2335 | 21.1 parties
+      B+O4r:6:0.9      |   2196 /   2196 /   741 XP ;  6.2 vict. ( 6.2) ; serie  2.2 | par compte   2366 /   2366 | 21.1 parties
+      B+O4r:8:0.9      |   2199 /   2199 /   742 XP ;  6.2 vict. ( 6.2) ; serie  2.2 | par compte   2373 /   2373 | 21.1 parties
+      C+O4r:6:0.9      |   2196 /   2196 /   741 XP ;  6.2 vict. ( 6.2) ; serie  2.2 | par compte   2366 /   2366 | 21.1 parties
+      B+O4r:6:0.9:0.1  |   2195 /   2195 /   741 XP ;  6.2 vict. ( 6.2) ; serie  2.2 | par compte   2364 /   2364 | 21.1 parties
+== Rentabilite d'attendre (nourrissage deguise a 90 %, compte principal, Credits verses par heure)
+   sans protection  40 s :  7944 | 50 s :  6850 | 60 s :  6488 | 70 s :  6088 | 80 s :  5374 | 100 s :  4199 | 120 s :  3655 | 150 s :  2902
+   B                40 s :  7163 | 50 s :  6850 | 60 s :  6488 | 70 s :  6088 | 80 s :  5374 | 100 s :  4199 | 120 s :  3655 | 150 s :  2902
+   C+O4             40 s :  2632 | 50 s :  6652 | 60 s :  5937 | 70 s :  5229 | 80 s :  4764 | 100 s :  3724 | 120 s :  3041 | 150 s :  2417
+   C+O4r:6:0.9      40 s :  1684 | 50 s :  5876 | 60 s :  3912 | 70 s :  3172 | 80 s :  3382 | 100 s :  2918 | 120 s :  2338 | 150 s :  1974
+   B+O4r:6:0.9      40 s :  4185 | 50 s :  5876 | 60 s :  3912 | 70 s :  3172 | 80 s :  3382 | 100 s :  2918 | 120 s :  2338 | 150 s :  1974
+   B+O4r:6:0.9:0.1  40 s :  3405 | 50 s :  5624 | 60 s :  3308 | 70 s :  2563 | 80 s :  2983 | 100 s :  2662 | 120 s :  2075 | 150 s :  1788

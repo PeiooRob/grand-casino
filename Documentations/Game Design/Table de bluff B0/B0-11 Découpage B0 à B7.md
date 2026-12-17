@@ -1,14 +1,31 @@
 ---
 type: feuille-de-route
 statut: propose
-maj: 2026-12-16
-source: audit préalable § 12 ; D-81 ; dossier § 13
+maj: 2026-12-17
+source: audit préalable § 12 ; D-81 ; dossier § 13 ; correspondance des lots ajoutée le 17/12/2026 (D-99)
 tags: [grand-casino, feuille-de-route, systeme/cartes, statut/propose]
 ---
 
 # B0-11 — Découpage détaillé des lots B0 à B7
 
 Retour : [[Table de bluff - B0 (dossier de conception)]].
+
+> [!warning] Mise à jour du 17/12/2026 — découpage remplacé par la numérotation du Mac
+> Le propriétaire a demandé de **conserver la numérotation des lots du Mac** (D-99). Le découpage ci-dessous reste comme **historique**. Ses rubriques (fichiers, risques, essais, retour arrière) restent utiles, mais **sous d'autres numéros**. Lots en vigueur : [[Table de bluff - B1 et B1 bis (simulations)]], § 2.
+>
+> | Ancien lot (cette note) | Lot en vigueur (Mac) | Contenu du lot en vigueur |
+> |---|---|---|
+> | A1 | **A1**, inchangé | Accès libre aux étages 0 à 3 ; autorisation technique séparée |
+> | B0 | **B0**, fait | Dossier de conception |
+> | — | **B1** et **B1 bis**, faits sur le Mac | Simulations et calculs, hors Studio |
+> | — | **B2**, non commencé | Règles définitives, spécification, maquettes HTML, propositions visuelles de Victoria, pré-examen de conformité |
+> | — | **B3** | Architecture et dossier d'autorisations ; plan d'essais |
+> | B1 (règles pures en code) et B2 (moteur de table) | **B4** | Moteur `TablesCroupier` et règles côté serveur, sans décor ; clients simulés ; audit des fuites |
+> | B4 (croupier, animations) et une partie de B6 (tables au 2e étage, panneau du hall) | **B5** | Salon du 2e étage, table 3D, Victoria, signalétique, totem dynamique, guidage |
+> | B3 (interface) et une partie de B6 (apprentissage, notifications) | **B6** | Interfaces, tutoriel en trois niveaux, entraînement, notifications, accessibilité |
+> | B5 (économie en gains simulés) et B7 (vrais essais) | **B7** | Branchement de l'économie, des séries, des missions et de la file ; essais à plusieurs vrais clients ; audit de conformité |
+>
+> Dans les rubriques ci-dessous, « croupier » se lit « Victoria, maîtresse de jeu » (D-92), et le coup automatique n'existe plus (D-93).
 
 > [!important] Règle
 > Chaque lot commence **seulement sur accord** du propriétaire. Après chaque lot : arrêt du mode Play, sauvegarde de la place (sans publication), export des scripts, documentation, compte rendu. Le **plan d'accès aux étages** ([[B0-02 Accès aux étages]]) est un lot **séparé** (A1), indépendant de la table.

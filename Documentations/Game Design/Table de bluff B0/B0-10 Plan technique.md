@@ -1,7 +1,7 @@
 ---
 type: architecture
 statut: propose
-maj: 2026-12-16
+maj: 2026-12-17
 source: D-81 (option B validée en principe) ; CartesMulti (procédés réutilisés sans modification) ; bonnes pratiques Roblox du 16/12/2026 ; skills roblox-architecture, roblox-networking (principes généraux)
 tags: [grand-casino, architecture, systeme/cartes, multijoueur, statut/propose]
 ---
@@ -9,6 +9,13 @@ tags: [grand-casino, architecture, systeme/cartes, multijoueur, statut/propose]
 # B0-10 — Plan technique détaillé (option B)
 
 Retour : [[Table de bluff - B0 (dossier de conception)]].
+
+> [!warning] Mise à jour du 17/12/2026 — base pour le lot B3, deux éléments dépassés
+> - L'architecture est **validée** (D-82). La liste des modules reste une base pour le lot B3 (numérotation du Mac).
+> - Dépassés : `Bluff.coupAutomatique` et le croupier qui joue pour un absent (D-93).
+> - À ajouter en B3 : résultat en quatre étapes avec identifiant de partie (D-86), registre des adversaires (D-88), file de résultats (D-93). Chaque stockage demande une autorisation séparée.
+>
+> Détail : [[B1-01 Réconciliation B0 et B1]] et [[B1-02 Décisions C1 à C15 et statuts]], § 4.
 
 > [!important] Cadre
 > **Option B validée en principe (D-81)** : un moteur **indépendant** des anciens jeux de cartes, réutilisable pour les trois nouvelles tables (bluff, Contrat secret, Pli d'or) et la soirée VIP. **Aucune modification des anciens jeux.** Rien n'est créé pendant B0.
