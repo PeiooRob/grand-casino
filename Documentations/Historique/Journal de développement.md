@@ -34,7 +34,9 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 - **`.graphifyignore`** : journaux, rapport HTML, gabarit et manifeste de B1 ter exclus ; les JSON l'étaient déjà. Aucune analyse lancée.
 - **Non fait, sur consigne** : B2 ; validation des neuf arbitrages ; toute réalisation technique.
 - **Studio** : non ouvert. **Aucune sauvegarde de la place** (version 517 inchangée), aucun profil touché, Économie V2 inchangée, Graphify non relancé, aucun commit, aucun téléversement.
+- **Contrôles de fin** : archive finale (1 579 fichiers) extraite dans un dossier vide, 1 578 fichiers identiques octet par octet à ceux du dépôt, tests relancés (38 sur 38, 45 sur 45), rapport reconstruit à l'identique ; liens internes des notes modifiées contrôlés ; lignes ajoutées aux notes sans donnée personnelle ; `B0/`, `B1/` et `Scripts/` sans modification.
 - **En attente** : validation du propriétaire.
+- ⏸️ **Pause demandée par le propriétaire** après la remise du bilan (« on reprend plus tard »). **Rien n'est validé à ce stade.** À la reprise : sa réponse sur l'étude (nom « B1 ter », corrections de K-64 et K-65 dans les simulations), puis les points A à J présentés un par un, en commençant par A.
 
 ### 17/12/2026 — Table de bluff : intégration de B1 et B1 bis (Mac) et réconciliation avec B0 (D-99), sans modification du jeu (PC)
 - **Contexte** : B0 a été fait sur le PC pendant que B1 et B1 bis se faisaient sur le Mac, hors du dépôt. Le propriétaire a d'abord demandé un audit de reprise en lecture seule, puis sauvegardé B0 (commit `7e57775`) et autorisé l'intégration et la réconciliation.

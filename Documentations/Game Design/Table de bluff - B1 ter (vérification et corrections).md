@@ -137,6 +137,9 @@ Les décisions N2, N3, N5, N7 et N8 de B0 restent ouvertes ; l'étude n'en tranc
 
 ## 7. Ce qui reste avant B2
 
+> [!note] ⏸️ Point de reprise (17/12/2026)
+> Bilan remis au propriétaire, qui a demandé une pause avant de répondre. **Rien n'est validé.** À la reprise : sa réponse sur l'étude (étape 1 ci-dessous), puis les points A à J **un par un**, en commençant par A. Aucun calcul n'est en cours ni à refaire.
+
 1. **Validation de cette étude par le propriétaire**, y compris le nom « B1 ter » et les corrections de K-64 et K-65.
 2. Arbitrage des points A à J, puis des neuf arbitrages, **un par un**.
 3. Décisions de B0 encore ouvertes : N2, N3, N5, N7, N8, et questions R1 à R6.
