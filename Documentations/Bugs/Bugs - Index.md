@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-17
+maj: 2026-12-18
 source: NOTES_IdeesFutures, DOC V2, note de reprise Sapphire Tactics, résumé de conversation (01/12/2026), noms des archives
 tags: [grand-casino, bug]
 ---
@@ -138,12 +138,22 @@ Retour : [[Accueil]] · Problèmes ouverts : [[Problèmes connus]] · Tests : [[
 
 ## Table de bluff : simulations hors du jeu (17/12/2026, D-100)
 
-> [!caution] Ces deux corrections ne touchent **aucun script du jeu**. Elles portent sur le simulateur Python, dans la copie de travail `Tests/Table de bluff/B1 ter/`. Les fichiers historiques de B1 bis ne sont pas modifiés. **Validation du propriétaire attendue** ; les entrées K-64 et K-65 restent dans [[Problèmes connus]] jusque-là.
+> [!caution] Ces deux corrections ne touchent **aucun script du jeu**. Elles portent sur le simulateur Python, dans la copie de travail `Tests/Table de bluff/B1 ter/`. Les fichiers historiques de B1 bis ne sont pas modifiés. ~~**Validation du propriétaire attendue** ; les entrées K-64 et K-65 restent dans [[Problèmes connus]] jusque-là.~~ **18/12/2026 (D-101) : les deux corrections sont conservées par le propriétaire.** Les entrées K-64 et K-65 restent dans [[Problèmes connus]] pour ce qui reste ouvert (plafond à arbitrer, lectures à confirmer).
 
 | N° | Symptôme | Cause | Correction | Test |
 |---|---|---|---|---|
 | B-100 | Simulations économiques : des complices qui se partagent la première place n'étaient jamais freinés par la protection contre les ententes (K-64) | Dans `bis_7_economie.py`, un partage ne recevait que la réduction de rythme : ni O4r, ni compteur de victoires | Modèle réécrit (`eco_ter.py`) : un partage compte comme une victoire de chaque premier contre chaque perdant, et reçoit la même réduction. Le modèle reproduit d'abord les chiffres de B1 bis, défaut compris. Économie V2 recopiée sans changement | ✅ `tests_k64.py` : 38 contrôles sur 38 ; partage à deux 7 650 → 1 530 Crédits bruts par heure (3 joueurs), 10 800 → 2 430 (4 joueurs). ⚠️ La manœuvre « juste sous le seuil » n'est pas arrêtée |
 | B-101 | Simulations : pendant la mort subite, un joueur qui n'est pas finaliste pouvait décider à la place d'un finaliste absent (K-65) | Dans `bluff.py`, le remplaçant était cherché parmi tous les joueurs non exclus ; le test portait sur la taille de la table, pas sur le nombre de finalistes | Moteur corrigé (`bluff.py` de la copie de travail) : annonce, décision et remplacement limités aux finalistes du tour ; « croire » s'il n'en reste qu'un autre ; dernier finaliste présent vainqueur seulement s'il est strictement en tête (lecture à confirmer) | ✅ `tests_k65.py` : 45 contrôles sur 45 (défaut reproduit sur l'ancien moteur, sept cas demandés, 2 000 parties aléatoires sans violation, non-régression) ; 359 études de B1 bis rejouées, 342 identiques |
+
+## Table de bluff : simulations hors du jeu, après la contre-vérification (18/12/2026, D-102)
+
+> [!caution] Ces corrections ne touchent **aucun script du jeu**. Elles portent sur le simulateur Python, dans une **copie de travail hors du dépôt** (dossier `Grand-Casino-Bluff-B1-quater` et archive du même nom, sur le bureau du PC). Les dossiers `Tests/Table de bluff/B0/`, `B1/` et `B1 ter/` ne sont pas modifiés. Les seuils d'admissibilité et les lectures retenues sont des **hypothèses**, non validées : les entrées K-66 à K-69 restent dans [[Problèmes connus]]. Détail : [[Table de bluff - B1 quater (contre-vérification et corrections)]].
+
+| N° | Symptôme | Cause | Correction | Test |
+|---|---|---|---|---|
+| B-102 | Simulations : un joueur exclu pour inactivité recevait 25 XP ; son adversaire recevait la récompense complète après un arrêt anticipé (K-66) | La liaison entre le moteur de partie et le calcul économique ne transmettait que « qui a gagné » ; exclusion, motif d'arrêt, tours joués et actions manuelles étaient perdus | Le moteur conserve les données de clôture ; nouveau module `cloture.py` : statut et admissibilité de chaque joueur selon C9, C12, l'option C du forfait et le palier 2a ; le calcul des récompenses lit ce statut. Exclu : 0 Crédit, 0 XP, série à zéro. Resté seul : pas de victoire automatique | ✅ `tests_k66.py` : 28 contrôles sur 28 ; 4 000 parties aléatoires sans violation ; `controle.py` de la contre-vérification : défaut reproduit sur les modules de B1 ter, absent de la copie corrigée |
+| B-103 | Simulations : pendant la mort subite, l'expiration du délai d'un remplaçant n'était pas comptée (K-67) | Quand le remplaçant d'un décideur déconnecté laissait passer son délai, l'expiration n'était inscrite à aucun compteur | Décision transmise obligatoire (`Regles(remplacant="compte")`) : expiration comptée une fois, au remplaçant seul ; exclusion au troisième délai ; le retard de l'absent ne lui est jamais attribué. Couche d'essai des reconnexions (C12) ajoutée | ✅ `tests_k67.py` : 38 contrôles sur 38 ; `tests_k65.py` : 46 sur 46 (bloc adapté) ; 3 000 parties avec coupures sans violation |
+| B-104 | Rapports des simulations : la « part de victoire » mélangeait victoires, partages et scores nuls ; la progression 59,9 % → 69,6 % comparait deux profils (K-68) | Convention de B1 bis reprise sans la détailler ; erreur de présentation de Claude dans le rapport de B1 ter | Six mesures présentées séparément ; progression à profil constant (H6 : 48,8 → 69,6 % ; H6r : 59,7 → 71,5 %). Indicateurs et seuils d'origine conservés ; rapport de B1 ter non modifié | ✅ 22 fichiers de B1 ter rejoués, part moyenne identique à la valeur stockée (écart maximal 1e-16) |
 
 ## Économie V2 (01/12/2026)
 

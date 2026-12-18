@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-17
+maj: 2026-12-18
 source: DOC V2 sections E et F, NOTES_IdeesFutures (audit Rubis), référence de test du 01/12/2026, note de reprise Sapphire Tactics
 tags: [grand-casino, bug, systeme/tests]
 ---
@@ -173,6 +173,41 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 - Ascenseurs en Play : seul le contrôle géométrique des 10 arrivées est fait (audit).
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
+
+## Table de bluff, étude B1 quater (18/12/2026, D-102) — simulations hors du jeu
+
+> [!caution] Nature
+> **Aucun test dans Roblox Studio, aucun profil chargé, aucune partie réelle.** Tout est simulé en Python sur le PC, dans une **copie de travail hors du dépôt** (dossier `Grand-Casino-Bluff-B1-quater`, sur le bureau). « Testé » veut dire ici : contrôle automatique rejoué sur le **moteur de simulation**. Détail : [[Table de bluff - B1 quater (contre-vérification et corrections)]].
+
+### Réalisés ✅ sur le PC (contrôles automatiques, Python 3.13.17)
+- **GitHub, en lecture seule**, avant l'étude et à la fin : `main` local, `origin/main` et le dépôt distant sur le même commit `cceeb29` ; `Tests/Table de bluff/B0/`, `B1/`, `B1 ter/` et `Scripts/` sans aucune modification.
+- **Cinq suites de contrôles, relancées sur l'état final : 173 contrôles réussis sur 173.**
+  - `tests_k64.py` : 38 sur 38 (non-régression des protections de B1 ter) ;
+  - `tests_k65.py` : 46 sur 46 (finale et joueurs éliminés ; bloc adapté à K-67) ;
+  - `tests_k66.py` : 28 sur 28 (exclusion, forfait, arrêt anticipé ; 4 000 parties aléatoires sans violation) ;
+  - `tests_k67.py` : 38 sur 38 (remplaçant, troisième délai expiré, déconnexion reconnue, retour avant et après le délai, dernier finaliste connecté, départ du meneur, gel des scores, budgets de C12 ; 3 000 parties avec coupures sans violation) ;
+  - `tests_variante.py` : 23 sur 23 (franchise, plafonds, pistes PS et PT ; recalcul « à la main » concordant sur 24 valeurs).
+- **Scripts de la contre-vérification rejoués sans changement** sur les modules de B1 ter inchangés : sorties identiques ligne à ligne à ses journaux (`controle.py` 3 sur 3, `variante.py` 33 sur 33, `audit.py` 27 sur 27) → les défauts **K-66** et **K-67** sont **reproduits**. Sur la copie corrigée, `controle.py` ne les montre plus.
+- **Contrôle d'identité avec B1 ter** : 1 254 valeurs économiques recalculées avec les mêmes graines, 1 205 identiques au chiffre près ; les 49 autres appartiennent à un seul scénario (K-69, écart de 0,36 % au plus).
+- **Indicateurs** : 22 fichiers de B1 ter rejoués, part moyenne identique à la valeur stockée (écart maximal 1e-16).
+- **Archive** `Grand-Casino-Bluff-B1-quater.zip` (898 entrées, intégrité contrôlée) extraite dans un dossier vide : 897 empreintes identiques. **Relance complète sans cache dans la copie extraite** : 173 contrôles sur 173, 160 secondes ; les 42 583 valeurs des deux fichiers de résultats économiques sont identiques à celles de l'étude ; seules les durées d'exécution inscrites diffèrent.
+- **Rapport HTML** ouvert dans un navigateur sans affichage : aucune erreur, 21 figures remplies, aucun repère chiffré manquant ; relu sur captures en thème sombre et, pour deux figures, en thème clair.
+- **Confidentialité** : 958 fichiers de la copie de travail parcourus, aucun chemin personnel, nom de compte ni adresse.
+
+### Simulés 🧮 (résultats d'étude, pas des tests du jeu)
+- Comparaison de P1, P6, de la variante « franchise de 3 000 » et de la piste PT : 30 situations honnêtes (première et deuxième heure, rythme typique et rapide), manœuvres de comptes complices, changements de table, de serveur et de comptes. 6 000 parties par situation, 300 heures simulées par point.
+- Sensibilité : franchises de 2 000 et 4 000, plafond seul, franchise par taille de table.
+- Effet de K-66 sur une heure de jeu avec un joueur inactif ou lent ; coût de K-67 pour des joueurs lents.
+
+### Réutilisés ♻️
+- Les campagnes complètes de B1 ter **ne sont pas relancées** : leurs résultats sont relus. Seuls les échantillons économiques, que B1 ter n'avait pas gardés, sont régénérés avec les mêmes graines (environ une minute).
+
+### Non testés ⚠️
+- Aucune vraie partie, aucun client Roblox, aucun réseau réel, aucune durée chronométrée.
+- La couche de reconnexion utilise une horloge simulée : elle vérifie la logique des règles, pas un vrai réseau.
+- La fréquence réelle des départs, des coupures et de l'inactivité : inconnue ; les incidents sont vérifiés cas par cas, pas pondérés dans les gains horaires.
+- Le moteur du jeu n'existe pas : les mêmes contrôles seront à refaire en B4.
+- Le rapport n'a pas été relu en largeur réduite (téléphone).
 
 ## Table de bluff, étude B1 ter (17/12/2026, D-100) — simulations hors du jeu
 

@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-17
+maj: 2026-12-18
 source: étude faite sur le PC le 17/12/2026 (D-100) ; fichiers de Tests/Table de bluff/B1 ter/ ; relecture de D-82 à D-99, de la transmission C1 à C15 et du rapport B1 bis
 tags: [grand-casino, game-design, systeme/cartes, multijoueur, statut/propose]
 ---
@@ -15,7 +15,9 @@ Retour : [[Feuille de route]] · [[Table de bluff - B1 et B1 bis (simulations)]]
 > - Ce sont des **simulations Python**. **Aucune partie réelle, rien dans Roblox Studio, aucun script du jeu modifié, aucun profil, Économie V2 inchangée.**
 > - Les dossiers historiques `Tests/Table de bluff/B0/` et `B1/` ne sont **pas modifiés**.
 > - **« B1 ter » est un nom de travail** proposé par Claude. Les neuf points de la configuration de travail sont des **hypothèses**, pas des décisions (D-100).
-> - **Validation du propriétaire attendue.** B2 n'est pas commencé.
+> - ~~**Validation du propriétaire attendue.**~~ B2 n'est pas commencé.
+> - **18/12/2026 (D-101)** : « Je souhaite conserver le nom B1 ter et les corrections ciblées de K-64 et K-65 dans le simulateur. » Le nom et les deux corrections sont donc **conservés**. Les recommandations, les neuf hypothèses et les points A à J ne sont **pas** validés.
+> - **18/12/2026 (D-102)** : une contre-vérification indépendante a relevé deux défauts et deux erreurs de présentation dans cette étude. Ils sont traités dans [[Table de bluff - B1 quater (contre-vérification et corrections)]] (K-66 à K-69). Les fichiers de `Tests/Table de bluff/B1 ter/`, rapport compris, ne sont **pas modifiés** : les corrections de lecture sont portées dans cette note seulement.
 
 ## 1. Les documents
 
@@ -50,7 +52,7 @@ Chiffres donnés pour 2, 3 et 4 joueurs. Intervalles et détail : [[RAPPORT_B1_t
 - **Anciens résultats.** 359 études de B1 bis rejouées : **342 identiques au chiffre près**, 17 modifiées, écart maximal 0,28 point, aucun indicateur hors de son intervalle historique.
 - **Tests.** `tests_k65.py` : 45 contrôles réussis sur 45, dont les sept cas demandés, le défaut reproduit sur l'ancien moteur (graine 12) et 2 000 parties aléatoires sans aucune violation.
 - ⚠️ **Lecture retenue, à confirmer** : le dernier finaliste encore présent ne gagne que s'il est **strictement en tête** ; sinon il reçoit sa part de partage. Cette lecture applique « un joueur qui ne fait que posséder un point ne gagne jamais automatiquement » (D-93), mais elle n'est écrite nulle part mot pour mot.
-- ⚠️ **Reste ouvert** : un finaliste **absent** gagne encore 11 à 13 % des finales concernées. La suspension de 30 secondes de D-93 n'est pas simulée.
+- ⚠️ **Reste ouvert** : ~~un finaliste **absent** gagne encore 11 à 13 % des finales concernées. La suspension de 30 secondes de D-93 n'est pas simulée.~~ **Précisé le 18/12/2026 (K-67, K-68)** : ces 11 à 13 % comptent des finalistes qui ont **manqué une action**, pas des joueurs absents au moment du résultat. Avec la suspension simulée (B1 quater), un joueur absent à l'arrivée ne gagne jamais. Autre défaut trouvé depuis : l'expiration d'un remplaçant n'était pas comptée (K-67, corrigé dans B1 quater).
 
 ### K-64 — les récompenses partagées
 
@@ -78,7 +80,7 @@ Chiffres donnés pour 2, 3 et 4 joueurs. Intervalles et détail : [[RAPPORT_B1_t
 |---|---|---|
 | Habileté, indicateur d'origine (H5 contre H1, duel) | 50,8 % ± 0,7 | Zone de rejet (cible 62 à 75) |
 | Habileté avec H5s contre H1 | 66,5 % ; mais 26,0 % contre un joueur au hasard | Dans la cible, instrument discutable |
-| Joueur attentif contre un débutant | 59,9 % dès une partie ; 69,6 % après cinq | — |
+| Joueur attentif contre un débutant | ~~59,9 % dès une partie ; 69,6 % après cinq~~ **Corrigé le 18/12/2026 (K-68)** : ces deux chiffres venaient de deux profils. À profil constant : H6, 48,8 % à la première partie puis 69,6 % aux parties 6 à 10 ; H6r, 59,7 % puis 71,5 % | — |
 | Sièges entre joueurs identiques | H5s : 0,58 / 1,55 / 2,99 points | Indéterminé à 4 (cible 1,5 ; rejet 3) |
 | Débutant prudent parmi des experts | 43,7 / 23,2 / 14,0 % | — |
 | Stratégie dominante | Aucune ; « bluffer et défier toujours » rentable tant que la table ne défie pas (57,6 % à 3) | — |
@@ -140,7 +142,10 @@ Les décisions N2, N3, N5, N7 et N8 de B0 restent ouvertes ; l'étude n'en tranc
 > [!note] ⏸️ Point de reprise (17/12/2026)
 > Bilan remis au propriétaire, qui a demandé une pause avant de répondre. **Rien n'est validé.** À la reprise : sa réponse sur l'étude (étape 1 ci-dessous), puis les points A à J **un par un**, en commençant par A. Aucun calcul n'est en cours ni à refaire.
 
-1. **Validation de cette étude par le propriétaire**, y compris le nom « B1 ter » et les corrections de K-64 et K-65.
-2. Arbitrage des points A à J, puis des neuf arbitrages, **un par un**.
+> [!note] Suite du 18/12/2026
+> Le propriétaire a répondu : nom « B1 ter » et corrections de K-64 et K-65 **conservés** (D-101). Il a ensuite demandé des vérifications ciblées après une contre-vérification indépendante (D-102) : voir [[Table de bluff - B1 quater (contre-vérification et corrections)]]. Le **point A** lui est présenté en premier.
+
+1. ~~**Validation de cette étude par le propriétaire**, y compris le nom « B1 ter » et les corrections de K-64 et K-65.~~ ✅ Nom et corrections conservés (D-101) ; le reste n'est pas validé.
+2. Arbitrage des points A à J, puis des neuf arbitrages, **un par un**, en commençant par A, avec les mesures complémentaires de B1 quater.
 3. Décisions de B0 encore ouvertes : N2, N3, N5, N7, N8, et questions R1 à R6.
 4. Accord explicite pour B2.

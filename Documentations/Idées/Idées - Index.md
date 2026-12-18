@@ -1,7 +1,7 @@
 ---
 type: idee
 statut: propose
-maj: 2026-12-17
+maj: 2026-12-18
 source: NOTES_IdeesFutures, EconomieConfig (propositions), comptes rendus
 tags: [grand-casino, idee, statut/propose]
 ---
@@ -72,6 +72,16 @@ Retour : [[Accueil]].
     - (q) mélanger les sièges, ou signaler discrètement que deux joueurs sont entrés ensemble, contre l'entente à 3.
 
     Voir [[Table de bluff - B1 ter (vérification et corrections)]] et [[RAPPORT_B1_ter]].
+
+  - **18/12/2026 (D-102) : propositions nées de la contre-vérification et de l'étude B1 quater, non validées** (simulations seulement) :
+    - (r) **franchise** : les 3 000 premiers Crédits bruts de l'heure échappent à la réduction pour domination (O4r), qui ne porte plus que sur ce qui dépasse — proposition de ChatGPT ; mesurée : aide surtout en duel ;
+    - (s) plafond de 6 500 Crédits bruts par compte sur 60 minutes glissantes, **commun à toutes les tables de bluff** et enregistré avec le joueur (précise l'idée j) ;
+    - (t) piste « PT » de Claude, réglée selon la taille de la table : sous-plafond de 5 050 en duel et de 6 200 à trois joueurs ; à quatre, plafond de 6 500 seul, sans O4r ;
+    - (u) prévenir le joueur avant la saturation du plafond, lui montrer le gain réel et le délai de retour — proposition de ChatGPT, à étudier dans les maquettes de B2 ;
+    - (v) règles de clôture : un joueur exclu pour inactivité ne reçoit rien ; le joueur resté seul ne gagne que par forfait (deux tours complets, avance stricte, prorata) ; l'expiration d'un remplaçant lui est comptée — lectures appliquées dans la simulation, à écrire en B2 ;
+    - (w) présenter six indicateurs séparés (victoires, partages, scores nuls, exclusions, forfaits, part moyenne) au lieu d'un seul.
+
+    Voir [[Table de bluff - B1 quater (contre-vérification et corrections)]].
 
 - **Azure Network, Sapphire Control, Cœur de Saphir** : configurations prêtes, mais **ne pas commencer** sans demande (D-21). Voir [[Salon Saphir]].
 - **Progression obligatoire des difficultés dans tous les jeux de l'Aile** (14/12/2026) : règle validée pour Azure Network seulement (D-58), programmée le 14/12/2026 (D-59) avec un module réutilisable (`ProgressionDifficultes` : il suffira d'ajouter `CONFIG.PROGRESSION` à un jeu) ; sa généralisation (Ruby Pulse, Ruby Prism, Crimson Code, Sapphire Tactics, puis Sapphire Control) est **à étudier**. Points ouverts : définition d'une « victoire » propre à chaque jeu, préservation des acquis par lecture des records existants, protection du Salon Rubis. Voir [[Azure Network]], section 7 bis.

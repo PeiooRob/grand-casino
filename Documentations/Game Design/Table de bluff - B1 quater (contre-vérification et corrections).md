@@ -1,0 +1,196 @@
+---
+type: game-design
+statut: propose
+maj: 2026-12-18
+source: étude faite sur le PC le 18/12/2026 (D-102) ; contre-vérification indépendante de B1 ter transmise par le propriétaire ; copie de travail hors du dépôt ; règles C9, C12, § 5.2 et § 6 de la transmission C1 à C15
+tags: [grand-casino, game-design, systeme/cartes, multijoueur, statut/propose]
+---
+
+# Table de bluff — B1 quater (contre-vérification et corrections)
+
+Retour : [[Feuille de route]] · [[Table de bluff - B1 ter (vérification et corrections)]] · [[Table de bluff - B1 et B1 bis (simulations)]] · [[Décisions validées]] (D-101, D-102).
+
+> [!caution] Nature — simulations hors du jeu, rien n'est validé
+> - Étude faite **sur le PC le 18/12/2026**, sur demande du propriétaire (D-102), à la suite d'une **contre-vérification indépendante** de B1 ter faite par ChatGPT.
+> - Ce sont des **simulations Python**. **Aucune partie réelle, rien dans Roblox Studio, aucun script du jeu modifié, aucun profil, Économie V2 inchangée.**
+> - L'étude vit dans une **copie de travail hors du dépôt**, sur le bureau du PC : dossier `Grand-Casino-Bluff-B1-quater` et archive `Grand-Casino-Bluff-B1-quater.zip`. Les dossiers `Tests/Table de bluff/B0/`, `B1/` et `B1 ter/` ne sont **pas modifiés**.
+> - **« B1 quater » est un nom de travail** proposé par Claude, non validé. Les numéros K-66 à K-69 sont attribués ici.
+> - **Aucun arbitrage A à J n'est validé** (D-102). Franchise, plafonds, sous-plafonds et seuils d'admissibilité sont des **hypothèses de travail**.
+> - B2 n'est pas commencé.
+
+## 1. Les documents
+
+Ils sont **hors du dépôt**, dans le dossier `Grand-Casino-Bluff-B1-quater` du bureau du PC et dans l'archive du même nom.
+
+| Document | Contenu |
+|---|---|
+| `Rapport-B1-quater.html` | Rapport complet, lisible hors ligne : 21 graphiques et tableaux, thème sombre ou clair |
+| `RAPPORT_B1_quater.md` | Même contenu, en texte |
+| `LISEZ-MOI.md` | Contenu du dossier, origine de chaque fichier, hypothèses, limites, façon de relancer |
+| `EMPREINTES.md` | Empreinte SHA-256 de 897 fichiers |
+| `contre_verification/` | Avis, scripts et journaux de ChatGPT, tels que reçus |
+| `reference_ter/` | Modules de B1 ter inchangés : le témoin « avant » |
+
+💡 **Proposition, non faite** : recopier ce dossier dans `Tests/Table de bluff/B1 quater/`, pour qu'il soit sauvegardé avec le dépôt. À faire seulement sur accord du propriétaire.
+
+## 2. Ce qui a été demandé (D-102)
+
+1. Reproduire les deux cas de `controle.py`, puis corriger la liaison entre le moteur de partie et le calcul des récompenses.
+2. Vérifier les expirations et les reconnexions quand un joueur remplace un décideur déconnecté pendant la mort subite.
+3. Présenter séparément les indicateurs ; reprendre la progression à profil constant (H6 et H6r).
+4. Comparer P1, P6 et la variante de ChatGPT ; vérifier ses chiffres de façon indépendante.
+5. Remettre un bilan et une archive pour une nouvelle vérification indépendante.
+
+## 3. Défauts confirmés ✅ (dans les simulations seulement)
+
+| Défaut | Ce qui n'allait pas | Avant | Après |
+|---|---|---|---|
+| K-66 | Récompenses versées malgré une exclusion pour inactivité ou un arrêt anticipé | Exclu : 25 XP. Adversaire : 150 Crédits et 55 XP | Exclu : 0 Crédit, 0 XP, série à zéro. Adversaire : neutre, 0 Crédit |
+| K-67 | Pendant la mort subite, l'expiration d'un remplaçant n'était pas comptée | 0 expiration comptée | 1 expiration, comptée au remplaçant seul ; exclusion au troisième délai |
+| K-68 | Un seul chiffre, « part de victoire », mélangeait victoires, partages et scores nuls ; la progression « 59,9 % → 69,6 % » venait de deux profils | Un chiffre | Six colonnes séparées ; progression à profil constant |
+| K-69 | Un fichier de résultats de B1 ter contenait des valeurs écrites avant la dernière retouche du moteur | 49 valeurs sur 1 254, un seul scénario | Cause isolée ; écart de 0,36 % au plus ; fichier historique **non modifié** |
+
+### K-66 — récompenses et exclusions
+
+- **Cause.** Le moteur savait qu'un joueur était exclu et que la partie s'arrêtait tôt. La liaison vers le calcul économique ne transmettait que « qui a gagné ».
+- **Correction.** Le moteur garde, pour chaque partie : exclusions, actions faites à la main, occasions offertes, tours complets, motif d'arrêt, présence au résultat. Un nouveau module, `cloture.py`, en déduit le statut de chaque joueur et son admissibilité, économique et compétitive. Il applique les règles déjà établies : C9, C12, option C du forfait (§ 5.2), XP partielle (§ 6.2), palier 2a (§ 6.4).
+- **Joueur exclu pour inactivité** : aucun Crédit, aucune XP, aucune progression, série remise à zéro.
+- **Joueur resté seul** : plus de victoire automatique. Il lui faut deux tours complets, un adversaire qui a réellement joué et une avance stricte. Il reçoit alors une part au prorata des tours joués : 100 Crédits après deux tours sur trois, pour une grille de 150.
+- **Tests.** `tests_k66.py` : 28 contrôles sur 28. Sur 4 000 parties aléatoires, aucune violation ; l'ancienne liaison aurait donné de l'XP à un exclu dans 1 590 cas et une récompense complète après un arrêt anticipé dans 313.
+- **Tables complètes.** Les 13 scénarios économiques honnêtes de B1 ter ne contiennent aucun incident (1 560 parties rejouées) : leurs chiffres ne changent pas. Le défaut touchait les parties interrompues, que B1 ter ne modélisait pas.
+
+### K-67 — remplaçant, expirations et reconnexions
+
+- **Correction.** Une décision transmise à un remplaçant est obligatoire. S'il laisse passer son propre délai, l'expiration lui est comptée, une seule fois. Le retard du joueur absent ne lui est jamais attribué.
+- **Couche d'essai C12 ajoutée** (horloge simulée) : siège réservé 30 secondes cumulées, suspension de 30 secondes par interruption et de 60 secondes au total, déconnexion reconnue distincte de l'inactivité, retour avant et après le délai, dernier finaliste connecté, départ du meneur, gel des scores au dernier coup résolu.
+- **Tests.** `tests_k67.py` : 38 contrôles sur 38. `tests_k65.py` : 46 contrôles sur 46, bloc (c) adapté. Sur 3 000 parties avec coupures, aucune violation.
+- **Coût mesuré** pour des joueurs lents (10 % d'actions expirées) assis avec un joueur instable : exclusions de 1,92 à 2,13 % des parties à trois joueurs, de 1,47 à 1,69 % à quatre.
+- **Absence au résultat.** Sur 2 833 finales, 137 sont gagnées seul par un joueur qui a manqué une action (12,4 % des finales avec action manquée). Avec une vraie période de coupure, un joueur **absent au moment du résultat ne gagne jamais**. « Action manquée » et « absent à l'arrivée » sont deux choses distinctes.
+
+### K-68 — indicateurs séparés
+
+- Les indicateurs et les seuils du protocole sont **conservés**. Six mesures sont maintenant présentées à part : victoires individuelles, premières places partagées, scores nuls, exclusions, forfaits, part moyenne historique.
+- **Progression à profil constant**, en duel contre un débutant prudent (H1), valeurs de B1 ter relues :
+
+| Profil suivi | Première partie | Parties 6 à 10 |
+|---|---|---|
+| H6, expert qui apprend entre les parties | 48,8 % | 69,6 % |
+| H6r, expert attentif et réactif | 59,7 % | 71,5 % |
+
+- ~~« 59,9 % dès une partie ; 69,6 % après cinq »~~ : ces deux chiffres de B1 ter venaient de deux profils différents. Erreur de présentation de Claude, relevée par ChatGPT.
+- Un compte totalement inactif gardait 27,8 % de « part de victoire » en duel. En réalité il est exclu dans 100 % des parties et ne gagne jamais.
+
+## 4. Contrôles automatiques ✅
+
+| Suite | Objet | Résultat |
+|---|---|---|
+| `tests_k64.py` | Protections économiques de B1 ter (non-régression) | 38 sur 38 |
+| `tests_k65.py` | Finale et joueurs éliminés | 46 sur 46 |
+| `tests_k66.py` | Récompenses, exclusions, forfaits, arrêts anticipés | 28 sur 28 |
+| `tests_k67.py` | Remplaçant, expirations, reconnexions | 38 sur 38 |
+| `tests_variante.py` | Franchise, plafonds, pistes PS et PT | 23 sur 23 |
+| **Total** | | **173 sur 173** |
+
+Les trois scripts de ChatGPT, rejoués **sans changement** sur les modules de B1 ter inchangés, donnent ses sorties ligne pour ligne : `controle.py` 3 sur 3, `variante.py` 33 sur 33, `audit.py` 27 sur 27.
+
+## 5. Comparaison économique 🧮 (simulée)
+
+Quatre solutions, toutes avec la protection contre les parties anormalement rapides, inchangée. L'Économie V2 est appliquée telle quelle.
+
+| Code | Solution |
+|---|---|
+| P1 | Protection actuelle de B1 ter : réduction à 10 % des gains par domination répétée d'un même adversaire (O4r), partages compris |
+| P6 | P1, plus un plafond strict de 6 500 Crédits bruts par compte sur 60 minutes glissantes |
+| Variante | P6, mais les 3 000 premiers Crédits bruts de l'heure échappent à O4r (proposition de ChatGPT) |
+| PT | Piste de Claude : la variante, avec un sous-plafond de 5 050 en duel et de 6 200 à trois joueurs ; à quatre, plafond de 6 500 seul, sans O4r |
+
+### Les chiffres de ChatGPT sont retrouvés
+
+- Cas extrême (expert adapté contre un joueur qui clique au hasard, en duel) : perte de **71,9 %** avec P1 et P6, de **28,3 %** avec la variante.
+- En deuxième heure : 89,2 % puis 32,1 % (3 015 Crédits bruts ici, 3 012 chez lui : autre tirage, même conclusion).
+
+### Joueurs honnêtes, première heure, rythme typique (perte de Crédits bruts)
+
+| Situation | P1 et P6 | Variante | PT |
+|---|---|---|---|
+| Débutants, amis de même niveau | 0,3 % au plus | 0,3 % au plus | 0,3 % au plus |
+| Expérimenté contre un débutant (duel) | 5,2 % | 0,4 % | 0,4 % |
+| Expérimenté contre 2 débutants | 6,3 % | 3,2 % | 3,2 % |
+| Expérimenté contre 3 débutants | 6,4 % | 5,9 % | 0,2 % |
+| Expert adapté contre 3 débutants | 10,9 % | 10,6 % | 1,6 % |
+
+- Sur 30 situations honnêtes en première heure, celles qui perdent plus de 5 % : 11 avec P1, 13 avec P6, 10 avec la variante, 7 avec PT.
+- **La variante aide surtout en duel.** À quatre joueurs, elle ne change presque rien : 3 000 Crédits, c'est cinq victoires.
+- **Au rythme rapide, c'est le plafond lui-même qui coûte.** Le plafond seul retire 4,0 à 10,9 % de Crédits bruts aux joueurs les plus forts à trois joueurs, 14,3 à 24,7 % à quatre (7,9 à 14,0 % en Crédits réellement versés).
+- **Égalités légitimes réduites**, première heure, rythme typique : aucune en duel ; 2,6 % (P6) et 1,5 % (variante) pour trois habitués ; 4,3 %, 3,2 % et 0 % (PT) pour quatre habitués.
+
+### Comptes complices
+
+- Le pire abus reste **6 500 Crédits bruts** par compte avec P6, la variante et le plafond seul.
+- La variante paie davantage les manœuvres **naïves** : victoires à sens unique en duel, 1 560 → 3 585 Crédits bruts.
+- **Critère du protocole** : un abus ne doit pas rapporter plus de 1,25 fois le jeu légitime.
+
+| Solution | Duel | 3 joueurs | 4 joueurs |
+|---|---|---|---|
+| P1 | × 1,93 | × 2,25 | × 2,63 |
+| P6, variante, plafond seul | × 1,61 | × 1,30 | × 1,22 |
+| PT | × 1,25 | × 1,24 | × 1,22 |
+
+- **Changement de serveur.** Si les compteurs ne suivent pas le joueur, toutes les protections tombent : 7 500, 13 600 et 19 800 Crédits bruts à 2, 3 et 4 joueurs.
+- **Rotation de comptes nourriciers** : contourne P1 ; le plafond tient à 6 500.
+- **Limite commune** : aucune solution ne limite le total d'un groupe. Quatre comptes qui gagnent à tour de rôle totalisent 21 600 Crédits bruts, sans qu'aucune protection ne les touche.
+
+## 6. Recommandation de l'étude 💡 (non validée)
+
+1. Garder la protection contre les parties anormalement rapides, inchangée.
+2. Faire des 6 500 Crédits bruts un **plafond réel**, par compte, sur 60 minutes glissantes, commun à toutes les tables de bluff et enregistré avec le joueur.
+3. Préférer la variante à P6 : même pire cas, moins de joueurs honnêtes pénalisés en duel et à trois.
+4. À quatre joueurs, étudier le plafond seul, sans réduction pour domination.
+5. En duel et à trois, décider si le critère de 1,25 doit être tenu. Si oui : sous-plafonds de 5 050 et 6 200, avec un coût pour les experts rapides en duel. C'est un choix de valeur, qui revient au propriétaire.
+
+Le compteur enregistré avec le joueur relève de B3 et d'une **autorisation séparée** (profils).
+
+## 7. Ce qui bloque B2, et ce qui peut attendre 🔒
+
+**Bloquant avant B2 :**
+- le **point A** : 6 500, repère ou plafond réel ;
+- le choix de la famille de protection (P6, variante, PT) ;
+- les dix règles de clôture restées ambiguës (ci-dessous), à écrire pendant B2.
+
+Aucun défaut connu du simulateur ne bloque B2. Les écarts déjà inscrits par B1 ter restent ouverts : sièges à quatre joueurs, paire de complices à trois, indicateur H5 sous sa cible.
+
+**Peut attendre les essais avec de vrais joueurs :** les valeurs (franchise, sous-plafonds, délais, budgets de reconnexion), la fréquence réelle des situations coûteuses, les vraies coupures de réseau, le ressenti du joueur resté seul ou plafonné, le taux d'exclusion des joueurs lents, les durées de partie.
+
+### Dix règles restées ambiguës
+
+Pour chacune, la simulation applique la lecture indiquée. **Aucune n'est validée.**
+
+| N° | Règle à préciser | Lecture appliquée |
+|---|---|---|
+| 1 | Seuils d'admissibilité sans valeur chiffrée | Une action manuelle au moins ; 50 % des occasions offertes ; deux tours complets |
+| 2 | XP du joueur honnête resté seul avant deux tours complets | Aucune XP (lecture stricte du § 6.2) |
+| 3 | Remplaçant lui-même déconnecté | « Croire » immédiatement, personne n'est compté |
+| 4 | En duel, « croire pour un absent » ou suspension de C12 | La suspension passe d'abord |
+| 5 | Moment où la décision passe au remplaçant | À la fin du délai de l'absent ; le remplaçant a ensuite un délai entier |
+| 6 | En mort subite, suspension jugée sur les finalistes ou sur la table | Sur les finalistes |
+| 7 | Coupures en relais et limite de 30 secondes par interruption | Partie close ; cas rare (5 parties sur 3 000) |
+| 8 | « Classement des présents » quand le seul présent est mené par un absent | Pas de victoire sans avance stricte |
+| 9 | Nature d'un départ et protection des 24 heures | Données d'entrée de la clôture ; les deux cas sont testés |
+| 10 | Le palier 2a s'applique-t-il aux exclusions pour inactivité | Oui |
+
+## 8. Testé, simulé, non vérifié
+
+- ✅ **Testé automatiquement** (moteur de simulation seulement) : 173 contrôles, relancés sur l'état final ; archive extraite dans un dossier vide, 897 empreintes identiques.
+- ✅ **Reproduit** : les trois scripts de ChatGPT, lignes identiques.
+- 🧮 **Simulé** : protections économiques, indicateurs, coût des nouvelles règles. 6 000 parties par situation, 300 heures simulées par point.
+- ♻️ **Réutilisé** : les résultats de B1 ter sont relus, pas recalculés. Seuls les échantillons économiques, que B1 ter n'avait pas gardés, sont régénérés avec les mêmes graines (environ une minute) : 1 205 valeurs sur 1 254 identiques, les 49 autres expliquées (K-69).
+- ⚠️ **Non vérifié** :
+  - aucune vraie partie, aucun réseau réel, aucune durée chronométrée, aucun essai dans Studio ;
+  - la fréquence réelle des départs, des coupures et de l'inactivité ;
+  - le moteur du jeu, qui n'existe pas : il devra réussir les mêmes contrôles en B4.
+
+## 9. Suite
+
+1. Présenter le **point A** au propriétaire, en premier.
+2. Puis les points B à J et les neuf arbitrages, **un par un**.
+3. Accord explicite pour B2.

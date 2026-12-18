@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: verifie
-maj: 2026-12-17
+maj: 2026-12-18
 source: NOTES_IdeesFutures, DOC_ dans Studio, noms des archives, dates des fichiers de travail et des captures (22/11 → 01/12/2026), résumé de conversation
 tags: [grand-casino, historique]
 ---
@@ -20,6 +20,25 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 ---
 
 ## Décembre 2026
+
+### 18/12/2026 — Table de bluff : contre-vérification de B1 ter, corrections ciblées et nouvelle comparaison économique (D-101, D-102, étude « B1 quater »), sans modification du jeu (PC)
+- **Contexte** : le propriétaire a fait contre-vérifier l'étude B1 ter par ChatGPT (dossier `Grand-Casino-Verification-B1-ter` sur le bureau du PC). Deux nouveaux problèmes relevés, une variante économique proposée.
+- **Décisions du propriétaire** : le nom « B1 ter » et les corrections de K-64 et K-65 dans le simulateur sont **conservés** (D-101) ; vérifications et corrections ciblées autorisées dans une copie de travail **indépendante du dépôt** (D-102). Aucun arbitrage A à J n'est validé.
+- **Vérifié avant d'agir** : `main` local, `origin/main` et dépôt distant sur le même commit `cceeb29` ; dépôt propre.
+- **Copie de travail hors du dépôt** : dossier `Grand-Casino-Bluff-B1-quater` sur le bureau du PC. « B1 quater » est un **nom de travail de Claude**, non validé. `Tests/Table de bluff/B0/`, `B1/` et `B1 ter/` ne sont pas modifiés.
+- **Reproduction** : les trois scripts de ChatGPT, rejoués sans changement sur les modules de B1 ter inchangés, donnent ses sorties ligne pour ligne (3 sur 3, 33 sur 33, 27 sur 27).
+- **K-66 corrigé dans le simulateur** (B-102) : un joueur exclu pour inactivité ne reçoit plus ni Crédit, ni XP, ni progression ; plus de victoire automatique ni de récompense complète pour le joueur resté seul. Nouveau module de clôture ; 28 contrôles.
+- **K-67 corrigé dans le simulateur** (B-103) : l'expiration d'un remplaçant est comptée, à lui seul ; exclusion au troisième délai. Couche d'essai des reconnexions (C12) ajoutée ; 38 contrôles.
+- **K-68** (B-104) : indicateurs présentés séparément ; progression à profil constant (H6 : 48,8 → 69,6 % ; H6r : 59,7 → 71,5 %). Le « 59,9 % → 69,6 % » de B1 ter comparait deux profils : erreur de présentation de Claude.
+- **K-69** : écart relevé par ChatGPT expliqué (un fichier de résultats de B1 ter écrit avant la dernière retouche du moteur ; 49 valeurs, un scénario, 0,36 % au plus). Fichier historique non modifié.
+- **Contrôles automatiques** : **173 sur 173**.
+- **Économie** : les chiffres de ChatGPT sont retrouvés (perte du cas extrême : 71,9 % avec P6, 28,3 % avec sa variante). **Constats** : la variante aide surtout en duel ; le pire abus reste 6 500 Crédits bruts avec P6 comme avec elle ; le critère de 1,25 du protocole n'est tenu ni en duel (× 1,61) ni à trois joueurs (× 1,30). Piste supplémentaire de Claude (PT, réglée selon la taille de la table) : critère tenu partout, avec un coût mesuré. **Rien n'est validé.**
+- **Campagnes de B1 ter non relancées** : résultats relus ; seuls les échantillons économiques sont régénérés avec les mêmes graines (environ une minute) ; 1 205 valeurs sur 1 254 identiques.
+- **Livrables, hors du dépôt** : `Rapport-B1-quater.html` (autonome, 21 graphiques et tableaux), `RAPPORT_B1_quater.md`, `LISEZ-MOI.md`, `EMPREINTES.md`, archive `Grand-Casino-Bluff-B1-quater.zip` sur le bureau. Dans le dépôt : note [[Table de bluff - B1 quater (contre-vérification et corrections)]].
+- **Contrôles de fin** : archive extraite dans un dossier vide, 897 empreintes identiques ; relance complète sans cache dans la copie extraite (173 sur 173 ; résultats économiques identiques, seules les durées diffèrent) ; 958 fichiers sans donnée personnelle ; liens internes des notes modifiées contrôlés ; `B0/`, `B1/`, `B1 ter/` et `Scripts/` sans modification.
+- **Non fait, sur consigne** : B2 ; validation des points A à J ; toute réalisation technique ; relance des campagnes complètes.
+- **Studio** : non ouvert. **Aucune sauvegarde de la place** (version 517 inchangée), aucun profil touché, Économie V2 inchangée, Graphify non relancé, aucun commit, aucun téléversement.
+- **En attente** : le propriétaire, à qui le **point A** est présenté en premier.
 
 ### 17/12/2026 — Table de bluff : étude B1 ter, vérification approfondie et correction des simulations avant B2 (D-100), sans modification du jeu (PC)
 - **Contexte** : après la deuxième sauvegarde GitHub (commit `cad8c45`), le propriétaire a autorisé sur le PC une dernière phase de vérification et de correction des simulations. Neuf points de configuration donnés comme **hypothèses de travail**, pas comme validations.
