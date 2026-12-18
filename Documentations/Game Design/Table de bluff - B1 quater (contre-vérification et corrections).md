@@ -172,9 +172,9 @@ Pour chacune, la simulation applique la lecture indiquée. **Aucune n'est valid�
 | 3 | Remplaçant lui-même déconnecté | « Croire » immédiatement, personne n'est compté |
 | 4 | En duel, « croire pour un absent » ou suspension de C12 | La suspension passe d'abord |
 | 5 | Moment où la décision passe au remplaçant | À la fin du délai de l'absent ; le remplaçant a ensuite un délai entier |
-| 6 | En mort subite, suspension jugée sur les finalistes ou sur la table | Sur les finalistes |
+| 6 | En mort subite, suspension jugée sur les finalistes ou sur la table | Sur les finalistes. ✅ Retenu par D-108 (18/12/2026) |
 | 7 | Coupures en relais et limite de 30 secondes par interruption | Partie close ; cas rare (5 parties sur 3 000) |
-| 8 | « Classement des présents » quand le seul présent est mené par un absent | Pas de victoire sans avance stricte |
+| 8 | « Classement des présents » quand le seul présent est mené par un absent | Pas de victoire sans avance stricte. ✅ Retenu par D-108 (18/12/2026) |
 | 9 | Nature d'un départ et protection des 24 heures | Données d'entrée de la clôture ; les deux cas sont testés |
 | 10 | Le palier 2a s'applique-t-il aux exclusions pour inactivité | Oui |
 
@@ -192,7 +192,7 @@ Pour chacune, la simulation applique la lecture indiquée. **Aucune n'est valid�
 ## 9. Suite
 
 1. ~~Présenter le **point A** au propriétaire, en premier.~~ ✅ Tranché (D-104, § 10).
-2. Puis les points B à J et les neuf arbitrages, **un par un**. ~~**Point B présenté le 18/12/2026**, réponse attendue.~~ ✅ Point B tranché (D-105, § 13). **Point C présenté le 18/12/2026** (mesure de l'habileté, Q-17) : **attendre la validation du propriétaire** avant de poursuivre les arbitrages.
+2. Puis les points B à J et les neuf arbitrages, **un par un**. ~~**Point B présenté le 18/12/2026**, réponse attendue.~~ ✅ Point B tranché (D-105, § 13). ~~**Point C présenté le 18/12/2026** (mesure de l'habileté, Q-17) : **attendre la validation du propriétaire** avant de poursuivre les arbitrages.~~ ✅ Points C à J tranchés le 18/12/2026 (D-107 à D-114, § 14). N2, N3, N5, N7, N8, dix règles de clôture et organisation de B2 à B7 présentés le même jour : [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]] ; **réponse attendue**.
 3. Étude des effets du plafond sur l'XP, les missions, les séries et les compagnons (Q-25).
 4. ~~Intégration au dépôt, sur accord (§ 11).~~ ✅ Faite (D-106, § 12).
 5. Accord explicite pour B2.
@@ -239,3 +239,15 @@ Proposition : créer `Tests/Table de bluff/B1 quater/` avec **les seuls fichiers
 - **Interface à prévoir en B2** : trois petits indicateurs Art déco près du chronomètre, visibles du seul joueur concerné ; premier avertissement discret ; deuxième avertissement explicite (la prochaine expiration exclut) ; signal visuel et sonore discret ; lisible sur ordinateur, téléphone, tablette et manette ; jamais par la seule couleur.
 - **Provisoire** : 15 s pour annoncer, 10 s pour décider, prolongation individuelle de 10 s, jusqu'aux essais réels.
 - La règle est celle que le simulateur de B1 quater applique déjà (`Regles(remplacant="compte")`, exclusion à 3) : aucun calcul nouveau n'a été nécessaire.
+
+## 14. Points C à J : décisions du propriétaire (18/12/2026, D-107 à D-114) ✅
+
+- **C (D-107, actualise D-98)** : H6r, parties 6 à 10, indicateur principal d'adaptation (cible 62 à 75 %) ; H5 reste visible avec ses seuils historiques et son résultat insuffisant ; H5s profil de comparaison ; première partie suivie ; aucun style systématique au-dessus de 55 % contre un joueur attentif sur une série (à vérifier) ; victoires, partages, nuls, exclusions et forfaits présentés séparément ; habileté face à de nouveaux adversaires à mesurer aux essais.
+- **D (D-108)** : mort subite A, un seul tour, finalistes seulement ; suspension quand un seul finaliste reste connecté, dans le budget de C12 ; gel des scores à la dernière annonce entièrement résolue ; avance stricte, sinon sa seule part de partage ; aucun ordinateur. Règles n° 6 et n° 8 du § 7 tranchées.
+- **E (D-109)** : série personnelle en affichage seulement.
+- **F (D-110)** : D-104 conservée ; franchise de 3 000 et plafond de 6 500, hypothèses privilégiées ; aucun montant figé ; pertes extrêmes des honnêtes non acceptées comme définitives ; messages neutres.
+- **G (D-111)** : rotation acceptée pour le prototype ; écarts connus conservés ; vérification avec de vrais joueurs.
+- **H (D-112)** : orientations de D-82 à D-98 confirmées ; T1 à T4 et T6 validés ; T5 et montants provisoires. Contradictions signalées sans interprétation : Q-26.
+- **I (D-113)** : protections qui suivent le joueur, identifiant unique de partie, reprise après panne ; étude en B3 ; profils inchangés.
+- **J (D-114)** : joker de défi en maquette à 3 joueurs, désactivé par défaut.
+- **Suite (D-115)** : accélérer vers B2, sans nouvelle grande campagne avant une version jouable. Présentation des points N, des dix règles et d'une organisation : [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]]. **Rien de cette proposition n'est validé ; B2 n'est pas commencé.**

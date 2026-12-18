@@ -21,6 +21,14 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 18/12/2026 — Table de bluff : points C à J tranchés (D-107 à D-114), dernières décisions et organisation de B2 à B7 présentées (PC, documentation seulement)
+- **Bilan d'intégration de B1 quater validé** (D-106 annotée).
+- **Points C à J** inscrits mot pour mot : D-107 (habileté ; **D-98 actualisée** : H6r indicateur principal d'adaptation, H5 critère historique), D-108 (mort subite A, finalistes, avance stricte), D-109 (série personnelle en affichage), D-110 (protection économique, montants provisoires), D-111 (sièges), D-112 (D-82 à D-98 confirmées, T1 à T4 et T6 validés), D-113 (stockage, B3), D-114 (joker). D-86, D-87, D-88 et D-97 annotées. **D-115** : accélérer vers une première table jouable, sans nouvelle grande campagne.
+- **Contradictions signalées sans interprétation** (demande du point H) : Q-26 (H5 et règle d'adoption de D-98 ; XP de victoire de D-87 et plafond ; Victoria et plusieurs tables ; siège et compteurs entre serveurs ; première partie sans cible).
+- **Présentés au propriétaire** : N2, N3, N5, N7, N8 avec recommandations ; les dix règles de clôture (n° 6 et n° 8 tranchées par D-108 ; changement recommandé pour la n° 2) ; organisation de B2 à B7 (B2 et B3 en un dossier, moteur et décor en parallèle, récompenses en B7, parties de référence exportées du simulateur) : nouvelle note [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]].
+- Questions closes : Q-14, Q-17, Q-18, Q-19 ; Q-11, Q-12, Q-20 à Q-23, Q-25 complétées ; Q-26 ouverte.
+- **Non fait** : aucun calcul, aucune simulation, rien dans Studio, aucun script du jeu ni profil, B2 non commencé, aucun commit.
+
 ### 18/12/2026 — Table de bluff : point B tranché (D-105), B1 quater intégré au dépôt (D-106), point C présenté (PC, simulations et documentation seulement)
 - **Point B (D-105)** : exclusion à la 3e expiration cumulée par partie ; exclusion après 2 consécutives supprimée (D-90 modifiée) ; compteur commun (Q-13 tranchée) ; remplaçant compté dans son propre compteur ; conséquences et interface B2 (trois indicateurs Art déco, deux avertissements) inscrites ; délais provisoires. Q-16 tranchée.
 - **Intégration de B1 quater (D-106)** : `Tests/Table de bluff/B1 quater/` (55 fichiers, 2,08 Mo) ; nouveau module `chemins.py` (dépôt : B1 ter lu dans le dossier voisin ; archive du bureau : copies locales) ; mentions de statut actualisées, rapport reconstruit avec un encadré « Statut depuis la remise » ; `outils_empreintes.py` contrôle aussi les 1 194 fichiers de B1 ter relus.

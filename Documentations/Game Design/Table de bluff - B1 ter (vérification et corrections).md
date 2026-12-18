@@ -101,14 +101,14 @@ Aucun n'est tranché. Détail, options et recommandations (non validées) : sect
 |---|---|
 | A | La cible de 6 500 Crédits bruts par heure est-elle un repère d'équilibrage ou un plafond réel ? Seul un plafond de table la garantit |
 | B | Exclusion pour inactivité : la règle inscrite en D-90 (« 2 consécutives ou 3 cumulées ») ou l'hypothèse de travail (« 3 cumulées ») ? Q-13 se règle en même temps. ✅ **Tranché le 18/12/2026 (D-105)** : 3 cumulées par partie, compteur commun |
-| C | Comment mesurer l'habileté : remplacer H5 par H5s, ou garder l'indicateur d'origine et mesurer l'adaptation ? |
-| D | Finaliste absent pendant la mort subite, et lecture « avance stricte » du dernier finaliste |
-| E | La série personnelle (D-88) peut-elle donner une récompense, alors qu'elle se nourrit contre un complice (59 victoires de suite en une heure) ? |
-| F | Faux positif d'O4r contre un adversaire très faible : message au joueur, seuil, ou rien |
-| G | Écart entre sièges à 4 joueurs (jusqu'à 2,99 points) : accepté ou à traiter |
-| H | Q-14 : relecture de D-82 à D-98 ; statut de D-86 (C5 provisoire dans son ensemble) |
-| I | Stockage des compteurs de protection : avec le joueur, pas dans la mémoire du serveur (autorisation séparée) |
-| J | Joker de défi à 3 joueurs : maquette seulement, ou abandon |
+| C | Comment mesurer l'habileté : remplacer H5 par H5s, ou garder l'indicateur d'origine et mesurer l'adaptation ? ✅ **Tranché le 18/12/2026 (D-107)** : H6r indicateur principal d'adaptation, H5 critère historique |
+| D | Finaliste absent pendant la mort subite, et lecture « avance stricte » du dernier finaliste. ✅ **Tranché le 18/12/2026 (D-108)** |
+| E | La série personnelle (D-88) peut-elle donner une récompense, alors qu'elle se nourrit contre un complice (59 victoires de suite en une heure) ? ✅ **Non (D-109)** : affichage seulement |
+| F | Faux positif d'O4r contre un adversaire très faible : message au joueur, seuil, ou rien. ✅ **Tranché le 18/12/2026 (D-110)** : pertes extrêmes non acceptées comme définitives, messages neutres, montants provisoires |
+| G | Écart entre sièges à 4 joueurs (jusqu'à 2,99 points) : accepté ou à traiter. ✅ **Accepté pour le prototype (D-111)**, écart connu, à vérifier avec de vrais joueurs |
+| H | Q-14 : relecture de D-82 à D-98 ; statut de D-86 (C5 provisoire dans son ensemble). ✅ **Tranché le 18/12/2026 (D-112)** ; contradictions signalées en Q-26 |
+| I | Stockage des compteurs de protection : avec le joueur, pas dans la mémoire du serveur (autorisation séparée). ✅ **Principe tranché le 18/12/2026 (D-113)** ; étude en B3 |
+| J | Joker de défi à 3 joueurs : maquette seulement, ou abandon. ✅ **Maquette à 3 joueurs, désactivé par défaut (D-114)** |
 
 ## 5. Les neuf arbitrages : recommandations, non validées 💡
 
@@ -124,7 +124,7 @@ Aucun n'est tranché. Détail, options et recommandations (non validées) : sect
 | 8 | Identifiant de partie | Retenir le principe ; stockage sur autorisation |
 | 9 | Écarts résiduels | Les inscrire comme écarts connus, pas comme points acquis |
 
-Les décisions N2, N3, N5, N7 et N8 de B0 restent ouvertes ; l'étude n'en tranche aucune.
+Les décisions N2, N3, N5, N7 et N8 de B0 restent ouvertes ; l'étude n'en tranche aucune. **18/12/2026** : elles sont présentées ensemble au propriétaire, avec les dix règles de clôture et une organisation de B2 à B7 : [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]].
 
 ## 6. Testé, simulé, non vérifié
 

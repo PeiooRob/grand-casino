@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-17
+maj: 2026-12-18
 source: audit préalable § 11 ; D-81 ; dossier B0 ; états ajoutés le 17/12/2026 d'après D-82 à D-99
 tags: [grand-casino, game-design, decisions, statut/propose]
 ---
@@ -13,7 +13,7 @@ Retour : [[Table de bluff - B0 (dossier de conception)]].
 > [!warning] Mise à jour du 17/12/2026 — note conservée comme historique
 > - Les choix C1 à C14, et un quinzième (C15, liberté d'annonce), ont été traités **sur le Mac** avec le propriétaire, les 16 et 17/12/2026. Les décisions définitives sont inscrites en **D-82 à D-98**.
 > - Les recommandations **barrées** ci-dessous ne doivent plus servir. La colonne « État au 17/12/2026 » dit ce qui les remplace.
-> - **Restent à décider** : les neuf arbitrages ([[B1-03 Arbitrages avant B2 et défauts des simulations]]), puis N2, N3, N5, N7 et les mots de N8.
+> - **Restent à décider** : ~~les neuf arbitrages ([[B1-03 Arbitrages avant B2 et défauts des simulations]]), puis~~ (arbitrages presque tous tranchés le 18/12/2026, D-104 à D-114) N2, N3, N5, N7 et les mots de N8. **18/12/2026** : ces cinq décisions sont présentées au propriétaire avec recommandations : [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]], § 2.
 > - Statuts : ✅ définitif ; ⏳ provisoire ; 💡 recommandation non validée ; 🔒 autorisation technique séparée. Détail : [[B1-02 Décisions C1 à C15 et statuts]] et [[B1-01 Réconciliation B0 et B1]].
 
 > [!important] Méthode

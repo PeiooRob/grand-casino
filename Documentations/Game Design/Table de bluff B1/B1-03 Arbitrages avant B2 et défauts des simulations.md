@@ -11,7 +11,7 @@ tags: [grand-casino, game-design, decisions, systeme/cartes, statut/propose]
 Retour : [[Table de bluff - B1 et B1 bis (simulations)]] · [[B1-02 Décisions C1 à C15 et statuts]].
 
 > [!important] Rien n'est décidé ici
-> - **Les neuf arbitrages ne sont pas validés** (consigne du propriétaire du 17/12/2026, D-99). Les « recommandations » sont celles du Mac.
+> - ~~**Les neuf arbitrages ne sont pas validés** (consigne du propriétaire du 17/12/2026, D-99).~~ **18/12/2026** : arbitrages 1, 2, 5 et 6 tranchés ; 3, 8 et 9 (sièges) tranchés dans leur principe ; restent le 4, le 7 (montants provisoires) et l'entente à 3 (colonne « Choix de travail » ci-dessous). Les « recommandations » sont celles du Mac.
 > - ~~**Les deux défauts des simulations ne sont pas corrigés** (même consigne).~~ **17/12/2026 (D-100)** : corrigés **dans les simulations**, sur une copie de travail, par l'étude B1 ter. Validation du propriétaire attendue : [[Table de bluff - B1 ter (vérification et corrections)]].
 > - **B2 ne commence pas** avant ces arbitrages et l'accord explicite du propriétaire.
 > - Cette note garde le constat du 17/12/2026 **avant** correction. Les mesures après correction et les recommandations actualisées, non validées, sont dans [[RAPPORT_B1_ter]].
@@ -68,15 +68,15 @@ La dernière colonne reprend les **choix de travail** écrits par le propriétai
 
 | N° | Question | Recommandation du Mac 💡 | Autre possibilité | Choix de travail du propriétaire (non validé) |
 |---|---|---|---|---|
-| 1 | Variante de mort subite | **A** : un seul tour, à toutes les tailles de table (égalités 7,6 / 11,3 / 12,3 %) | B : deux tours au plus (3,6 / 5,3 / 5,6 %, parties longues plus longues) ; aucune mort subite (16,5 / 24,0 / 26,1 %) | A |
+| 1 | Variante de mort subite | **A** : un seul tour, à toutes les tailles de table (égalités 7,6 / 11,3 / 12,3 %) | B : deux tours au plus (3,6 / 5,3 / 5,6 %, parties longues plus longues) ; aucune mort subite (16,5 / 24,0 / 26,1 %) | A. ✅ **Tranché le 18/12/2026 (D-108)** : A, finalistes seulement, avance stricte |
 | 2 | Exclusion pour inactivité | **3 expirations cumulées**, avec avertissements | Garder « 2 consécutives ou 3 cumulées » (D-90) | 3 cumulées, en distinguant une déconnexion reconnue de l'inactivité. ✅ **Tranché le 18/12/2026 (D-105)** : 3 cumulées par partie |
-| 3 | Protections économiques | **B** (récompense proportionnelle à la durée d'une partie anormalement rapide) **+ O4r à ×0,1** | O4r à ×0,25 ; seuil à 85 % | À tester avec 10 %, sans figer la règle |
-| 4 | Victoires réduites par O4r | **Neutres** pour les missions, le bonus du jour et les séries | Les compter normalement | Neutres ; séries du gagnant conservées |
-| 5 | Joker de défi | **En option**, plutôt aux tables de 3 | Pas de joker | Maquette seulement, à 3 joueurs, hors mort subite, désactivé par défaut |
-| 6 | Mesure de l'habileté | **H5s** pour l'habileté ; **H6** (parties 6 à 10) pour la résistance ; seuils inchangés | Garder H5 pour tout | H5s et H6 ; H5 gardé en comparaison |
-| 7 | Grille de Crédits | **150 / 340 / 600** | 120 / 300 / 600 | 150 / 340 / 600 provisoire, à recalculer avec A et 3 expirations |
-| 8 | Identifiant de partie | **Écrit dans le profil**, dans la même écriture que les Crédits (🔒 accord technique séparé) | Marque dans une file seulement : doubles versements possibles | Identifiant unique prévu ; aucune modification du profil à ce stade |
-| 9 | Écarts résiduels acceptés pour la V1 | **Accepter** : sièges entre experts identiques, poids de la main entre experts, entente à 3 | Étudier un remède en B2 | Tolérer pour le prototype ; entente à 3 gardée ouverte pour les essais humains |
+| 3 | Protections économiques | **B** (récompense proportionnelle à la durée d'une partie anormalement rapide) **+ O4r à ×0,1** | O4r à ×0,25 ; seuil à 85 % | À tester avec 10 %, sans figer la règle. ✅ **Principe tranché le 18/12/2026 (D-104, D-110)** : plafond de 6 500 et franchise de 3 000, hypothèses privilégiées, montants provisoires |
+| 4 | Victoires réduites par O4r | **Neutres** pour les missions, le bonus du jour et les séries | Les compter normalement | Neutres ; séries du gagnant conservées. **Toujours ouvert** (recommandation du 18/12/2026 : reprendre ce choix) |
+| 5 | Joker de défi | **En option**, plutôt aux tables de 3 | Pas de joker | Maquette seulement, à 3 joueurs, hors mort subite, désactivé par défaut. ✅ **Tranché le 18/12/2026 (D-114)** |
+| 6 | Mesure de l'habileté | **H5s** pour l'habileté ; **H6** (parties 6 à 10) pour la résistance ; seuils inchangés | Garder H5 pour tout | H5s et H6 ; H5 gardé en comparaison. ✅ **Tranché autrement le 18/12/2026 (D-107)** : H6r (parties 6 à 10) indicateur principal d'adaptation ; H5 critère historique ; H5s comparaison |
+| 7 | Grille de Crédits | **150 / 340 / 600** | 120 / 300 / 600 | 150 / 340 / 600 provisoire, à recalculer avec A et 3 expirations. ⏳ Montants provisoires jusqu'aux essais (D-110, D-112) |
+| 8 | Identifiant de partie | **Écrit dans le profil**, dans la même écriture que les Crédits (🔒 accord technique séparé) | Marque dans une file seulement : doubles versements possibles | Identifiant unique prévu ; aucune modification du profil à ce stade. ✅ **Principe tranché le 18/12/2026 (D-113)** ; étude en B3 |
+| 9 | Écarts résiduels acceptés pour la V1 | **Accepter** : sièges entre experts identiques, poids de la main entre experts, entente à 3 | Étudier un remède en B2 | Tolérer pour le prototype ; entente à 3 gardée ouverte pour les essais humains. ✅ **Sièges tranchés le 18/12/2026 (D-111)** ; entente à 3 toujours ouverte |
 
 **Liens avec les défauts :** l'arbitrage 1 dépend de K-65 ; les arbitrages 3 et 4 dépendent de K-64.
 
@@ -104,6 +104,6 @@ Les questions R1 à R6 sont dans [[B1-01 Réconciliation B0 et B1]], § 6.
 
 1. ~~Corriger K-64 et K-65 sur une copie, avec les résultats avant et après.~~ Fait le 17/12/2026 (D-100) ; validation du propriétaire attendue.
 2. Présenter les neuf arbitrages **un par un**, en attendant chaque réponse. L'étude B1 ter y ajoute dix points (A à J) : [[Table de bluff - B1 ter (vérification et corrections)]], § 4.
-3. Présenter ensuite les décisions ouvertes de B0 (N2, N3, N5, N7) et les questions R1 à R6.
+3. Présenter ensuite les décisions ouvertes de B0 (N2, N3, N5, N7) et les questions R1 à R6. **Fait le 18/12/2026** (avec N8, dans un seul message, à la demande du propriétaire, D-115) : [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]] ; réponse attendue.
 4. Inscrire chaque réponse dans [[Décisions validées]].
 5. Commencer B2 seulement sur accord explicite.
