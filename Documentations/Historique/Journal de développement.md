@@ -32,6 +32,7 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 - Questions closes : Q-12, Q-20, Q-22, Q-23, Q-26 ; Q-11 et Q-25 complétées (la proposition pour Q-25 n'est pas validée) ; Q-27 ouverte (choix restants).
 - **Documentation réparée** : un lien vers la note des dernières décisions manquait à cinq endroits de `Accueil.md` et de `CLAUDE.md` (fragments « puis , puis », « · ** · »).
 - **Non fait** : rien dans Roblox Studio, aucun script du jeu, aucun profil, aucune simulation, aucun achat ni téléversement, aucune publication, aucun commit ; B4 et B5 non commencés ; Graphify non relancé ; `Scripts/` et les dossiers `B0/`, `B1/`, `B1 ter/`, `B1 quater/` inchangés.
+- **Pause demandée par le propriétaire le 19/12/2026**, après la remise du bilan (« sauvegarde on continue plus tard ») : **aucune réponse encore** sur la validation de B2 et B3, sur les choix V1 à V6 et R1 à R8, ni sur l'autorisation de B4 et B5. Reprise : [[Table de bluff - B2 et B3 (dossier commun)]] et [[B2-B3 Décisions restantes]].
 
 ### 18/12/2026 — Table de bluff : points C à J tranchés (D-107 à D-114), dernières décisions et organisation de B2 à B7 présentées (PC, documentation seulement)
 - **Bilan d'intégration de B1 quater validé** (D-106 annotée).
