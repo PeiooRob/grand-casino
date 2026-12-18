@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table de bluff — maîtres de jeu (propositions B2)</title>
+<link rel="stylesheet" href="gc.css">
+</head>
+<body>
+<div class="entete"><span class="marque">Grand Casino · Table de bluff</span><!--RACINE-->
+<a href="index.html">Accueil des maquettes</a><a href="maquette.html">Écrans interactifs</a><a href="maitres-de-jeu.html" class="ici">Maîtres de jeu</a><a href="table-cartes.html">Table et cartes</a><a href="salon.html">Salon</a><a href="signaletique.html">Signalétique</a></div>
+<div class="page">
+<h1>Maîtres de jeu</h1>
+<div class="filet"></div>
+<p class="chapo">Victoria reste la maîtresse de jeu principale. La deuxième table reçoit un personnage distinct, avec la même tenue, un autre prénom, un autre visage et quelques détails différents (D-116). Ces dessins montrent des intentions : ce ne sont pas des rendus de Roblox Studio.</p>
+
+<div class="note"><b class="t">Éléments imposés à tous (D-92)</b>
+Avatar R15, chemise blanche, gilet bordeaux, pantalon noir, nœud papillon, boutons dorés, badge nominatif, monogramme GC. Pour Victoria : cheveux bruns attachés et montre discrète. Dialogues en bulles, en français, sans voix de synthèse.</div>
+
+<h2>Victoria — trois variantes</h2>
+<div class="planche">
+  <div class="fiche reco"><span class="reco-b">Recommandée</span><div id="va"></div><h3>A · Chignon haut</h3>
+    <ul><li>Gilet droit à trois boutons dorés.</li><li>Nœud papillon noir.</li><li>La plus simple à construire, la plus lisible de loin.</li></ul></div>
+  <div class="fiche"><div id="vb"></div><h3>B · Queue basse</h3>
+    <ul><li>Gilet à col châle, plus habillé.</li><li>Nœud papillon bordeaux, gants blancs.</li><li>Les gants cachent les mains : un peu moins expressif.</li></ul></div>
+  <div class="fiche"><div id="vc"></div><h3>C · Chignon et gilet croisé</h3>
+    <ul><li>Gilet croisé à quatre boutons.</li><li>Broche en éventail, boucles dorées.</li><li>La plus « soirée » ; demande plus de petites pièces.</li></ul></div>
+</div>
+
+<h2>Deuxième table — trois propositions</h2>
+<p class="chapo">Même tenue, autre personne. Le prénom, le visage et un détail signent le personnage. Pendant les essais seulement, Victoria peut être dupliquée (D-116).</p>
+<div class="planche">
+  <div class="fiche reco"><span class="reco-b">Recommandée</span><div id="gabriel"></div><h3>Gabriel — Maître de jeu</h3>
+    <ul><li>Cheveux noirs plaqués, fine moustache.</li><li>Pochette ivoire.</li><li>Se distingue de Victoria au premier coup d’œil.</li></ul></div>
+  <div class="fiche"><div id="helene"></div><h3>Hélène — Maîtresse de jeu</h3>
+    <ul><li>Carré blond, boucles dorées.</li><li>Broche en éventail, col châle.</li><li>Plus proche de Victoria : la différence repose sur la coiffure.</li></ul></div>
+  <div class="fiche"><div id="auguste"></div><h3>Auguste — Maître de jeu</h3>
+    <ul><li>Cheveux gris, lunettes rondes en laiton.</li><li>Gilet croisé, chaîne de montre, jarretières de manches.</li><li>Le « doyen » du salon.</li></ul></div>
+</div>
+<div class="note info"><b class="t">Prénoms déjà réservés (D-92)</b>
+Édouard (Contrat secret, bleu nuit), Céleste (Pli d’or, vert émeraude) et Alexander (Soirée VIP, noir et or) ne sont pas développés. Les trois prénoms proposés ici ne les reprennent pas.</div>
+<div class="nuancier"><span><i style="background:#6b1728"></i>Bluff · bordeaux</span><span><i style="background:#23406e"></i>Contrat secret · bleu nuit</span><span><i style="background:#1f5a44"></i>Pli d’or · vert émeraude</span><span><i style="background:#0c0b0f"></i>Soirée VIP · noir et or</span></div>
+
+<h2>Comment les construire dans Roblox Studio</h2>
+<table>
+<tr><th>Voie</th><th>Ce que c’est</th><th>Coût</th><th>Limites</th></tr>
+<tr><td><b>1 · Sans ressource importée</b><br><span class="etiq ok">recommandée pour la première table</span></td><td>Personnage R15 standard, couleurs de corps, gilet, nœud, badge et insigne faits de pièces fines soudées au torse.</td><td>Aucun Robux, aucun téléversement.</td><td>Aspect plus « blocs », cohérent avec les avatars des joueurs. Le visage reste simple.</td></tr>
+<tr><td><b>2 · Articles du catalogue</b></td><td>Tenue appliquée par <code>HumanoidDescription</code> avec des articles gratuits.</td><td>À vérifier article par article ; aucun achat sans accord.</td><td>Dépend d’articles de tiers, qui peuvent changer ou disparaître.</td></tr>
+<tr><td><b>3 · Vêtements sur mesure</b></td><td>Chemise et gilet dessinés pour le casino.</td><td>Téléversement payant : <b>accord nécessaire</b>.</td><td>Le plus fidèle aux dessins ; à étudier en B6 seulement.</td></tr>
+</table>
+<ul>
+<li>Animations : une animation de repos, puis des gestes calculés en direct (<code>IKControl</code>) pour distribuer et désigner le décideur.</li>
+<li>Aucun geste, aucun regard ni aucun délai ne dépend de la carte posée (D-92, D-96).</li>
+<li>Rien n’est acheté ni téléversé pendant B2 et B3.</li>
+</ul>
+<p class="meta">Choix à faire : variante de Victoria, personnage de la deuxième table et voie de construction. Ils sont repris dans la note « Décisions restantes ».</p>
+</div>
+<script src="scene.js"></script><script src="propositions.js"></script>
+<script>['va','vb','vc','gabriel','helene','auguste'].forEach(function(k){PROP.poser(k,PROP.portrait(k));});</script>
+</body>
+</html>

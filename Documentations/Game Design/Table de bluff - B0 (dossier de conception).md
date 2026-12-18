@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-17
+maj: 2026-12-19
 source: D-81 (16/12/2026) ; lot B0 (audits, simulations, maquettes) ; aucune modification du jeu ; états ajoutés le 17/12/2026 (D-82 à D-99)
 tags: [grand-casino, game-design, systeme/cartes, multijoueur, statut/propose]
 ---
@@ -18,7 +18,7 @@ Retour : [[Feuille de route]] · [[Table de bluff - Audit préalable]] · [[Déc
 > - Pendant que B0 se faisait sur le PC, le propriétaire a fait faire **B1 et B1 bis sur le Mac**, et y a pris les décisions C1 à C15. Elles sont inscrites en **D-82 à D-98** ; la reprise sur le PC est D-99.
 > - B0 a suivi le **dossier d'instructions d'origine**. Plusieurs de ses règles sont remplacées : décideur tournant, points secrets, maîtres de jeu, déconnexions, liberté d'annonce.
 > - Ce dossier n'est **pas réécrit**. Le tableau du § 2 porte une colonne « État au 17/12/2026 » ; chaque note concernée porte un renvoi.
-> - ~~B1 ne commence pas sans son accord~~ : B1 et B1 bis sont faits. **B2 n'est pas commencé** et attend les arbitrages du propriétaire, puis son accord.
+> - ~~B1 ne commence pas sans son accord~~ : B1 et B1 bis sont faits. ~~**B2 n'est pas commencé** et attend les arbitrages du propriétaire, puis son accord.~~ **B2 et B3 sont faits** (19/12/2026, D-120), validation attendue : [[Table de bluff - B2 et B3 (dossier commun)]]. Les maquettes de B0 ne sont pas modifiées ; celles de B2 sont dans `Assets/UI/Table de bluff/maquettes-B2/`.
 > - Suite : [[Table de bluff - B1 et B1 bis (simulations)]] · [[B1-01 Réconciliation B0 et B1]] · [[B1-02 Décisions C1 à C15 et statuts]] · [[B1-03 Arbitrages avant B2 et défauts des simulations]].
 
 ## 1. Ce que le propriétaire a validé (D-81)

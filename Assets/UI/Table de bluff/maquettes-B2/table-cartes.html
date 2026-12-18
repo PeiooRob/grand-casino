@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table de bluff — table et cartes (propositions B2)</title>
+<link rel="stylesheet" href="gc.css">
+</head>
+<body>
+<div class="entete"><span class="marque">Grand Casino · Table de bluff</span><!--RACINE-->
+<a href="index.html">Accueil des maquettes</a><a href="maquette.html">Écrans interactifs</a><a href="maitres-de-jeu.html">Maîtres de jeu</a><a href="table-cartes.html" class="ici">Table et cartes</a><a href="salon.html">Salon</a><a href="signaletique.html">Signalétique</a></div>
+<div class="page">
+<h1>Table et cartes</h1>
+<div class="filet"></div>
+<p class="chapo">Une table de jeu de société haut de gamme : bois noir laqué, filet de laiton brossé, feutre profond. Aucun jeton, aucune zone de mise, aucun pot (D-94).</p>
+
+<h2>Forme de la table</h2>
+<div class="planche">
+  <div class="fiche reco"><span class="reco-b">Recommandée</span><div id="pa"></div><h3>A · Table ronde de salon</h3>
+    <ul><li>Les joueurs se font face : on lit les visages, c’est le sujet du jeu.</li><li>La forme la moins « casino ».</li><li>Simple à construire : un cylindre, un anneau de laiton.</li><li>C’est celle des écrans interactifs.</li></ul></div>
+  <div class="fiche"><div id="po"></div><h3>A′ · Octogone</h3>
+    <ul><li>Même disposition, silhouette Art déco plus marquée.</li><li>Huit pans à ajuster : un peu plus de pièces.</li></ul></div>
+  <div class="fiche"><div id="pl"></div><h3>B · Demi-lune</h3>
+    <ul><li>Très lisible : tous regardent la maîtresse de jeu.</li><li>Forme typique des tables de casino : à éviter pour l’image du jeu.</li><li>Les joueurs se voient de profil.</li></ul></div>
+</div>
+<p class="legende">Les cinq positions (maîtresse de jeu et quatre sièges) sont réparties en étoile ; le côté ouvert reçoit la vue de table et les spectateurs.</p>
+
+<h2>Couleur du feutre</h2>
+<div class="planche">
+  <div class="fiche reco"><span class="reco-b">Recommandée</span><div id="f1"></div><h3>Bordeaux profond</h3><p>Couleur d’identité du Bluff et du gilet de Victoria. Chaque jeu aura la sienne.</p></div>
+  <div class="fiche"><div id="f2"></div><h3>Vert bouteille</h3><p>Classique des tables de cartes. Réservé de préférence au Pli d’or (vert émeraude).</p></div>
+  <div class="fiche"><div id="f3"></div><h3>Anthracite</h3><p>Très sobre, met les cartes en valeur. Moins chaleureux, se confond avec le marbre noir.</p></div>
+</div>
+
+<h2>Les cartes</h2>
+<p class="chapo">32 cartes : du 7 à l’As, quatre exemplaires de chaque valeur (D-85). Seule la valeur compte dans le jeu.</p>
+<div class="deux">
+  <div><h3>A · Enseignes discrètes <span class="etiq ok">recommandée</span></h3>
+    <div class="cartes-demo" id="ca"></div>
+    <p class="legende">Grande valeur au centre, petit index en coin. Le rouge et le noir animent la main. L’enseigne ne joue aucun rôle.</p></div>
+  <div><h3>B · Cartes « maison »</h3>
+    <div class="cartes-demo" id="cb"></div>
+    <p class="legende">Sans enseigne : un losange de laiton, la valeur seule. Encore plus lisible, mais moins « jeu de cartes ».</p></div>
+</div>
+<h3>Dos et tailles</h3>
+<div class="cartes-demo" id="cd"></div>
+<p class="legende">Dos bordeaux à rayures, monogramme GC dans un losange. À droite : la carte telle qu’elle apparaît sur téléphone (valeur seule, sans nom) et la grande carte de la révélation.</p>
+
+<h2>Réalisation dans Roblox Studio</h2>
+<table>
+<tr><th>Élément</th><th>Construction prévue</th><th>Remarques</th></tr>
+<tr><td>Plateau et feutre</td><td>Cylindres ancrés ; feutre en matériau <code>Fabric</code>, laque en <code>SmoothPlastic</code>, filet en <code>Metal</code>.</td><td>Aucune union coûteuse, aucune transparence superposée.</td></tr>
+<tr><td>Sièges</td><td>Quatre <code>Seat</code> à dossier de velours, repérés par un attribut de numéro.</td><td>L’ordre visuel est fixe (D-97).</td></tr>
+<tr><td>Cartes sur la table</td><td>Pièces fines avec un <code>SurfaceGui</code> : dos dessiné par des cadres, valeur écrite en texte.</td><td>Aucune image à téléverser. Une carte cachée n’a pas de face chez les autres joueurs (D-92).</td></tr>
+<tr><td>Cartes de la main</td><td>Interface à l’écran (<code>ScreenGui</code>), comme dans les écrans interactifs.</td><td>La lecture se fait dans l’interface, pas dans la 3D : c’est ce qui garantit la lisibilité sur téléphone.</td></tr>
+<tr><td>Éclairage</td><td>Une seule lumière par table, étiquetée <code>LumiereCasino</code> ; le reste en surfaces <code>Neon</code>.</td><td>Le moteur ignore les lumières au-delà d’environ 64.</td></tr>
+<tr><td>Budget</td><td>Environ 120 à 180 pièces par table, sièges et maître de jeu compris.</td><td>Estimation de B0, à mesurer dans Studio en B5.</td></tr>
+</table>
+</div>
+<script src="scene.js"></script><script src="maquette.js"></script><script src="propositions.js"></script>
+<script>
+PROP.poser('pa',PROP.planTable('ronde'));PROP.poser('po',PROP.planTable('octo'));PROP.poser('pl',PROP.planTable('lune'));
+PROP.poser('f1',PROP.tableFeutre('bordeaux','a'));PROP.poser('f2',PROP.tableFeutre('vert','b'));PROP.poser('f3',PROP.tableFeutre('anthracite','c'));
+var M=[{v:'7',s:'♣'},{v:'10',s:'♦'},{v:'V',s:'♠'},{v:'D',s:'♥'},{v:'R',s:'♠'},{v:'A',s:'♥'}];
+PROP.poser('ca',M.map(function(c){return MQ.carte(c,'fixe');}).join(''));
+PROP.poser('cb',M.map(function(c){return MQ.carte(c,'fixe maison');}).join(''));
+PROP.poser('cd',MQ.dos()+MQ.dos()+'<span class="tel" style="display:inline-flex">'+MQ.carte({v:'8',s:'♠'},'fixe')+'</span>'+MQ.carte({v:'R',s:'♥'},'fixe grande'));
+</script>
+</body>
+</html>

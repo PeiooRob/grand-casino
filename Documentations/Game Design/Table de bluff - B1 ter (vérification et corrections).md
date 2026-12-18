@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-18
+maj: 2026-12-19
 source: étude faite sur le PC le 17/12/2026 (D-100) ; fichiers de Tests/Table de bluff/B1 ter/ ; relecture de D-82 à D-99, de la transmission C1 à C15 et du rapport B1 bis
 tags: [grand-casino, game-design, systeme/cartes, multijoueur, statut/propose]
 ---
@@ -15,7 +15,7 @@ Retour : [[Feuille de route]] · [[Table de bluff - B1 et B1 bis (simulations)]]
 > - Ce sont des **simulations Python**. **Aucune partie réelle, rien dans Roblox Studio, aucun script du jeu modifié, aucun profil, Économie V2 inchangée.**
 > - Les dossiers historiques `Tests/Table de bluff/B0/` et `B1/` ne sont **pas modifiés**.
 > - **« B1 ter » est un nom de travail** proposé par Claude. Les neuf points de la configuration de travail sont des **hypothèses**, pas des décisions (D-100).
-> - ~~**Validation du propriétaire attendue.**~~ B2 n'est pas commencé.
+> - ~~**Validation du propriétaire attendue.**~~ ~~B2 n'est pas commencé.~~ B2 et B3 faits le 19/12/2026 (D-120) : [[Table de bluff - B2 et B3 (dossier commun)]].
 > - **18/12/2026 (D-101)** : « Je souhaite conserver le nom B1 ter et les corrections ciblées de K-64 et K-65 dans le simulateur. » Le nom et les deux corrections sont donc **conservés**. Les recommandations, les neuf hypothèses et les points A à J ne sont **pas** validés.
 > - **18/12/2026 (D-102)** : une contre-vérification indépendante a relevé deux défauts et deux erreurs de présentation dans cette étude. Ils sont traités dans [[Table de bluff - B1 quater (contre-vérification et corrections)]] (K-66 à K-69). Les fichiers de `Tests/Table de bluff/B1 ter/`, rapport compris, ne sont **pas modifiés** : les corrections de lecture sont portées dans cette note seulement.
 

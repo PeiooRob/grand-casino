@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-18
+maj: 2026-12-19
 source: étude faite sur le PC le 18/12/2026 (D-102) ; contre-vérification indépendante de B1 ter transmise par le propriétaire ; copie de travail hors du dépôt, intégrée ensuite au dépôt (D-106) ; règles C9, C12, § 5.2 et § 6 de la transmission C1 à C15 ; décisions D-103 à D-106
 tags: [grand-casino, game-design, systeme/cartes, multijoueur, statut/propose]
 ---
@@ -16,7 +16,7 @@ Retour : [[Feuille de route]] · [[Table de bluff - B1 ter (vérification et cor
 > - ~~L'étude vit dans une **copie de travail hors du dépôt**, sur le bureau du PC : dossier `Grand-Casino-Bluff-B1-quater` et archive `Grand-Casino-Bluff-B1-quater.zip`.~~ L'étude a été faite dans une copie de travail hors du dépôt (dossier et archive `Grand-Casino-Bluff-B1-quater`, sur le bureau du PC, gardés **inchangés** comme version autonome), puis **intégrée au dépôt le 18/12/2026 (D-106)** dans `Tests/Table de bluff/B1 quater/` (§ 12). Les dossiers `Tests/Table de bluff/B0/`, `B1/` et `B1 ter/` ne sont **pas modifiés**.
 > - ~~**« B1 quater » est un nom de travail** proposé par Claude, non validé.~~ **Nom validé le 18/12/2026 (D-103)**, ainsi que la conservation des corrections de K-66 et K-67 dans le simulateur. Les numéros K-66 à K-69 sont attribués ici.
 > - ~~**Aucun arbitrage A à J n'est validé** (D-102).~~ **Point A tranché le 18/12/2026 (D-104)** : voir § 10. **Point B tranché le même jour (D-105)** : voir § 13. ~~Les points B à J ne sont pas validés.~~ Les points C à J ne sont pas validés (point C présenté le 18/12/2026). Seuils d'admissibilité et sous-plafonds restent des **hypothèses de travail**.
-> - B2 n'est pas commencé. ~~**Intégration au dépôt proposée (§ 11), non autorisée.**~~ **Intégration au dépôt autorisée et faite (D-106, § 12).**
+> - ~~B2 n'est pas commencé.~~ B2 et B3 faits le 19/12/2026 (D-120) : [[Table de bluff - B2 et B3 (dossier commun)]]. ~~**Intégration au dépôt proposée (§ 11), non autorisée.**~~ **Intégration au dépôt autorisée et faite (D-106, § 12).**
 
 ## 1. Les documents
 
@@ -250,4 +250,4 @@ Proposition : créer `Tests/Table de bluff/B1 quater/` avec **les seuls fichiers
 - **H (D-112)** : orientations de D-82 à D-98 confirmées ; T1 à T4 et T6 validés ; T5 et montants provisoires. Contradictions signalées sans interprétation : Q-26.
 - **I (D-113)** : protections qui suivent le joueur, identifiant unique de partie, reprise après panne ; étude en B3 ; profils inchangés.
 - **J (D-114)** : joker de défi en maquette à 3 joueurs, désactivé par défaut.
-- **Suite (D-115)** : accélérer vers B2, sans nouvelle grande campagne avant une version jouable. Présentation des points N, des dix règles et d'une organisation : [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]]. **Rien de cette proposition n'est validé ; B2 n'est pas commencé.**
+- **Suite (D-115)** : accélérer vers B2, sans nouvelle grande campagne avant une version jouable. Présentation des points N, des dix règles et d'une organisation : [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]]. ~~**Rien de cette proposition n'est validé ; B2 n'est pas commencé.**~~ **Validée le 18/12/2026 (D-116 à D-120)**, avec deux écarts (deuxième maître de jeu, règle 3). **B2 et B3 faits le 19/12/2026** : [[Table de bluff - B2 et B3 (dossier commun)]] ; écarts volontaires avec ce simulateur et tests ciblés : [[B2-08 Différences avec le simulateur et tests ciblés]].

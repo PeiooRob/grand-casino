@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-17
+maj: 2026-12-19
 source: dossier de reprise du Mac (transmission C1 à C15 actualisée, RAPPORT_B1, RAPPORT_B1_bis, contrôles complémentaires) ; D-82 à D-99 ; contrôles d'intégration faits sur le PC le 17/12/2026
 tags: [grand-casino, game-design, systeme/cartes, multijoueur, statut/propose]
 ---
@@ -14,7 +14,7 @@ Retour : [[Feuille de route]] · [[Table de bluff - B0 (dossier de conception)]]
 > - B1 et B1 bis ont été faits **sur le Mac**, les 16 et 17/12/2026, **hors du dépôt et hors de Roblox Studio**, sans le dossier B0.
 > - Ce sont des **simulations Python** : joueurs à règles simples, durées issues d'un modèle. **Aucune partie réelle, aucun test dans Studio.**
 > - Les fichiers ont été copiés dans le dépôt le 17/12/2026 (D-99) : `Tests/Table de bluff/B1/`.
-> - **B2 n'est pas commencé.** Il attend les arbitrages du propriétaire ([[B1-03 Arbitrages avant B2 et défauts des simulations]]) et son accord explicite.
+> - ~~**B2 n'est pas commencé.** Il attend les arbitrages du propriétaire ([[B1-03 Arbitrages avant B2 et défauts des simulations]]) et son accord explicite.~~ Arbitrages tranchés le 18/12/2026 (D-104 à D-119) ; **B2 et B3 faits le 19/12/2026** (D-120), validation attendue : [[Table de bluff - B2 et B3 (dossier commun)]].
 > - **Suite du 17/12/2026 (D-100)** : étude B1 ter faite sur le PC, dans une copie de travail distincte. Ce dossier-ci reste l'historique, **non modifié** : [[Table de bluff - B1 ter (vérification et corrections)]].
 
 ## 1. Les documents

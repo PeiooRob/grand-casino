@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table de bluff — signalétique et guidage (propositions B2)</title>
+<link rel="stylesheet" href="gc.css">
+</head>
+<body>
+<div class="entete"><span class="marque">Grand Casino · Table de bluff</span><!--RACINE-->
+<a href="index.html">Accueil des maquettes</a><a href="maquette.html">Écrans interactifs</a><a href="maitres-de-jeu.html">Maîtres de jeu</a><a href="table-cartes.html">Table et cartes</a><a href="salon.html">Salon</a><a href="signaletique.html" class="ici">Signalétique</a></div>
+<div class="page">
+<h1>Signalétique et guidage</h1>
+<div class="filet"></div>
+<p class="chapo">Un joueur qui entre dans le hall doit savoir en un regard s’il peut jouer, où, et comment s’y rendre. Il y va à pied : le jeu ne le déplace jamais (D-91).</p>
+
+<h2>Le totem « Tables ouvertes » — sept états</h2>
+<p>Le totem du hall garde son architecture ; seul son affichage devient dynamique. Chaque état porte un symbole et un texte : la couleur n’est jamais la seule information.</p>
+<div class="totems" id="totems"></div>
+<div class="note info"><b class="t">Quatre actions, selon l’état</b>
+« Me guider » trace le chemin. « Comment jouer ? » ouvre les cinq vignettes. « Observer » mène à l’arc des spectateurs. « Me prévenir » envoie un seul message quand une place se libère. Aucune ne réserve une place à distance.</div>
+
+<h2>Le parcours guidé</h2>
+<div class="large" id="parcours"></div>
+<ul>
+<li>Les jalons sont dessinés chez le seul joueur qui a demandé le guidage.</li>
+<li>Ils s’arrêtent à l’arrivée, après 90 s, ou sur simple demande.</li>
+<li>Le joueur choisit l’ascenseur ou l’escalier ; les jalons suivent son choix.</li>
+<li>Si « Réduire les mouvements » est actif, les jalons ne clignotent pas.</li>
+</ul>
+
+<h2>Les repères sur place</h2>
+<table>
+<tr><th>Repère</th><th>Où</th><th>Ce qu’il dit</th><th>Réalisation</th></tr>
+<tr><td>Panneau de palier</td><td>Paliers des ascenseurs et haut de l’escalier nord, au 2e étage</td><td>« Salon des cartes → »</td><td>Plaque noire à filet d’or, comme les panneaux du hall. Affichage seulement.</td></tr>
+<tr><td>Enseigne du salon</td><td>Au-dessus de l’entrée</td><td>« SALON DES CARTES »</td><td>L’enseigne existante, reprise dans le style du hall.</td></tr>
+<tr><td>Totem du salon</td><td>À l’entrée, côté est</td><td>Les tables du salon et leur état</td><td>Même affichage que le totem du hall, limité au salon.</td></tr>
+<tr><td>Lutrin de table</td><td>Devant chaque table</td><td>Nom du jeu, numéro de table, places, état</td><td>Marbre noir, <code>SurfaceGui</code> ; invite pour s’asseoir.</td></tr>
+<tr><td>Plaque du maître de jeu</td><td>Sur la table, devant lui</td><td>« Victoria — Maîtresse de jeu »</td><td>Chevalet de laiton, texte gravé.</td></tr>
+<tr><td>Arc des spectateurs</td><td>Au sol, au sud de chaque table</td><td>Où se tenir pour regarder</td><td>Filet de laiton incrusté ; aucune collision.</td></tr>
+<tr><td>Bandeau « sans mise »</td><td>Mur du salon</td><td>« Jeux de cartes · sans mise · pour le plaisir »</td><td>Bandeau existant, conservé.</td></tr>
+</table>
+
+<h2>Ce que la signalétique ne fait jamais</h2>
+<ul>
+<li>Ni téléportation, ni déplacement automatique, ni réservation à distance.</li>
+<li>Aucune redirection sans l’accord du joueur.</li>
+<li>Aucune information confidentielle : ni main, ni point secret, ni rendement d’un autre joueur.</li>
+<li>Aucun montant affiché en permanence comme un pot ; aucune offre en Robux (D-94).</li>
+</ul>
+<div class="note attn"><b class="t">Calendrier</b>
+Le totem dynamique est prévu après le deuxième jalon, avec le tutoriel et l’entraînement (D-120). La première table jouable n’a besoin que du lutrin. Modifier le totem du hall demande une autorisation séparée.</div>
+</div>
+<script src="scene.js"></script><script src="propositions.js"></script>
+<script>
+var h='';for(var i=0;i<PROP.ETATS.length;i++)h+=PROP.totem(i);PROP.poser('totems',h);PROP.poser('parcours',PROP.parcours());
+</script>
+</body>
+</html>

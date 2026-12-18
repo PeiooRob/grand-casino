@@ -1,7 +1,7 @@
 ---
 type: idee
 statut: propose
-maj: 2026-12-18
+maj: 2026-12-19
 source: NOTES_IdeesFutures, EconomieConfig (propositions), comptes rendus
 tags: [grand-casino, idee, statut/propose]
 ---
@@ -87,7 +87,18 @@ Retour : [[Accueil]].
 
     Voir [[Table de bluff - B1 quater (contre-vérification et corrections)]].
 
-  - **Dernières décisions avant B2 et organisation de B2 à B7** (18/12/2026, proposition de Claude, **non validée**, D-115) : recommandations pour N2 (marque `libre`, avant les essais réels), N3 (Neon et Vault inchangés), N5 (une table au premier jalon, deux avant la publication), N7 (aucun effet en vente en V1), N8 (lexique de travail) ; dix règles de clôture (changement recommandé pour la n° 2) ; organisation « jouable d'abord, récompenses ensuite » avec moteur et décor en parallèle. Voir [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]].
+  - **Dernières décisions avant B2 et organisation de B2 à B7** (18/12/2026, proposition de Claude, ~~**non validée**~~, D-115 ; **validée le 18/12/2026 par D-116 à D-120**, avec deux écarts : un personnage distinct pour la deuxième table, et une annonce neutralisée pour la règle 3) : recommandations pour N2 (marque `libre`, avant les essais réels), N3 (Neon et Vault inchangés), N5 (une table au premier jalon, deux avant la publication), N7 (aucun effet en vente en V1), N8 (lexique de travail) ; dix règles de clôture (changement recommandé pour la n° 2) ; organisation « jouable d'abord, récompenses ensuite » avec moteur et décor en parallèle. Voir [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]].
+
+  - **Dossier B2 et B3** (19/12/2026, propositions de Claude, **non validées**) :
+    - noms publics : « Sur Parole » (recommandé), « Le Grand Bluff », « Double Jeu », « Parole d'or », « Vrai ou Bluff », « Bluff Royal » ;
+    - trois variantes de Victoria ; trois personnages pour la deuxième table (Gabriel, recommandé ; Hélène ; Auguste) ;
+    - table ronde, octogonale ou en demi-lune ; feutre bordeaux profond, vert bouteille ou anthracite ; cartes à enseignes discrètes ou cartes « maison » ;
+    - trois niveaux de travaux pour le salon des cartes ; sept états pour le totem du hall ;
+    - précisions de règles R1 à R8 (départ, décompte, revanche, retour après une déconnexion, durée maximale…) ;
+    - après le plafond (Q-25) : Crédits en pause, XP de victoire à demi-taux et plafonnée, le reste inchangé ;
+    - architecture détaillée de `TablesCroupier`, contrat entre le décor et le moteur, interrupteur de retour en arrière.
+
+    Voir [[B2-B3 Décisions restantes]] et [[Table de bluff - B2 et B3 (dossier commun)]].
 
 - **Azure Network, Sapphire Control, Cœur de Saphir** : configurations prêtes, mais **ne pas commencer** sans demande (D-21). Voir [[Salon Saphir]].
 - **Progression obligatoire des difficultés dans tous les jeux de l'Aile** (14/12/2026) : règle validée pour Azure Network seulement (D-58), programmée le 14/12/2026 (D-59) avec un module réutilisable (`ProgressionDifficultes` : il suffira d'ajouter `CONFIG.PROGRESSION` à un jeu) ; sa généralisation (Ruby Pulse, Ruby Prism, Crimson Code, Sapphire Tactics, puis Sapphire Control) est **à étudier**. Points ouverts : définition d'une « victoire » propre à chaque jeu, préservation des acquis par lecture des records existants, protection du Salon Rubis. Voir [[Azure Network]], section 7 bis.

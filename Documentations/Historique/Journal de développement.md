@@ -1,7 +1,7 @@
 ---
 type: historique
 statut: verifie
-maj: 2026-12-18
+maj: 2026-12-19
 source: NOTES_IdeesFutures, DOC_ dans Studio, noms des archives, dates des fichiers de travail et des captures (22/11 → 01/12/2026), résumé de conversation
 tags: [grand-casino, historique]
 ---
@@ -20,6 +20,18 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 ---
 
 ## Décembre 2026
+
+### 18 et 19/12/2026 — Table de bluff : D-116 à D-120, lots B2 et B3 faits dans un dossier commun (PC, conception et documentation seulement)
+- **Décisions inscrites mot pour mot** : D-116 (N2, N3, N5, N7, N8 ; maîtres de jeu), D-117 (contradictions de Q-26), D-118 (dix règles de clôture, règles 2 et 3 changées), D-119 (autres décisions), D-120 (organisation accélérée, autorisation de B2 et B3). D-87, D-90, D-92, D-93 et D-98 annotées.
+- **B2** (huit notes) : règles consolidées et cas particuliers ; interfaces ; direction artistique ; signalétique ; lexique et noms publics ; pré-examen de conformité ; proposition pour Q-25 ; différences avec le simulateur et tests ciblés. Maquettes interactives `Assets/UI/Table de bluff/maquettes-B2/` : 32 écrans, quatre appareils, une partie jouable de démonstration, quatre planches de propositions (maîtres de jeu, table et cartes, salon, signalétique).
+- **B3** (six notes) : architecture du moteur `TablesCroupier` ; confidentialité, réseau et protections ; déconnexions, erreurs et restauration ; contrat entre le décor et le moteur ; performances, modules et exports ; autorisations nécessaires.
+- **Synthèse** : [[Table de bluff - B2 et B3 (dossier commun)]] et [[B2-B3 Décisions restantes]] (V1 à V6, R1 à R8, A1 à A7).
+- **Archive** `Grand-Casino-Bluff-B2-B3.zip` sur le bureau du PC, fabriquée par `Tests/Table de bluff/B2-B3/construire_dossier_b2_b3.py` (convertisseur de B0 réutilisé sans modification) ; vérifiée après extraction : 33 fichiers identiques, 24 pages, 350 liens, aucune ressource en ligne, aucune donnée personnelle.
+- **Contrôles des maquettes**, hors de Roblox : 128 combinaisons écran × appareil sans erreur ni débordement ; 300 parties automatiques sans incohérence de règle. Détail : [[Registre des tests]].
+- **Conformité** : page « content ratings » du Creator Hub relue le 18/12/2026 ; page du centre d'aide inaccessible (403), non lue.
+- Questions closes : Q-12, Q-20, Q-22, Q-23, Q-26 ; Q-11 et Q-25 complétées (la proposition pour Q-25 n'est pas validée) ; Q-27 ouverte (choix restants).
+- **Documentation réparée** : un lien vers la note des dernières décisions manquait à cinq endroits de `Accueil.md` et de `CLAUDE.md` (fragments « puis , puis », « · ** · »).
+- **Non fait** : rien dans Roblox Studio, aucun script du jeu, aucun profil, aucune simulation, aucun achat ni téléversement, aucune publication, aucun commit ; B4 et B5 non commencés ; Graphify non relancé ; `Scripts/` et les dossiers `B0/`, `B1/`, `B1 ter/`, `B1 quater/` inchangés.
 
 ### 18/12/2026 — Table de bluff : points C à J tranchés (D-107 à D-114), dernières décisions et organisation de B2 à B7 présentées (PC, documentation seulement)
 - **Bilan d'intégration de B1 quater validé** (D-106 annotée).

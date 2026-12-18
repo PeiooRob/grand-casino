@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table de bluff — le salon des cartes (propositions B2)</title>
+<link rel="stylesheet" href="gc.css">
+</head>
+<body>
+<div class="entete"><span class="marque">Grand Casino · Table de bluff</span><!--RACINE-->
+<a href="index.html">Accueil des maquettes</a><a href="maquette.html">Écrans interactifs</a><a href="maitres-de-jeu.html">Maîtres de jeu</a><a href="table-cartes.html">Table et cartes</a><a href="salon.html" class="ici">Salon</a><a href="signaletique.html">Signalétique</a></div>
+<div class="page">
+<h1>Le salon des cartes</h1>
+<div class="filet"></div>
+<p class="chapo">Le salon des cartes du 2e étage devient l’espace des tables à plusieurs (D-83). Il mesure environ 68 studs sur 43 et s’ouvre au sud sur l’atrium, en face de l’escalier nord.</p>
+
+<h2>Aujourd’hui et demain</h2>
+<div class="deux">
+  <div><img src="img/salon-actuel.jpg" alt="Le salon des cartes actuel"><p class="legende"><b>Aujourd’hui</b> — capture du jeu, version 517 : plafond saumon, moquette rouge quadrillée, quatre tables solo aux angles, statue et tapis au centre.</p></div>
+  <div><img src="img/hall-renove.jpg" alt="Le hall rénové"><p class="legende"><b>La référence</b> — le hall rénové, validé : marbre noir et ivoire, laiton brossé, velours bordeaux, éclairages chauds.</p></div>
+</div>
+<div class="large" id="vloin"></div>
+<p class="legende"><b>Proposition</b> — le salon vu depuis l’entrée : enseigne, portique d’ivoire, lutrin de table, jalons dorés du guidage. Dessin d’intention.</p>
+<div class="large" id="vtable"></div>
+<p class="legende"><b>Proposition</b> — la vue de table : mur de velours bordeaux à rayons de laiton, médaillon GC, appliques en éventail, tapis bordeaux à filet de laiton.</p>
+
+<h2>Plan — premier jalon : une table</h2>
+<div class="large" id="plan1"></div>
+<p class="legende">La première table prend le centre du salon : elle se voit depuis l’atrium et depuis l’escalier. Victoria tourne le dos au mur nord.</p>
+
+<h2>Plan — avant publication : deux tables</h2>
+<div class="large" id="plan2"></div>
+<p class="legende">La deuxième table s’installe à l’ouest, avec son propre maître de jeu. L’alcôve est reste réservée au Contrat secret.</p>
+
+<h2>Ce que le plan garantit</h2>
+<table>
+<tr><th>Demande (D-116)</th><th>Réponse du plan</th></tr>
+<tr><td>Une table au premier jalon</td><td>Table 1 au centre.</td></tr>
+<tr><td>Deux tables avant publication</td><td>Table 2 à l’ouest, à 23 studs de la première.</td></tr>
+<tr><td>Compatible avec quatre tables</td><td>Le moteur accepte autant de tables que le décor en déclare. <b>Dans le salon, trois postes tiennent à l’aise.</b> Une troisième table de bluff peut occuper l’alcôve est tant que le Contrat secret n’existe pas. La quatrième demande un autre emplacement : c’est une décision à prendre plus tard, selon la fréquentation.</td></tr>
+<tr><td>Place pour le Contrat secret</td><td>Alcôve est réservée, de la même taille qu’une table de bluff.</td></tr>
+<tr><td>Spectateurs</td><td>Un arc de 3 à 4 studs au sud de chaque table, hors du passage : 8 à 12 personnes.</td></tr>
+<tr><td>Espaces d’attente</td><td>Deux banquettes près de l’entrée, avec vue sur les tables.</td></tr>
+<tr><td>Favoriser les tables occupées</td><td>Le totem et le lutrin mettent en avant la table où il manque un joueur ; le joueur reste libre de choisir.</td></tr>
+</table>
+
+<h2>Trois niveaux de travaux</h2>
+<div class="planche">
+  <div class="fiche"><h3>1 · La table seule</h3><ul><li>Table, sièges, tapis, lutrin et une lumière, posés dans le salon actuel.</li><li>Le moins de travail, mais la table jure avec le décor ancien.</li></ul></div>
+  <div class="fiche reco"><span class="reco-b">Recommandée</span><h3>2 · Le salon habillé</h3><ul><li>Niveau 1, plus l’habillage du salon : mur nord, pilastres, sol, appliques, enseigne.</li><li>Rien n’est touché en dehors du salon.</li><li>C’est ce que montrent les dessins de cette page.</li></ul></div>
+  <div class="fiche"><h3>3 · Tout l’étage</h3><ul><li>Rénovation générale du 2e étage.</li><li>Hors du périmètre : aucune décision ne la prévoit.</li></ul></div>
+</div>
+<div class="note attn"><b class="t">Autorisations séparées</b>
+Ranger les quatre tables solo, la statue et le tapis dans <code>ServerStorage</code> (D-83), puis habiller le salon, demandent chacun votre accord. Rien n’est détruit : chaque élément retiré reste restaurable. Aucune de ces opérations n’a été faite.</div>
+
+<h2>Méthode de décor et performances</h2>
+<ul>
+<li>Tout le nouveau décor va dans un dossier dédié ; un module de bascule permet de revenir à l’état actuel.</li>
+<li>Une seule lumière réelle par table, étiquetée <code>LumiereCasino</code> ; appliques et jalons en surfaces <code>Neon</code>.</li>
+<li>Décor pur sans collision, sans ombre portée pour les petits détails.</li>
+<li>Non vérifié à ce stade : positions exactes des tables solo, passages à pied, rendu de nuit. Ces contrôles se font dans Studio, en B5.</li>
+</ul>
+</div>
+<script src="scene.js"></script><script src="propositions.js"></script>
+<script>
+PROP.poser('vloin',PROP.vue({vue:'loin',joueurs:[{vide:1},GC.JOUEURS[1],GC.JOUEURS[2],{vide:1}],mains:[0,0,0,0]}));
+PROP.poser('vtable',PROP.vue({mains:[0,5,5,5],centre:{},designe:1}));
+PROP.poser('plan1',PROP.planSalon(1));PROP.poser('plan2',PROP.planSalon(2));
+</script>
+</body>
+</html>

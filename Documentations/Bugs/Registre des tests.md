@@ -1,7 +1,7 @@
 ---
 type: bug
 statut: verifie
-maj: 2026-12-18
+maj: 2026-12-19
 source: DOC V2 sections E et F, NOTES_IdeesFutures (audit Rubis), référence de test du 01/12/2026, note de reprise Sapphire Tactics
 tags: [grand-casino, bug, systeme/tests]
 ---
@@ -173,6 +173,31 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 - Ascenseurs en Play : seul le contrôle géométrique des 10 arrivées est fait (audit).
 
 **Incident ⚠️** : le premier Play de la séance a été lancé sans `ModeTestStudio`, qui venait d'être désactivé. Le **vrai profil** s'est chargé pendant ~~environ 3 minutes~~ environ **1 min 25 s** (vérifié ensuite, voir section 03 ci-dessous). Aucune modification par Claude ; il a été arrêté dès que le problème a été constaté.
+
+## Table de bluff, lots B2 et B3 (18 et 19/12/2026, D-120) — maquettes et archive, hors du jeu
+
+> [!caution] Nature
+> **Aucun test dans Roblox Studio, aucun profil chargé, aucune partie réelle, aucune simulation du moteur.** Les contrôles portent sur des **maquettes HTML** et sur une **archive**, sur le PC. La « partie jouable » des maquettes est une démonstration : ses adversaires sont simulés par la page, et ses règles sont une réécriture en JavaScript, distincte du simulateur Python comme du futur moteur. Détail : [[Table de bluff - B2 et B3 (dossier commun)]] et [[B2-02 Interfaces et maquettes]].
+
+### Réalisés ✅ sur le PC (navigateur Edge sans affichage, Python 3.13.17)
+- **Écrans** : 32 écrans × 4 appareils (ordinateur, téléphone, tablette, manette) = 128 combinaisons ; 0 erreur de script, 0 débordement. Rejoué le 19/12/2026 sur la copie extraite de l'archive.
+- **Partie de démonstration** : 300 parties automatiques, aucune incohérence de règle relevée. Rejouées le 19/12/2026 sur la copie extraite : 273 victoires, 26 partages, 1 exclusion, 53 morts subites.
+- **Contrôle visuel** : captures des écrans clés, des quatre planches de propositions, de l'accueil de l'archive et de quatre pages de documents, en largeur d'ordinateur et de téléphone (390 px).
+- **Textes** : recherche des mots à éviter du lexique (D-116) dans les maquettes ; une formulation corrigée ; il ne reste que des mentions de règle (« sans mise », « aucun pot ») et des mots de décor.
+- **Archive** `Grand-Casino-Bluff-B2-B3.zip` (33 fichiers, 1,06 Mo) extraite dans un dossier vide : 33 fichiers identiques aux fichiers fabriqués (SHA-256) ; 24 pages ; 350 liens relatifs suivis, dont 21 vers un écran précis (32 écrans déclarés) ; aucune ressource en ligne ; aucun chemin du PC, aucune adresse, aucun nom d'utilisateur (détecteur vérifié par un contrôle positif). Seconde extraction avec l'outil de Windows : 33 fichiers.
+- **Liens Obsidian** des notes créées ou modifiées : aucun lien cassé.
+- **GitHub, en lecture seule**, à la fin : `main` sur le commit `56c13ab` ; seuls apparaissent les notes, les maquettes et `Tests/Table de bluff/B2-B3/` ; `Scripts/`, `B0/`, `B1/`, `B1 ter/` et `B1 quater/` sans aucune modification.
+- **Sources de conformité** : page « content ratings » du Creator Hub relue le 18/12/2026 (réponse 200) ; page « Restricted Content Policy » du centre d'aide : accès refusé (403), **non lue**.
+
+### Repris sans nouveau calcul ♻️
+- Chiffres de B1 bis, B1 ter et B1 quater (durées, gains, indicateurs). Aucune simulation lancée (D-115, D-118).
+
+### Non testés ⚠️
+- Tout ce qui touche Roblox Studio : rendu, polices, nombre de pièces, performances avec 60 à 80 joueurs, diffusion en continu (`StreamingEnabled`), commandes réelles.
+- Vrai téléphone, vraie tablette, vraie manette ; autres navigateurs qu'Edge.
+- La proposition pour Q-25 ([[B2-07 Après le plafond (proposition Q-25)]]) : raisonnée, **non simulée**.
+- Les écarts volontaires avec le simulateur (E1 à E10) : décrits ; tests ciblés **à faire en B4** ([[B2-08 Différences avec le simulateur et tests ciblés]]).
+- La disponibilité des noms publics proposés.
 
 ## Table de bluff, étude B1 quater (18/12/2026, D-102) — simulations hors du jeu
 

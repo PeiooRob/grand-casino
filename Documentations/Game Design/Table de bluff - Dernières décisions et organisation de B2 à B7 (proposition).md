@@ -1,18 +1,21 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-18
+maj: 2026-12-19
 source: message du propriétaire du 18/12/2026 (D-107 à D-115) ; B0-02, B0-07, B0-12 ; B1-01 § 6 ; B1-03 ; notes B1 ter et B1 quater ; Décisions validées D-82 à D-106
 tags: [grand-casino, game-design, systeme/cartes, multijoueur, decisions, statut/propose]
 ---
 
 # Table de bluff — Dernières décisions et organisation de B2 à B7 (proposition)
 
-Retour : [[Feuille de route]] · [[Décisions validées]] (D-107 à D-115) · [[Questions ouvertes]] (Q-12, Q-22, Q-26) · [[Table de bluff - B1 quater (contre-vérification et corrections)]].
+Retour : [[Feuille de route]] · [[Décisions validées]] (D-107 à D-120) · [[Questions ouvertes]] (Q-12, Q-22, Q-26) · [[Table de bluff - B1 quater (contre-vérification et corrections)]].
 
-> [!caution] Proposition — rien n'est validé dans cette note
+> [!caution] ~~Proposition — rien n'est validé dans cette note~~ Proposition du 18/12/2026, tranchée le même jour (D-116 à D-120)
+> - ✅ **Réponse du propriétaire (18/12/2026)** : N2, N3, N5, N7 et N8 validés (D-116) ; contradictions de Q-26 tranchées (D-117) ; recommandations des dix règles validées, avec une exception pour la règle 3 (D-118) ; autres points (D-119) ; organisation accélérée validée, B2 et B3 autorisés (D-120).
+> - ⚠️ **Deux écarts avec les recommandations ci-dessous** : pour la deuxième table, un personnage distinct et non Victoria répétée (R1) ; pour la règle 3, l'annonce est neutralisée au lieu d'un « Croire » automatique. Le texte ci-dessous reste l'**historique de la proposition** ; ce qui fait foi : [[Décisions validées]] et [[B2-01 Règles consolidées et cas particuliers]].
+> - Suite : [[Table de bluff - B2 et B3 (dossier commun)]] (B2 et B3 faits le 19/12/2026, validation attendue).
 > - Rédigée le 18/12/2026 à la demande du propriétaire (D-115) : « Présente-moi maintenant les cinq dernières décisions N2, N3, N5, N7 et N8 dans un seul message », les dix règles de clôture « dans un format synthétique », puis « une proposition d'organisation ».
-> - Les recommandations (💡) attendent sa réponse. **B2 n'est pas commencé.** Rien n'a été fait dans Roblox Studio, ni dans les scripts du jeu, ni dans les profils.
+> - Les recommandations (💡) attendent sa réponse. ~~**B2 n'est pas commencé.**~~ Rien n'a été fait dans Roblox Studio, ni dans les scripts du jeu, ni dans les profils.
 > - Aucune nouvelle simulation n'a été lancée : les chiffres viennent de B0, B1 ter et B1 quater.
 
 ## 1. Ce que le propriétaire a tranché le 18/12/2026 ✅

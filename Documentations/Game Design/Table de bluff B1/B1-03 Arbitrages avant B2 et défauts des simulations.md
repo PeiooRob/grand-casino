@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-18
+maj: 2026-12-19
 source: Transmission-C1-C15-actualise-Mac § 16.12 ; RAPPORT_B1_bis § 16 ; verification/NOTE.txt ; lecture du code et contrôle rejoué sur le PC le 17/12/2026 ; B0-12 ; renvois vers l'étude B1 ter ajoutés le 17/12/2026 (D-100)
 tags: [grand-casino, game-design, decisions, systeme/cartes, statut/propose]
 ---
@@ -104,6 +104,6 @@ Les questions R1 à R6 sont dans [[B1-01 Réconciliation B0 et B1]], § 6.
 
 1. ~~Corriger K-64 et K-65 sur une copie, avec les résultats avant et après.~~ Fait le 17/12/2026 (D-100) ; validation du propriétaire attendue.
 2. Présenter les neuf arbitrages **un par un**, en attendant chaque réponse. L'étude B1 ter y ajoute dix points (A à J) : [[Table de bluff - B1 ter (vérification et corrections)]], § 4.
-3. Présenter ensuite les décisions ouvertes de B0 (N2, N3, N5, N7) et les questions R1 à R6. **Fait le 18/12/2026** (avec N8, dans un seul message, à la demande du propriétaire, D-115) : [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]] ; réponse attendue.
+3. Présenter ensuite les décisions ouvertes de B0 (N2, N3, N5, N7) et les questions R1 à R6. **Fait le 18/12/2026** (avec N8, dans un seul message, à la demande du propriétaire, D-115) : [[Table de bluff - Dernières décisions et organisation de B2 à B7 (proposition)]] ; ~~réponse attendue~~ réponse reçue le 18/12/2026 (D-116 à D-119).
 4. Inscrire chaque réponse dans [[Décisions validées]].
-5. Commencer B2 seulement sur accord explicite.
+5. ~~Commencer B2 seulement sur accord explicite.~~ Accord donné le 18/12/2026 (D-120) ; B2 et B3 faits le 19/12/2026 : [[Table de bluff - B2 et B3 (dossier commun)]]. B4 et B5 attendent une autorisation.

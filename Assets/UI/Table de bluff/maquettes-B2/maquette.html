@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table de bluff — maquettes interactives B2</title>
+<link rel="stylesheet" href="gc.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>Table de bluff</h1>
+    <div class="sous">Maquettes interactives B2. Ce sont des propositions : rien n'est installé dans le jeu.</div>
+    <ul id="liste"></ul>
+    <a class="retour" href="index.html">← Accueil des maquettes</a>
+  </aside>
+  <div id="main">
+    <div id="barre">
+      <div class="groupe">Appareil
+        <span class="seg" id="segApp">
+          <button data-app="pc">Ordinateur</button>
+          <button data-app="tel">Téléphone</button>
+          <button data-app="tab">Tablette</button>
+          <button data-app="man">Manette</button>
+        </span>
+      </div>
+      <div class="groupe">Nom du jeu (propositions) <select id="selNom"></select></div>
+      <div class="groupe"><button id="plein" class="bplein">Plein écran</button></div>
+      <div id="nav"><button id="prec">← Précédent</button><button id="suiv">Suivant →</button></div>
+    </div>
+    <div id="centre">
+      <div id="scenewrap"><div id="cadre"><svg id="scene" xmlns="http://www.w3.org/2000/svg"></svg><div id="ui"></div></div></div>
+      <aside id="notes"></aside>
+    </div>
+    <div id="pied">Maquette hors ligne, dessinée pour la lecture : couleurs, polices et proportions sont celles visées dans Roblox Studio, le rendu 3D réel sera différent. Montants et délais : provisoires. Flèches ← → du clavier : écran précédent ou suivant.</div>
+  </div>
+</div>
+<script src="scene.js"></script>
+<script src="maquette.js"></script>
+<script src="ecrans.js"></script>
+<script src="partie.js"></script>
+</body>
+</html>
