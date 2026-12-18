@@ -21,6 +21,13 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 18/12/2026 — Table de bluff : B1 quater validé, point A tranché (D-103, D-104), point B présenté (PC, documentation seulement)
+- **Décisions du propriétaire** : nom « B1 quater » et corrections de K-66 et K-67 dans le simulateur **conservés** (D-103) ; **point A** : plafond réel de 6 500 Crédits bruts par compte sur 60 minutes glissantes, commun aux tables de bluff, montant provisoire ; variante « franchise de 3 000 » retenue comme hypothèse privilégiée ; sous-plafonds non validés ; huit exigences pour l'expérience du joueur (D-104).
+- **Intégration de B1 quater au dépôt** : solution proposée (fichiers propres seulement, environ 55 fichiers et 2,1 Mo ; le reste est lu dans `B1 ter/`, où il existe déjà à l'identique : 844 fichiers vérifiés par empreinte). **Non réalisée**, sur consigne.
+- **Point B présenté** (exclusion pour inactivité), à partir des mesures de B1 ter et de B1 quater ; aucun nouveau calcul.
+- Notes mises à jour : décisions, problèmes connus, questions ouvertes (Q-15 tranchée, Q-25 ouverte), Kanban, idées, feuille de route, note B1 quater, Accueil, CLAUDE.md.
+- **Non fait, sur consigne** : intégration au dépôt, toute modification technique (profils, Économie V2), campagne de simulations, B2, Studio. Aucun commit, aucun téléversement, Graphify non relancé.
+
 ### 18/12/2026 — Table de bluff : contre-vérification de B1 ter, corrections ciblées et nouvelle comparaison économique (D-101, D-102, étude « B1 quater »), sans modification du jeu (PC)
 - **Contexte** : le propriétaire a fait contre-vérifier l'étude B1 ter par ChatGPT (dossier `Grand-Casino-Verification-B1-ter` sur le bureau du PC). Deux nouveaux problèmes relevés, une variante économique proposée.
 - **Décisions du propriétaire** : le nom « B1 ter » et les corrections de K-64 et K-65 dans le simulateur sont **conservés** (D-101) ; vérifications et corrections ciblées autorisées dans une copie de travail **indépendante du dépôt** (D-102). Aucun arbitrage A à J n'est validé.

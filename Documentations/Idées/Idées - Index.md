@@ -81,6 +81,8 @@ Retour : [[Accueil]].
     - (v) règles de clôture : un joueur exclu pour inactivité ne reçoit rien ; le joueur resté seul ne gagne que par forfait (deux tours complets, avance stricte, prorata) ; l'expiration d'un remplaçant lui est comptée — lectures appliquées dans la simulation, à écrire en B2 ;
     - (w) présenter six indicateurs séparés (victoires, partages, scores nuls, exclusions, forfaits, part moyenne) au lieu d'un seul.
 
+    **18/12/2026 (D-104)** : (s) **retenue en principe** (plafond réel de 6 500 bruts, commun aux tables de bluff, montant provisoire) et (r) **retenue comme hypothèse privilégiée** : ces deux points sont désormais dans [[Décisions validées]] ; (t) sous-plafonds **non validés**, à réévaluer après les essais réels ; (u) devenue une **exigence** de D-104 (avertissement discret, rendement connu avant la partie, temps avant le retour des gains, explication sans accusation, affichage Art déco).
+
     Voir [[Table de bluff - B1 quater (contre-vérification et corrections)]].
 
 - **Azure Network, Sapphire Control, Cœur de Saphir** : configurations prêtes, mais **ne pas commencer** sans demande (D-21). Voir [[Salon Saphir]].

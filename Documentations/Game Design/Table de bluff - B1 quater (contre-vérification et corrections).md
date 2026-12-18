@@ -14,9 +14,9 @@ Retour : [[Feuille de route]] · [[Table de bluff - B1 ter (vérification et cor
 > - Étude faite **sur le PC le 18/12/2026**, sur demande du propriétaire (D-102), à la suite d'une **contre-vérification indépendante** de B1 ter faite par ChatGPT.
 > - Ce sont des **simulations Python**. **Aucune partie réelle, rien dans Roblox Studio, aucun script du jeu modifié, aucun profil, Économie V2 inchangée.**
 > - L'étude vit dans une **copie de travail hors du dépôt**, sur le bureau du PC : dossier `Grand-Casino-Bluff-B1-quater` et archive `Grand-Casino-Bluff-B1-quater.zip`. Les dossiers `Tests/Table de bluff/B0/`, `B1/` et `B1 ter/` ne sont **pas modifiés**.
-> - **« B1 quater » est un nom de travail** proposé par Claude, non validé. Les numéros K-66 à K-69 sont attribués ici.
-> - **Aucun arbitrage A à J n'est validé** (D-102). Franchise, plafonds, sous-plafonds et seuils d'admissibilité sont des **hypothèses de travail**.
-> - B2 n'est pas commencé.
+> - ~~**« B1 quater » est un nom de travail** proposé par Claude, non validé.~~ **Nom validé le 18/12/2026 (D-103)**, ainsi que la conservation des corrections de K-66 et K-67 dans le simulateur. Les numéros K-66 à K-69 sont attribués ici.
+> - ~~**Aucun arbitrage A à J n'est validé** (D-102).~~ **Point A tranché le 18/12/2026 (D-104)** : voir § 10. Les points B à J ne sont pas validés. Seuils d'admissibilité et sous-plafonds restent des **hypothèses de travail**.
+> - B2 n'est pas commencé. **Intégration au dépôt proposée (§ 11), non autorisée.**
 
 ## 1. Les documents
 
@@ -191,6 +191,22 @@ Pour chacune, la simulation applique la lecture indiquée. **Aucune n'est valid�
 
 ## 9. Suite
 
-1. Présenter le **point A** au propriétaire, en premier.
-2. Puis les points B à J et les neuf arbitrages, **un par un**.
-3. Accord explicite pour B2.
+1. ~~Présenter le **point A** au propriétaire, en premier.~~ ✅ Tranché (D-104, § 10).
+2. Puis les points B à J et les neuf arbitrages, **un par un**. **Point B présenté le 18/12/2026**, réponse attendue.
+3. Étude des effets du plafond sur l'XP, les missions, les séries et les compagnons (Q-25).
+4. Intégration au dépôt, sur accord (§ 11).
+5. Accord explicite pour B2.
+
+## 10. Point A : décision du propriétaire (18/12/2026, D-104) ✅
+
+- **Principe retenu** : plafond réel de 6 500 Crédits bruts par compte sur 60 minutes glissantes, **commun à toutes les tables de bluff**. **Montant provisoire** jusqu'aux essais avec de vrais joueurs.
+- **Hypothèse privilégiée** : la variante de la contre-vérification — protection contre les parties anormalement rapides ; franchise de 3 000 Crédits bruts avant la réduction O4r ; réduction appliquée seulement à la fraction concernée ; plafond commun de 6 500 ; Économie V2 et plafond global inchangés.
+- **Non validés** : les sous-plafonds de 5 050 et 6 200 (piste PT), gardés comme variantes à réévaluer après les essais réels.
+- **Exigences pour le joueur** : il continue à jouer après le plafond ; il connaît son rendement avant la partie ; avertissement discret à l'approche ; temps avant le retour des gains affiché ; réductions expliquées sans l'accuser de tricher ; affichage élégant, discret, Art déco ; effets sur l'XP, les missions, les séries et les compagnons étudiés à part (Q-25) ; compteur qui suit le joueur entre serveurs et reconnexions.
+- **Aucune modification technique** des profils ni de l'Économie V2 à ce stade.
+
+## 11. Intégration au dépôt : solution proposée 💡 (non réalisée)
+
+Constat du 18/12/2026 (empreintes SHA-256) : les dossiers `reference/`, `reference_ter/` et `resultats_ter/` de la copie de travail (844 fichiers, environ 4,8 Mo) sont **identiques** à des fichiers déjà présents dans `Tests/Table de bluff/B1 ter/`. Les fichiers propres à B1 quater sont environ 55, pour environ 2,1 Mo.
+
+Proposition : créer `Tests/Table de bluff/B1 quater/` avec **les seuls fichiers propres** (scripts, résultats, journaux, rapport, fichiers de la contre-vérification, `LISEZ-MOI.md`, `EMPREINTES.md`). Les scripts liraient les modules et résultats de B1 ter dans `../B1 ter/`, comme B1 ter lit `../B1/`, avec un contrôle d'empreintes de ces fichiers lus. L'archive du bureau reste la version autonome pour une vérification indépendante. Détail présenté au propriétaire le 18/12/2026 ; **à faire seulement sur son accord**.
