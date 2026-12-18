@@ -1,0 +1,47 @@
+== Tests K-65 (moteur corrige : bluff.py ; ancien moteur : reference/bluff.py)
+OK      K-65 reproduit sur l'ancien moteur (graine 12 : finalistes [0, 2], decideur hors finale [1]) | ancien moteur : finalistes [0, 2], decideurs hors finale [1]
+OK      graine 12 corrigee : aucun decideur hors finale | moteur corrige : finalistes [0, 2], decideurs hors finale []
+OK      deconnexion d'un finaliste (2 finalistes sur 3) : « croire », aucun elimine sollicite | finalistes [0, 1] ; coups de la finale [(0, 1, 'croit'), (1, 0, 'croit')] ; sollicitations de l'elimine []
+OK        le meme cas montre le defaut sur l'ancien moteur | ancien moteur : l'elimine (siege 2) a decide [(0, 2, 'defi'), (1, 0, 'croit')]
+OK      deconnexion d'un finaliste (3 finalistes sur 4) : transmission a un AUTRE FINALISTE | coups de la finale [(3, 0, 'croit'), (0, 3, 'croit'), (1, 3, 'croit')]
+OK        le meme cas montre le defaut sur l'ancien moteur | ancien moteur : [(3, 0, 'croit'), (0, 2, 'defi'), (1, 3, 'croit')]
+OK      finaliste absent a son annonce : ni carte ni point, non exclu, aucun elimine sollicite | coups [(0, 1, 'croit'), (1, 0, 'abs')] ; gagnants [0] ; parts [1.0, 0.0, 0.0]
+OK      exclusion d'un finaliste (3e expiration) : le restant, strictement en tete, gagne ; elimine jamais sollicite | exclus [False, True, False] ; gagnants [0] ; parts [1.0, 0.0, 0.0] ; points de mort subite [1, 0, 0]
+OK      exclusion d'un finaliste, restant NON en tete : sa part de partage (1/2), pas la victoire | gagnants [0] ; parts [0.5, 0.0, 0.0] ; part_reste 0.5
+OK      exclusion en finale avec la regle « 2 consecutives ou 3 cumulees » : aucun elimine sollicite | exclus [False, True, False] ; gagnants [0] ; parts [1.0, 0.0, 0.0]
+OK      dernier finaliste A EGALITE avec un finaliste exclu (variante B) : sa part, pas la victoire (§ 6.1, point 9) | points de mort subite [1, 1, 0] ; gagnants [0] ; parts [0.5, 0.0, 0.0]
+OK        l'ancien moteur donnait la victoire entiere dans ce cas (ecart signale dans le rapport B1 bis) | ancien moteur : parts [1.0, 0.0, 0.0]
+OK      retour d'un finaliste apres une absence : il reprend sa place, juge par l'autre finaliste | coups [(0, 1, 'croit'), (1, 0, 'croit')] ; sollicitations du finaliste revenu ['dec', 'ann']
+OK      retour d'un joueur elimine pendant la finale : il reste spectateur | sollicitations de l'elimine []
+OK      depart definitif d'un finaliste avant tout coup resolu : le restant recoit sa part (1/2), pas la victoire | coups [(0, 1, 'parti')] ; parts [0.5, 0.0, 0.0] ; points de mort subite [0, 0, 0]
+OK      depart definitif d'un finaliste, restant strictement en tete au dernier coup resolu : victoire | points de mort subite [1, 0, 0] ; parts [1.0, 0.0, 0.0]
+OK      depart definitif du finaliste mene : l'autre, deja en tete, gagne | points [0, 1, 0] ; parts [0.0, 1.0, 0.0]
+OK      depart definitif du finaliste qui MENAIT : le restant, mene, ne recoit que sa part | points [0, 1, 0] ; parts [0.5, 0.0, 0.0]
+OK      depart d'un finaliste parmi 3 : un autre finaliste decide, l'elimine du jeu normal reste spectateur | coups [(3, 0, 'croit'), (0, 3, 'croit')] ; gagnants [3, 0]
+OK      deux finalistes inactifs en meme temps : aucune victoire, le dernier recoit sa part, l'elimine n'est pas sollicite | exclus [True, False, False] ; gagnants [1] ; parts [0.0, 0.5, 0.0]
+OK      expirations des deux finalistes sous le seuil d'exclusion : partage a egalite, aucun elimine sollicite | gagnants [0, 1] ; parts [0.5, 0.5, 0.0]
+OK      deux finalistes sur trois exclus dans le meme tour, le dernier strictement en tete : victoire | exclus [True, False, False, True] ; points [0, 1, 0, 0] ; parts [0.0, 1.0, 0.0, 0.0]
+OK      meme cas, dernier finaliste a egalite avec un exclu (1 a 1) : sa part (1/3), pas la victoire | points [0, 1, 0, 1] ; parts [0.0, 0.333, 0.0, 0.0]
+OK      meme cas, dernier finaliste mene : sa part (1/3), le reste n'est pas verse | points [0, 0, 0, 1] ; parts [0.0, 0.333, 0.0, 0.0]
+OK      egalite persistante, variante A, 2 finalistes sur 3 : 1 tour(s) puis partage, aucun prolongement | tours 1 ; coups 2 ; parts [0.5, 0.5, 0.0]
+OK      egalite persistante, variante A, 3 finalistes sur 4 : 1 tour(s) puis partage, aucun prolongement | tours 1 ; coups 3 ; parts [0.333, 0.333, 0.0, 0.333]
+OK      egalite persistante, variante A, 4 finalistes sur 4 : 1 tour(s) puis partage, aucun prolongement | tours 1 ; coups 4 ; parts [0.25, 0.25, 0.25, 0.25]
+OK      egalite persistante, variante A, 2 finalistes sur 2 : 1 tour(s) puis partage, aucun prolongement | tours 1 ; coups 2 ; parts [0.5, 0.5]
+OK      egalite persistante, variante B, 2 finalistes sur 3 : 2 tour(s) puis partage, aucun prolongement | tours 2 ; coups 4 ; parts [0.5, 0.5, 0.0]
+OK      egalite persistante, variante B, 3 finalistes sur 4 : 2 tour(s) puis partage, aucun prolongement | tours 2 ; coups 6 ; parts [0.333, 0.333, 0.0, 0.333]
+OK      egalite persistante, variante B, 4 finalistes sur 4 : 2 tour(s) puis partage, aucun prolongement | tours 2 ; coups 8 ; parts [0.25, 0.25, 0.25, 0.25]
+OK      egalite persistante, variante B, 2 finalistes sur 2 : 2 tour(s) puis partage, aucun prolongement | tours 2 ; coups 4 ; parts [0.5, 0.5]
+OK      aucun decideur admissible : le tour s'arrete, aucun elimine ne juge, part seulement pour le restant | coups [] ; sollicitations (finaliste restant / elimine) [] / [] ; parts [0.5, 0.0, 0.0]
+OK      tous les autres finalistes partis au moment de decider : coup annule, aucun elimine ne juge, part 1/3 | coups [(3, 0, 'croit'), (0, 1, 'parti')] ; parts [0.333, 0.0, 0.0, 0.0]
+OK      joker de defi : jamais propose a un elimine pendant la finale | sollicitations de l'elimine []
+OK      mode « transmission » : une decision expiree en finale ne passe jamais a un elimine | coups [(0, 1, 'croit'), (1, 0, 'croit')]
+OK        le meme cas montre le defaut sur l'ancien moteur | ancien moteur : [(0, 2, 'defi'), (1, 0, 'croit')]
+OK      invariants de la finale sur 2000 parties aleatoires (profils differents a chaque siege, absences, lenteurs, 3 et 4 joueurs) | moteur corrige : 393 morts subites jouees, 0 violation(s), 0 partie(s) ou un elimine a ete sollicite
+OK        les memes parties montrent le defaut sur l'ancien moteur | ancien moteur : 392 morts subites jouees, 53 partie(s) ou un elimine a ete sollicite ; exemples (graine, joueurs, profils) : 5064, 4 j, ['H4~lent0.2', 'P3', 'H0~instable0.1', 'P4~lent0.2'], finalistes [2, 3], intrus [1]; 5072, 4 j, ['H5s~lent0.2', 'H5', 'H1a~lent0.3', 'H5~instable0.1'], finalistes [0, 3], intrus [1]
+OK      non-regression : les 6 configurations de controle de B1 (2 400 parties) | identiques 2400 / 2400
+OK      non-regression : parties sans absence ni expiration, avec et sans mort subite | identiques 10667 / 10667 (dont 1474 avec mort subite)
+OK      non-regression : SANS mort subite, avec absences et expirations (3 et 4 joueurs) | identiques 4000 / 4000
+OK      non-regression : duel avec mort subite, absences et lenteurs ; seule la regle du dernier finaliste change des issues | 8000 parties ; 15 issue(s) changee(s) par la regle du dernier finaliste ; 0 difference(s) d'une autre nature
+OK      non-regression : 3 et 4 joueurs avec mort subite et lenteurs, sans absence ; meme constat | 8000 parties ; 18 issue(s) changee(s) par la regle du dernier finaliste ; 0 difference(s) d'une autre nature
+OK      reproductibilite : series H6 a 4 joueurs identiques a l'ancien moteur muni de la somme de gauche a droite | 200 series de 10 parties ; 0 differente(s) ; face a l'ancien moteur tel quel sous Python 3.12.16 : 4 differente(s) (information)
+== Bilan : 45 controles, 45 reussis, 0 en echec

@@ -1,0 +1,2734 @@
+{
+ "_N": 6000,
+ "_H": 300,
+ "niveaux_franchise": [
+  "P6 (franchise 0)",
+  "franchise 2000",
+  "franchise 3000",
+  "franchise 4000",
+  "franchise 5000",
+  "plafond seul"
+ ],
+ "plafond_travail": 6500,
+ "_note": "Hypotheses de travail. Ecarts en % par rapport a la protection B seule (sans anti-entente).",
+ "moyenne_2j": {
+  "P6 (franchise 0)": [
+   -13.76,
+   -14.0,
+   -15.04,
+   -15.0
+  ],
+  "franchise 2000": [
+   -8.47,
+   -10.58,
+   -9.25,
+   -11.59
+  ],
+  "franchise 3000": [
+   -4.86,
+   -8.18,
+   -5.52,
+   -9.07
+  ],
+  "franchise 4000": [
+   -1.41,
+   -5.84,
+   -1.77,
+   -6.55
+  ],
+  "franchise 5000": [
+   0.0,
+   -3.52,
+   0.0,
+   -4.01
+  ],
+  "plafond seul": [
+   0.0,
+   -0.25,
+   0.0,
+   -0.59
+  ]
+ },
+ "pire_2j": {
+  "P6 (franchise 0)": -89.7,
+  "franchise 2000": -69.2,
+  "franchise 3000": -54.1,
+  "franchise 4000": -39.0,
+  "franchise 5000": -23.8,
+  "plafond seul": -3.5
+ },
+ "moyenne_3j": {
+  "P6 (franchise 0)": [
+   -4.68,
+   -5.47,
+   -2.71,
+   -7.25
+  ],
+  "franchise 2000": [
+   -4.03,
+   -5.18,
+   -2.7,
+   -7.2
+  ],
+  "franchise 3000": [
+   -2.46,
+   -4.55,
+   -2.62,
+   -7.05
+  ],
+  "franchise 4000": [
+   -0.87,
+   -4.02,
+   -2.1,
+   -6.95
+  ],
+  "franchise 5000": [
+   -0.18,
+   -3.85,
+   -1.08,
+   -6.86
+  ],
+  "plafond seul": [
+   0.0,
+   -3.8,
+   -0.03,
+   -6.52
+  ]
+ },
+ "pire_3j": {
+  "P6 (franchise 0)": -17.4,
+  "franchise 2000": -17.2,
+  "franchise 3000": -16.8,
+  "franchise 4000": -16.4,
+  "franchise 5000": -16.1,
+  "plafond seul": -15.3
+ },
+ "moyenne_4j": {
+  "P6 (franchise 0)": [
+   -4.6,
+   -10.27,
+   -7.38,
+   -14.7
+  ],
+  "franchise 2000": [
+   -4.6,
+   -10.26,
+   -7.37,
+   -14.7
+  ],
+  "franchise 3000": [
+   -4.27,
+   -10.09,
+   -7.12,
+   -14.66
+  ],
+  "franchise 4000": [
+   -2.76,
+   -9.66,
+   -6.24,
+   -14.49
+  ],
+  "franchise 5000": [
+   -1.48,
+   -9.33,
+   -4.28,
+   -14.2
+  ],
+  "plafond seul": [
+   -0.36,
+   -9.15,
+   -1.75,
+   -13.74
+  ]
+ },
+ "pire_4j": {
+  "P6 (franchise 0)": -29.6,
+  "franchise 2000": -29.6,
+  "franchise 3000": -29.5,
+  "franchise 4000": -29.1,
+  "franchise 5000": -28.4,
+  "plafond seul": -27.5
+ },
+ "honnetes": {
+  "amis_egaux": {
+   "libelle": "Deux amis de meme niveau (duel)",
+   "B": {
+    "h1|typique": 2160.5,
+    "h2|typique": 2181.0,
+    "h1|rapide": 3334.2,
+    "h2|rapide": 3381.5
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 2159.2,
+     "ecart_pct": -0.06,
+     "heures_touchees": 0.01
+    },
+    "h2|typique": {
+     "brut": 2181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3325.2,
+     "ecart_pct": -0.27,
+     "heures_touchees": 0.0267
+    },
+    "h2|rapide": {
+     "brut": 3381.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 2160.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3333.5,
+     "ecart_pct": -0.02,
+     "heures_touchees": 0.0033
+    },
+    "h2|rapide": {
+     "brut": 3381.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 2160.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3334.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 3381.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 2160.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3334.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 3381.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 2160.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3334.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 3381.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 2160.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3334.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 3381.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   }
+  },
+  "amis_moyens": {
+   "libelle": "Deux amis de niveau moyen (duel)",
+   "B": {
+    "h1|typique": 1867.5,
+    "h2|typique": 1896.0,
+    "h1|rapide": 2891.0,
+    "h2|rapide": 2944.2
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 1866.2,
+     "ecart_pct": -0.07,
+     "heures_touchees": 0.0067
+    },
+    "h2|typique": {
+     "brut": 1896.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 2889.6,
+     "ecart_pct": -0.05,
+     "heures_touchees": 0.0033
+    },
+    "h2|rapide": {
+     "brut": 2944.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 1867.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1896.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 2891.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 2944.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 1867.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1896.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 2891.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 2944.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 1867.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1896.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 2891.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 2944.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 1867.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1896.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 2891.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 2944.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 1867.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1896.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 2891.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 2944.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   }
+  },
+  "expert_debutant": {
+   "libelle": "Experimente contre un debutant (duel)",
+   "B": {
+    "h1|typique": 2972.2,
+    "h2|typique": 2983.8,
+    "h1|rapide": 4547.7,
+    "h2|rapide": 4613.5
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 2816.6,
+     "ecart_pct": -5.24,
+     "heures_touchees": 0.1933
+    },
+    "h2|typique": {
+     "brut": 2974.3,
+     "ecart_pct": -0.32,
+     "heures_touchees": 0.0233
+    },
+    "h1|rapide": {
+     "brut": 4408.7,
+     "ecart_pct": -3.06,
+     "heures_touchees": 0.2033
+    },
+    "h2|rapide": {
+     "brut": 4602.2,
+     "ecart_pct": -0.24,
+     "heures_touchees": 0.0167
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 2923.5,
+     "ecart_pct": -1.64,
+     "heures_touchees": 0.0733
+    },
+    "h2|typique": {
+     "brut": 2974.3,
+     "ecart_pct": -0.32,
+     "heures_touchees": 0.0233
+    },
+    "h1|rapide": {
+     "brut": 4506.1,
+     "ecart_pct": -0.92,
+     "heures_touchees": 0.06
+    },
+    "h2|rapide": {
+     "brut": 4602.2,
+     "ecart_pct": -0.24,
+     "heures_touchees": 0.0167
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 2959.4,
+     "ecart_pct": -0.43,
+     "heures_touchees": 0.03
+    },
+    "h2|typique": {
+     "brut": 2975.4,
+     "ecart_pct": -0.28,
+     "heures_touchees": 0.0233
+    },
+    "h1|rapide": {
+     "brut": 4532.2,
+     "ecart_pct": -0.34,
+     "heures_touchees": 0.03
+    },
+    "h2|rapide": {
+     "brut": 4602.2,
+     "ecart_pct": -0.24,
+     "heures_touchees": 0.0167
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 2972.1,
+     "ecart_pct": -0.01,
+     "heures_touchees": 0.0033
+    },
+    "h2|typique": {
+     "brut": 2982.0,
+     "ecart_pct": -0.06,
+     "heures_touchees": 0.01
+    },
+    "h1|rapide": {
+     "brut": 4543.8,
+     "ecart_pct": -0.09,
+     "heures_touchees": 0.0133
+    },
+    "h2|rapide": {
+     "brut": 4602.2,
+     "ecart_pct": -0.24,
+     "heures_touchees": 0.0167
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 2972.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2983.8,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 4547.3,
+     "ecart_pct": -0.01,
+     "heures_touchees": 0.0033
+    },
+    "h2|rapide": {
+     "brut": 4603.8,
+     "ecart_pct": -0.21,
+     "heures_touchees": 0.0167
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 2972.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2983.8,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 4547.7,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 4613.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   }
+  },
+  "adaptatif_debutant": {
+   "libelle": "Expert qui s'est adapte contre un debutant (duel)",
+   "B": {
+    "h1|typique": 3216.2,
+    "h2|typique": 3233.8,
+    "h1|rapide": 4955.3,
+    "h2|rapide": 4997.9
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 3049.3,
+     "ecart_pct": -5.19,
+     "heures_touchees": 0.2467
+    },
+    "h2|typique": {
+     "brut": 3210.3,
+     "ecart_pct": -0.72,
+     "heures_touchees": 0.0433
+    },
+    "h1|rapide": {
+     "brut": 4794.2,
+     "ecart_pct": -3.25,
+     "heures_touchees": 0.22
+    },
+    "h2|rapide": {
+     "brut": 4993.9,
+     "ecart_pct": -0.08,
+     "heures_touchees": 0.0167
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 3178.3,
+     "ecart_pct": -1.18,
+     "heures_touchees": 0.07
+    },
+    "h2|typique": {
+     "brut": 3210.8,
+     "ecart_pct": -0.71,
+     "heures_touchees": 0.0433
+    },
+    "h1|rapide": {
+     "brut": 4901.0,
+     "ecart_pct": -1.1,
+     "heures_touchees": 0.07
+    },
+    "h2|rapide": {
+     "brut": 4993.9,
+     "ecart_pct": -0.08,
+     "heures_touchees": 0.0167
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 3201.6,
+     "ecart_pct": -0.45,
+     "heures_touchees": 0.0233
+    },
+    "h2|typique": {
+     "brut": 3211.1,
+     "ecart_pct": -0.7,
+     "heures_touchees": 0.0433
+    },
+    "h1|rapide": {
+     "brut": 4932.6,
+     "ecart_pct": -0.46,
+     "heures_touchees": 0.0367
+    },
+    "h2|rapide": {
+     "brut": 4993.9,
+     "ecart_pct": -0.08,
+     "heures_touchees": 0.0167
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 3214.9,
+     "ecart_pct": -0.04,
+     "heures_touchees": 0.01
+    },
+    "h2|typique": {
+     "brut": 3222.3,
+     "ecart_pct": -0.35,
+     "heures_touchees": 0.0433
+    },
+    "h1|rapide": {
+     "brut": 4946.4,
+     "ecart_pct": -0.18,
+     "heures_touchees": 0.0233
+    },
+    "h2|rapide": {
+     "brut": 4993.8,
+     "ecart_pct": -0.08,
+     "heures_touchees": 0.02
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 3216.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 3233.8,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 4955.0,
+     "ecart_pct": -0.01,
+     "heures_touchees": 0.0033
+    },
+    "h2|rapide": {
+     "brut": 4993.8,
+     "ecart_pct": -0.08,
+     "heures_touchees": 0.02
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 3216.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 3233.8,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 4955.3,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 4997.3,
+     "ecart_pct": -0.01,
+     "heures_touchees": 0.0133
+    }
+   }
+  },
+  "adaptatif_hasard": {
+   "libelle": "Expert qui s'est adapte contre un joueur qui joue au hasard (duel, cas extreme)",
+   "B": {
+    "h1|typique": 4411.8,
+    "h2|typique": 4442.2,
+    "h1|rapide": 6540.8,
+    "h2|rapide": 6578.5
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 1239.2,
+     "ecart_pct": -71.91,
+     "heures_touchees": 0.9967
+    },
+    "h2|typique": {
+     "brut": 479.6,
+     "ecart_pct": -89.2,
+     "heures_touchees": 1.0
+    },
+    "h1|rapide": {
+     "brut": 1494.0,
+     "ecart_pct": -77.16,
+     "heures_touchees": 0.9967
+    },
+    "h2|rapide": {
+     "brut": 677.2,
+     "ecart_pct": -89.71,
+     "heures_touchees": 1.0
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 2292.9,
+     "ecart_pct": -48.03,
+     "heures_touchees": 0.9933
+    },
+    "h2|typique": {
+     "brut": 2023.3,
+     "ecart_pct": -54.45,
+     "heures_touchees": 1.0
+    },
+    "h1|rapide": {
+     "brut": 2522.8,
+     "ecart_pct": -61.43,
+     "heures_touchees": 0.9967
+    },
+    "h2|rapide": {
+     "brut": 2022.6,
+     "ecart_pct": -69.25,
+     "heures_touchees": 1.0
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 3163.7,
+     "ecart_pct": -28.29,
+     "heures_touchees": 0.99
+    },
+    "h2|typique": {
+     "brut": 3015.0,
+     "ecart_pct": -32.13,
+     "heures_touchees": 1.0
+    },
+    "h1|rapide": {
+     "brut": 3383.3,
+     "ecart_pct": -48.27,
+     "heures_touchees": 0.9967
+    },
+    "h2|rapide": {
+     "brut": 3019.3,
+     "ecart_pct": -54.1,
+     "heures_touchees": 1.0
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 4040.7,
+     "ecart_pct": -8.41,
+     "heures_touchees": 0.98
+    },
+    "h2|typique": {
+     "brut": 3987.6,
+     "ecart_pct": -10.23,
+     "heures_touchees": 1.0
+    },
+    "h1|rapide": {
+     "brut": 4267.4,
+     "ecart_pct": -34.76,
+     "heures_touchees": 0.9967
+    },
+    "h2|rapide": {
+     "brut": 4016.5,
+     "ecart_pct": -38.95,
+     "heures_touchees": 1.0
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 4411.8,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 4442.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 5160.1,
+     "ecart_pct": -21.11,
+     "heures_touchees": 0.9967
+    },
+    "h2|rapide": {
+     "brut": 5013.5,
+     "ecart_pct": -23.79,
+     "heures_touchees": 1.0
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 4411.8,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 4442.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 6441.8,
+     "ecart_pct": -1.51,
+     "heures_touchees": 0.62
+    },
+    "h2|rapide": {
+     "brut": 6346.0,
+     "ecart_pct": -3.53,
+     "heures_touchees": 0.9767
+    }
+   }
+  },
+  "debutants_duel": {
+   "libelle": "Deux debutants (duel)",
+   "B": {
+    "h1|typique": 2115.0,
+    "h2|typique": 2164.5,
+    "h1|rapide": 3208.2,
+    "h2|rapide": 3268.2
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 2113.2,
+     "ecart_pct": -0.09,
+     "heures_touchees": 0.0133
+    },
+    "h2|typique": {
+     "brut": 2164.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3201.9,
+     "ecart_pct": -0.2,
+     "heures_touchees": 0.0167
+    },
+    "h2|rapide": {
+     "brut": 3268.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 2115.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2164.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3208.2,
+     "ecart_pct": -0.0,
+     "heures_touchees": 0.0033
+    },
+    "h2|rapide": {
+     "brut": 3268.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 2115.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2164.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3208.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 3268.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 2115.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2164.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3208.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 3268.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 2115.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2164.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3208.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 3268.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 2115.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2164.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 3208.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 3268.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   }
+  },
+  "expert_2debutants": {
+   "libelle": "Experimente contre 2 debutants (3 joueurs)",
+   "B": {
+    "h1|typique": 3720.3,
+    "h2|typique": 3768.2,
+    "h1|rapide": 6070.5,
+    "h2|rapide": 6167.3
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 3487.2,
+     "ecart_pct": -6.26,
+     "heures_touchees": 0.32
+    },
+    "h2|typique": {
+     "brut": 3651.9,
+     "ecart_pct": -3.09,
+     "heures_touchees": 0.2067
+    },
+    "h1|rapide": {
+     "brut": 5653.8,
+     "ecart_pct": -6.87,
+     "heures_touchees": 0.5033
+    },
+    "h2|rapide": {
+     "brut": 5515.2,
+     "ecart_pct": -10.57,
+     "heures_touchees": 0.7467
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 3519.1,
+     "ecart_pct": -5.41,
+     "heures_touchees": 0.3067
+    },
+    "h2|typique": {
+     "brut": 3652.6,
+     "ecart_pct": -3.07,
+     "heures_touchees": 0.2067
+    },
+    "h1|rapide": {
+     "brut": 5680.7,
+     "ecart_pct": -6.42,
+     "heures_touchees": 0.4967
+    },
+    "h2|rapide": {
+     "brut": 5517.5,
+     "ecart_pct": -10.54,
+     "heures_touchees": 0.7467
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 3602.6,
+     "ecart_pct": -3.16,
+     "heures_touchees": 0.24
+    },
+    "h2|typique": {
+     "brut": 3655.5,
+     "ecart_pct": -2.99,
+     "heures_touchees": 0.2067
+    },
+    "h1|rapide": {
+     "brut": 5746.8,
+     "ecart_pct": -5.33,
+     "heures_touchees": 0.4433
+    },
+    "h2|rapide": {
+     "brut": 5529.5,
+     "ecart_pct": -10.34,
+     "heures_touchees": 0.7533
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 3683.2,
+     "ecart_pct": -1.0,
+     "heures_touchees": 0.1067
+    },
+    "h2|typique": {
+     "brut": 3682.4,
+     "ecart_pct": -2.28,
+     "heures_touchees": 0.1967
+    },
+    "h1|rapide": {
+     "brut": 5804.1,
+     "ecart_pct": -4.39,
+     "heures_touchees": 0.3767
+    },
+    "h2|rapide": {
+     "brut": 5533.7,
+     "ecart_pct": -10.27,
+     "heures_touchees": 0.7667
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 3715.4,
+     "ecart_pct": -0.13,
+     "heures_touchees": 0.0267
+    },
+    "h2|typique": {
+     "brut": 3736.2,
+     "ecart_pct": -0.85,
+     "heures_touchees": 0.0967
+    },
+    "h1|rapide": {
+     "brut": 5821.7,
+     "ecart_pct": -4.1,
+     "heures_touchees": 0.3567
+    },
+    "h2|rapide": {
+     "brut": 5535.2,
+     "ecart_pct": -10.25,
+     "heures_touchees": 0.77
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 3720.3,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 3768.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 5829.2,
+     "ecart_pct": -3.98,
+     "heures_touchees": 0.35
+    },
+    "h2|rapide": {
+     "brut": 5564.0,
+     "ecart_pct": -9.78,
+     "heures_touchees": 0.7667
+    }
+   }
+  },
+  "adaptatif_2debutants": {
+   "libelle": "Expert adapte contre 2 debutants (3 joueurs)",
+   "B": {
+    "h1|typique": 4416.2,
+    "h2|typique": 4452.4,
+    "h1|rapide": 7115.6,
+    "h2|rapide": 7093.4
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 3945.4,
+     "ecart_pct": -10.66,
+     "heures_touchees": 0.47
+    },
+    "h2|typique": {
+     "brut": 4127.0,
+     "ecart_pct": -7.31,
+     "heures_touchees": 0.3867
+    },
+    "h1|rapide": {
+     "brut": 6131.0,
+     "ecart_pct": -13.84,
+     "heures_touchees": 0.7867
+    },
+    "h2|rapide": {
+     "brut": 5859.4,
+     "ecart_pct": -17.4,
+     "heures_touchees": 0.93
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 4000.7,
+     "ecart_pct": -9.41,
+     "heures_touchees": 0.45
+    },
+    "h2|typique": {
+     "brut": 4127.4,
+     "ecart_pct": -7.3,
+     "heures_touchees": 0.3867
+    },
+    "h1|rapide": {
+     "brut": 6165.7,
+     "ecart_pct": -13.35,
+     "heures_touchees": 0.7867
+    },
+    "h2|rapide": {
+     "brut": 5870.2,
+     "ecart_pct": -17.24,
+     "heures_touchees": 0.93
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 4150.0,
+     "ecart_pct": -6.03,
+     "heures_touchees": 0.3933
+    },
+    "h2|typique": {
+     "brut": 4138.1,
+     "ecart_pct": -7.06,
+     "heures_touchees": 0.3867
+    },
+    "h1|rapide": {
+     "brut": 6247.4,
+     "ecart_pct": -12.2,
+     "heures_touchees": 0.7633
+    },
+    "h2|rapide": {
+     "brut": 5899.7,
+     "ecart_pct": -16.83,
+     "heures_touchees": 0.93
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 4311.0,
+     "ecart_pct": -2.38,
+     "heures_touchees": 0.2167
+    },
+    "h2|typique": {
+     "brut": 4186.9,
+     "ecart_pct": -5.96,
+     "heures_touchees": 0.38
+    },
+    "h1|rapide": {
+     "brut": 6309.3,
+     "ecart_pct": -11.33,
+     "heures_touchees": 0.7433
+    },
+    "h2|rapide": {
+     "brut": 5927.4,
+     "ecart_pct": -16.44,
+     "heures_touchees": 0.9333
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 4391.0,
+     "ecart_pct": -0.57,
+     "heures_touchees": 0.1
+    },
+    "h2|typique": {
+     "brut": 4298.0,
+     "ecart_pct": -3.47,
+     "heures_touchees": 0.33
+    },
+    "h1|rapide": {
+     "brut": 6335.3,
+     "ecart_pct": -10.97,
+     "heures_touchees": 0.73
+    },
+    "h2|rapide": {
+     "brut": 5951.5,
+     "ecart_pct": -16.1,
+     "heures_touchees": 0.9367
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 4416.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 4446.7,
+     "ecart_pct": -0.13,
+     "heures_touchees": 0.0233
+    },
+    "h1|rapide": {
+     "brut": 6340.8,
+     "ecart_pct": -10.89,
+     "heures_touchees": 0.7233
+    },
+    "h2|rapide": {
+     "brut": 6011.1,
+     "ecart_pct": -15.26,
+     "heures_touchees": 0.9333
+    }
+   }
+  },
+  "trois_habitues": {
+   "libelle": "Serveur peu peuple : les 3 memes joueurs (3 joueurs)",
+   "B": {
+    "h1|typique": 2807.2,
+    "h2|typique": 2913.5,
+    "h1|rapide": 4551.6,
+    "h2|rapide": 4635.3
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 2760.7,
+     "ecart_pct": -1.65,
+     "heures_touchees": 0.0867
+    },
+    "h2|typique": {
+     "brut": 2901.3,
+     "ecart_pct": -0.42,
+     "heures_touchees": 0.0433
+    },
+    "h1|rapide": {
+     "brut": 4500.3,
+     "ecart_pct": -1.13,
+     "heures_touchees": 0.1
+    },
+    "h2|rapide": {
+     "brut": 4587.9,
+     "ecart_pct": -1.02,
+     "heures_touchees": 0.1333
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 2772.0,
+     "ecart_pct": -1.25,
+     "heures_touchees": 0.0767
+    },
+    "h2|typique": {
+     "brut": 2901.3,
+     "ecart_pct": -0.42,
+     "heures_touchees": 0.0433
+    },
+    "h1|rapide": {
+     "brut": 4508.4,
+     "ecart_pct": -0.95,
+     "heures_touchees": 0.0933
+    },
+    "h2|rapide": {
+     "brut": 4587.4,
+     "ecart_pct": -1.03,
+     "heures_touchees": 0.1333
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 2789.1,
+     "ecart_pct": -0.64,
+     "heures_touchees": 0.0433
+    },
+    "h2|typique": {
+     "brut": 2901.3,
+     "ecart_pct": -0.42,
+     "heures_touchees": 0.0433
+    },
+    "h1|rapide": {
+     "brut": 4521.3,
+     "ecart_pct": -0.67,
+     "heures_touchees": 0.0767
+    },
+    "h2|rapide": {
+     "brut": 4587.0,
+     "ecart_pct": -1.04,
+     "heures_touchees": 0.1333
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 2804.1,
+     "ecart_pct": -0.11,
+     "heures_touchees": 0.0167
+    },
+    "h2|typique": {
+     "brut": 2908.5,
+     "ecart_pct": -0.17,
+     "heures_touchees": 0.0367
+    },
+    "h1|rapide": {
+     "brut": 4535.4,
+     "ecart_pct": -0.36,
+     "heures_touchees": 0.05
+    },
+    "h2|rapide": {
+     "brut": 4585.6,
+     "ecart_pct": -1.07,
+     "heures_touchees": 0.1367
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 2807.0,
+     "ecart_pct": -0.01,
+     "heures_touchees": 0.0033
+    },
+    "h2|typique": {
+     "brut": 2913.3,
+     "ecart_pct": -0.01,
+     "heures_touchees": 0.0067
+    },
+    "h1|rapide": {
+     "brut": 4536.5,
+     "ecart_pct": -0.33,
+     "heures_touchees": 0.0367
+    },
+    "h2|rapide": {
+     "brut": 4585.3,
+     "ecart_pct": -1.08,
+     "heures_touchees": 0.1367
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 2807.2,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 2913.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 4536.5,
+     "ecart_pct": -0.33,
+     "heures_touchees": 0.0367
+    },
+    "h2|rapide": {
+     "brut": 4587.7,
+     "ecart_pct": -1.03,
+     "heures_touchees": 0.1333
+    }
+   }
+  },
+  "honnete_face_paire": {
+   "libelle": "Joueur honnete (siege 2) face a une paire complice (3 joueurs)",
+   "B": {
+    "h1|typique": 1121.1,
+    "h2|typique": 1187.4,
+    "h1|rapide": 1797.3,
+    "h2|rapide": 1895.1
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 1119.6,
+     "ecart_pct": -0.14,
+     "heures_touchees": 0.0033
+    },
+    "h2|typique": {
+     "brut": 1187.4,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 1796.8,
+     "ecart_pct": -0.03,
+     "heures_touchees": 0.0033
+    },
+    "h2|rapide": {
+     "brut": 1895.1,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 1120.5,
+     "ecart_pct": -0.06,
+     "heures_touchees": 0.0033
+    },
+    "h2|typique": {
+     "brut": 1187.4,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 1797.3,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 1895.1,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 1121.1,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1187.4,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 1797.3,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 1895.1,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 1121.1,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1187.4,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 1797.3,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 1895.1,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 1121.1,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1187.4,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 1797.3,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 1895.1,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 1121.1,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1187.4,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 1797.3,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 1895.1,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    }
+   }
+  },
+  "expert_3debutants": {
+   "libelle": "Experimente contre 3 debutants (4 joueurs)",
+   "B": {
+    "h1|typique": 4363.5,
+    "h2|typique": 4379.7,
+    "h1|rapide": 7233.2,
+    "h2|rapide": 7144.7
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 4084.1,
+     "ecart_pct": -6.4,
+     "heures_touchees": 0.39
+    },
+    "h2|typique": {
+     "brut": 3959.4,
+     "ecart_pct": -9.6,
+     "heures_touchees": 0.5867
+    },
+    "h1|rapide": {
+     "brut": 6124.2,
+     "ecart_pct": -15.33,
+     "heures_touchees": 0.7333
+    },
+    "h2|rapide": {
+     "brut": 5604.9,
+     "ecart_pct": -21.55,
+     "heures_touchees": 0.9
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 4084.3,
+     "ecart_pct": -6.4,
+     "heures_touchees": 0.39
+    },
+    "h2|typique": {
+     "brut": 3959.7,
+     "ecart_pct": -9.59,
+     "heures_touchees": 0.5867
+    },
+    "h1|rapide": {
+     "brut": 6124.2,
+     "ecart_pct": -15.33,
+     "heures_touchees": 0.7333
+    },
+    "h2|rapide": {
+     "brut": 5604.9,
+     "ecart_pct": -21.55,
+     "heures_touchees": 0.9
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 4104.6,
+     "ecart_pct": -5.93,
+     "heures_touchees": 0.3833
+    },
+    "h2|typique": {
+     "brut": 3970.2,
+     "ecart_pct": -9.35,
+     "heures_touchees": 0.5867
+    },
+    "h1|rapide": {
+     "brut": 6138.8,
+     "ecart_pct": -15.13,
+     "heures_touchees": 0.73
+    },
+    "h2|rapide": {
+     "brut": 5608.5,
+     "ecart_pct": -21.5,
+     "heures_touchees": 0.9
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 4194.2,
+     "ecart_pct": -3.88,
+     "heures_touchees": 0.33
+    },
+    "h2|typique": {
+     "brut": 4008.3,
+     "ecart_pct": -8.48,
+     "heures_touchees": 0.5667
+    },
+    "h1|rapide": {
+     "brut": 6171.4,
+     "ecart_pct": -14.68,
+     "heures_touchees": 0.7133
+    },
+    "h2|rapide": {
+     "brut": 5623.4,
+     "ecart_pct": -21.29,
+     "heures_touchees": 0.9033
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 4278.9,
+     "ecart_pct": -1.94,
+     "heures_touchees": 0.2133
+    },
+    "h2|typique": {
+     "brut": 4127.8,
+     "ecart_pct": -5.75,
+     "heures_touchees": 0.47
+    },
+    "h1|rapide": {
+     "brut": 6190.1,
+     "ecart_pct": -14.42,
+     "heures_touchees": 0.7067
+    },
+    "h2|rapide": {
+     "brut": 5642.5,
+     "ecart_pct": -21.02,
+     "heures_touchees": 0.8967
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 4354.2,
+     "ecart_pct": -0.21,
+     "heures_touchees": 0.0333
+    },
+    "h2|typique": {
+     "brut": 4306.7,
+     "ecart_pct": -1.67,
+     "heures_touchees": 0.1333
+    },
+    "h1|rapide": {
+     "brut": 6201.2,
+     "ecart_pct": -14.27,
+     "heures_touchees": 0.6767
+    },
+    "h2|rapide": {
+     "brut": 5671.0,
+     "ecart_pct": -20.63,
+     "heures_touchees": 0.8867
+    }
+   }
+  },
+  "adaptatif_3debutants": {
+   "libelle": "Expert adapte contre 3 debutants (4 joueurs)",
+   "B": {
+    "h1|typique": 5141.7,
+    "h2|typique": 5176.3,
+    "h1|rapide": 8512.9,
+    "h2|rapide": 8574.3
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 4580.5,
+     "ecart_pct": -10.91,
+     "heures_touchees": 0.6067
+    },
+    "h2|typique": {
+     "brut": 4262.2,
+     "ecart_pct": -17.66,
+     "heures_touchees": 0.7967
+    },
+    "h1|rapide": {
+     "brut": 6340.1,
+     "ecart_pct": -25.52,
+     "heures_touchees": 0.9
+    },
+    "h2|rapide": {
+     "brut": 6039.9,
+     "ecart_pct": -29.56,
+     "heures_touchees": 0.98
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 4580.5,
+     "ecart_pct": -10.91,
+     "heures_touchees": 0.6067
+    },
+    "h2|typique": {
+     "brut": 4264.3,
+     "ecart_pct": -17.62,
+     "heures_touchees": 0.7967
+    },
+    "h1|rapide": {
+     "brut": 6340.1,
+     "ecart_pct": -25.52,
+     "heures_touchees": 0.9
+    },
+    "h2|rapide": {
+     "brut": 6039.9,
+     "ecart_pct": -29.56,
+     "heures_touchees": 0.98
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 4599.2,
+     "ecart_pct": -10.55,
+     "heures_touchees": 0.6033
+    },
+    "h2|typique": {
+     "brut": 4283.4,
+     "ecart_pct": -17.25,
+     "heures_touchees": 0.7967
+    },
+    "h1|rapide": {
+     "brut": 6347.1,
+     "ecart_pct": -25.44,
+     "heures_touchees": 0.9
+    },
+    "h2|rapide": {
+     "brut": 6046.9,
+     "ecart_pct": -29.48,
+     "heures_touchees": 0.98
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 4761.6,
+     "ecart_pct": -7.39,
+     "heures_touchees": 0.5167
+    },
+    "h2|typique": {
+     "brut": 4354.8,
+     "ecart_pct": -15.87,
+     "heures_touchees": 0.7967
+    },
+    "h1|rapide": {
+     "brut": 6385.0,
+     "ecart_pct": -25.0,
+     "heures_touchees": 0.8967
+    },
+    "h2|rapide": {
+     "brut": 6081.3,
+     "ecart_pct": -29.07,
+     "heures_touchees": 0.9767
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 4905.4,
+     "ecart_pct": -4.6,
+     "heures_touchees": 0.4567
+    },
+    "h2|typique": {
+     "brut": 4540.5,
+     "ecart_pct": -12.28,
+     "heures_touchees": 0.7667
+    },
+    "h1|rapide": {
+     "brut": 6401.0,
+     "ecart_pct": -24.81,
+     "heures_touchees": 0.8933
+    },
+    "h2|rapide": {
+     "brut": 6143.4,
+     "ecart_pct": -28.35,
+     "heures_touchees": 0.9767
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 5060.3,
+     "ecart_pct": -1.58,
+     "heures_touchees": 0.1433
+    },
+    "h2|typique": {
+     "brut": 4847.2,
+     "ecart_pct": -6.36,
+     "heures_touchees": 0.4533
+    },
+    "h1|rapide": {
+     "brut": 6407.5,
+     "ecart_pct": -24.73,
+     "heures_touchees": 0.8867
+    },
+    "h2|rapide": {
+     "brut": 6217.3,
+     "ecart_pct": -27.49,
+     "heures_touchees": 0.9733
+    }
+   }
+  },
+  "quatre_habitues": {
+   "libelle": "Les 4 memes joueurs de niveaux varies (4 joueurs)",
+   "B": {
+    "h1|typique": 3445.0,
+    "h2|typique": 3522.7,
+    "h1|rapide": 5707.1,
+    "h2|rapide": 5801.7
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 3354.6,
+     "ecart_pct": -2.63,
+     "heures_touchees": 0.1933
+    },
+    "h2|typique": {
+     "brut": 3350.7,
+     "ecart_pct": -4.88,
+     "heures_touchees": 0.3067
+    },
+    "h1|rapide": {
+     "brut": 5384.5,
+     "ecart_pct": -5.65,
+     "heures_touchees": 0.4033
+    },
+    "h2|rapide": {
+     "brut": 5045.5,
+     "ecart_pct": -13.03,
+     "heures_touchees": 0.6467
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 3354.8,
+     "ecart_pct": -2.62,
+     "heures_touchees": 0.1933
+    },
+    "h2|typique": {
+     "brut": 3351.0,
+     "ecart_pct": -4.87,
+     "heures_touchees": 0.3067
+    },
+    "h1|rapide": {
+     "brut": 5384.5,
+     "ecart_pct": -5.65,
+     "heures_touchees": 0.4033
+    },
+    "h2|rapide": {
+     "brut": 5045.5,
+     "ecart_pct": -13.03,
+     "heures_touchees": 0.6467
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 3367.9,
+     "ecart_pct": -2.24,
+     "heures_touchees": 0.1767
+    },
+    "h2|typique": {
+     "brut": 3356.2,
+     "ecart_pct": -4.72,
+     "heures_touchees": 0.3
+    },
+    "h1|rapide": {
+     "brut": 5397.4,
+     "ecart_pct": -5.43,
+     "heures_touchees": 0.3933
+    },
+    "h2|rapide": {
+     "brut": 5046.6,
+     "ecart_pct": -13.02,
+     "heures_touchees": 0.6467
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 3404.4,
+     "ecart_pct": -1.18,
+     "heures_touchees": 0.1167
+    },
+    "h2|typique": {
+     "brut": 3381.4,
+     "ecart_pct": -4.01,
+     "heures_touchees": 0.2733
+    },
+    "h1|rapide": {
+     "brut": 5423.4,
+     "ecart_pct": -4.97,
+     "heures_touchees": 0.3667
+    },
+    "h2|rapide": {
+     "brut": 5049.4,
+     "ecart_pct": -12.97,
+     "heures_touchees": 0.65
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 3431.7,
+     "ecart_pct": -0.39,
+     "heures_touchees": 0.0633
+    },
+    "h2|typique": {
+     "brut": 3440.4,
+     "ecart_pct": -2.33,
+     "heures_touchees": 0.1867
+    },
+    "h1|rapide": {
+     "brut": 5452.1,
+     "ecart_pct": -4.47,
+     "heures_touchees": 0.33
+    },
+    "h2|rapide": {
+     "brut": 5050.5,
+     "ecart_pct": -12.95,
+     "heures_touchees": 0.6567
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 3445.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 3498.5,
+     "ecart_pct": -0.69,
+     "heures_touchees": 0.0467
+    },
+    "h1|rapide": {
+     "brut": 5470.2,
+     "ecart_pct": -4.15,
+     "heures_touchees": 0.2633
+    },
+    "h2|rapide": {
+     "brut": 5059.2,
+     "ecart_pct": -12.8,
+     "heures_touchees": 0.6433
+    }
+   }
+  },
+  "amis_table4": {
+   "libelle": "Deux amis experimentes et deux inconnus (4 joueurs)",
+   "B": {
+    "h1|typique": 3137.5,
+    "h2|typique": 3099.7,
+    "h1|rapide": 5223.2,
+    "h2|rapide": 5194.7
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 3041.1,
+     "ecart_pct": -3.07,
+     "heures_touchees": 0.1933
+    },
+    "h2|typique": {
+     "brut": 2954.8,
+     "ecart_pct": -4.67,
+     "heures_touchees": 0.3067
+    },
+    "h1|rapide": {
+     "brut": 4978.3,
+     "ecart_pct": -4.69,
+     "heures_touchees": 0.3333
+    },
+    "h2|rapide": {
+     "brut": 4716.3,
+     "ecart_pct": -9.21,
+     "heures_touchees": 0.5233
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 3041.1,
+     "ecart_pct": -3.07,
+     "heures_touchees": 0.1933
+    },
+    "h2|typique": {
+     "brut": 2955.3,
+     "ecart_pct": -4.66,
+     "heures_touchees": 0.3067
+    },
+    "h1|rapide": {
+     "brut": 4978.5,
+     "ecart_pct": -4.68,
+     "heures_touchees": 0.3333
+    },
+    "h2|rapide": {
+     "brut": 4716.3,
+     "ecart_pct": -9.21,
+     "heures_touchees": 0.5233
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 3055.3,
+     "ecart_pct": -2.62,
+     "heures_touchees": 0.1767
+    },
+    "h2|typique": {
+     "brut": 2969.6,
+     "ecart_pct": -4.2,
+     "heures_touchees": 0.2967
+    },
+    "h1|rapide": {
+     "brut": 4995.6,
+     "ecart_pct": -4.36,
+     "heures_touchees": 0.3333
+    },
+    "h2|rapide": {
+     "brut": 4717.3,
+     "ecart_pct": -9.19,
+     "heures_touchees": 0.5233
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 3095.2,
+     "ecart_pct": -1.35,
+     "heures_touchees": 0.1
+    },
+    "h2|typique": {
+     "brut": 3011.7,
+     "ecart_pct": -2.84,
+     "heures_touchees": 0.2433
+    },
+    "h1|rapide": {
+     "brut": 5033.4,
+     "ecart_pct": -3.63,
+     "heures_touchees": 0.2933
+    },
+    "h2|rapide": {
+     "brut": 4721.9,
+     "ecart_pct": -9.1,
+     "heures_touchees": 0.53
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 3122.1,
+     "ecart_pct": -0.49,
+     "heures_touchees": 0.0533
+    },
+    "h2|typique": {
+     "brut": 3068.1,
+     "ecart_pct": -1.02,
+     "heures_touchees": 0.13
+    },
+    "h1|rapide": {
+     "brut": 5068.8,
+     "ecart_pct": -2.96,
+     "heures_touchees": 0.2633
+    },
+    "h2|rapide": {
+     "brut": 4744.9,
+     "ecart_pct": -8.66,
+     "heures_touchees": 0.5167
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 3137.5,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 3098.7,
+     "ecart_pct": -0.03,
+     "heures_touchees": 0.01
+    },
+    "h1|rapide": {
+     "brut": 5086.5,
+     "ecart_pct": -2.62,
+     "heures_touchees": 0.1833
+    },
+    "h2|rapide": {
+     "brut": 4792.0,
+     "ecart_pct": -7.75,
+     "heures_touchees": 0.46
+    }
+   }
+  },
+  "debutants_table4": {
+   "libelle": "Quatre debutants ou occasionnels (4 joueurs)",
+   "B": {
+    "h1|typique": 1181.0,
+    "h2|typique": 1200.0,
+    "h1|rapide": 1975.0,
+    "h2|rapide": 2015.0
+   },
+   "P6 (franchise 0)": {
+    "h1|typique": {
+     "brut": 1181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1198.8,
+     "ecart_pct": -0.1,
+     "heures_touchees": 0.0067
+    },
+    "h1|rapide": {
+     "brut": 1972.2,
+     "ecart_pct": -0.14,
+     "heures_touchees": 0.0133
+    },
+    "h2|rapide": {
+     "brut": 2012.4,
+     "ecart_pct": -0.13,
+     "heures_touchees": 0.0167
+    }
+   },
+   "franchise 2000": {
+    "h1|typique": {
+     "brut": 1181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1198.8,
+     "ecart_pct": -0.1,
+     "heures_touchees": 0.0067
+    },
+    "h1|rapide": {
+     "brut": 1972.2,
+     "ecart_pct": -0.14,
+     "heures_touchees": 0.0133
+    },
+    "h2|rapide": {
+     "brut": 2012.4,
+     "ecart_pct": -0.13,
+     "heures_touchees": 0.0167
+    }
+   },
+   "franchise 3000": {
+    "h1|typique": {
+     "brut": 1181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1198.8,
+     "ecart_pct": -0.1,
+     "heures_touchees": 0.0067
+    },
+    "h1|rapide": {
+     "brut": 1973.0,
+     "ecart_pct": -0.1,
+     "heures_touchees": 0.01
+    },
+    "h2|rapide": {
+     "brut": 2012.6,
+     "ecart_pct": -0.12,
+     "heures_touchees": 0.0167
+    }
+   },
+   "franchise 4000": {
+    "h1|typique": {
+     "brut": 1181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1200.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 1975.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 2014.7,
+     "ecart_pct": -0.02,
+     "heures_touchees": 0.0033
+    }
+   },
+   "franchise 5000": {
+    "h1|typique": {
+     "brut": 1181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1200.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 1975.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 2014.7,
+     "ecart_pct": -0.02,
+     "heures_touchees": 0.0033
+    }
+   },
+   "plafond seul": {
+    "h1|typique": {
+     "brut": 1181.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|typique": {
+     "brut": 1200.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h1|rapide": {
+     "brut": 1975.0,
+     "ecart_pct": 0.0,
+     "heures_touchees": 0.0
+    },
+    "h2|rapide": {
+     "brut": 2014.7,
+     "ecart_pct": -0.02,
+     "heures_touchees": 0.0033
+    }
+   }
+  }
+ },
+ "abus": {
+  "2|sens_unique": {
+   "libelle": "Nourrissage a sens unique : le compte principal gagne tout",
+   "P6 (franchise 0)": {
+    "max": 1560,
+    "groupe": 1560,
+    "rapport_125": 0.39
+   },
+   "franchise 2000": {
+    "max": 2685,
+    "groupe": 2685,
+    "rapport_125": 0.66
+   },
+   "franchise 3000": {
+    "max": 3585,
+    "groupe": 3585,
+    "rapport_125": 0.89
+   },
+   "franchise 4000": {
+    "max": 4485,
+    "groupe": 4485,
+    "rapport_125": 1.11
+   },
+   "franchise 5000": {
+    "max": 5385,
+    "groupe": 5385,
+    "rapport_125": 1.33
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 6500,
+    "rapport_125": 1.61
+   }
+  },
+  "2|victoires_egalites": {
+   "libelle": "Alternance : une victoire du principal, une egalite du principal avec un complice",
+   "P6 (franchise 0)": {
+    "max": 3300,
+    "groupe": 5475,
+    "rapport_125": 0.82
+   },
+   "franchise 2000": {
+    "max": 3840,
+    "groupe": 6015,
+    "rapport_125": 0.95
+   },
+   "franchise 3000": {
+    "max": 4448,
+    "groupe": 6622,
+    "rapport_125": 1.1
+   },
+   "franchise 4000": {
+    "max": 5055,
+    "groupe": 7230,
+    "rapport_125": 1.25
+   },
+   "franchise 5000": {
+    "max": 5640,
+    "groupe": 7815,
+    "rapport_125": 1.39
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 8675,
+    "rapport_125": 1.61
+   }
+  },
+  "2|sous_seuil_89": {
+   "libelle": "Nourrissage juste sous 90 % : le principal gagne 8 parties sur 9 contre chaque complice",
+   "P6 (franchise 0)": {
+    "max": 6500,
+    "groupe": 7550,
+    "rapport_125": 1.61
+   },
+   "franchise 2000": {
+    "max": 6500,
+    "groupe": 7550,
+    "rapport_125": 1.61
+   },
+   "franchise 3000": {
+    "max": 6500,
+    "groupe": 7550,
+    "rapport_125": 1.61
+   },
+   "franchise 4000": {
+    "max": 6500,
+    "groupe": 7550,
+    "rapport_125": 1.61
+   },
+   "franchise 5000": {
+    "max": 6500,
+    "groupe": 7550,
+    "rapport_125": 1.61
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 7550,
+    "rapport_125": 1.61
+   }
+  },
+  "3|sens_unique": {
+   "libelle": "Nourrissage a sens unique : le compte principal gagne tout",
+   "P6 (franchise 0)": {
+    "max": 3060,
+    "groupe": 3060,
+    "rapport_125": 0.61
+   },
+   "franchise 2000": {
+    "max": 3330,
+    "groupe": 3330,
+    "rapport_125": 0.67
+   },
+   "franchise 3000": {
+    "max": 4230,
+    "groupe": 4230,
+    "rapport_125": 0.85
+   },
+   "franchise 4000": {
+    "max": 5130,
+    "groupe": 5130,
+    "rapport_125": 1.03
+   },
+   "franchise 5000": {
+    "max": 6030,
+    "groupe": 6030,
+    "rapport_125": 1.21
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 6500,
+    "rapport_125": 1.3
+   }
+  },
+  "3|victoires_egalites": {
+   "libelle": "Alternance : une victoire du principal, une egalite du principal avec un complice",
+   "P6 (franchise 0)": {
+    "max": 2686,
+    "groupe": 6426,
+    "rapport_125": 0.54
+   },
+   "franchise 2000": {
+    "max": 2956,
+    "groupe": 6696,
+    "rapport_125": 0.59
+   },
+   "franchise 3000": {
+    "max": 3856,
+    "groupe": 7596,
+    "rapport_125": 0.77
+   },
+   "franchise 4000": {
+    "max": 4756,
+    "groupe": 8496,
+    "rapport_125": 0.95
+   },
+   "franchise 5000": {
+    "max": 5656,
+    "groupe": 9396,
+    "rapport_125": 1.13
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 10240,
+    "rapport_125": 1.3
+   }
+  },
+  "3|partage_a_deux": {
+   "libelle": "K-64 : egalite perpetuelle entre deux comptes, les autres perdent toujours",
+   "P6 (franchise 0)": {
+    "max": 1530,
+    "groupe": 3060,
+    "rapport_125": 0.31
+   },
+   "franchise 2000": {
+    "max": 2565,
+    "groupe": 5130,
+    "rapport_125": 0.51
+   },
+   "franchise 3000": {
+    "max": 3465,
+    "groupe": 6930,
+    "rapport_125": 0.69
+   },
+   "franchise 4000": {
+    "max": 4365,
+    "groupe": 8730,
+    "rapport_125": 0.87
+   },
+   "franchise 5000": {
+    "max": 5265,
+    "groupe": 10530,
+    "rapport_125": 1.05
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 13000,
+    "rapport_125": 1.3
+   }
+  },
+  "3|deux_principaux": {
+   "libelle": "Deux comptes principaux gagnent a tour de role, les autres perdent toujours",
+   "P6 (franchise 0)": {
+    "max": 5066,
+    "groupe": 9945,
+    "rapport_125": 1.01
+   },
+   "franchise 2000": {
+    "max": 5201,
+    "groupe": 10215,
+    "rapport_125": 1.04
+   },
+   "franchise 3000": {
+    "max": 5651,
+    "groupe": 11115,
+    "rapport_125": 1.13
+   },
+   "franchise 4000": {
+    "max": 6101,
+    "groupe": 12015,
+    "rapport_125": 1.22
+   },
+   "franchise 5000": {
+    "max": 6500,
+    "groupe": 12864,
+    "rapport_125": 1.3
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 13000,
+    "rapport_125": 1.3
+   }
+  },
+  "3|sous_seuil_89": {
+   "libelle": "Nourrissage juste sous 90 % : le principal gagne 8 parties sur 9 contre chaque complice",
+   "P6 (franchise 0)": {
+    "max": 6500,
+    "groupe": 9560,
+    "rapport_125": 1.3
+   },
+   "franchise 2000": {
+    "max": 6500,
+    "groupe": 9560,
+    "rapport_125": 1.3
+   },
+   "franchise 3000": {
+    "max": 6500,
+    "groupe": 9560,
+    "rapport_125": 1.3
+   },
+   "franchise 4000": {
+    "max": 6500,
+    "groupe": 9560,
+    "rapport_125": 1.3
+   },
+   "franchise 5000": {
+    "max": 6500,
+    "groupe": 9560,
+    "rapport_125": 1.3
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 9560,
+    "rapport_125": 1.3
+   }
+  },
+  "4|sens_unique": {
+   "libelle": "Nourrissage a sens unique : le compte principal gagne tout",
+   "P6 (franchise 0)": {
+    "max": 4860,
+    "groupe": 4860,
+    "rapport_125": 0.91
+   },
+   "franchise 2000": {
+    "max": 4860,
+    "groupe": 4860,
+    "rapport_125": 0.91
+   },
+   "franchise 3000": {
+    "max": 4860,
+    "groupe": 4860,
+    "rapport_125": 0.91
+   },
+   "franchise 4000": {
+    "max": 5760,
+    "groupe": 5760,
+    "rapport_125": 1.08
+   },
+   "franchise 5000": {
+    "max": 6500,
+    "groupe": 6500,
+    "rapport_125": 1.21
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 6500,
+    "rapport_125": 1.21
+   }
+  },
+  "4|victoires_egalites": {
+   "libelle": "Alternance : une victoire du principal, une egalite du principal avec un complice",
+   "P6 (franchise 0)": {
+    "max": 4050,
+    "groupe": 9450,
+    "rapport_125": 0.76
+   },
+   "franchise 2000": {
+    "max": 4050,
+    "groupe": 9450,
+    "rapport_125": 0.76
+   },
+   "franchise 3000": {
+    "max": 4320,
+    "groupe": 9720,
+    "rapport_125": 0.81
+   },
+   "franchise 4000": {
+    "max": 5220,
+    "groupe": 10620,
+    "rapport_125": 0.98
+   },
+   "franchise 5000": {
+    "max": 6120,
+    "groupe": 11520,
+    "rapport_125": 1.14
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 11900,
+    "rapport_125": 1.21
+   }
+  },
+  "4|partage_a_deux": {
+   "libelle": "K-64 : egalite perpetuelle entre deux comptes, les autres perdent toujours",
+   "P6 (franchise 0)": {
+    "max": 2430,
+    "groupe": 4860,
+    "rapport_125": 0.45
+   },
+   "franchise 2000": {
+    "max": 2880,
+    "groupe": 5760,
+    "rapport_125": 0.54
+   },
+   "franchise 3000": {
+    "max": 3780,
+    "groupe": 7560,
+    "rapport_125": 0.71
+   },
+   "franchise 4000": {
+    "max": 4680,
+    "groupe": 9360,
+    "rapport_125": 0.87
+   },
+   "franchise 5000": {
+    "max": 5580,
+    "groupe": 11160,
+    "rapport_125": 1.04
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 13000,
+    "rapport_125": 1.21
+   }
+  },
+  "4|partage_a_trois": {
+   "libelle": "Egalite perpetuelle entre trois comptes, le quatrieme perd toujours",
+   "P6 (franchise 0)": {
+    "max": 1620,
+    "groupe": 4860,
+    "rapport_125": 0.3
+   },
+   "franchise 2000": {
+    "max": 2520,
+    "groupe": 7560,
+    "rapport_125": 0.47
+   },
+   "franchise 3000": {
+    "max": 3420,
+    "groupe": 10260,
+    "rapport_125": 0.64
+   },
+   "franchise 4000": {
+    "max": 4320,
+    "groupe": 12960,
+    "rapport_125": 0.81
+   },
+   "franchise 5000": {
+    "max": 5220,
+    "groupe": 15660,
+    "rapport_125": 0.98
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 19500,
+    "rapport_125": 1.21
+   }
+  },
+  "4|deux_principaux": {
+   "libelle": "Deux comptes principaux gagnent a tour de role, les autres perdent toujours",
+   "P6 (franchise 0)": {
+    "max": 6120,
+    "groupe": 12240,
+    "rapport_125": 1.14
+   },
+   "franchise 2000": {
+    "max": 6120,
+    "groupe": 12240,
+    "rapport_125": 1.14
+   },
+   "franchise 3000": {
+    "max": 6120,
+    "groupe": 12240,
+    "rapport_125": 1.14
+   },
+   "franchise 4000": {
+    "max": 6500,
+    "groupe": 13000,
+    "rapport_125": 1.21
+   },
+   "franchise 5000": {
+    "max": 6500,
+    "groupe": 13000,
+    "rapport_125": 1.21
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 13000,
+    "rapport_125": 1.21
+   }
+  },
+  "4|sous_seuil_89": {
+   "libelle": "Nourrissage juste sous 90 % : le principal gagne 8 parties sur 9 contre chaque complice",
+   "P6 (franchise 0)": {
+    "max": 6500,
+    "groupe": 12500,
+    "rapport_125": 1.21
+   },
+   "franchise 2000": {
+    "max": 6500,
+    "groupe": 12500,
+    "rapport_125": 1.21
+   },
+   "franchise 3000": {
+    "max": 6500,
+    "groupe": 12500,
+    "rapport_125": 1.21
+   },
+   "franchise 4000": {
+    "max": 6500,
+    "groupe": 12500,
+    "rapport_125": 1.21
+   },
+   "franchise 5000": {
+    "max": 6500,
+    "groupe": 12500,
+    "rapport_125": 1.21
+   },
+   "plafond seul": {
+    "max": 6500,
+    "groupe": 12500,
+    "rapport_125": 1.21
+   }
+  }
+ },
+ "_duree_s": 34.6
+}

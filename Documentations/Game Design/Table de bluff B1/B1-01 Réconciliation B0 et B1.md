@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-17
+maj: 2026-12-18
 source: comparaison du 17/12/2026 entre le dossier B0 (PC), le dossier d'instructions du propriétaire (via l'audit préalable) et la transmission C1 à C15 du Mac ; D-81, D-82 à D-99
 tags: [grand-casino, game-design, systeme/cartes, multijoueur, statut/propose]
 ---
@@ -52,7 +52,7 @@ Retour : [[Table de bluff - B1 et B1 bis (simulations)]] · [[Table de bluff - B
 | 11 | Tables solo du 2e étage | B0-03 : les 4 tables solo du salon **restent** ; l'aile ouest accueille les tables suivantes en rangeant 2 tables de la salle de jeux | Les **4 tables solo du salon** vont dans `ServerStorage` (🔒) ; les **20 tables de la salle de jeux restent** | ✅ D-83 : le plan P1/P2 de B0-03 est à revoir. Question : § 6, R2 |
 | 12 | Égalités | B0 : départage par les défis réussis, puis par les bluffs démasqués subis, puis partage | Total, puis bluffs correctement démasqués, puis partage d'une seule récompense | ✅ D-87 pour les deux critères. Le 2e critère de B0 n'est pas retenu. **Mort subite : ⏳ provisoire** (arbitrage 1) |
 | 13 | Délais | B0, C9 : 20 s pour annoncer, 15 s pour décider | 15 s et 10 s, une prolongation de 10 s par partie | ⚠️ **Non tranché** : le Mac garde « 15/10 ou 20/15 » en point ouvert (transmission § 15, point 8). Vraies durées à mesurer |
-| 14 | Inactivité | B0, C9 : coup automatique ; retrait après 2 absences | Décision expirée : « croire » (présent) ou transmission (absent) ; annonce expirée : tour passé sans carte ni point ; exclusion après 2 consécutives ou 3 cumulées | Principes ✅ D-90 ; « croire » et transmission ⏳ ; **seuil d'exclusion : arbitrage 2** |
+| 14 | Inactivité | B0, C9 : coup automatique ; retrait après 2 absences | Décision expirée : « croire » (présent) ou transmission (absent) ; annonce expirée : tour passé sans carte ni point ; exclusion après 2 consécutives ou 3 cumulées | Principes ✅ D-90 ; « croire » et transmission ⏳ ; ~~**seuil d'exclusion : arbitrage 2**~~ seuil tranché le 18/12/2026 (D-105) : 3 expirations cumulées par partie |
 | 15 | Crédits et XP | B0, C5 : 300 / 450 / 600 (150 × joueurs) ; 10 XP par annonce résolue | 150 / 340 / 600 ; 25 XP par partie, barème en quatre tranches sur 60 min | ⏳ provisoire des deux côtés : **arbitrage 7**. Cadre ✅ D-86 |
 | 16 | Parade contre les ententes | B0, N4 : durée minimale payante (90 s à 2, + 30 s par joueur) | Une durée minimale **rend l'attente rentable** (protection A écartée) ; proposition B + O4r | 💡 **arbitrage 3**, lié au défaut K-64 |
 | 17 | Vocabulaire | B0, N8 : « jeu de cartes de déduction, sans mise » | « La conformité repose sur les mécaniques, jamais sur le vocabulaire » ; luxe et identité visuelle conservés | ✅ D-94 pour le principe ; le choix des mots reste à faire en B2 (§ 6) |

@@ -1,0 +1,117 @@
+== Progression a profil constant (valeurs de B1 ter relues, part moyenne en %)
+   H6   2j contre H1   : partie 1  48.8 ± 1.4  -> parties 6 a 10  69.6
+   H6   2j contre H0   : partie 1  68.5 ± 1.2  -> parties 6 a 10  97.6
+   H6   2j contre H5s  : partie 1  51.5 ± 1.3  -> parties 6 a 10  66.3
+   H6   2j contre pop  : partie 1  53.5 ± 1.3  -> parties 6 a 10  65.5
+   H6   3j contre H1   : partie 1  42.2 ± 1.3  -> parties 6 a 10  58.5
+   H6   3j contre H0   : partie 1  40.4 ± 1.3  -> parties 6 a 10  89.9
+   H6   3j contre H5s  : partie 1  41.9 ± 1.3  -> parties 6 a 10  55.9
+   H6   3j contre pop  : partie 1  41.0 ± 1.3  -> parties 6 a 10  48.3
+   H6   4j contre H1   : partie 1  38.6 ± 1.3  -> parties 6 a 10  51.7
+   H6   4j contre H0   : partie 1  21.9 ± 1.1  -> parties 6 a 10  82.0
+   H6   4j contre H5s  : partie 1  34.7 ± 1.3  -> parties 6 a 10  49.9
+   H6   4j contre pop  : partie 1  32.6 ± 1.3  -> parties 6 a 10  38.1
+   H6i  2j contre H1   : partie 1  52.8 ± 1.3  -> parties 6 a 10  69.8
+   H6i  2j contre H0   : partie 1  75.2 ± 1.2  -> parties 6 a 10  97.6
+   H6i  2j contre H5s  : partie 1  54.3 ± 1.3  -> parties 6 a 10  66.8
+   H6i  2j contre pop  : partie 1  56.3 ± 1.3  -> parties 6 a 10  65.5
+   H6i  3j contre H1   : partie 1  43.8 ± 1.3  -> parties 6 a 10  59.3
+   H6i  3j contre H0   : partie 1  55.1 ± 1.3  -> parties 6 a 10  89.9
+   H6i  3j contre H5s  : partie 1  43.4 ± 1.3  -> parties 6 a 10  56.0
+   H6i  3j contre pop  : partie 1  42.4 ± 1.3  -> parties 6 a 10  48.2
+   H6i  4j contre H1   : partie 1  39.6 ± 1.3  -> parties 6 a 10  52.5
+   H6i  4j contre H0   : partie 1  38.8 ± 1.3  -> parties 6 a 10  82.1
+   H6i  4j contre H5s  : partie 1  34.3 ± 1.3  -> parties 6 a 10  50.1
+   H6i  4j contre pop  : partie 1  32.8 ± 1.3  -> parties 6 a 10  38.3
+   H6r  2j contre H1   : partie 1  59.7 ± 1.3  -> parties 6 a 10  71.5
+   H6r  2j contre H0   : partie 1  74.7 ± 1.2  -> parties 6 a 10  95.9
+   H6r  2j contre H5s  : partie 1  62.3 ± 1.3  -> parties 6 a 10  66.4
+   H6r  2j contre pop  : partie 1  59.7 ± 1.3  -> parties 6 a 10  65.8
+   H6r  3j contre H1   : partie 1  49.2 ± 1.3  -> parties 6 a 10  60.0
+   H6r  3j contre H0   : partie 1  60.6 ± 1.3  -> parties 6 a 10  90.2
+   H6r  3j contre H5s  : partie 1  44.7 ± 1.3  -> parties 6 a 10  55.7
+   H6r  3j contre pop  : partie 1  43.7 ± 1.3  -> parties 6 a 10  48.2
+   H6r  4j contre H1   : partie 1  44.3 ± 1.3  -> parties 6 a 10  53.8
+   H6r  4j contre H0   : partie 1  46.6 ± 1.4  -> parties 6 a 10  82.8
+   H6r  4j contre H5s  : partie 1  38.4 ± 1.3  -> parties 6 a 10  50.9
+   H6r  4j contre pop  : partie 1  33.9 ± 1.3  -> parties 6 a 10  38.6
+== Series de 10 revanches rejouees avec le detail des issues (joueur suivi ; % des parties)
+H5 (expert de reference, sans memoire) contre H1, duel     partie 1        part  51.0 ± 1.4  | seule  48.6  partagee   4.8  nul   0.0  defaite  46.6  exclu  0.0  forfait  0.0
+                                                           parties 1 a 5   part  50.7 ± 0.6  | seule  48.1  partagee   5.1  nul   0.0  defaite  46.7  exclu  0.0  forfait  0.0
+                                                           parties 6 a 10  part  49.9 ± 0.6  | seule  47.2  partagee   5.5  nul   0.0  defaite  47.3  exclu  0.0  forfait  0.0
+                                                           controle : ecart maximal avec le fichier de B1 ter 0.00e+00
+H5s (expert prudent, sans memoire) contre H1, duel         partie 1        part  66.0 ± 1.2  | seule  60.0  partagee   7.7  nul   4.3  defaite  27.9  exclu  0.0  forfait  0.0
+                                                           parties 1 a 5   part  66.4 ± 0.5  | seule  60.2  partagee   8.1  nul   4.4  defaite  27.4  exclu  0.0  forfait  0.0
+                                                           parties 6 a 10  part  66.3 ± 0.5  | seule  60.0  partagee   8.2  nul   4.3  defaite  27.4  exclu  0.0  forfait  0.0
+                                                           controle : ecart maximal avec le fichier de B1 ter 1.11e-16
+H5 contre H0 (joueur au hasard), duel                      partie 1        part  70.1 ± 1.2  | seule  67.2  partagee   5.7  nul   0.0  defaite  27.1  exclu  0.0  forfait  0.0
+                                                           parties 1 a 5   part  70.1 ± 0.6  | seule  67.6  partagee   5.1  nul   0.0  defaite  27.3  exclu  0.0  forfait  0.0
+                                                           parties 6 a 10  part  69.9 ± 0.5  | seule  67.5  partagee   4.9  nul   0.0  defaite  27.7  exclu  0.0  forfait  0.0
+                                                           controle : ecart maximal avec le fichier de B1 ter 1.11e-16
+H5s contre deux H1, 3 joueurs                              partie 1        part  51.0 ± 1.3  | seule  45.2  partagee  11.1  nul   1.7  defaite  42.1  exclu  0.0  forfait  0.0
+                                                           parties 1 a 5   part  51.8 ± 0.6  | seule  45.8  partagee  11.5  nul   1.7  defaite  41.0  exclu  0.0  forfait  0.0
+                                                           parties 6 a 10  part  51.4 ± 0.6  | seule  45.4  partagee  11.3  nul   1.6  defaite  41.7  exclu  0.0  forfait  0.0
+                                                           controle : ecart maximal avec le fichier de B1 ter 0.00e+00
+H5s contre trois H1, 4 joueurs                             partie 1        part  42.1 ± 1.3  | seule  36.5  partagee  11.9  nul   0.6  defaite  51.0  exclu  0.0  forfait  0.0
+                                                           parties 1 a 5   part  42.5 ± 0.6  | seule  37.1  partagee  11.5  nul   0.6  defaite  50.8  exclu  0.0  forfait  0.0
+                                                           parties 6 a 10  part  42.6 ± 0.6  | seule  36.8  partagee  12.1  nul   0.6  defaite  50.5  exclu  0.0  forfait  0.0
+                                                           controle : ecart maximal avec le fichier de B1 ter 5.55e-17
+H6 (apprend entre les parties) contre H1, duel             partie 1        part  48.8 ± 1.4  | seule  46.5  partagee   4.6  nul   0.0  defaite  48.9  exclu  0.0  forfait  0.0
+                                                           parties 1 a 5   part  61.5 ± 0.5  | seule  58.7  partagee   4.6  nul   1.2  defaite  35.6  exclu  0.0  forfait  0.0
+                                                           parties 6 a 10  part  69.6 ± 0.5  | seule  66.6  partagee   4.4  nul   1.6  defaite  27.4  exclu  0.0  forfait  0.0
+                                                           controle : ecart maximal avec le fichier de B1 ter 0.00e+00
+H6r (observe aussi pendant la partie) contre H1, duel      partie 1        part  59.7 ± 1.3  | seule  55.9  partagee   7.6  nul   0.0  defaite  36.5  exclu  0.0  forfait  0.0
+                                                           parties 1 a 5   part  66.5 ± 0.5  | seule  63.0  partagee   5.1  nul   1.8  defaite  30.0  exclu  0.0  forfait  0.0
+                                                           parties 6 a 10  part  71.5 ± 0.5  | seule  68.5  partagee   4.0  nul   2.1  defaite  25.4  exclu  0.0  forfait  0.0
+                                                           controle : ecart maximal avec le fichier de B1 ter 0.00e+00
+H6 contre deux H1, 3 joueurs                               partie 1        part  42.2 ± 1.3  | seule  38.9  partagee   6.9  nul   0.0  defaite  54.1  exclu  0.0  forfait  0.0
+                                                           parties 1 a 5   part  51.4 ± 0.6  | seule  47.8  partagee   7.2  nul   0.3  defaite  44.7  exclu  0.0  forfait  0.0
+                                                           parties 6 a 10  part  58.5 ± 0.6  | seule  55.0  partagee   7.1  nul   0.5  defaite  37.5  exclu  0.0  forfait  0.0
+                                                           controle : ecart maximal avec le fichier de B1 ter 0.00e+00
+H6r contre deux H1, 3 joueurs                              partie 1        part  49.2 ± 1.3  | seule  44.5  partagee  10.1  nul   0.0  defaite  45.4  exclu  0.0  forfait  0.0
+                                                           parties 1 a 5   part  56.2 ± 0.6  | seule  52.1  partagee   8.1  nul   0.5  defaite  39.3  exclu  0.0  forfait  0.0
+                                                           parties 6 a 10  part  60.0 ± 0.6  | seule  56.5  partagee   6.9  nul   0.7  defaite  35.9  exclu  0.0  forfait  0.0
+                                                           controle : ecart maximal avec le fichier de B1 ter 0.00e+00
+H6 contre trois H1, 4 joueurs                              partie 1        part  38.6 ± 1.3  | seule  34.7  partagee   8.4  nul   0.0  defaite  56.8  exclu  0.0  forfait  0.0
+                                                           parties 1 a 5   part  44.4 ± 0.6  | seule  40.6  partagee   8.4  nul   0.1  defaite  51.0  exclu  0.0  forfait  0.0
+                                                           parties 6 a 10  part  51.7 ± 0.6  | seule  47.7  partagee   8.4  nul   0.2  defaite  43.7  exclu  0.0  forfait  0.0
+                                                           controle : ecart maximal avec le fichier de B1 ter 1.11e-16
+H6r contre trois H1, 4 joueurs                             partie 1        part  44.3 ± 1.3  | seule  40.1  partagee   9.2  nul   0.0  defaite  50.7  exclu  0.0  forfait  0.0
+                                                           parties 1 a 5   part  49.3 ± 0.6  | seule  45.3  partagee   8.7  nul   0.1  defaite  45.9  exclu  0.0  forfait  0.0
+                                                           parties 6 a 10  part  53.8 ± 0.6  | seule  49.8  partagee   8.3  nul   0.3  defaite  41.6  exclu  0.0  forfait  0.0
+                                                           controle : ecart maximal avec le fichier de B1 ter 1.11e-16
+== Parties isolees rejouees avec le detail des issues (% des parties du profil)
+P1 (toujours vrai, toujours croire) contre H5, duel        P1                 part  61.5 ± 0.9  | seule  58.7  partagee   5.7  nul   0.0  defaite  35.6  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           H5                 part  38.5 ± 0.9  | seule  35.6  partagee   5.7  nul   0.0  defaite  58.7  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           controle : ecart avec le fichier de B1 ter 0.00e+00
+P2 (toujours vrai, toujours defier) contre H5, duel        P2                 part  60.1 ± 0.9  | seule  60.1  partagee   0.0  nul   0.0  defaite  39.9  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           H5                 part  39.9 ± 0.9  | seule  39.9  partagee   0.0  nul   0.0  defaite  60.1  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           controle : ecart avec le fichier de B1 ter 0.00e+00
+H0 (au hasard) contre H5, duel                             H0                 part  29.4 ± 0.8  | seule  26.9  partagee   5.0  nul   0.0  defaite  68.1  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           H5                 part  70.6 ± 0.8  | seule  68.1  partagee   5.0  nul   0.0  defaite  26.9  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           controle : ecart avec le fichier de B1 ter 0.00e+00
+X6 (totalement inactif), duel                              X6                 part  27.8 ± 0.4  | seule   0.0  partagee   0.0  nul   0.0  defaite   0.0  exclu 100.0  forfait  0.0  neutre   0.0
+                                                           H5s                part  72.2 ± 0.4  | seule   0.0  partagee   0.0  nul   0.0  defaite   0.0  exclu   0.0  forfait  0.0  neutre 100.0
+                                                           controle : ecart avec le fichier de B1 ter 0.00e+00
+X6 (totalement inactif), 3 joueurs                         X6                 part   0.6 ± 0.0  | seule   0.0  partagee   0.0  nul   0.0  defaite   0.0  exclu 100.0  forfait  0.0  neutre   0.0
+                                                           H5s                part  49.7 ± 0.0  | seule  42.1  partagee  14.1  nul   1.7  defaite  42.1  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           controle : ecart avec le fichier de B1 ter 0.00e+00
+X6 (totalement inactif), 4 joueurs                         X6                 part   0.0 ± 0.0  | seule   0.0  partagee   0.0  nul   0.0  defaite   0.0  exclu 100.0  forfait  0.0  neutre   0.0
+                                                           H5s                part  33.3 ± 0.0  | seule  27.1  partagee  13.4  nul   0.1  defaite  59.4  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           controle : ecart avec le fichier de B1 ter 0.00e+00
+X1 (laisse expirer 2 decisions), duel                      X1                 part  52.0 ± 0.6  | seule  46.6  partagee  10.9  nul   0.0  defaite  42.5  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           H5s                part  48.0 ± 0.6  | seule  42.5  partagee  10.9  nul   0.0  defaite  46.6  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           controle : ecart avec le fichier de B1 ter 0.00e+00
+joueur lent (10 % d'actions expirees), duel                H5s~lent0.1        part  46.5 ± 0.6  | seule  38.2  partagee  14.1  nul   2.1  defaite  43.6  exclu   2.1  forfait  0.0  neutre   0.0
+                                                           H5s                part  53.3 ± 0.6  | seule  43.8  partagee  14.4  nul   2.1  defaite  38.2  exclu   0.0  forfait  0.7  neutre   0.8
+                                                           controle : ecart avec le fichier de B1 ter 0.00e+00
+joueur lent (10 % d'actions expirees), 4 joueurs           H5s~lent0.1        part  21.2 ± 0.4  | seule  16.7  partagee  10.1  nul   0.0  defaite  71.0  exclu   2.1  forfait  0.0  neutre   0.0
+                                                           H5s                part  26.2 ± 0.1  | seule  21.0  partagee  11.5  nul   0.0  defaite  67.4  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           controle : ecart avec le fichier de B1 ter 0.00e+00
+connexion instable (10 % d'actions manquees), duel         H5s~instable0.1    part  46.9 ± 0.6  | seule  38.6  partagee  14.5  nul   2.2  defaite  44.8  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           H5s                part  53.1 ± 0.6  | seule  44.8  partagee  14.5  nul   2.2  defaite  38.6  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           controle : ecart avec le fichier de B1 ter 0.00e+00
+connexion instable (10 % d'actions manquees), 4 joueurs    H5s~instable0.1    part  21.2 ± 0.4  | seule  16.6  partagee  10.3  nul   0.0  defaite  73.1  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           H5s                part  26.3 ± 0.1  | seule  21.1  partagee  11.4  nul   0.0  defaite  67.5  exclu   0.0  forfait  0.0  neutre   0.0
+                                                           controle : ecart avec le fichier de B1 ter 0.00e+00
+== Controle global : 22 fichiers rejoues ; ecart maximal de part moyenne avec B1 ter : 1.11e-16 ; 17 s

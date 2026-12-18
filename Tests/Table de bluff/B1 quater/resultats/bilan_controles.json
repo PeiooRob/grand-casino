@@ -1,0 +1,42 @@
+{
+ "python": "3.13.17",
+ "suites": {
+  "tests_k64": {
+   "controles": 38,
+   "reussis": 38,
+   "echecs": 0,
+   "code": 0
+  },
+  "tests_k65": {
+   "controles": 46,
+   "reussis": 46,
+   "echecs": 0,
+   "code": 0
+  },
+  "tests_k66": {
+   "controles": 28,
+   "reussis": 28,
+   "echecs": 0,
+   "code": 0
+  },
+  "tests_k67": {
+   "controles": 38,
+   "reussis": 38,
+   "echecs": 0,
+   "code": 0
+  },
+  "tests_variante": {
+   "controles": 23,
+   "reussis": 23,
+   "echecs": 0,
+   "code": 0
+  }
+ },
+ "rapide": false,
+ "total": {
+  "controles": 173,
+  "reussis": 173,
+  "echecs": 0
+ },
+ "duree_s": 177
+}

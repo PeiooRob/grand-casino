@@ -2,7 +2,7 @@
 type: game-design
 statut: propose
 maj: 2026-12-18
-source: étude faite sur le PC le 18/12/2026 (D-102) ; contre-vérification indépendante de B1 ter transmise par le propriétaire ; copie de travail hors du dépôt ; règles C9, C12, § 5.2 et § 6 de la transmission C1 à C15
+source: étude faite sur le PC le 18/12/2026 (D-102) ; contre-vérification indépendante de B1 ter transmise par le propriétaire ; copie de travail hors du dépôt, intégrée ensuite au dépôt (D-106) ; règles C9, C12, § 5.2 et § 6 de la transmission C1 à C15 ; décisions D-103 à D-106
 tags: [grand-casino, game-design, systeme/cartes, multijoueur, statut/propose]
 ---
 
@@ -13,14 +13,14 @@ Retour : [[Feuille de route]] · [[Table de bluff - B1 ter (vérification et cor
 > [!caution] Nature — simulations hors du jeu, rien n'est validé
 > - Étude faite **sur le PC le 18/12/2026**, sur demande du propriétaire (D-102), à la suite d'une **contre-vérification indépendante** de B1 ter faite par ChatGPT.
 > - Ce sont des **simulations Python**. **Aucune partie réelle, rien dans Roblox Studio, aucun script du jeu modifié, aucun profil, Économie V2 inchangée.**
-> - L'étude vit dans une **copie de travail hors du dépôt**, sur le bureau du PC : dossier `Grand-Casino-Bluff-B1-quater` et archive `Grand-Casino-Bluff-B1-quater.zip`. Les dossiers `Tests/Table de bluff/B0/`, `B1/` et `B1 ter/` ne sont **pas modifiés**.
+> - ~~L'étude vit dans une **copie de travail hors du dépôt**, sur le bureau du PC : dossier `Grand-Casino-Bluff-B1-quater` et archive `Grand-Casino-Bluff-B1-quater.zip`.~~ L'étude a été faite dans une copie de travail hors du dépôt (dossier et archive `Grand-Casino-Bluff-B1-quater`, sur le bureau du PC, gardés **inchangés** comme version autonome), puis **intégrée au dépôt le 18/12/2026 (D-106)** dans `Tests/Table de bluff/B1 quater/` (§ 12). Les dossiers `Tests/Table de bluff/B0/`, `B1/` et `B1 ter/` ne sont **pas modifiés**.
 > - ~~**« B1 quater » est un nom de travail** proposé par Claude, non validé.~~ **Nom validé le 18/12/2026 (D-103)**, ainsi que la conservation des corrections de K-66 et K-67 dans le simulateur. Les numéros K-66 à K-69 sont attribués ici.
-> - ~~**Aucun arbitrage A à J n'est validé** (D-102).~~ **Point A tranché le 18/12/2026 (D-104)** : voir § 10. Les points B à J ne sont pas validés. Seuils d'admissibilité et sous-plafonds restent des **hypothèses de travail**.
-> - B2 n'est pas commencé. **Intégration au dépôt proposée (§ 11), non autorisée.**
+> - ~~**Aucun arbitrage A à J n'est validé** (D-102).~~ **Point A tranché le 18/12/2026 (D-104)** : voir § 10. **Point B tranché le même jour (D-105)** : voir § 13. ~~Les points B à J ne sont pas validés.~~ Les points C à J ne sont pas validés (point C présenté le 18/12/2026). Seuils d'admissibilité et sous-plafonds restent des **hypothèses de travail**.
+> - B2 n'est pas commencé. ~~**Intégration au dépôt proposée (§ 11), non autorisée.**~~ **Intégration au dépôt autorisée et faite (D-106, § 12).**
 
 ## 1. Les documents
 
-Ils sont **hors du dépôt**, dans le dossier `Grand-Casino-Bluff-B1-quater` du bureau du PC et dans l'archive du même nom.
+~~Ils sont **hors du dépôt**, dans le dossier `Grand-Casino-Bluff-B1-quater` du bureau du PC et dans l'archive du même nom.~~ Depuis le 18/12/2026 (D-106), ils sont **dans le dépôt**, dossier `Tests/Table de bluff/B1 quater/` : commencer par [[RAPPORT_B1_quater]] ou par `Rapport-B1-quater.html`, puis le `LISEZ-MOI.md` du même dossier. La version autonome (dossier et archive `Grand-Casino-Bluff-B1-quater` du bureau du PC) est conservée telle quelle. Le tableau ci-dessous décrit la version autonome ; dans le dépôt, `reference_ter/` n'existe pas : ces fichiers sont lus dans `Tests/Table de bluff/B1 ter/`.
 
 | Document | Contenu |
 |---|---|
@@ -31,7 +31,7 @@ Ils sont **hors du dépôt**, dans le dossier `Grand-Casino-Bluff-B1-quater` du 
 | `contre_verification/` | Avis, scripts et journaux de ChatGPT, tels que reçus |
 | `reference_ter/` | Modules de B1 ter inchangés : le témoin « avant » |
 
-💡 **Proposition, non faite** : recopier ce dossier dans `Tests/Table de bluff/B1 quater/`, pour qu'il soit sauvegardé avec le dépôt. À faire seulement sur accord du propriétaire.
+~~💡 **Proposition, non faite** : recopier ce dossier dans `Tests/Table de bluff/B1 quater/`, pour qu'il soit sauvegardé avec le dépôt. À faire seulement sur accord du propriétaire.~~ ✅ Fait le 18/12/2026, sous la forme « fichiers propres seulement » (D-106, § 12).
 
 ## 2. Ce qui a été demandé (D-102)
 
@@ -192,9 +192,9 @@ Pour chacune, la simulation applique la lecture indiquée. **Aucune n'est valid�
 ## 9. Suite
 
 1. ~~Présenter le **point A** au propriétaire, en premier.~~ ✅ Tranché (D-104, § 10).
-2. Puis les points B à J et les neuf arbitrages, **un par un**. **Point B présenté le 18/12/2026**, réponse attendue.
+2. Puis les points B à J et les neuf arbitrages, **un par un**. ~~**Point B présenté le 18/12/2026**, réponse attendue.~~ ✅ Point B tranché (D-105, § 13). **Point C présenté le 18/12/2026** (mesure de l'habileté, Q-17) : **attendre la validation du propriétaire** avant de poursuivre les arbitrages.
 3. Étude des effets du plafond sur l'XP, les missions, les séries et les compagnons (Q-25).
-4. Intégration au dépôt, sur accord (§ 11).
+4. ~~Intégration au dépôt, sur accord (§ 11).~~ ✅ Faite (D-106, § 12).
 5. Accord explicite pour B2.
 
 ## 10. Point A : décision du propriétaire (18/12/2026, D-104) ✅
@@ -205,8 +205,37 @@ Pour chacune, la simulation applique la lecture indiquée. **Aucune n'est valid�
 - **Exigences pour le joueur** : il continue à jouer après le plafond ; il connaît son rendement avant la partie ; avertissement discret à l'approche ; temps avant le retour des gains affiché ; réductions expliquées sans l'accuser de tricher ; affichage élégant, discret, Art déco ; effets sur l'XP, les missions, les séries et les compagnons étudiés à part (Q-25) ; compteur qui suit le joueur entre serveurs et reconnexions.
 - **Aucune modification technique** des profils ni de l'Économie V2 à ce stade.
 
-## 11. Intégration au dépôt : solution proposée 💡 (non réalisée)
+## 11. Intégration au dépôt : solution proposée ~~💡 (non réalisée)~~ (validée et réalisée : D-106, § 12)
 
 Constat du 18/12/2026 (empreintes SHA-256) : les dossiers `reference/`, `reference_ter/` et `resultats_ter/` de la copie de travail (844 fichiers, environ 4,8 Mo) sont **identiques** à des fichiers déjà présents dans `Tests/Table de bluff/B1 ter/`. Les fichiers propres à B1 quater sont environ 55, pour environ 2,1 Mo.
 
-Proposition : créer `Tests/Table de bluff/B1 quater/` avec **les seuls fichiers propres** (scripts, résultats, journaux, rapport, fichiers de la contre-vérification, `LISEZ-MOI.md`, `EMPREINTES.md`). Les scripts liraient les modules et résultats de B1 ter dans `../B1 ter/`, comme B1 ter lit `../B1/`, avec un contrôle d'empreintes de ces fichiers lus. L'archive du bureau reste la version autonome pour une vérification indépendante. Détail présenté au propriétaire le 18/12/2026 ; **à faire seulement sur son accord**.
+Proposition : créer `Tests/Table de bluff/B1 quater/` avec **les seuls fichiers propres** (scripts, résultats, journaux, rapport, fichiers de la contre-vérification, `LISEZ-MOI.md`, `EMPREINTES.md`). Les scripts liraient les modules et résultats de B1 ter dans `../B1 ter/`, comme B1 ter lit `../B1/`, avec un contrôle d'empreintes de ces fichiers lus. L'archive du bureau reste la version autonome pour une vérification indépendante. Détail présenté au propriétaire le 18/12/2026 ; ~~**à faire seulement sur son accord**~~ accord donné le même jour (D-106).
+
+## 12. Intégration au dépôt : réalisée (18/12/2026, D-106) ✅
+
+**Emplacement** : `Tests/Table de bluff/B1 quater/` — 55 fichiers, 2,08 Mo : les 53 fichiers propres de l'étude, le nouveau module `chemins.py` et `EMPREINTES.md` regénéré. Aucun fichier de B1 ter n'est recopié.
+
+**Comment l'étude retrouve B1 ter** : `chemins.py` choisit la disposition. Dans le dépôt, les modules de B1 ter (témoin « avant »), `B1 ter/reference/` et `B1 ter/resultats/` sont **lus sans modification** dans le dossier voisin. Dans l'archive autonome du bureau (non modifiée), les copies locales `reference_ter/`, `reference/` et `resultats_ter/` restent utilisées. Les chemins sont relatifs et construits avec `os.path` ; aucun lecteur ni chemin personnel n'est écrit en dur.
+
+**Fichiers modifiés à l'intégration** (25 sur 53) : la ligne qui situe les fichiers de B1 ter dans 10 scripts (`qua_3_indicateurs.py`, `qua_4_economie.py`, `tests_k64.py` à `tests_k67.py`, `tests_variante.py`, `ter_2_k64.py`, `relancer_tout.py`, `temoin_ter.py` pour sa description) ; les mentions de statut (« nom de travail », « hors du dépôt ») dans `bluff.py`, `eco_ter.py`, `LISEZ-MOI.md` et le texte source du rapport, qui reçoit un encadré « Statut depuis la remise » ; `outils_empreintes.py`, qui contrôle aussi les fichiers de B1 ter relus ; enfin le rapport, les journaux et trois fichiers de résultats, regénérés par la relance. **Le calcul n'a pas changé.**
+
+**Vérifications faites sur le PC** :
+- ✅ **Relance complète dans le dépôt** (`relancer_tout.py`, 177 s, aucune campagne complète) : **173 contrôles sur 173** ; scripts de la contre-vérification : 3 sur 3, 33 sur 33 et 27 sur 27 lignes identiques ; code de sortie 0.
+- ✅ **Résultats identiques à ceux du bureau** : 6 fichiers, 43 822 valeurs comparées une à une ; seules les 3 durées d'exécution diffèrent.
+- ✅ **Rapport reconstruit** : 21 figures, aucune erreur ni valeur manquante ; par rapport au bureau, seules changent les mentions de statut et la durée (177 s au lieu de 149 s).
+- ✅ **Empreintes** : 54 fichiers propres et 1 194 fichiers de B1 ter relus (six modules, `reference/` et `resultats/` entiers) inscrits dans `EMPREINTES.md` et contrôlés : tous identiques. Recoupement avec l'archive du bureau : ses 840 copies de B1 ter ont la même empreinte que les fichiers relus dans le dépôt ; les 4 autres sont des journaux qu'aucun script ne lit.
+- ✅ **Portabilité** : copie déplacée hors du dépôt, chaque ouverture de fichier tracée pendant les cinq suites de contrôles, le témoin, les trois scripts de la contre-vérification, le rapport et les empreintes : **aucun fichier ouvert hors de la copie, aucune différence de casse** (utile pour macOS et Linux) ; relance complète à cet emplacement (167 s) : 173 contrôles sur 173, résultats identiques à ceux du dépôt hors durées.
+- ✅ **B0, B1, B1 ter et `Scripts/` sans aucune modification** (Git) ; aucun `__pycache__` créé (ceux de `B1 ter/` datent du 17/12/2026 et sont ignorés par Git) ; l'archive du bureau n'a pas été modifiée.
+- ✅ **Confidentialité** : 85 fichiers du dossier parcourus, aucun chemin personnel, nom de compte ni adresse.
+- ✅ **Exclusions** : Git ignore `resultats/_cache_*/` et `essai_rapide/` ; Graphify ignore les journaux, le rapport HTML, sa source et son gabarit, les journaux et le message de la contre-vérification et `EMPREINTES.md` (les JSON l'étaient déjà). Graphify n'a pas été relancé.
+- ⚠️ **Non vérifié** : aucun essai sur un Mac. La portabilité repose sur l'analyse des chemins et la copie déplacée sur le PC.
+
+**Condition d'usage** : `B1 ter` et `B1 quater` doivent rester côte à côte dans `Tests/Table de bluff/`. Si un fichier de B1 ter change, `outils_empreintes.py` le signale.
+
+## 13. Point B : décision du propriétaire (18/12/2026, D-105) ✅
+
+- **Règle** : exclusion à la **troisième expiration cumulée par partie** ; l'exclusion après deux expirations consécutives est **supprimée** (D-90 modifiée) ; compteur **commun** aux annonces et aux décisions (Q-13 tranchée) ; une décision obligatoire transmise à un remplaçant compte **dans son propre compteur** (lecture de K-67 confirmée) ; aucune expiration pour un joueur qui n'a pas réellement pu agir ; déconnexions reconnues : C12 seulement ; aucune sanction pour un incident technique du jeu ; remise à zéro à chaque partie ; la mort subite garde le compteur de la partie.
+- **Conséquences de l'exclusion** : défaite ; aucun Crédit ni XP ; aucune progression de mission ; séries en cours remises à zéro ; records historiques conservés.
+- **Interface à prévoir en B2** : trois petits indicateurs Art déco près du chronomètre, visibles du seul joueur concerné ; premier avertissement discret ; deuxième avertissement explicite (la prochaine expiration exclut) ; signal visuel et sonore discret ; lisible sur ordinateur, téléphone, tablette et manette ; jamais par la seule couleur.
+- **Provisoire** : 15 s pour annoncer, 10 s pour décider, prolongation individuelle de 10 s, jusqu'aux essais réels.
+- La règle est celle que le simulateur de B1 quater applique déjà (`Regles(remplacant="compte")`, exclusion à 3) : aucun calcul nouveau n'a été nécessaire.

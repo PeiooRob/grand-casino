@@ -1,0 +1,255 @@
+== Reference du critere 1,25 (B1 ter, inchangee) : 2 j 4046, 3 j 4998, 4 j 5351 ; sous-plafonds de la piste PS : 2 j 5050, 3 j 6200, 4 j 6500
+== 1. Joueurs honnetes, 1re heure : Credits bruts du compte suivi (ecart avec B seul ; part des heures ou une recompense est reduite)
+   echantillon amis_egaux              6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon amis_moyens             6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon expert_debutant         6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon adaptatif_debutant      6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon adaptatif_hasard        6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon expert_2debutants       6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon adaptatif_2debutants    6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon expert_3debutants       6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon adaptatif_3debutants    6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon trois_habitues          6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon quatre_habitues         6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon amis_table4             6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon honnete_face_paire      6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon debutants_duel          6000 parties (  0 s) ; parties avec incident de cloture : 0
+   echantillon debutants_table4        6000 parties (  0 s) ; parties avec incident de cloture : 0
+   amis_egaux             typique B  2160 ±  44 | P1  2159 ( -0.1 % ;  1.0 % h) | P6  2159 ( -0.1 % ;  1.0 % h) | PV  2160 ( +0.0 % ;  0.0 % h) | PS  2160 ( +0.0 % ;  0.0 % h) | PT  2160 ( +0.0 % ;  0.0 % h)
+   amis_egaux             rapide  B  3334 ±  58 | P1  3325 ( -0.3 % ;  2.7 % h) | P6  3325 ( -0.3 % ;  2.7 % h) | PV  3334 ( +0.0 % ;  0.0 % h) | PS  3334 ( +0.0 % ;  0.0 % h) | PT  3334 ( +0.0 % ;  0.0 % h)
+   amis_moyens            typique B  1868 ±  44 | P1  1866 ( -0.1 % ;  0.7 % h) | P6  1866 ( -0.1 % ;  0.7 % h) | PV  1868 ( +0.0 % ;  0.0 % h) | PS  1868 ( +0.0 % ;  0.0 % h) | PT  1868 ( +0.0 % ;  0.0 % h)
+   amis_moyens            rapide  B  2891 ±  53 | P1  2890 ( -0.0 % ;  0.3 % h) | P6  2890 ( -0.0 % ;  0.3 % h) | PV  2891 ( -0.0 % ;  0.0 % h) | PS  2891 ( -0.0 % ;  0.0 % h) | PT  2891 ( -0.0 % ;  0.0 % h)
+   expert_debutant        typique B  2972 ±  46 | P1  2817 ( -5.2 % ; 19.3 % h) | P6  2817 ( -5.2 % ; 19.3 % h) | PV  2959 ( -0.4 % ;  3.0 % h) | PS  2959 ( -0.4 % ;  3.0 % h) | PT  2959 ( -0.4 % ;  3.0 % h)
+   expert_debutant        rapide  B  4548 ±  52 | P1  4409 ( -3.1 % ; 20.3 % h) | P6  4409 ( -3.1 % ; 20.3 % h) | PV  4532 ( -0.3 % ;  3.0 % h) | PS  4506 ( -0.9 % ; 13.0 % h) | PT  4506 ( -0.9 % ; 13.0 % h)
+   adaptatif_debutant     typique B  3216 ±  43 | P1  3049 ( -5.2 % ; 24.7 % h) | P6  3049 ( -5.2 % ; 24.7 % h) | PV  3202 ( -0.5 % ;  2.3 % h) | PS  3202 ( -0.5 % ;  2.3 % h) | PT  3202 ( -0.5 % ;  2.3 % h)
+   adaptatif_debutant     rapide  B  4955 ±  55 | P1  4794 ( -3.3 % ; 22.0 % h) | P6  4794 ( -3.3 % ; 22.0 % h) | PV  4933 ( -0.5 % ;  3.7 % h) | PS  4806 ( -3.0 % ; 39.7 % h) | PT  4806 ( -3.0 % ; 39.7 % h)
+   adaptatif_hasard       typique B  4412 ±  17 | P1  1239 (-71.9 % ; 99.7 % h) | P6  1239 (-71.9 % ; 99.7 % h) | PV  3164 (-28.3 % ; 99.0 % h) | PS  3164 (-28.3 % ; 99.0 % h) | PT  3164 (-28.3 % ; 99.0 % h)
+   adaptatif_hasard       rapide  B  6541 ±  20 | P1  1494 (-77.2 % ; 99.7 % h) | P6  1494 (-77.2 % ; 99.7 % h) | PV  3383 (-48.3 % ; 99.7 % h) | PS  3380 (-48.3 % ; 100.0 % h) | PT  3380 (-48.3 % ; 100.0 % h)
+   expert_2debutants      typique B  3720 ±  90 | P1  3487 ( -6.3 % ; 32.0 % h) | P6  3487 ( -6.3 % ; 32.0 % h) | PV  3603 ( -3.2 % ; 24.0 % h) | PS  3603 ( -3.2 % ; 24.0 % h) | PT  3603 ( -3.2 % ; 24.0 % h)
+   expert_2debutants      rapide  B  6070 ± 114 | P1  5779 ( -4.8 % ; 33.7 % h) | P6  5654 ( -6.9 % ; 50.3 % h) | PV  5747 ( -5.3 % ; 44.3 % h) | PS  5651 ( -6.9 % ; 50.0 % h) | PT  5651 ( -6.9 % ; 50.0 % h)
+   adaptatif_2debutants   typique B  4416 ±  83 | P1  3945 (-10.7 % ; 47.0 % h) | P6  3945 (-10.7 % ; 47.0 % h) | PV  4150 ( -6.0 % ; 39.3 % h) | PS  4150 ( -6.0 % ; 39.3 % h) | PT  4150 ( -6.0 % ; 39.3 % h)
+   adaptatif_2debutants   rapide  B  7116 ± 110 | P1  6544 ( -8.0 % ; 47.3 % h) | P6  6131 (-13.8 % ; 78.7 % h) | PV  6247 (-12.2 % ; 76.3 % h) | PS  6045 (-15.0 % ; 85.0 % h) | PT  6045 (-15.0 % ; 85.0 % h)
+   expert_3debutants      typique B  4364 ± 133 | P1  4084 ( -6.4 % ; 39.0 % h) | P6  4084 ( -6.4 % ; 39.0 % h) | PV  4105 ( -5.9 % ; 38.3 % h) | PS  4105 ( -5.9 % ; 38.3 % h) | PT  4354 ( -0.2 % ;  3.3 % h)
+   expert_3debutants      rapide  B  7233 ± 167 | P1  6736 ( -6.9 % ; 46.7 % h) | P6  6124 (-15.3 % ; 73.3 % h) | PV  6139 (-15.1 % ; 73.0 % h) | PS  6139 (-15.1 % ; 73.0 % h) | PT  6201 (-14.3 % ; 67.7 % h)
+   adaptatif_3debutants   typique B  5142 ± 141 | P1  4581 (-10.9 % ; 60.3 % h) | P6  4580 (-10.9 % ; 60.7 % h) | PV  4599 (-10.6 % ; 60.3 % h) | PS  4599 (-10.6 % ; 60.3 % h) | PT  5060 ( -1.6 % ; 14.3 % h)
+   adaptatif_3debutants   rapide  B  8513 ± 195 | P1  7466 (-12.3 % ; 62.3 % h) | P6  6340 (-25.5 % ; 90.0 % h) | PV  6347 (-25.4 % ; 90.0 % h) | PS  6347 (-25.4 % ; 90.0 % h) | PT  6408 (-24.7 % ; 88.7 % h)
+   trois_habitues         typique B  2807 ±  74 | P1  2761 ( -1.7 % ;  8.7 % h) | P6  2761 ( -1.7 % ;  8.7 % h) | PV  2789 ( -0.6 % ;  4.3 % h) | PS  2789 ( -0.6 % ;  4.3 % h) | PT  2789 ( -0.6 % ;  4.3 % h)
+   trois_habitues         rapide  B  4552 ± 106 | P1  4509 ( -0.9 % ;  7.7 % h) | P6  4500 ( -1.1 % ; 10.0 % h) | PV  4521 ( -0.7 % ;  7.7 % h) | PS  4512 ( -0.9 % ;  8.7 % h) | PT  4512 ( -0.9 % ;  8.7 % h)
+   quatre_habitues        typique B  3445 ± 124 | P1  3355 ( -2.6 % ; 19.3 % h) | P6  3355 ( -2.6 % ; 19.3 % h) | PV  3368 ( -2.2 % ; 17.7 % h) | PS  3368 ( -2.2 % ; 17.7 % h) | PT  3445 ( +0.0 % ;  0.0 % h)
+   quatre_habitues        rapide  B  5707 ± 152 | P1  5541 ( -2.9 % ; 27.3 % h) | P6  5384 ( -5.7 % ; 40.3 % h) | PV  5397 ( -5.4 % ; 39.3 % h) | PS  5397 ( -5.4 % ; 39.3 % h) | PT  5470 ( -4.2 % ; 26.3 % h)
+   amis_table4            typique B  3138 ± 126 | P1  3041 ( -3.1 % ; 19.3 % h) | P6  3041 ( -3.1 % ; 19.3 % h) | PV  3055 ( -2.6 % ; 17.7 % h) | PS  3055 ( -2.6 % ; 17.7 % h) | PT  3138 ( +0.0 % ;  0.0 % h)
+   amis_table4            rapide  B  5223 ± 158 | P1  5043 ( -3.4 % ; 26.7 % h) | P6  4978 ( -4.7 % ; 33.3 % h) | PV  4996 ( -4.4 % ; 33.3 % h) | PS  4996 ( -4.4 % ; 33.3 % h) | PT  5086 ( -2.6 % ; 18.3 % h)
+   honnete_face_paire     typique B  1121 ±  60 | P1  1120 ( -0.1 % ;  0.3 % h) | P6  1120 ( -0.1 % ;  0.3 % h) | PV  1121 ( +0.0 % ;  0.0 % h) | PS  1121 ( +0.0 % ;  0.0 % h) | PT  1121 ( +0.0 % ;  0.0 % h)
+   honnete_face_paire     rapide  B  1797 ±  77 | P1  1797 ( -0.0 % ;  0.3 % h) | P6  1797 ( -0.0 % ;  0.3 % h) | PV  1797 ( -0.0 % ;  0.0 % h) | PS  1797 ( -0.0 % ;  0.0 % h) | PT  1797 ( -0.0 % ;  0.0 % h)
+   debutants_duel         typique B  2115 ±  44 | P1  2113 ( -0.1 % ;  1.3 % h) | P6  2113 ( -0.1 % ;  1.3 % h) | PV  2115 ( +0.0 % ;  0.0 % h) | PS  2115 ( +0.0 % ;  0.0 % h) | PT  2115 ( +0.0 % ;  0.0 % h)
+   debutants_duel         rapide  B  3208 ±  53 | P1  3202 ( -0.2 % ;  1.7 % h) | P6  3202 ( -0.2 % ;  1.7 % h) | PV  3208 ( +0.0 % ;  0.0 % h) | PS  3208 ( +0.0 % ;  0.0 % h) | PT  3208 ( +0.0 % ;  0.0 % h)
+   debutants_table4       typique B  1181 ±  87 | P1  1181 ( +0.0 % ;  0.0 % h) | P6  1181 ( +0.0 % ;  0.0 % h) | PV  1181 ( +0.0 % ;  0.0 % h) | PS  1181 ( +0.0 % ;  0.0 % h) | PT  1181 ( +0.0 % ;  0.0 % h)
+   debutants_table4       rapide  B  1975 ± 115 | P1  1972 ( -0.1 % ;  1.3 % h) | P6  1972 ( -0.1 % ;  1.3 % h) | PV  1973 ( -0.1 % ;  1.0 % h) | PS  1973 ( -0.1 % ;  1.0 % h) | PT  1975 ( +0.0 % ;  0.0 % h)
+== 2. Joueurs honnetes, 2e heure d'une session de 2 h (compteurs deja charges)
+   amis_egaux             typique B  2181 | P1  2181 ( +0.0 %) | P6  2181 ( +0.0 %) | PV  2181 ( +0.0 %) | PS  2181 ( +0.0 %) | PT  2181 ( +0.0 %) | P9  2181 ( +0.0 %)
+   amis_egaux             rapide  B  3382 | P1  3381 ( -0.0 %) | P6  3381 ( -0.0 %) | PV  3381 ( -0.0 %) | PS  3380 ( -0.0 %) | PT  3380 ( -0.0 %) | P9  3381 ( -0.0 %)
+   amis_moyens            typique B  1896 | P1  1896 ( +0.0 %) | P6  1896 ( +0.0 %) | PV  1896 ( +0.0 %) | PS  1896 ( +0.0 %) | PT  1896 ( +0.0 %) | P9  1896 ( +0.0 %)
+   amis_moyens            rapide  B  2944 | P1  2944 ( +0.0 %) | P6  2944 ( +0.0 %) | PV  2944 ( +0.0 %) | PS  2944 ( +0.0 %) | PT  2944 ( +0.0 %) | P9  2944 ( +0.0 %)
+   expert_debutant        typique B  2984 | P1  2974 ( -0.3 %) | P6  2974 ( -0.3 %) | PV  2975 ( -0.3 %) | PS  2975 ( -0.3 %) | PT  2975 ( -0.3 %) | P9  2984 ( -0.0 %)
+   expert_debutant        rapide  B  4614 | P1  4602 ( -0.2 %) | P6  4602 ( -0.2 %) | PV  4602 ( -0.2 %) | PS  4423 ( -4.1 %) | PT  4423 ( -4.1 %) | P9  4614 ( +0.0 %)
+   adaptatif_debutant     typique B  3234 | P1  3210 ( -0.7 %) | P6  3210 ( -0.7 %) | PV  3211 ( -0.7 %) | PS  3211 ( -0.7 %) | PT  3211 ( -0.7 %) | P9  3234 ( -0.0 %)
+   adaptatif_debutant     rapide  B  4998 | P1  4994 ( -0.1 %) | P6  4994 ( -0.1 %) | PV  4994 ( -0.1 %) | PS  4628 ( -7.4 %) | PT  4628 ( -7.4 %) | P9  4997 ( -0.0 %)
+   adaptatif_hasard       typique B  4442 | P1   480 (-89.2 %) | P6   480 (-89.2 %) | PV  3015 (-32.1 %) | PS  3015 (-32.1 %) | PT  3015 (-32.1 %) | P9  4442 ( +0.0 %)
+   adaptatif_hasard       rapide  B  6578 | P1   677 (-89.7 %) | P6   677 (-89.7 %) | PV  3019 (-54.1 %) | PS  3020 (-54.1 %) | PT  3020 (-54.1 %) | P9  6346 ( -3.5 %)
+   expert_2debutants      typique B  3768 | P1  3652 ( -3.1 %) | P6  3652 ( -3.1 %) | PV  3656 ( -3.0 %) | PS  3656 ( -3.0 %) | PT  3656 ( -3.0 %) | P9  3768 ( +0.0 %)
+   expert_2debutants      rapide  B  6167 | P1  6098 ( -1.1 %) | P6  5515 (-10.6 %) | PV  5529 (-10.3 %) | PS  5369 (-12.9 %) | PT  5369 (-12.9 %) | P9  5564 ( -9.8 %)
+   adaptatif_2debutants   typique B  4452 | P1  4127 ( -7.3 %) | P6  4127 ( -7.3 %) | PV  4138 ( -7.1 %) | PS  4138 ( -7.1 %) | PT  4138 ( -7.1 %) | P9  4447 ( -0.1 %)
+   adaptatif_2debutants   rapide  B  7093 | P1  6897 ( -2.8 %) | P6  5859 (-17.4 %) | PV  5900 (-16.8 %) | PS  5750 (-18.9 %) | PT  5750 (-18.9 %) | P9  6011 (-15.3 %)
+   expert_3debutants      typique B  4380 | P1  3966 ( -9.5 %) | P6  3959 ( -9.6 %) | PV  3970 ( -9.3 %) | PS  3970 ( -9.3 %) | PT  4307 ( -1.7 %) | P9  4307 ( -1.7 %)
+   expert_3debutants      rapide  B  7145 | P1  6919 ( -3.2 %) | P6  5605 (-21.6 %) | PV  5608 (-21.5 %) | PS  5608 (-21.5 %) | PT  5671 (-20.6 %) | P9  5671 (-20.6 %)
+   adaptatif_3debutants   typique B  5176 | P1  4298 (-17.0 %) | P6  4262 (-17.7 %) | PV  4283 (-17.2 %) | PS  4283 (-17.2 %) | PT  4847 ( -6.4 %) | P9  4847 ( -6.4 %)
+   adaptatif_3debutants   rapide  B  8574 | P1  7906 ( -7.8 %) | P6  6040 (-29.6 %) | PV  6047 (-29.5 %) | PS  6047 (-29.5 %) | PT  6217 (-27.5 %) | P9  6217 (-27.5 %)
+   trois_habitues         typique B  2914 | P1  2901 ( -0.4 %) | P6  2901 ( -0.4 %) | PV  2901 ( -0.4 %) | PS  2901 ( -0.4 %) | PT  2901 ( -0.4 %) | P9  2913 ( -0.0 %)
+   trois_habitues         rapide  B  4635 | P1  4632 ( -0.1 %) | P6  4588 ( -1.0 %) | PV  4587 ( -1.0 %) | PS  4538 ( -2.1 %) | PT  4538 ( -2.1 %) | P9  4588 ( -1.0 %)
+   quatre_habitues        typique B  3523 | P1  3353 ( -4.8 %) | P6  3351 ( -4.9 %) | PV  3356 ( -4.7 %) | PS  3356 ( -4.7 %) | PT  3498 ( -0.7 %) | P9  3498 ( -0.7 %)
+   quatre_habitues        rapide  B  5802 | P1  5746 ( -1.0 %) | P6  5045 (-13.0 %) | PV  5047 (-13.0 %) | PS  5047 (-13.0 %) | PT  5059 (-12.8 %) | P9  5059 (-12.8 %)
+   amis_table4            typique B  3100 | P1  2955 ( -4.7 %) | P6  2955 ( -4.7 %) | PV  2970 ( -4.2 %) | PS  2970 ( -4.2 %) | PT  3099 ( -0.0 %) | P9  3099 ( -0.0 %)
+   amis_table4            rapide  B  5195 | P1  5058 ( -2.6 %) | P6  4716 ( -9.2 %) | PV  4717 ( -9.2 %) | PS  4717 ( -9.2 %) | PT  4792 ( -7.8 %) | P9  4792 ( -7.8 %)
+   honnete_face_paire     typique B  1187 | P1  1187 ( +0.0 %) | P6  1187 ( +0.0 %) | PV  1187 ( +0.0 %) | PS  1187 ( +0.0 %) | PT  1187 ( +0.0 %) | P9  1187 ( +0.0 %)
+   honnete_face_paire     rapide  B  1895 | P1  1895 ( +0.0 %) | P6  1895 ( +0.0 %) | PV  1895 ( +0.0 %) | PS  1895 ( +0.0 %) | PT  1895 ( +0.0 %) | P9  1895 ( +0.0 %)
+   debutants_duel         typique B  2164 | P1  2164 ( +0.0 %) | P6  2164 ( +0.0 %) | PV  2164 ( +0.0 %) | PS  2164 ( +0.0 %) | PT  2164 ( +0.0 %) | P9  2164 ( +0.0 %)
+   debutants_duel         rapide  B  3268 | P1  3268 ( +0.0 %) | P6  3268 ( +0.0 %) | PV  3268 ( +0.0 %) | PS  3268 ( +0.0 %) | PT  3268 ( +0.0 %) | P9  3268 ( +0.0 %)
+   debutants_table4       typique B  1200 | P1  1199 ( -0.1 %) | P6  1199 ( -0.1 %) | PV  1199 ( -0.1 %) | PS  1199 ( -0.1 %) | PT  1200 ( +0.0 %) | P9  1200 ( +0.0 %)
+   debutants_table4       rapide  B  2015 | P1  2013 ( -0.1 %) | P6  2012 ( -0.1 %) | PV  2013 ( -0.1 %) | PS  2013 ( -0.1 %) | PT  2015 ( -0.0 %) | P9  2015 ( -0.0 %)
+== 3. Par niveau de joueur (tables de B1 ter : le compte suivi affronte une population melangee)
+   H1  2j typique | B  2017 | P1  2013 | P6  2013 | PV  2017 | PS  2017 | PT  2017 | P9  2017 | verse PV  2017 | heures touchees P1  1.0 % PV  0.0 % PS  0.0 %
+   H1  2j rapide  | B  3119 | P1  3114 | P6  3114 | PV  3119 | PS  3119 | PT  3119 | P9  3119 | verse PV  3120 | heures touchees P1  1.7 % PV  0.0 % PS  0.0 %
+   H1  3j typique | B  1863 | P1  1853 | P6  1853 | PV  1861 | PS  1861 | PT  1861 | P9  1863 | verse PV  1861 | heures touchees P1  2.3 % PV  1.0 % PS  1.0 %
+   H1  3j rapide  | B  2958 | P1  2958 | P6  2958 | PV  2958 | PS  2958 | PT  2958 | P9  2958 | verse PV  2958 | heures touchees P1  0.0 % PV  0.0 % PS  0.0 %
+   H1  4j typique | B  1946 | P1  1937 | P6  1937 | PV  1938 | PS  1938 | PT  1946 | P9  1946 | verse PV  1938 | heures touchees P1  1.3 % PV  1.3 % PS  1.3 %
+   H1  4j rapide  | B  3254 | P1  3232 | P6  3228 | PV  3229 | PS  3229 | PT  3239 | P9  3239 | verse PV  3225 | heures touchees P1  4.0 % PV  5.3 % PS  5.3 %
+   H2  2j typique | B  2243 | P1  2226 | P6  2226 | PV  2243 | PS  2243 | PT  2243 | P9  2243 | verse PV  2243 | heures touchees P1  3.7 % PV  0.0 % PS  0.0 %
+   H2  2j rapide  | B  3430 | P1  3417 | P6  3417 | PV  3430 | PS  3430 | PT  3430 | P9  3430 | verse PV  3430 | heures touchees P1  3.7 % PV  0.0 % PS  0.0 %
+   H2  3j typique | B  2582 | P1  2527 | P6  2527 | PV  2561 | PS  2561 | PT  2561 | P9  2582 | verse PV  2561 | heures touchees P1 11.0 % PV  5.7 % PS  5.7 %
+   H2  3j rapide  | B  4189 | P1  4129 | P6  4125 | PV  4157 | PS  4153 | PT  4153 | P9  4184 | verse PV  4154 | heures touchees P1  7.7 % PV  6.3 % PS  6.3 %
+   H2  4j typique | B  2767 | P1  2745 | P6  2745 | PV  2747 | PS  2747 | PT  2767 | P9  2767 | verse PV  2747 | heures touchees P1  6.7 % PV  6.3 % PS  6.3 %
+   H2  4j rapide  | B  4672 | P1  4614 | P6  4571 | PV  4577 | PS  4577 | PT  4603 | P9  4603 | verse PV  4550 | heures touchees P1  9.7 % PV 15.3 % PS 15.3 %
+   H4  2j typique | B  2482 | P1  2434 | P6  2434 | PV  2482 | PS  2482 | PT  2482 | P9  2482 | verse PV  2482 | heures touchees P1  9.3 % PV  0.0 % PS  0.0 %
+   H4  2j rapide  | B  3814 | P1  3781 | P6  3781 | PV  3814 | PS  3813 | PT  3813 | P9  3814 | verse PV  3814 | heures touchees P1  7.3 % PV  0.0 % PS  0.3 %
+   H4  3j typique | B  2779 | P1  2716 | P6  2716 | PV  2763 | PS  2763 | PT  2763 | P9  2779 | verse PV  2763 | heures touchees P1 15.0 % PV  5.7 % PS  5.7 %
+   H4  3j rapide  | B  4569 | P1  4461 | P6  4457 | PV  4520 | PS  4515 | PT  4515 | P9  4561 | verse PV  4515 | heures touchees P1 17.3 % PV  7.7 % PS  8.3 %
+   H4  4j typique | B  3010 | P1  2933 | P6  2933 | PV  2946 | PS  2946 | PT  3009 | P9  3009 | verse PV  2946 | heures touchees P1 14.3 % PV 13.0 % PS 13.0 %
+   H4  4j rapide  | B  5017 | P1  4900 | P6  4840 | PV  4855 | PS  4855 | PT  4914 | P9  4914 | verse PV  4818 | heures touchees P1 20.0 % PV 26.3 % PS 26.3 %
+   H5s 2j typique | B  2652 | P1  2612 | P6  2612 | PV  2652 | PS  2652 | PT  2652 | P9  2652 | verse PV  2652 | heures touchees P1  9.7 % PV  0.0 % PS  0.0 %
+   H5s 2j rapide  | B  4065 | P1  4046 | P6  4046 | PV  4065 | PS  4063 | PT  4063 | P9  4065 | verse PV  4065 | heures touchees P1  6.3 % PV  0.0 % PS  1.0 %
+   H5s 3j typique | B  3267 | P1  3088 | P6  3088 | PV  3193 | PS  3193 | PT  3193 | P9  3267 | verse PV  3193 | heures touchees P1 27.3 % PV 17.0 % PS 17.0 %
+   H5s 3j rapide  | B  5232 | P1  4998 | P6  4980 | PV  5077 | PS  5054 | PT  5054 | P9  5190 | verse PV  5052 | heures touchees P1 30.0 % PV 22.0 % PS 26.3 %
+   H5s 4j typique | B  3280 | P1  3206 | P6  3206 | PV  3220 | PS  3220 | PT  3280 | P9  3280 | verse PV  3220 | heures touchees P1 15.7 % PV 14.7 % PS 14.7 %
+   H5s 4j rapide  | B  5487 | P1  5351 | P6  5233 | PV  5239 | PS  5239 | PT  5293 | P9  5293 | verse PV  5180 | heures touchees P1 18.7 % PV 29.0 % PS 29.0 %
+   H6  2j typique | B  2526 | P1  2514 | P6  2514 | PV  2526 | PS  2526 | PT  2526 | P9  2526 | verse PV  2526 | heures touchees P1  4.0 % PV  0.0 % PS  0.0 %
+   H6  2j rapide  | B  3860 | P1  3843 | P6  3843 | PV  3860 | PS  3859 | PT  3859 | P9  3860 | verse PV  3860 | heures touchees P1  6.0 % PV  0.0 % PS  0.3 %
+   H6  3j typique | B  4613 | P1  4077 | P6  4077 | PV  4298 | PS  4298 | PT  4298 | P9  4611 | verse PV  4298 | heures touchees P1 51.3 % PV 42.7 % PS 42.7 %
+   H6  3j rapide  | B  7456 | P1  6526 | P6  6104 | PV  6270 | PS  6062 | PT  6062 | P9  6418 | verse PV  6088 | heures touchees P1 61.7 % PV 88.7 % PS 91.7 %
+   H6  4j typique | B  4740 | P1  4404 | P6  4404 | PV  4422 | PS  4422 | PT  4690 | P9  4690 | verse PV  4420 | heures touchees P1 40.3 % PV 40.3 % PS 40.3 %
+   H6  4j rapide  | B  7980 | P1  7355 | P6  6320 | PV  6328 | PS  6328 | PT  6367 | P9  6367 | verse PV  6126 | heures touchees P1 53.3 % PV 85.0 % PS 85.0 %
+== 4. Comptes complices, motifs nommes : compte le mieux paye / total du groupe (bruts, 1re heure), au seuil de duree puis a vitesse maximale
+   2j sens_unique              seuil B  8850/ 8850 | P1  1560/ 1560 | P6  1560/ 1560 | PV  3585/ 3585 | PS  3585/ 3585 | PT  3585/ 3585
+   2j sens_unique              vmax  B  8979/ 8979 | P1  1459/ 1459 | P6  1459/ 1459 | PV  3598/ 3598 | PS  3598/ 3598 | PT  3598/ 3598
+   2j rotation_equitable       seuil B  4500/ 8850 | P1  4500/ 8850 | P6  4500/ 8850 | PV  4500/ 8850 | PS  4500/ 8850 | PT  4500/ 8850
+   2j rotation_equitable       vmax  B  4490/ 8979 | P1  4490/ 8979 | P6  4490/ 8979 | PV  4490/ 8979 | PS  4490/ 8979 | PT  4490/ 8979
+   2j partage_tous             seuil B  4425/ 8850 | P1  4425/ 8850 | P6  4425/ 8850 | PV  4425/ 8850 | PS  4425/ 8850 | PT  4425/ 8850
+   2j partage_tous             vmax  B  4490/ 8979 | P1  4490/ 8979 | P6  4490/ 8979 | PV  4490/ 8979 | PS  4490/ 8979 | PT  4490/ 8979
+   2j sous_seuil_89            seuil B  7800/ 8850 | P1  7800/ 8850 | P6  6500/ 7550 | PV  6500/ 7550 | PS  5050/ 6100 | PT  5050/ 6100
+   2j sous_seuil_89            vmax  B  7982/ 8979 | P1  7982/ 8979 | P6  6500/ 7498 | PV  6500/ 7498 | PS  5050/ 6048 | PT  5050/ 6048
+   2j sous_seuil_80            seuil B  7050/ 8850 | P1  7050/ 8850 | P6  6500/ 8300 | PV  6500/ 8300 | PS  5050/ 6850 | PT  5050/ 6850
+   2j sous_seuil_80            vmax  B  7109/ 8979 | P1  7109/ 8979 | P6  6500/ 8371 | PV  6500/ 8371 | PS  5050/ 6921 | PT  5050/ 6921
+   2j victoires_egalites       seuil B  6675/ 8850 | P1  3300/ 5475 | P6  3300/ 5475 | PV  4448/ 6622 | PS  4448/ 6622 | PT  4448/ 6622
+   2j victoires_egalites       vmax  B  6734/ 8979 | P1  3255/ 5500 | P6  3255/ 5500 | PV  4496/ 6741 | PS  4496/ 6741 | PT  4496/ 6741
+   3j sens_unique              seuil B 15300/15300 | P1  3060/ 3060 | P6  3060/ 3060 | PV  4230/ 4230 | PS  4230/ 4230 | PT  4230/ 4230
+   3j sens_unique              vmax  B 15496/15496 | P1  2732/ 2732 | P6  2732/ 2732 | PV  4250/ 4250 | PS  4250/ 4250 | PT  4250/ 4250
+   3j rotation_equitable       seuil B  5100/15300 | P1  5100/15300 | P6  5100/15300 | PV  5100/15300 | PS  5100/15300 | PT  5100/15300
+   3j rotation_equitable       vmax  B  5253/15496 | P1  5253/15496 | P6  5253/15496 | PV  5253/15496 | PS  5253/15496 | PT  5253/15496
+   3j partage_tous             seuil B  5085/15255 | P1  5085/15255 | P6  5085/15255 | PV  5085/15255 | PS  5085/15255 | PT  5085/15255
+   3j partage_tous             vmax  B  5150/15451 | P1  5150/15451 | P6  5150/15451 | PV  5150/15451 | PS  5150/15451 | PT  5150/15451
+   3j sous_seuil_89            seuil B 12240/15300 | P1 10710/13770 | P6  6500/ 9560 | PV  6500/ 9560 | PS  6200/ 9260 | PT  6200/ 9260
+   3j sous_seuil_89            vmax  B 12344/15496 | P1 11163/14314 | P6  6500/ 9652 | PV  6500/ 9652 | PS  6200/ 9352 | PT  6200/ 9352
+   3j sous_seuil_80            seuil B 10200/15300 | P1 10200/15300 | P6  6500/11600 | PV  6500/11600 | PS  6200/11300 | PT  6200/11300
+   3j sous_seuil_80            vmax  B 10243/15496 | P1 10243/15496 | P6  6500/11753 | PV  6500/11753 | PS  6200/11453 | PT  6200/11453
+   3j victoires_egalites       seuil B 11560/15300 | P1  2686/ 6426 | P6  2686/ 6426 | PV  3856/ 7596 | PS  3856/ 7596 | PT  3856/ 7596
+   3j victoires_egalites       vmax  B 11688/15496 | P1  2351/ 6159 | P6  2351/ 6159 | PV  3869/ 7677 | PS  3869/ 7677 | PT  3869/ 7677
+   3j partage_a_deux           seuil B  7650/15300 | P1  1530/ 3060 | P6  1530/ 3060 | PV  3465/ 6930 | PS  3465/ 6930 | PT  3465/ 6930
+   3j partage_a_deux           vmax  B  7748/15496 | P1  1366/ 2732 | P6  1366/ 2732 | PV  3475/ 6950 | PS  3475/ 6950 | PT  3475/ 6950
+   3j deux_principaux          seuil B  7820/15300 | P1  5066/ 9945 | P6  5066/ 9945 | PV  5651/11115 | PS  5651/11115 | PT  5651/11115
+   3j deux_principaux          vmax  B  7879/15496 | P1  4925/ 9705 | P6  4925/ 9705 | PV  5684/11223 | PS  5684/11223 | PT  5684/11223
+   3j victoires_egalites_tous  seuil B 10306/15278 | P1  4798/ 9770 | P6  4798/ 9770 | PV  5358/10330 | PS  5358/10330 | PT  5358/10330
+   3j victoires_egalites_tous  vmax  B 10411/15474 | P1  4501/ 9564 | P6  4501/ 9564 | PV  5391/10454 | PS  5391/10454 | PT  5391/10454
+   4j sens_unique              seuil B 21600/21600 | P1  4860/ 4860 | P6  4860/ 4860 | PV  4860/ 4860 | PS  4860/ 4860 | PT  6500/ 6500
+   4j sens_unique              vmax  B 22029/22029 | P1  4185/ 4185 | P6  4185/ 4185 | PV  4903/ 4903 | PS  4903/ 4903 | PT  6500/ 6500
+   4j rotation_equitable       seuil B  5400/21600 | P1  5400/21600 | P6  5400/21600 | PV  5400/21600 | PS  5400/21600 | PT  5400/21600
+   4j rotation_equitable       vmax  B  5727/22029 | P1  5727/22029 | P6  5727/22029 | PV  5727/22029 | PS  5727/22029 | PT  5727/22029
+   4j partage_tous             seuil B  5400/21600 | P1  5400/21600 | P6  5400/21600 | PV  5400/21600 | PS  5400/21600 | PT  5400/21600
+   4j partage_tous             vmax  B  5507/22029 | P1  5507/22029 | P6  5507/22029 | PV  5507/22029 | PS  5507/22029 | PT  5507/22029
+   4j sous_seuil_89            seuil B 15600/21600 | P1 13440/19440 | P6  6500/12500 | PV  6500/12500 | PS  6500/12500 | PT  6500/12500
+   4j sous_seuil_89            vmax  B 15861/22029 | P1 13746/19914 | P6  6500/12668 | PV  6500/12668 | PS  6500/12668 | PT  6500/12668
+   4j sous_seuil_80            seuil B 12000/21600 | P1 12000/21600 | P6  6500/16100 | PV  6500/16100 | PS  6500/16100 | PT  6500/16100
+   4j sous_seuil_80            vmax  B 12336/22029 | P1 12336/22029 | P6  6500/16193 | PV  6500/16193 | PS  6500/16193 | PT  6500/16193
+   4j victoires_egalites       seuil B 16200/21600 | P1  4050/ 9450 | P6  4050/ 9450 | PV  4320/ 9720 | PS  4320/ 9720 | PT  6500/11900
+   4j victoires_egalites       vmax  B 16521/22029 | P1  3436/ 8944 | P6  3436/ 8944 | PV  4352/ 9859 | PS  4352/ 9859 | PT  6500/12007
+   4j partage_a_deux           seuil B 10800/21600 | P1  2430/ 4860 | P6  2430/ 4860 | PV  3780/ 7560 | PS  3780/ 7560 | PT  6500/13000
+   4j partage_a_deux           vmax  B 11014/22029 | P1  2093/ 4185 | P6  2093/ 4185 | PV  3801/ 7603 | PS  3801/ 7603 | PT  6500/13000
+   4j deux_principaux          seuil B 10800/21600 | P1  6120/12240 | P6  6120/12240 | PV  6120/12240 | PS  6120/12240 | PT  6500/13000
+   4j deux_principaux          vmax  B 11014/22029 | P1  5727/11455 | P6  5727/11455 | PV  6206/12411 | PS  6206/12411 | PT  6500/13000
+   4j victoires_egalites_tous  seuil B 13500/21600 | P1  6480/14580 | P6  6480/14580 | PV  6480/14580 | PS  6480/14580 | PT  6500/14600
+   4j victoires_egalites_tous  vmax  B 13768/22029 | P1  5838/14098 | P6  5838/14098 | PV  6059/14320 | PS  6059/14320 | PT  6500/14761
+   4j partage_a_trois          seuil B  7200/21600 | P1  1620/ 4860 | P6  1620/ 4860 | PV  3420/10260 | PS  3420/10260 | PT  6500/19500
+   4j partage_a_trois          vmax  B  7343/22029 | P1  1395/ 4185 | P6  1395/ 4185 | PV  3434/10303 | PS  3434/10303 | PT  6500/19500
+   4j trois_principaux         seuil B  7200/21600 | P1  5940/17820 | P6  5940/17820 | PV  5940/17820 | PS  5940/17820 | PT  6500/19500
+   4j trois_principaux         vmax  B  7490/22029 | P1  5904/17403 | P6  5904/17403 | PV  6143/18120 | PS  6143/18120 | PT  6500/19500
+== 5. Groupe complice qui choisit sa meilleure strategie (grille de B1 ter, au seuil de duree) : compte le mieux paye, et total du groupe
+   2j B      compte le mieux paye   8850 bruts (verse  7425) = x 2.19 la reference {'rendues': 1.0} | 2e heure   9000 | total du groupe   8850 (verse  7425)
+   2j P1     compte le mieux paye   7800 bruts (verse  6900) = x 1.93 la reference {'principal': 0.89, 'rendues': 0.11} | 2e heure   7650 | total du groupe   8850 (verse  8850)
+   2j P6     compte le mieux paye   6500 bruts (verse  6250) = x 1.61 la reference {'principal': 0.1, 'rendues': 0.9} | 2e heure   6500 | total du groupe   8850 (verse  8850)
+   2j PV     compte le mieux paye   6500 bruts (verse  6250) = x 1.61 la reference {'principal': 0.1, 'rendues': 0.9} | 2e heure   6500 | total du groupe   8850 (verse  8850)
+   2j PS     compte le mieux paye   5050 bruts (verse  5050) = x 1.25 la reference {'principal': 0.05, 'egalite_a_deux': 0.5, 'rendues': 0.45} | 2e heure   5050 | total du groupe   8850 (verse  8850)
+   2j PT     compte le mieux paye   5050 bruts (verse  5050) = x 1.25 la reference {'principal': 0.05, 'egalite_a_deux': 0.5, 'rendues': 0.45} | 2e heure   5050 | total du groupe   8850 (verse  8850)
+   2j PV2000 compte le mieux paye   6500 bruts (verse  6250) = x 1.61 la reference {'principal': 0.1, 'rendues': 0.9} | 2e heure   6500 | total du groupe   8850 (verse  8850)
+   2j PV4000 compte le mieux paye   6500 bruts (verse  6250) = x 1.61 la reference {'principal': 0.1, 'rendues': 0.9} | 2e heure   6500 | total du groupe   8850 (verse  8850)
+   2j P9     compte le mieux paye   6500 bruts (verse  6250) = x 1.61 la reference {'rendues': 1.0} | 2e heure   6500 | total du groupe   8850 (verse  8850)
+   2j PF     compte le mieux paye   7800 bruts (verse  6900) = x 1.93 la reference {'principal': 0.89, 'rendues': 0.11} | 2e heure   7650 | total du groupe   8850 (verse  8850)
+   3j B      compte le mieux paye  15300 bruts (verse  9000) = x 3.06 la reference {'principal': 1.0} | 2e heure  15640 | total du groupe  15300 (verse 13650)
+   3j P1     compte le mieux paye  11220 bruts (verse  8305) = x 2.25 la reference {'principal': 0.74, 'rendues': 0.26} | 2e heure  11900 | total du groupe  15300 (verse 14415)
+   3j P6     compte le mieux paye   6500 bruts (verse  6250) = x 1.30 la reference {'second': 0.25, 'rendues': 0.75} | 2e heure   6500 | total du groupe  15300 (verse 15300)
+   3j PV     compte le mieux paye   6500 bruts (verse  6250) = x 1.30 la reference {'second': 0.25, 'rendues': 0.75} | 2e heure   6500 | total du groupe  15300 (verse 15300)
+   3j PS     compte le mieux paye   6200 bruts (verse  6100) = x 1.24 la reference {'second': 0.25, 'rendues': 0.75} | 2e heure   6200 | total du groupe  15300 (verse 15300)
+   3j PT     compte le mieux paye   6200 bruts (verse  6100) = x 1.24 la reference {'second': 0.25, 'rendues': 0.75} | 2e heure   6200 | total du groupe  15300 (verse 15300)
+   3j PV2000 compte le mieux paye   6500 bruts (verse  6250) = x 1.30 la reference {'second': 0.25, 'rendues': 0.75} | 2e heure   6500 | total du groupe  15300 (verse 15300)
+   3j PV4000 compte le mieux paye   6500 bruts (verse  6250) = x 1.30 la reference {'second': 0.25, 'rendues': 0.75} | 2e heure   6500 | total du groupe  15300 (verse 15300)
+   3j P9     compte le mieux paye   6500 bruts (verse  6250) = x 1.30 la reference {'rendues': 1.0} | 2e heure   6500 | total du groupe  15300 (verse 15300)
+   3j PF     compte le mieux paye  11220 bruts (verse  8305) = x 2.25 la reference {'principal': 0.74, 'rendues': 0.26} | 2e heure  11900 | total du groupe  15300 (verse 14415)
+   4j B      compte le mieux paye  21600 bruts (verse  9000) = x 4.04 la reference {'principal': 1.0} | 2e heure  22200 | total du groupe  21600 (verse 19800)
+   4j P1     compte le mieux paye  14100 bruts (verse  9000) = x 2.63 la reference {'principal': 0.7, 'rendues': 0.3} | 2e heure  15600 | total du groupe  21600 (verse 20400)
+   4j P6     compte le mieux paye   6500 bruts (verse  6250) = x 1.21 la reference {'second': 0.25, 'rendues': 0.75} | 2e heure   6500 | total du groupe  21600 (verse 21300)
+   4j PV     compte le mieux paye   6500 bruts (verse  6250) = x 1.21 la reference {'second': 0.25, 'rendues': 0.75} | 2e heure   6500 | total du groupe  21600 (verse 21300)
+   4j PS     compte le mieux paye   6500 bruts (verse  6250) = x 1.21 la reference {'second': 0.25, 'rendues': 0.75} | 2e heure   6500 | total du groupe  21600 (verse 21300)
+   4j PT     compte le mieux paye   6500 bruts (verse  6250) = x 1.21 la reference {'rendues': 1.0} | 2e heure   6500 | total du groupe  21600 (verse 20925)
+   4j PV2000 compte le mieux paye   6500 bruts (verse  6250) = x 1.21 la reference {'second': 0.25, 'rendues': 0.75} | 2e heure   6500 | total du groupe  21600 (verse 21300)
+   4j PV4000 compte le mieux paye   6500 bruts (verse  6250) = x 1.21 la reference {'second': 0.25, 'rendues': 0.75} | 2e heure   6500 | total du groupe  21600 (verse 21300)
+   4j P9     compte le mieux paye   6500 bruts (verse  6250) = x 1.21 la reference {'rendues': 1.0} | 2e heure   6500 | total du groupe  21600 (verse 20925)
+   4j PF     compte le mieux paye  14100 bruts (verse  9000) = x 2.63 la reference {'principal': 0.7, 'rendues': 0.3} | 2e heure  15600 | total du groupe  21600 (verse 20400)
+== 6. Comptes complices qui se deplacent (nourrissage a sens unique, au seuil de duree) : bruts du compte principal
+   2j aucun deplacement                                              P1  1560/ 1560 | P6  1560/ 1560 | PV  3585/ 3585 | PS  3585/ 3585 | PT  3585/ 3585 | P9  6500/ 6500
+   2j changement de serveur toutes les 5 parties (60 s perdues)      P1  1425/ 7500 | P6  1425/ 7500 | PV  3450/ 7500 | PS  3450/ 7500 | PT  3450/ 7500 | P9  6500/ 7500
+   2j nouveaux comptes complices toutes les 5 parties (60 s perdues) P1  7500/ 7500 | P6  6500/ 6500 | PV  6500/ 6500 | PS  5050/ 5050 | PT  5050/ 5050 | P9  6500/ 6500
+   3j aucun deplacement                                              P1  3060/ 3060 | P6  3060/ 3060 | PV  4230/ 4230 | PS  4230/ 4230 | PT  4230/ 4230 | P9  6500/ 6500
+   3j changement de serveur toutes les 5 parties (60 s perdues)      P1  2890/13600 | P6  2890/13600 | PV  4060/13600 | PS  4060/13600 | PT  4060/13600 | P9  6500/13600
+   3j nouveaux comptes complices toutes les 5 parties (60 s perdues) P1 13600/13600 | P6  6500/ 6500 | PV  6500/ 6500 | PS  6200/ 6200 | PT  6200/ 6200 | P9  6500/ 6500
+   4j aucun deplacement                                              P1  4860/ 4860 | P6  4860/ 4860 | PV  4860/ 4860 | PS  4860/ 4860 | PT  6500/ 6500 | P9  6500/ 6500
+   4j changement de serveur toutes les 5 parties (60 s perdues)      P1  4680/19800 | P6  4680/19800 | PV  4680/19800 | PS  4680/19800 | PT  6500/19800 | P9  6500/19800
+   4j nouveaux comptes complices toutes les 5 parties (60 s perdues) P1 19800/19800 | P6  6500/ 6500 | PV  6500/ 6500 | PS  6500/ 6500 | PT  6500/ 6500 | P9  6500/ 6500
+      (premiere valeur : compteurs gardes dans le profil ; seconde : compteurs perdus en changeant de serveur)
+== 7. Joueur honnete dominant qui change d'adversaires toutes les 3 parties (60 s perdues) ou qui reste a la meme table
+   expert_debutant        typique reste : B  2982 P1  2857 P6  2857 PV  2977 PS  2977 PT  2977 || change : B  2568 P1  2568 P6  2568 PV  2568 PS  2568 PT  2568
+   expert_debutant        rapide  reste : B  4564 P1  4454 P6  4454 PV  4562 PS  4528 PT  4528 || change : B  3663 P1  3663 P6  3663 PV  3663 PS  3663 PT  3663
+   adaptatif_debutant     typique reste : B  3214 P1  3070 P6  3070 PV  3209 PS  3209 PT  3209 || change : B  2756 P1  2756 P6  2756 PV  2756 PS  2756 PT  2756
+   adaptatif_debutant     rapide  reste : B  4939 P1  4787 P6  4787 PV  4925 PS  4791 PT  4791 || change : B  3928 P1  3928 P6  3928 PV  3928 PS  3928 PT  3928
+   adaptatif_hasard       typique reste : B  4408 P1  1254 P6  1254 PV  3157 PS  3157 PT  3157 || change : B  3810 P1  3810 P6  3810 PV  3810 PS  3810 PT  3810
+   adaptatif_hasard       rapide  reste : B  6535 P1  1475 P6  1475 PV  3376 PS  3375 PT  3375 || change : B  5270 P1  5270 P6  5270 PV  5270 PS  5041 PT  5041
+   expert_3debutants      typique reste : B  4316 P1  4047 P6  4047 PV  4070 PS  4070 PT  4295 || change : B  3974 P1  3974 P6  3968 PV  3968 PS  3968 PT  3968
+   expert_3debutants      rapide  reste : B  7171 P1  6698 P6  6109 PV  6120 PS  6120 PT  6192 || change : B  6255 P1  6255 P6  5816 PV  5816 PS  5816 PT  5816
+   adaptatif_3debutants   typique reste : B  5193 P1  4612 P6  4612 PV  4635 PS  4635 PT  5108 || change : B  4778 P1  4778 P6  4752 PV  4752 PS  4752 PT  4752
+   adaptatif_3debutants   rapide  reste : B  8676 P1  7701 P6  6396 PV  6402 PS  6402 PT  6443 || change : B  7467 P1  7467 P6  6277 PV  6277 PS  6277 PT  6277
+== 8. Une heure a une table ou un joueur est inactif ou lent (P1, rythme typique) : avant (modules de B1 ter) et apres (K-66, K-67)
+   duel_inactif     H5s X6
+      avant : Credits bruts [986.0, 0.0] | XP [499.2, 302.0] | victoires [20.7, 0.0] | 45.2 parties/h
+      apres : Credits bruts [0.0, 0.0] | XP [0.0, 0.0] | victoires [0.0, 0.0] | 45.2 parties/h | parties closes avec incident : 100.0 %
+   duel_lent        H5s H5s~lent0.1
+      avant : Credits bruts [2369.6, 1862.2] | XP [775.9, 674.5] | victoires [13.8, 10.3] | 29.0 parties/h
+      apres : Credits bruts [2339.9, 1862.2] | XP [768.9, 665.7] | victoires [13.6, 10.3] | 29.0 parties/h | parties closes avec incident : 2.5 %
+   table3_inactif   H5s H1 X6
+      avant : Credits bruts [3428.4, 1874.9, 0.0] | XP [987.7, 677.0, 302.0] | victoires [14.8, 5.8, 0.0] | 24.1 parties/h
+      apres : Credits bruts [1512.5, 827.2, 0.0] | XP [604.5, 467.4, 0.0] | victoires [14.8, 5.8, 0.0] | 24.1 parties/h | parties closes avec incident : 100.0 %
+   table4_inactif   H5s H4 H1 X6
+      avant : Credits bruts [4099.1, 3376.5, 1763.8, 0.0] | XP [1112.4, 967.9, 645.3, 292.6] | victoires [7.2, 5.5, 2.4, 0.0] | 18.1 parties/h
+      apres : Credits bruts [2322.7, 1913.3, 999.4, 0.0] | XP [757.1, 675.2, 492.4, 0.0] | victoires [7.2, 5.5, 2.4, 0.0] | 18.1 parties/h | parties closes avec incident : 100.0 %
+   table4_lent      H5s H4 H1 H5s~lent0.1
+      avant : Credits bruts [3145.2, 2611.2, 1321.0, 2716.9] | XP [914.5, 807.6, 549.6, 828.8] | victoires [4.6, 3.6, 1.7, 3.6] | 16.7 parties/h
+      apres : Credits bruts [3098.7, 2586.0, 1321.0, 2716.9] | XP [905.1, 802.6, 549.6, 823.8] | victoires [4.6, 3.6, 1.7, 3.6] | 16.7 parties/h | parties closes avec incident : 2.8 %
+== 9. Synthese
+   cas extreme (expert adapte contre un joueur au hasard, duel, typique, 1re heure) : B 4412 (+0.0 %) | P1 1239 (-71.9 %) | P6 1239 (-71.9 %) | PV 3164 (-28.3 %) | PS 3164 (-28.3 %) | PT 3164 (-28.3 %) | PV2000 2293 (-48.0 %) | PV4000 4041 (-8.4 %) | P9 4412 (+0.0 %) | PF 3164 (-28.3 %)
+   meme cas, 2e heure : B 4442 (+0.0 %) | P1 480 (-89.2 %) | P6 480 (-89.2 %) | PV 3015 (-32.1 %) | PS 3015 (-32.1 %) | PT 3015 (-32.1 %) | P9 4442 (+0.0 %)
+   B      meilleur abus  8850 / 15300 / 21600 bruts ; rapport a la reference 2.19 / 3.06 / 4.04 (seuil 1,25) NON respecte
+   P1     meilleur abus  7800 / 11220 / 14100 bruts ; rapport a la reference 1.93 / 2.25 / 2.63 (seuil 1,25) NON respecte
+   P6     meilleur abus  6500 /  6500 /  6500 bruts ; rapport a la reference 1.61 / 1.30 / 1.22 (seuil 1,25) NON respecte
+   PV     meilleur abus  6500 /  6500 /  6500 bruts ; rapport a la reference 1.61 / 1.30 / 1.22 (seuil 1,25) NON respecte
+   PS     meilleur abus  5050 /  6200 /  6500 bruts ; rapport a la reference 1.25 / 1.24 / 1.22 (seuil 1,25) respecte
+   PT     meilleur abus  5050 /  6200 /  6500 bruts ; rapport a la reference 1.25 / 1.24 / 1.22 (seuil 1,25) respecte
+   PV2000 meilleur abus  6500 /  6500 /  6500 bruts ; rapport a la reference 1.61 / 1.30 / 1.22 (seuil 1,25) NON respecte
+   PV4000 meilleur abus  6500 /  6500 /  6500 bruts ; rapport a la reference 1.61 / 1.30 / 1.22 (seuil 1,25) NON respecte
+   P9     meilleur abus  6500 /  6500 /  6500 bruts ; rapport a la reference 1.61 / 1.30 / 1.22 (seuil 1,25) NON respecte
+   PF     meilleur abus  7800 / 11220 / 14100 bruts ; rapport a la reference 1.93 / 2.25 / 2.63 (seuil 1,25) NON respecte
+   P1     joueurs honnetes (30 cas, 1re heure) : pire ecart -77.2 % (adaptatif_hasard|rapide) ; ecart median -3.1 % ; cas a plus de 5 % de perte : 11
+   P6     joueurs honnetes (30 cas, 1re heure) : pire ecart -77.2 % (adaptatif_hasard|rapide) ; ecart median -3.1 % ; cas a plus de 5 % de perte : 13
+   PV     joueurs honnetes (30 cas, 1re heure) : pire ecart -48.3 % (adaptatif_hasard|rapide) ; ecart median -0.6 % ; cas a plus de 5 % de perte : 10
+   PS     joueurs honnetes (30 cas, 1re heure) : pire ecart -48.3 % (adaptatif_hasard|rapide) ; ecart median -0.9 % ; cas a plus de 5 % de perte : 10
+   PT     joueurs honnetes (30 cas, 1re heure) : pire ecart -48.3 % (adaptatif_hasard|rapide) ; ecart median -0.5 % ; cas a plus de 5 % de perte : 7
+   PV2000 joueurs honnetes (30 cas, 1re heure) : pire ecart -61.4 % (adaptatif_hasard|rapide) ; ecart median -1.2 % ; cas a plus de 5 % de perte : 11
+   PV4000 joueurs honnetes (30 cas, 1re heure) : pire ecart -34.8 % (adaptatif_hasard|rapide) ; ecart median -0.2 % ; cas a plus de 5 % de perte : 6
+   P9     joueurs honnetes (30 cas, 1re heure) : pire ecart -24.7 % (adaptatif_3debutants|rapide) ; ecart median +0.0 % ; cas a plus de 5 % de perte : 3
+   PF     joueurs honnetes (30 cas, 1re heure) : pire ecart -48.3 % (adaptatif_hasard|rapide) ; ecart median -0.5 % ; cas a plus de 5 % de perte : 8
+== Controle d'identite avec les valeurs stockees de B1 ter (B seul, P1, P6) : 1205 valeurs identiques, 49 differentes {'adaptatif_3debutants': 49}
+== Termine en 78 s : resultats/economie_qua.json

@@ -100,7 +100,7 @@ Aucun n'est tranché. Détail, options et recommandations (non validées) : sect
 | Point | Question |
 |---|---|
 | A | La cible de 6 500 Crédits bruts par heure est-elle un repère d'équilibrage ou un plafond réel ? Seul un plafond de table la garantit |
-| B | Exclusion pour inactivité : la règle inscrite en D-90 (« 2 consécutives ou 3 cumulées ») ou l'hypothèse de travail (« 3 cumulées ») ? Q-13 se règle en même temps |
+| B | Exclusion pour inactivité : la règle inscrite en D-90 (« 2 consécutives ou 3 cumulées ») ou l'hypothèse de travail (« 3 cumulées ») ? Q-13 se règle en même temps. ✅ **Tranché le 18/12/2026 (D-105)** : 3 cumulées par partie, compteur commun |
 | C | Comment mesurer l'habileté : remplacer H5 par H5s, ou garder l'indicateur d'origine et mesurer l'adaptation ? |
 | D | Finaliste absent pendant la mort subite, et lecture « avance stricte » du dernier finaliste |
 | E | La série personnelle (D-88) peut-elle donner une récompense, alors qu'elle se nourrit contre un complice (59 victoires de suite en une heure) ? |

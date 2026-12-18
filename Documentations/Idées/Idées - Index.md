@@ -83,6 +83,8 @@ Retour : [[Accueil]].
 
     **18/12/2026 (D-104)** : (s) **retenue en principe** (plafond réel de 6 500 bruts, commun aux tables de bluff, montant provisoire) et (r) **retenue comme hypothèse privilégiée** : ces deux points sont désormais dans [[Décisions validées]] ; (t) sous-plafonds **non validés**, à réévaluer après les essais réels ; (u) devenue une **exigence** de D-104 (avertissement discret, rendement connu avant la partie, temps avant le retour des gains, explication sans accusation, affichage Art déco).
 
+    **18/12/2026 (D-105)** : dans (v), « l'expiration d'un remplaçant lui est comptée » est **validée** (décision obligatoire, comptée dans son propre compteur) ; le reste de (v) reste une lecture de travail (Q-22).
+
     Voir [[Table de bluff - B1 quater (contre-vérification et corrections)]].
 
 - **Azure Network, Sapphire Control, Cœur de Saphir** : configurations prêtes, mais **ne pas commencer** sans demande (D-21). Voir [[Salon Saphir]].

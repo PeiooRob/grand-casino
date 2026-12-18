@@ -1,0 +1,231 @@
+{
+ "N": 3000,
+ "mesures": {
+  "absences_finales": {
+   "finales": 2833,
+   "avec_action_manquee": 1104,
+   "victoire_seule_ayant_manque": 137,
+   "part_ayant_manque": 629,
+   "victoire_seule_derniere_absence": 58,
+   "part_derniere_absence": 374
+  },
+  "reseau": {
+   "parties": 3000,
+   "suspensions": 507,
+   "sieges_perdus": 647,
+   "absents_resultat": 267,
+   "finales": 577,
+   "finales_ecourtees": 42,
+   "coupures": 2722,
+   "clos_par_suspension": 5
+  },
+  "lents": {
+   "3": {
+    "parties": 3000,
+    "regle_appliquee": 271,
+    "exclus_avant": 115,
+    "exclus_apres": 128,
+    "sieges_lents": 6000
+   },
+   "4": {
+    "parties": 3000,
+    "regle_appliquee": 274,
+    "exclus_avant": 132,
+    "exclus_apres": 152,
+    "sieges_lents": 9000
+   }
+  }
+ },
+ "controles": [
+  {
+   "nom": "AVANT (B1 ter inchange) : le remplacant laisse expirer son delai, aucune expiration n'est comptee",
+   "ok": true,
+   "detail": "expirations par siege [0, 0, 0] ; decisions expirees 0 ; finale [(0, 0, 2, 'croit'), (1, 6, 2, 'croit'), (2, 1, 0, 'croit')]"
+  },
+  {
+   "nom": "APRES : l'expiration est comptee une fois, au remplacant seul ; rien pour le joueur deconnecte",
+   "ok": true,
+   "detail": "expirations par siege [0, 0, 1] ; decisions expirees 1 ; absences reconnues [0, 1, 0] ; sollicitations du remplacant ['dec', 'dec', 'ann']"
+  },
+  {
+   "nom": "  le coup reste resolu par « croire » et l'issue de cette partie ne change pas (une seule expiration)",
+   "ok": true,
+   "detail": "parts [0.333, 0.333, 0.333]"
+  },
+  {
+   "nom": "  lecture de comparaison remplacant=\"libre\" : resultat identique a B1 ter",
+   "ok": true,
+   "detail": "expirations par siege [0, 0, 0]"
+  },
+  {
+   "nom": "AVANT : avec deux expirations deja comptees, le remplacant muet reste finaliste et partage la recompense",
+   "ok": true,
+   "detail": "expirations [0, 0, 2] ; parts [0.333, 0.333, 0.333]"
+  },
+  {
+   "nom": "APRES : troisieme delai expire -> exclu pour inactivite, elimine de la finale, aucune part",
+   "ok": true,
+   "detail": "expirations [0, 0, 3] ; exclus [False, False, True] ; parts [0.5, 0.5, 0.0]"
+  },
+  {
+   "nom": "  cloture : l'exclu ne recoit ni Credit, ni XP, ni progression ; les deux autres se partagent le palier",
+   "ok": true,
+   "detail": "statuts ['partage', 'partage', 'exclu'] ; Credits [170, 170, 0] ; palier 3"
+  },
+  {
+   "nom": "  le joueur deconnecte n'est jamais sanctionne pour le silence de son remplacant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "nom": "remplacant qui decide a la main : aucune expiration, une action manuelle de plus pour lui",
+   "ok": true,
+   "detail": "expirations [0, 0, 0]"
+  },
+  {
+   "nom": "remplacant lui-meme deconnecte (deconnexion reconnue) : « croire », personne n'est sanctionne (regle inchangee, a preciser)",
+   "ok": true,
+   "detail": "expirations [0, 0, 0] ; absences [0, 1, 1] ; premier coup de la finale (0, 0, 2, 'croit')"
+  },
+  {
+   "nom": "deux finalistes, decideur deconnecte : aucun remplacant possible, « croire », aucune expiration comptee",
+   "ok": true,
+   "detail": "expirations [0, 0] ; absences [0, 1]"
+  },
+  {
+   "nom": "meme regle pendant les trois tours normaux (decideur deconnecte, remplacant muet)",
+   "ok": true,
+   "detail": "avant [0, 0, 0] ; apres [0, 0, 1]"
+  },
+  {
+   "nom": "variante « transmission » : le decideur muet ET son remplacant muet sont comptes, chacun pour son propre delai",
+   "ok": true,
+   "detail": "avant [0, 1, 0] ; apres [0, 1, 1]"
+  },
+  {
+   "nom": "duel avec horloge, sans coupure : meme partie que sans horloge, 60 s, aucune suspension",
+   "ok": true,
+   "detail": "duree 60 s ; scores [3, 0]"
+  },
+  {
+   "nom": "retour AVANT le delai autorise (18 s d'absence) : partie suspendue puis reprise, aucune sanction, meme resultat",
+   "ok": true,
+   "detail": "suspension [(16.0, 14.0)] ; absence cumulee 18 s ; duree 74 s ; statuts ['victoire', 'defaite']"
+  },
+  {
+   "nom": "retour APRES le delai autorise (38 s) : siege perdu a 30 s d'absence, la partie s'arrete avant son retour",
+   "ok": true,
+   "detail": "siege perdu a t = 42 s ; fin a t = 42 s ; dernier coup (1, 0, 0, 'parti') ; scores figes [1, 0]"
+  },
+  {
+   "nom": "  cloture : deconnexion non recuperee (aucun Credit) ; le restant ne gagne pas avant deux tours complets",
+   "ok": true,
+   "detail": "statuts ['restant_neutre', 'deco_protegee'] ; tours termines [1, 0]"
+  },
+  {
+   "nom": "retour pendant son propre delai de decision : il decide lui-meme avec le temps qui reste, aucune transmission",
+   "ok": true,
+   "detail": "premier coup juge par le siege 1 ; absences [0, 0, 0]"
+  },
+  {
+   "nom": "budget C12 : deux coupures de 14 s (28 s cumulees) -> siege conserve",
+   "ok": true,
+   "detail": "absence cumulee 28 s ; suspensions [(16.0, 10.0), (40.0, 14.0)]"
+  },
+  {
+   "nom": "budget C12 : deux coupures de 20 s -> siege perdu pendant la seconde, a 30 s CUMULEES (et non 30 s par coupure)",
+   "ok": true,
+   "detail": "siege perdu a t = 70 s (10 s apres le debut de la seconde coupure)"
+  },
+  {
+   "nom": "suspensions : chacune <= 30 s, cumul <= 60 s par partie ; chaque joueur garde son propre budget de 30 s",
+   "ok": true,
+   "detail": "suspensions [(6, 19), (45, 15), (70, 10)] ; cumul 44 s ; siege 0 perdu a t = 80 s"
+  },
+  {
+   "nom": "mecanisme : suspension epuisee (30 s) avant le retour -> l'absent est traite comme non recupere, la partie se clot",
+   "ok": true,
+   "detail": "suspension [(16.0, 30.0)] ; motif suspension_epuisee (essai avec une reserve de 45 s)"
+  },
+  {
+   "nom": "decideur deconnecte, remplacant qui decide : +10 s (delai de l'absent), puis decision normale ; personne n'est sanctionne",
+   "ok": true,
+   "detail": "duree 100 s contre 90 s ; juge du premier coup : siege 2"
+  },
+  {
+   "nom": "remplacant muet : il dispose d'un delai ENTIER de 10 s (le retard de l'absent ne lui est pas impute) et lui seul est compte",
+   "ok": true,
+   "detail": "duree 106 s contre 90 s (10 s de l'absent + 10 s du remplacant - 4 s) ; expirations [0, 0, 1]"
+  },
+  {
+   "nom": "temoin sans coupure : egalite persistante en mort subite, partage a deux",
+   "ok": true,
+   "detail": "parts [0.5, 0.5, 0.0] ; duree 110 s"
+  },
+  {
+   "nom": "dernier finaliste connecte, strictement en tete au dernier coup resolu : victoire",
+   "ok": true,
+   "detail": "points de mort subite [1, 0, 0] ; suspension [(106, 25)] ; statuts ['victoire', 'deco_protegee', 'defaite'] ; non-finaliste sollicite : []"
+  },
+  {
+   "nom": "dernier finaliste connecte SANS avance au dernier coup resolu : sa part seulement (1/2), le reste n'est pas verse",
+   "ok": true,
+   "detail": "points de mort subite [0, 0, 0] ; parts [0.5, 0.0, 0.0] ; Credits [170, 0, 0] (palier 3)"
+  },
+  {
+   "nom": "  gel des scores : l'annonce non resolue ne rapporte rien (ni point de mort subite, ni point de partie)",
+   "ok": true,
+   "detail": "scores [3, 3, 0] ; dernier coup (0, 5, 1, 'parti')"
+  },
+  {
+   "nom": "finaliste revenu avant la fin de sa reservation (24 s) : la finale reprend, meme issue que sans coupure",
+   "ok": true,
+   "detail": "parts [0.5, 0.5, 0.0] ; suspension [(96, 19)]"
+  },
+  {
+   "nom": "depart du MENEUR par deconnexion : il ne recoit pas la victoire ; le restant, mene, ne gagne pas non plus",
+   "ok": true,
+   "detail": "scores figes [0, 2] ; statuts ['restant_neutre', 'deco_protegee'] ; XP [16.7, 16.7]"
+  },
+  {
+   "nom": "  deconnexion suivante (non protegee) : defaite, series a 0, aucune XP",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "nom": "depart du MENE apres deux tours : victoire par forfait au prorata (100), scores geles au dernier coup resolu",
+   "ok": true,
+   "detail": "scores [2, 0] (le bluff annonce pendant la coupure n'est pas compte) ; Credits [100, 0]"
+  },
+  {
+   "nom": "ACTION MANQUEE (27 s de coupure en cours de partie, revenu avant la fin) : present au resultat, il gagne normalement",
+   "ok": true,
+   "detail": "actions manquees [0, 0, 1] ; scores [1, 0, 2] ; statuts ['defaite', 'defaite', 'victoire']"
+  },
+  {
+   "nom": "ABSENCE AU RESULTAT (deconnecte 3 s avant la fin, siege encore reserve) : le meneur absent ne gagne pas ; classement des presents",
+   "ok": true,
+   "detail": "scores [1, 0, 3] ; gagnant [0] ; statuts ['victoire', 'defaite', 'deco_protegee'] ; Credits [340, 0, 0]"
+  },
+  {
+   "nom": "  aucune action manquee n'est comptee comme inactivite dans ces deux parties",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "nom": "mesure (modele sans horloge) : une action manquee en finale n'est pas une absence au resultat",
+   "ok": true,
+   "detail": "2833 finales, 1104 avec au moins une action manquee ; victoire seule d'un joueur qui en a manque une : 137 (12.4 %), dont derniere sollicitation absente : 58 (5.3 %) ; part de partage a un tel joueur : 629 (57.0 %), dont derniere sollicitation absente : 374 (33.9 %)"
+  },
+  {
+   "nom": "couche C12 sur 3000 parties aleatoires avec coupures (2 a 4 joueurs) : budgets, presence au resultat, aucune absence comptee comme inactivite",
+   "ok": true,
+   "detail": "0 violation(s) ; parties 3000, suspensions 507, sieges_perdus 647, absents_resultat 267, finales 577, finales_ecourtees 42, coupures 2722, clos_par_suspension 5"
+  },
+  {
+   "nom": "mesure : cout de la regle K-67 pour des joueurs lents assis avec un joueur a la connexion instable",
+   "ok": true,
+   "detail": "3 joueurs : regle appliquee dans 9.0 % des parties ; joueurs lents exclus 1.92 % -> 2.13 % ; 4 joueurs : regle appliquee dans 9.1 % des parties ; joueurs lents exclus 1.47 % -> 1.69 %"
+  }
+ ]
+}

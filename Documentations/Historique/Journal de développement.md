@@ -21,6 +21,15 @@ Retour : [[Accueil]] · Versions : [[Versions et sauvegardes]].
 
 ## Décembre 2026
 
+### 18/12/2026 — Table de bluff : point B tranché (D-105), B1 quater intégré au dépôt (D-106), point C présenté (PC, simulations et documentation seulement)
+- **Point B (D-105)** : exclusion à la 3e expiration cumulée par partie ; exclusion après 2 consécutives supprimée (D-90 modifiée) ; compteur commun (Q-13 tranchée) ; remplaçant compté dans son propre compteur ; conséquences et interface B2 (trois indicateurs Art déco, deux avertissements) inscrites ; délais provisoires. Q-16 tranchée.
+- **Intégration de B1 quater (D-106)** : `Tests/Table de bluff/B1 quater/` (55 fichiers, 2,08 Mo) ; nouveau module `chemins.py` (dépôt : B1 ter lu dans le dossier voisin ; archive du bureau : copies locales) ; mentions de statut actualisées, rapport reconstruit avec un encadré « Statut depuis la remise » ; `outils_empreintes.py` contrôle aussi les 1 194 fichiers de B1 ter relus.
+- **Vérifié** : 173 contrôles sur 173 dans le dépôt et dans une copie déplacée ; contre-vérification 3/3, 33/33, 27/27 ; résultats identiques au bureau hors durées ; aucune ouverture de fichier hors de l'arborescence, casse exacte ; B0, B1, B1 ter, `Scripts/` et archive du bureau inchangés ; confidentialité : 0 occurrence. Non vérifié : essai sur un Mac.
+- `.gitignore` (cache et essai court de B1 quater) et `.graphifyignore` (journaux, rapport HTML et source, fichiers bruts de la contre-vérification, empreintes) complétés.
+- **Point C présenté** (mesure de l'habileté, Q-17), à partir des mesures existantes ; aucun calcul nouveau.
+- Notes mises à jour : décisions (D-90 annotée, D-103 annotée, D-105, D-106), questions ouvertes (Q-13, Q-16, Q-24 closes ; ligne Q-23/Q-24 séparée), problèmes connus (K-67), Kanban, registre des tests, B1-01, B1-03, note B1 ter, note B1 quater (§ 12, § 13), feuille de route, Accueil, CLAUDE.md.
+- **Non fait, sur consigne** : campagne complète, Studio, scripts du jeu, profils, Économie V2, B2. Aucun commit, aucun téléversement, Graphify non relancé.
+
 ### 18/12/2026 — Table de bluff : B1 quater validé, point A tranché (D-103, D-104), point B présenté (PC, documentation seulement)
 - **Décisions du propriétaire** : nom « B1 quater » et corrections de K-66 et K-67 dans le simulateur **conservés** (D-103) ; **point A** : plafond réel de 6 500 Crédits bruts par compte sur 60 minutes glissantes, commun aux tables de bluff, montant provisoire ; variante « franchise de 3 000 » retenue comme hypothèse privilégiée ; sous-plafonds non validés ; huit exigences pour l'expérience du joueur (D-104).
 - **Intégration de B1 quater au dépôt** : solution proposée (fichiers propres seulement, environ 55 fichiers et 2,1 Mo ; le reste est lu dans `B1 ter/`, où il existe déjà à l'identique : 844 fichiers vérifiés par empreinte). **Non réalisée**, sur consigne.

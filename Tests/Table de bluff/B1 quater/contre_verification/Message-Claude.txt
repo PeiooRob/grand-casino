@@ -1,0 +1,13 @@
+Je souhaite garder le nom B1 ter et les corrections ciblées de K-64 et K-65 dans le simulateur. La protection économique globale, la reconnexion et les règles de forfait restent à vérifier.
+
+Je joins la contre-vérification de ChatGPT. Lis Avis-B1-ter.md. Je t’autorise à faire seulement les vérifications ciblées suivantes dans une copie de travail séparée du dépôt. Garde B0, B1 et B1 ter intacts. Aucun changement dans Git, Studio, les profils ou le jeu. Aucun envoi externe. Ne commence pas B2.
+
+1. Reproduis les deux cas de controle.py. Au passage entre le moteur de partie et le calcul des récompenses, conserve les exclusions, les actions manuelles, les tours complets, le motif d’arrêt et la présence au résultat. Vérifie que le joueur inactif exclu ne reçoit ni Crédit, ni XP, ni progression. Aucune victoire automatique ou prime pleine pour l’autre siège en cas d’arrêt anticipé. Distingue la simulation des tables complètes de celle des forfaits.
+
+2. En finale, si un remplaçant présent reçoit une réponse obligatoire puis laisse expirer, teste le décompte de son expiration et l’exclusion au troisième délai. N’attribue jamais le retard de l’absent au remplaçant. Signale les règles qui restent ambiguës. Teste le budget de reconnexion C12 quand un seul finaliste reste connecté, le retour avant et après délai, le gel du dernier coup résolu et le départ du meneur. Distingue une action manquée et une absence au résultat.
+
+3. Présente victoires seules, partages, scores nuls, exclusions et forfaits séparément. Conserve la part moyenne historique et ses seuils. Ne combine pas la première partie de H6r avec les parties 6 à 10 de H6 pour annoncer une progression. Réutilise les résultats disponibles.
+
+4. Compare seulement les scénarios utiles de P1, P6 et de la variante proposée dans variante.py. La variante applique la protection de rythme, protège les 3 000 premiers Crédits bruts du Bluff contre la réduction O4r puis applique O4r sur la fraction qui dépasse. Le plafond de travail est de 6 500 bruts par compte pour toutes les tables de bluff réunies sur 60 minutes glissantes. Vérifie première et deuxième heure, parties rapides, alternance de tables, partages légitimes et ententes. Les nouveaux paramètres sont des hypothèses. Compare les gains bruts et versés et les effets sur les joueurs honnêtes et les comptes complices. Ne change aucun seuil d’évaluation.
+
+Ne relance pas les campagnes complètes. Réutilise les contrôles existants et ajoute les quelques tests nécessaires. Présente un bilan court avec les résultats avant/après, les fichiers de travail et les limites. Aucun arbitrage A à J ou N n’est validé par ce message. Arrête-toi ensuite et présente-moi le point A en premier.

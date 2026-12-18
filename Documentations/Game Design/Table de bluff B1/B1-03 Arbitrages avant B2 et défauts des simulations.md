@@ -1,7 +1,7 @@
 ---
 type: game-design
 statut: propose
-maj: 2026-12-17
+maj: 2026-12-18
 source: Transmission-C1-C15-actualise-Mac § 16.12 ; RAPPORT_B1_bis § 16 ; verification/NOTE.txt ; lecture du code et contrôle rejoué sur le PC le 17/12/2026 ; B0-12 ; renvois vers l'étude B1 ter ajoutés le 17/12/2026 (D-100)
 tags: [grand-casino, game-design, decisions, systeme/cartes, statut/propose]
 ---
@@ -69,7 +69,7 @@ La dernière colonne reprend les **choix de travail** écrits par le propriétai
 | N° | Question | Recommandation du Mac 💡 | Autre possibilité | Choix de travail du propriétaire (non validé) |
 |---|---|---|---|---|
 | 1 | Variante de mort subite | **A** : un seul tour, à toutes les tailles de table (égalités 7,6 / 11,3 / 12,3 %) | B : deux tours au plus (3,6 / 5,3 / 5,6 %, parties longues plus longues) ; aucune mort subite (16,5 / 24,0 / 26,1 %) | A |
-| 2 | Exclusion pour inactivité | **3 expirations cumulées**, avec avertissements | Garder « 2 consécutives ou 3 cumulées » (D-90) | 3 cumulées, en distinguant une déconnexion reconnue de l'inactivité |
+| 2 | Exclusion pour inactivité | **3 expirations cumulées**, avec avertissements | Garder « 2 consécutives ou 3 cumulées » (D-90) | 3 cumulées, en distinguant une déconnexion reconnue de l'inactivité. ✅ **Tranché le 18/12/2026 (D-105)** : 3 cumulées par partie |
 | 3 | Protections économiques | **B** (récompense proportionnelle à la durée d'une partie anormalement rapide) **+ O4r à ×0,1** | O4r à ×0,25 ; seuil à 85 % | À tester avec 10 %, sans figer la règle |
 | 4 | Victoires réduites par O4r | **Neutres** pour les missions, le bonus du jour et les séries | Les compter normalement | Neutres ; séries du gagnant conservées |
 | 5 | Joker de défi | **En option**, plutôt aux tables de 3 | Pas de joker | Maquette seulement, à 3 joueurs, hors mort subite, désactivé par défaut |

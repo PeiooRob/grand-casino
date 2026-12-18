@@ -209,6 +209,17 @@ Captures dans `Tests/Hall/Essai S01/`. Détail dans [[Hall - Essai visuel S01 et
 - Le moteur du jeu n'existe pas : les mêmes contrôles seront à refaire en B4.
 - Le rapport n'a pas été relu en largeur réduite (téléphone).
 
+### Intégration au dépôt (18/12/2026, D-106) — contrôles réalisés ✅ sur le PC
+> Simulations hors du jeu, comme ci-dessus. Dossier `Tests/Table de bluff/B1 quater/` (fichiers propres seulement ; B1 ter relu dans le dossier voisin). Détail : [[Table de bluff - B1 quater (contre-vérification et corrections)]], § 12.
+- **Relance complète dans le dépôt** (`relancer_tout.py`, 177 s, aucune campagne complète) : 173 contrôles sur 173 ; contre-vérification 3 sur 3, 33 sur 33, 27 sur 27 lignes identiques.
+- **Résultats comparés à ceux de l'archive du bureau** : 43 822 valeurs dans 6 fichiers ; seules les 3 durées d'exécution diffèrent.
+- **Rapport reconstruit** et ouvert dans un navigateur sans affichage : 21 figures, aucune erreur ; écarts avec le bureau limités aux mentions de statut et à la durée.
+- **Empreintes** : 54 fichiers propres et 1 194 fichiers de B1 ter relus, tous conformes à `EMPREINTES.md` ; les 840 copies de B1 ter de l'archive du bureau ont la même empreinte que les fichiers relus.
+- **Portabilité** : copie déplacée hors du dépôt, ouvertures de fichiers tracées (cinq suites, témoin, trois scripts de la contre-vérification, rapport, empreintes) : aucune hors de la copie, aucune différence de casse ; 173 contrôles sur 173.
+- **Intégrité** : B0, B1, B1 ter et `Scripts/` inchangés (Git) ; aucun cache Python créé ; archive du bureau non modifiée.
+- **Confidentialité** : 85 fichiers parcourus, aucune occurrence.
+- ⚠️ **Non testé** : aucun essai sur un Mac.
+
 ## Table de bluff, étude B1 ter (17/12/2026, D-100) — simulations hors du jeu
 
 > [!caution] Nature

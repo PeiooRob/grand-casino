@@ -44,3 +44,23 @@ Tests/Table de bluff/B1 ter/rapport/rapport_source.md
 Tests/Table de bluff/B1 ter/reference/
 # 9) Manifeste des empreintes SHA-256.
 Tests/Table de bluff/B1 ter/EMPREINTES.md
+
+# Étude B1 quater (ajout du 18/12/2026, D-106). Ses résultats JSON sont déjà
+# exclus par le motif « Tests/Table de bluff/**/*.json » ci-dessus.
+# RAPPORT_B1_quater.md, LISEZ-MOI.md, contre_verification/Avis-B1-ter.md et les
+# scripts de l'étude restent analysés. B1 ter n'y est pas dupliqué (lu dans ../B1 ter/).
+# 10) Journaux bruts des scripts : les valeurs utiles sont dans RAPPORT_B1_quater.md.
+Tests/Table de bluff/B1 quater/journaux/*.txt
+# 11) Journaux et message de la contre-vérification, tels que reçus : leur contenu
+#     utile est repris dans Avis-B1-ter.md et dans RAPPORT_B1_quater.md.
+Tests/Table de bluff/B1 quater/contre_verification/journaux/
+Tests/Table de bluff/B1 quater/contre_verification/*.log
+Tests/Table de bluff/B1 quater/contre_verification/Message-Claude.txt
+# 12) Rapport HTML, gabarit et source du rapport : même texte que RAPPORT_B1_quater.md.
+Tests/Table de bluff/B1 quater/Rapport-B1-quater.html
+Tests/Table de bluff/B1 quater/rapport/gabarit.html
+Tests/Table de bluff/B1 quater/rapport/rapport_source.md
+# 13) Manifeste des empreintes SHA-256, caches et essais courts.
+Tests/Table de bluff/B1 quater/EMPREINTES.md
+Tests/Table de bluff/B1 quater/resultats/_cache_*/
+Tests/Table de bluff/B1 quater/essai_rapide/

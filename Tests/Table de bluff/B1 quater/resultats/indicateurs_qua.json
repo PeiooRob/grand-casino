@@ -1,0 +1,1338 @@
+{
+ "profil_constant": [
+  {
+   "profil": "H6",
+   "n": 2,
+   "adversaire": "H1",
+   "partie1": 0.4881,
+   "ic1": 0.013532691120046673,
+   "parties_1_5": 0.61524,
+   "parties_6_10": 0.69628,
+   "ic_6_10": 0.005465690312726374,
+   "N": 5000
+  },
+  {
+   "profil": "H6",
+   "n": 2,
+   "adversaire": "H0",
+   "partie1": 0.6847,
+   "ic1": 0.012410871215030119,
+   "parties_1_5": 0.89644,
+   "parties_6_10": 0.97592,
+   "ic_6_10": 0.002093679056672839,
+   "N": 5000
+  },
+  {
+   "profil": "H6",
+   "n": 2,
+   "adversaire": "H5s",
+   "partie1": 0.5151,
+   "ic1": 0.013344371615312635,
+   "parties_1_5": 0.61278,
+   "parties_6_10": 0.66318,
+   "ic_6_10": 0.005567666738537274,
+   "N": 5000
+  },
+  {
+   "profil": "H6",
+   "n": 2,
+   "adversaire": "pop",
+   "partie1": 0.5346,
+   "ic1": 0.013424204404044819,
+   "parties_1_5": 0.61478,
+   "parties_6_10": 0.65516,
+   "ic_6_10": 0.0061309576370512835,
+   "N": 5000
+  },
+  {
+   "profil": "H6",
+   "n": 3,
+   "adversaire": "H1",
+   "partie1": 0.4222666666666667,
+   "ic1": 0.013206148271826184,
+   "parties_1_5": 0.5135066666666667,
+   "parties_6_10": 0.58548,
+   "ic_6_10": 0.005974211914349908,
+   "N": 5000
+  },
+  {
+   "profil": "H6",
+   "n": 3,
+   "adversaire": "H0",
+   "partie1": 0.40406666666666663,
+   "ic1": 0.01312069823917458,
+   "parties_1_5": 0.75624,
+   "parties_6_10": 0.8990133333333332,
+   "ic_6_10": 0.003732539449204638,
+   "N": 5000
+  },
+  {
+   "profil": "H6",
+   "n": 3,
+   "adversaire": "H5s",
+   "partie1": 0.4186666666666667,
+   "ic1": 0.013255344850624495,
+   "parties_1_5": 0.5052,
+   "parties_6_10": 0.5593866666666667,
+   "ic_6_10": 0.005932593827220208,
+   "N": 5000
+  },
+  {
+   "profil": "H6",
+   "n": 3,
+   "adversaire": "pop",
+   "partie1": 0.4098333333333333,
+   "ic1": 0.013204732192303413,
+   "parties_1_5": 0.45611999999999997,
+   "parties_6_10": 0.48264666666666667,
+   "ic_6_10": 0.006735369435713002,
+   "N": 5000
+  },
+  {
+   "profil": "H6",
+   "n": 4,
+   "adversaire": "H1",
+   "partie1": 0.3865,
+   "ic1": 0.012900147716553031,
+   "parties_1_5": 0.4443833333333333,
+   "parties_6_10": 0.5168866666666666,
+   "ic_6_10": 0.0061521332749859825,
+   "N": 5000
+  },
+  {
+   "profil": "H6",
+   "n": 4,
+   "adversaire": "H0",
+   "partie1": 0.21871666666666664,
+   "ic1": 0.011067943604507061,
+   "parties_1_5": 0.6194066666666667,
+   "parties_6_10": 0.8203866666666666,
+   "ic_6_10": 0.004742256271658869,
+   "N": 5000
+  },
+  {
+   "profil": "H6",
+   "n": 4,
+   "adversaire": "H5s",
+   "partie1": 0.34726666666666667,
+   "ic1": 0.01274865297999164,
+   "parties_1_5": 0.4205833333333333,
+   "parties_6_10": 0.4990266666666667,
+   "ic_6_10": 0.006106907973956454,
+   "N": 5000
+  },
+  {
+   "profil": "H6",
+   "n": 4,
+   "adversaire": "pop",
+   "partie1": 0.3259666666666666,
+   "ic1": 0.012568244013263652,
+   "parties_1_5": 0.34958333333333336,
+   "parties_6_10": 0.3812833333333333,
+   "ic_6_10": 0.0064882434452392295,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 2,
+   "adversaire": "H1",
+   "partie1": 0.5284,
+   "ic1": 0.013472507023932183,
+   "parties_1_5": 0.6326,
+   "parties_6_10": 0.6978,
+   "ic_6_10": 0.005420298956640295,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 2,
+   "adversaire": "H0",
+   "partie1": 0.7517,
+   "ic1": 0.011702127649000532,
+   "parties_1_5": 0.91154,
+   "parties_6_10": 0.97586,
+   "ic_6_10": 0.0021478705035611464,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 2,
+   "adversaire": "H5s",
+   "partie1": 0.5428,
+   "ic1": 0.013180570328253462,
+   "parties_1_5": 0.62492,
+   "parties_6_10": 0.66788,
+   "ic_6_10": 0.005511763505991634,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 2,
+   "adversaire": "pop",
+   "partie1": 0.563,
+   "ic1": 0.013289811049655563,
+   "parties_1_5": 0.624,
+   "parties_6_10": 0.65476,
+   "ic_6_10": 0.006142226161678861,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 3,
+   "adversaire": "H1",
+   "partie1": 0.4375666666666667,
+   "ic1": 0.0132224669567687,
+   "parties_1_5": 0.5281733333333334,
+   "parties_6_10": 0.5926600000000001,
+   "ic_6_10": 0.005959892276242844,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 3,
+   "adversaire": "H0",
+   "partie1": 0.5514,
+   "ic1": 0.013481951462202317,
+   "parties_1_5": 0.8034133333333333,
+   "parties_6_10": 0.89878,
+   "ic_6_10": 0.003761994778499126,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 3,
+   "adversaire": "H5s",
+   "partie1": 0.4342,
+   "ic1": 0.013254279491803245,
+   "parties_1_5": 0.5151600000000001,
+   "parties_6_10": 0.5597466666666666,
+   "ic_6_10": 0.005972114104316112,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 3,
+   "adversaire": "pop",
+   "partie1": 0.42393333333333333,
+   "ic1": 0.013236524391258912,
+   "parties_1_5": 0.46186000000000005,
+   "parties_6_10": 0.48208666666666666,
+   "ic_6_10": 0.006725056558386309,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 4,
+   "adversaire": "H1",
+   "partie1": 0.39646666666666663,
+   "ic1": 0.012910875586281376,
+   "parties_1_5": 0.4614333333333333,
+   "parties_6_10": 0.5254,
+   "ic_6_10": 0.006204257393084915,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 4,
+   "adversaire": "H0",
+   "partie1": 0.3876833333333333,
+   "ic1": 0.013215712111250562,
+   "parties_1_5": 0.6822366666666667,
+   "parties_6_10": 0.8214433333333334,
+   "ic_6_10": 0.004729578837508994,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 4,
+   "adversaire": "H5s",
+   "partie1": 0.34251666666666664,
+   "ic1": 0.0126836060599326,
+   "parties_1_5": 0.42791,
+   "parties_6_10": 0.5008333333333332,
+   "ic_6_10": 0.006053073136936513,
+   "N": 5000
+  },
+  {
+   "profil": "H6i",
+   "n": 4,
+   "adversaire": "pop",
+   "partie1": 0.3278,
+   "ic1": 0.01254261498821844,
+   "parties_1_5": 0.35654,
+   "parties_6_10": 0.38297333333333333,
+   "ic_6_10": 0.006515225803306475,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 2,
+   "adversaire": "H1",
+   "partie1": 0.5969,
+   "ic1": 0.013051443555430033,
+   "parties_1_5": 0.6653600000000001,
+   "parties_6_10": 0.71528,
+   "ic_6_10": 0.005309962400606163,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 2,
+   "adversaire": "H0",
+   "partie1": 0.747,
+   "ic1": 0.011806532596930925,
+   "parties_1_5": 0.8915799999999999,
+   "parties_6_10": 0.95884,
+   "ic_6_10": 0.003833760033675447,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 2,
+   "adversaire": "H5s",
+   "partie1": 0.6234,
+   "ic1": 0.012611616695568224,
+   "parties_1_5": 0.6449199999999999,
+   "parties_6_10": 0.6641199999999999,
+   "ic_6_10": 0.005448401842514877,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 2,
+   "adversaire": "pop",
+   "partie1": 0.597,
+   "ic1": 0.013034669832547684,
+   "parties_1_5": 0.63108,
+   "parties_6_10": 0.65768,
+   "ic_6_10": 0.00620865706308034,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 3,
+   "adversaire": "H1",
+   "partie1": 0.4918666666666667,
+   "ic1": 0.013158822014480778,
+   "parties_1_5": 0.5617066666666667,
+   "parties_6_10": 0.6004133333333334,
+   "ic_6_10": 0.005932215632921798,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 3,
+   "adversaire": "H0",
+   "partie1": 0.6059666666666667,
+   "ic1": 0.013315199251418528,
+   "parties_1_5": 0.8193600000000001,
+   "parties_6_10": 0.9023733333333332,
+   "ic_6_10": 0.0037369983950461903,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 3,
+   "adversaire": "H5s",
+   "partie1": 0.4467666666666667,
+   "ic1": 0.01313297502316011,
+   "parties_1_5": 0.5260466666666667,
+   "parties_6_10": 0.5573866666666667,
+   "ic_6_10": 0.005942587751203019,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 3,
+   "adversaire": "pop",
+   "partie1": 0.437,
+   "ic1": 0.0131785151631629,
+   "parties_1_5": 0.46752666666666665,
+   "parties_6_10": 0.4815266666666667,
+   "ic_6_10": 0.006757081422175426,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 4,
+   "adversaire": "H1",
+   "partie1": 0.44308333333333333,
+   "ic1": 0.013130897672083771,
+   "parties_1_5": 0.49326000000000003,
+   "parties_6_10": 0.5375466666666666,
+   "ic_6_10": 0.006157368083740736,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 4,
+   "adversaire": "H0",
+   "partie1": 0.4663666666666667,
+   "ic1": 0.013600644329540345,
+   "parties_1_5": 0.7238466666666667,
+   "parties_6_10": 0.8276366666666666,
+   "ic_6_10": 0.004659373380449173,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 4,
+   "adversaire": "H5s",
+   "partie1": 0.38443333333333335,
+   "ic1": 0.0128669748947213,
+   "parties_1_5": 0.47131999999999996,
+   "parties_6_10": 0.5085233333333333,
+   "ic_6_10": 0.006154035183529802,
+   "N": 5000
+  },
+  {
+   "profil": "H6r",
+   "n": 4,
+   "adversaire": "pop",
+   "partie1": 0.33891666666666664,
+   "ic1": 0.012599864461669658,
+   "parties_1_5": 0.36999333333333334,
+   "parties_6_10": 0.38604666666666665,
+   "ic_6_10": 0.006528173768444653,
+   "N": 5000
+  }
+ ],
+ "series": [
+  {
+   "fichier": "t_x_H5_2_H1",
+   "libelle": "H5 (expert de reference, sans memoire) contre H1, duel",
+   "N": 5000,
+   "K": 10,
+   "n": 2,
+   "blocs": {
+    "partie 1": {
+     "part": 0.5098,
+     "ic95": 0.013518361134573708,
+     "victoire": 0.4856,
+     "partage": 0.0484,
+     "nul": 0.0,
+     "defaite": 0.466,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 1 a 5": {
+     "part": 0.50688,
+     "ic95": 0.005963164118071195,
+     "victoire": 0.4812,
+     "partage": 0.05136,
+     "nul": 0.0,
+     "defaite": 0.46744,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 6 a 10": {
+     "part": 0.49946,
+     "ic95": 0.006078359499793488,
+     "victoire": 0.47184,
+     "partage": 0.05524,
+     "nul": 0.0,
+     "defaite": 0.47292,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart_max": 0.0,
+   "k67": 0
+  },
+  {
+   "fichier": "t_x_H5s_2_H1",
+   "libelle": "H5s (expert prudent, sans memoire) contre H1, duel",
+   "N": 5000,
+   "K": 10,
+   "n": 2,
+   "blocs": {
+    "partie 1": {
+     "part": 0.6605,
+     "ic95": 0.012215961471080882,
+     "victoire": 0.6004,
+     "partage": 0.0774,
+     "nul": 0.0428,
+     "defaite": 0.2794,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 1 a 5": {
+     "part": 0.66404,
+     "ic95": 0.005415172598462788,
+     "victoire": 0.60192,
+     "partage": 0.08052,
+     "nul": 0.04372,
+     "defaite": 0.27384,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 6 a 10": {
+     "part": 0.66278,
+     "ic95": 0.005383133120047249,
+     "victoire": 0.59984,
+     "partage": 0.08244,
+     "nul": 0.04344,
+     "defaite": 0.27428,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart_max": 1.1102230246251565e-16,
+   "k67": 0
+  },
+  {
+   "fichier": "t_x_H5_2_H0",
+   "libelle": "H5 contre H0 (joueur au hasard), duel",
+   "N": 5000,
+   "K": 10,
+   "n": 2,
+   "blocs": {
+    "partie 1": {
+     "part": 0.7006,
+     "ic95": 0.012258973818905826,
+     "victoire": 0.6722,
+     "partage": 0.0568,
+     "nul": 0.0,
+     "defaite": 0.271,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 1 a 5": {
+     "part": 0.70126,
+     "ic95": 0.005507865692994557,
+     "victoire": 0.6756,
+     "partage": 0.05132,
+     "nul": 0.0,
+     "defaite": 0.27308,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 6 a 10": {
+     "part": 0.69898,
+     "ic95": 0.005488896078074641,
+     "victoire": 0.67464,
+     "partage": 0.04868,
+     "nul": 0.0,
+     "defaite": 0.27668,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart_max": 1.1102230246251565e-16,
+   "k67": 0
+  },
+  {
+   "fichier": "t_x_H5s_3_H1",
+   "libelle": "H5s contre deux H1, 3 joueurs",
+   "N": 5000,
+   "K": 10,
+   "n": 3,
+   "blocs": {
+    "partie 1": {
+     "part": 0.5105,
+     "ic95": 0.01297110013097276,
+     "victoire": 0.452,
+     "partage": 0.1106,
+     "nul": 0.0166,
+     "defaite": 0.4208,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 1 a 5": {
+     "part": 0.5183466666666666,
+     "ic95": 0.005843025461622023,
+     "victoire": 0.45784,
+     "partage": 0.11504,
+     "nul": 0.017,
+     "defaite": 0.41012,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 6 a 10": {
+     "part": 0.5135733333333333,
+     "ic95": 0.005781850137712927,
+     "victoire": 0.454,
+     "partage": 0.11344,
+     "nul": 0.01596,
+     "defaite": 0.4166,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart_max": 0.0,
+   "k67": 0
+  },
+  {
+   "fichier": "t_x_H5s_4_H1",
+   "libelle": "H5s contre trois H1, 4 joueurs",
+   "N": 5000,
+   "K": 10,
+   "n": 4,
+   "blocs": {
+    "partie 1": {
+     "part": 0.4210166666666667,
+     "ic95": 0.012817334635840727,
+     "victoire": 0.3648,
+     "partage": 0.1188,
+     "nul": 0.0062,
+     "defaite": 0.5102,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 1 a 5": {
+     "part": 0.42524333333333336,
+     "ic95": 0.0056789214205748405,
+     "victoire": 0.371,
+     "partage": 0.11476,
+     "nul": 0.00592,
+     "defaite": 0.50832,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 6 a 10": {
+     "part": 0.4255533333333334,
+     "ic95": 0.005766377473422083,
+     "victoire": 0.36836,
+     "partage": 0.12084,
+     "nul": 0.00592,
+     "defaite": 0.50488,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart_max": 5.551115123125783e-17,
+   "k67": 0
+  },
+  {
+   "fichier": "r_ser_H6_2_H1",
+   "libelle": "H6 (apprend entre les parties) contre H1, duel",
+   "N": 5000,
+   "K": 10,
+   "n": 2,
+   "blocs": {
+    "partie 1": {
+     "part": 0.4881,
+     "ic95": 0.013532691120046673,
+     "victoire": 0.465,
+     "partage": 0.0462,
+     "nul": 0.0,
+     "defaite": 0.4888,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 1 a 5": {
+     "part": 0.61524,
+     "ic95": 0.005208351319319875,
+     "victoire": 0.58652,
+     "partage": 0.04568,
+     "nul": 0.01176,
+     "defaite": 0.35604,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 6 a 10": {
+     "part": 0.69628,
+     "ic95": 0.005465690312726374,
+     "victoire": 0.66632,
+     "partage": 0.04384,
+     "nul": 0.01608,
+     "defaite": 0.27376,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart_max": 0.0,
+   "k67": 0
+  },
+  {
+   "fichier": "r_ser_H6r_2_H1",
+   "libelle": "H6r (observe aussi pendant la partie) contre H1, duel",
+   "N": 5000,
+   "K": 10,
+   "n": 2,
+   "blocs": {
+    "partie 1": {
+     "part": 0.5969,
+     "ic95": 0.013051443555430033,
+     "victoire": 0.559,
+     "partage": 0.0758,
+     "nul": 0.0,
+     "defaite": 0.3652,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 1 a 5": {
+     "part": 0.6653600000000001,
+     "ic95": 0.005408725423967312,
+     "victoire": 0.63048,
+     "partage": 0.05144,
+     "nul": 0.01832,
+     "defaite": 0.29976,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 6 a 10": {
+     "part": 0.71528,
+     "ic95": 0.005309962400606163,
+     "victoire": 0.68468,
+     "partage": 0.04024,
+     "nul": 0.02096,
+     "defaite": 0.25412,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart_max": 0.0,
+   "k67": 0
+  },
+  {
+   "fichier": "r_ser_H6_3_H1",
+   "libelle": "H6 contre deux H1, 3 joueurs",
+   "N": 5000,
+   "K": 10,
+   "n": 3,
+   "blocs": {
+    "partie 1": {
+     "part": 0.4222666666666667,
+     "ic95": 0.013206148271826184,
+     "victoire": 0.3894,
+     "partage": 0.0692,
+     "nul": 0.0,
+     "defaite": 0.5414,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 1 a 5": {
+     "part": 0.5135066666666667,
+     "ic95": 0.0057796363554176965,
+     "victoire": 0.47804,
+     "partage": 0.07172,
+     "nul": 0.0032,
+     "defaite": 0.44704,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 6 a 10": {
+     "part": 0.58548,
+     "ic95": 0.005974211914349908,
+     "victoire": 0.54992,
+     "partage": 0.07068,
+     "nul": 0.00476,
+     "defaite": 0.37464,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart_max": 0.0,
+   "k67": 0
+  },
+  {
+   "fichier": "r_ser_H6r_3_H1",
+   "libelle": "H6r contre deux H1, 3 joueurs",
+   "N": 5000,
+   "K": 10,
+   "n": 3,
+   "blocs": {
+    "partie 1": {
+     "part": 0.4918666666666667,
+     "ic95": 0.013158822014480778,
+     "victoire": 0.445,
+     "partage": 0.1008,
+     "nul": 0.0,
+     "defaite": 0.4542,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 1 a 5": {
+     "part": 0.5617066666666667,
+     "ic95": 0.005841183800289989,
+     "victoire": 0.5214,
+     "partage": 0.081,
+     "nul": 0.00484,
+     "defaite": 0.39276,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 6 a 10": {
+     "part": 0.6004133333333334,
+     "ic95": 0.005932215632921798,
+     "victoire": 0.56504,
+     "partage": 0.06892,
+     "nul": 0.00668,
+     "defaite": 0.35936,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart_max": 0.0,
+   "k67": 0
+  },
+  {
+   "fichier": "r_ser_H6_4_H1",
+   "libelle": "H6 contre trois H1, 4 joueurs",
+   "N": 5000,
+   "K": 10,
+   "n": 4,
+   "blocs": {
+    "partie 1": {
+     "part": 0.3865,
+     "ic95": 0.012900147716553031,
+     "victoire": 0.3472,
+     "partage": 0.0844,
+     "nul": 0.0,
+     "defaite": 0.5684,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 1 a 5": {
+     "part": 0.4443833333333333,
+     "ic95": 0.005894007941197565,
+     "victoire": 0.40572,
+     "partage": 0.08352,
+     "nul": 0.00076,
+     "defaite": 0.51,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 6 a 10": {
+     "part": 0.5168866666666667,
+     "ic95": 0.0061521332749859825,
+     "victoire": 0.4772,
+     "partage": 0.08356,
+     "nul": 0.00232,
+     "defaite": 0.43692,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart_max": 1.1102230246251565e-16,
+   "k67": 0
+  },
+  {
+   "fichier": "r_ser_H6r_4_H1",
+   "libelle": "H6r contre trois H1, 4 joueurs",
+   "N": 5000,
+   "K": 10,
+   "n": 4,
+   "blocs": {
+    "partie 1": {
+     "part": 0.44308333333333333,
+     "ic95": 0.013130897672083771,
+     "victoire": 0.4006,
+     "partage": 0.0924,
+     "nul": 0.0,
+     "defaite": 0.507,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 1 a 5": {
+     "part": 0.49326000000000003,
+     "ic95": 0.0060906791771290604,
+     "victoire": 0.45268,
+     "partage": 0.08716,
+     "nul": 0.0012,
+     "defaite": 0.45896,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "parties 6 a 10": {
+     "part": 0.5375466666666667,
+     "ic95": 0.006157368083740736,
+     "victoire": 0.49796,
+     "partage": 0.08304,
+     "nul": 0.00256,
+     "defaite": 0.41644,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart_max": 1.1102230246251565e-16,
+   "k67": 0
+  }
+ ],
+ "parties": [
+  {
+   "fichier": "t_mat_H5_P1",
+   "libelle": "P1 (toujours vrai, toujours croire) contre H5, duel",
+   "N": 6000,
+   "n": 2,
+   "variante": "A",
+   "focal": "P1",
+   "profils": {
+    "H5": {
+     "part": 0.38483333333333336,
+     "ic95": 0.00890979258106925,
+     "donnes": 6000,
+     "victoire": 0.35641666666666666,
+     "partage": 0.05683333333333333,
+     "nul": 0.0,
+     "defaite": 0.58675,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "P1": {
+     "part": 0.6151666666666666,
+     "ic95": 0.00890979258106925,
+     "donnes": 6000,
+     "victoire": 0.58675,
+     "partage": 0.05683333333333333,
+     "nul": 0.0,
+     "defaite": 0.35641666666666666,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart": 0.0
+  },
+  {
+   "fichier": "t_mat_H5_P2",
+   "libelle": "P2 (toujours vrai, toujours defier) contre H5, duel",
+   "N": 6000,
+   "n": 2,
+   "variante": "A",
+   "focal": "P2",
+   "profils": {
+    "H5": {
+     "part": 0.39895833333333336,
+     "ic95": 0.008976986947113444,
+     "donnes": 6000,
+     "victoire": 0.39891666666666664,
+     "partage": 8.333333333333333e-05,
+     "nul": 0.0,
+     "defaite": 0.601,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "P2": {
+     "part": 0.6010416666666667,
+     "ic95": 0.008976986947113444,
+     "donnes": 6000,
+     "victoire": 0.601,
+     "partage": 8.333333333333333e-05,
+     "nul": 0.0,
+     "defaite": 0.39891666666666664,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart": 0.0
+  },
+  {
+   "fichier": "t_mat_H0_H5",
+   "libelle": "H0 (au hasard) contre H5, duel",
+   "N": 6000,
+   "n": 2,
+   "variante": "A",
+   "focal": "H0",
+   "profils": {
+    "H0": {
+     "part": 0.293875,
+     "ic95": 0.007963979689279007,
+     "donnes": 6000,
+     "victoire": 0.2689166666666667,
+     "partage": 0.049916666666666665,
+     "nul": 0.0,
+     "defaite": 0.6811666666666667,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "H5": {
+     "part": 0.706125,
+     "ic95": 0.007963979689279007,
+     "donnes": 6000,
+     "victoire": 0.6811666666666667,
+     "partage": 0.049916666666666665,
+     "nul": 0.0,
+     "defaite": 0.2689166666666667,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart": 0.0
+  },
+  {
+   "fichier": "t_cx_X6_2",
+   "libelle": "X6 (totalement inactif), duel",
+   "N": 10000,
+   "n": 2,
+   "variante": "t",
+   "focal": "X6",
+   "profils": {
+    "H5s": {
+     "part": 0.722075,
+     "ic95": 0.003527574414413525,
+     "donnes": 10000,
+     "victoire": 0.0,
+     "partage": 0.0,
+     "nul": 0.0,
+     "defaite": 0.0,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 1.0,
+     "autre": 0.0
+    },
+    "X6": {
+     "part": 0.277925,
+     "ic95": 0.003527574414413525,
+     "donnes": 10000,
+     "victoire": 0.0,
+     "partage": 0.0,
+     "nul": 0.0,
+     "defaite": 0.0,
+     "exclusion": 1.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart": 0.0
+  },
+  {
+   "fichier": "t_cx_X6_3",
+   "libelle": "X6 (totalement inactif), 3 joueurs",
+   "N": 10000,
+   "n": 3,
+   "variante": "t",
+   "focal": "X6",
+   "profils": {
+    "H5s": {
+     "part": 0.49712222222222224,
+     "ic95": 0.00024619937230668066,
+     "donnes": 10000,
+     "victoire": 0.4206333333333333,
+     "partage": 0.14146666666666666,
+     "nul": 0.017266666666666666,
+     "defaite": 0.4206333333333333,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "X6": {
+     "part": 0.005755555555555555,
+     "ic95": 0.0004923987446133612,
+     "donnes": 10000,
+     "victoire": 0.0,
+     "partage": 0.0,
+     "nul": 0.0,
+     "defaite": 0.0,
+     "exclusion": 1.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart": 0.0
+  },
+  {
+   "fichier": "t_cx_X6_4",
+   "libelle": "X6 (totalement inactif), 4 joueurs",
+   "N": 10000,
+   "n": 4,
+   "variante": "t",
+   "focal": "X6",
+   "profils": {
+    "H5s": {
+     "part": 0.3332125,
+     "ic95": 3.100897607671684e-05,
+     "donnes": 10000,
+     "victoire": 0.2705666666666667,
+     "partage": 0.134375,
+     "nul": 0.00145,
+     "defaite": 0.5936083333333333,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "X6": {
+     "part": 0.0003625,
+     "ic95": 9.302692823015061e-05,
+     "donnes": 10000,
+     "victoire": 0.0,
+     "partage": 0.0,
+     "nul": 0.0,
+     "defaite": 0.0,
+     "exclusion": 1.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart": 0.0
+  },
+  {
+   "fichier": "t_cx_X1_2",
+   "libelle": "X1 (laisse expirer 2 decisions), duel",
+   "N": 10000,
+   "n": 2,
+   "variante": "t",
+   "focal": "X1",
+   "profils": {
+    "H5s": {
+     "part": 0.47985,
+     "ic95": 0.006495558299650802,
+     "donnes": 10000,
+     "victoire": 0.42545,
+     "partage": 0.1088,
+     "nul": 0.0,
+     "defaite": 0.46575,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "X1": {
+     "part": 0.52015,
+     "ic95": 0.006495558299650802,
+     "donnes": 10000,
+     "victoire": 0.46575,
+     "partage": 0.1088,
+     "nul": 0.0,
+     "defaite": 0.42545,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart": 0.0
+  },
+  {
+   "fichier": "t_cx_lent_0.1_2",
+   "libelle": "joueur lent (10 % d'actions expirees), duel",
+   "N": 10000,
+   "n": 2,
+   "variante": "t",
+   "focal": "H5s~lent0.1",
+   "profils": {
+    "H5s": {
+     "part": 0.533125,
+     "ic95": 0.006326714958785244,
+     "donnes": 10000,
+     "victoire": 0.4378,
+     "partage": 0.14445,
+     "nul": 0.0208,
+     "defaite": 0.38195,
+     "exclusion": 0.0,
+     "forfait": 0.00745,
+     "neutre": 0.00755,
+     "autre": 0.0
+    },
+    "H5s~lent0.1": {
+     "part": 0.464925,
+     "ic95": 0.006335954105779418,
+     "donnes": 10000,
+     "victoire": 0.38195,
+     "partage": 0.14055,
+     "nul": 0.0208,
+     "defaite": 0.4362,
+     "exclusion": 0.0205,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart": 0.0
+  },
+  {
+   "fichier": "t_cx_lent_0.1_4",
+   "libelle": "joueur lent (10 % d'actions expirees), 4 joueurs",
+   "N": 10000,
+   "n": 4,
+   "variante": "t",
+   "focal": "H5s~lent0.1",
+   "profils": {
+    "H5s": {
+     "part": 0.26230902777777776,
+     "ic95": 0.0012336364937603989,
+     "donnes": 10000,
+     "victoire": 0.21021666666666666,
+     "partage": 0.115025,
+     "nul": 0.000325,
+     "defaite": 0.6744333333333333,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "H5s~lent0.1": {
+     "part": 0.21239791666666666,
+     "ic95": 0.0036994874771803517,
+     "donnes": 10000,
+     "victoire": 0.167125,
+     "partage": 0.10115,
+     "nul": 0.000325,
+     "defaite": 0.710125,
+     "exclusion": 0.021275,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart": 0.0
+  },
+  {
+   "fichier": "t_cx_instable_0.1_2",
+   "libelle": "connexion instable (10 % d'actions manquees), duel",
+   "N": 10000,
+   "n": 2,
+   "variante": "t",
+   "focal": "H5s~instable0.1",
+   "profils": {
+    "H5s": {
+     "part": 0.530875,
+     "ic95": 0.006340560602058373,
+     "donnes": 10000,
+     "victoire": 0.44755,
+     "partage": 0.1448,
+     "nul": 0.02185,
+     "defaite": 0.3858,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "H5s~instable0.1": {
+     "part": 0.469125,
+     "ic95": 0.006340560602058373,
+     "donnes": 10000,
+     "victoire": 0.3858,
+     "partage": 0.1448,
+     "nul": 0.02185,
+     "defaite": 0.44755,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart": 0.0
+  },
+  {
+   "fichier": "t_cx_instable_0.1_4",
+   "libelle": "connexion instable (10 % d'actions manquees), 4 joueurs",
+   "N": 10000,
+   "n": 4,
+   "variante": "t",
+   "focal": "H5s~instable0.1",
+   "profils": {
+    "H5s": {
+     "part": 0.2625861111111111,
+     "ic95": 0.00123403490436397,
+     "donnes": 10000,
+     "victoire": 0.21103333333333335,
+     "partage": 0.11394166666666665,
+     "nul": 0.0003,
+     "defaite": 0.674725,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    },
+    "H5s~instable0.1": {
+     "part": 0.21224166666666666,
+     "ic95": 0.0037021047130919105,
+     "donnes": 10000,
+     "victoire": 0.166325,
+     "partage": 0.102625,
+     "nul": 0.0003,
+     "defaite": 0.73075,
+     "exclusion": 0.0,
+     "forfait": 0.0,
+     "neutre": 0.0,
+     "autre": 0.0
+    }
+   },
+   "ecart": 0.0
+  }
+ ],
+ "colonnes": [
+  "victoire",
+  "partage",
+  "nul",
+  "defaite",
+  "exclusion",
+  "forfait",
+  "neutre",
+  "autre"
+ ]
+}

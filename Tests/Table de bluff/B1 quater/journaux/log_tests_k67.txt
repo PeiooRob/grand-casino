@@ -1,0 +1,43 @@
+== Tests K-67 (apres : bluff.py de la copie de travail ; avant : bluff.py de B1 ter inchange, depot)
+-- A. regle K-67, sans horloge
+OK      AVANT (B1 ter inchange) : le remplacant laisse expirer son delai, aucune expiration n'est comptee | expirations par siege [0, 0, 0] ; decisions expirees 0 ; finale [(0, 0, 2, 'croit'), (1, 6, 2, 'croit'), (2, 1, 0, 'croit')]
+OK      APRES : l'expiration est comptee une fois, au remplacant seul ; rien pour le joueur deconnecte | expirations par siege [0, 0, 1] ; decisions expirees 1 ; absences reconnues [0, 1, 0] ; sollicitations du remplacant ['dec', 'dec', 'ann']
+OK        le coup reste resolu par « croire » et l'issue de cette partie ne change pas (une seule expiration) | parts [0.333, 0.333, 0.333]
+OK        lecture de comparaison remplacant="libre" : resultat identique a B1 ter | expirations par siege [0, 0, 0]
+OK      AVANT : avec deux expirations deja comptees, le remplacant muet reste finaliste et partage la recompense | expirations [0, 0, 2] ; parts [0.333, 0.333, 0.333]
+OK      APRES : troisieme delai expire -> exclu pour inactivite, elimine de la finale, aucune part | expirations [0, 0, 3] ; exclus [False, False, True] ; parts [0.5, 0.5, 0.0]
+OK        cloture : l'exclu ne recoit ni Credit, ni XP, ni progression ; les deux autres se partagent le palier | statuts ['partage', 'partage', 'exclu'] ; Credits [170, 170, 0] ; palier 3
+OK        le joueur deconnecte n'est jamais sanctionne pour le silence de son remplacant
+OK      remplacant qui decide a la main : aucune expiration, une action manuelle de plus pour lui | expirations [0, 0, 0]
+OK      remplacant lui-meme deconnecte (deconnexion reconnue) : « croire », personne n'est sanctionne (regle inchangee, a preciser) | expirations [0, 0, 0] ; absences [0, 1, 1] ; premier coup de la finale (0, 0, 2, 'croit')
+OK      deux finalistes, decideur deconnecte : aucun remplacant possible, « croire », aucune expiration comptee | expirations [0, 0] ; absences [0, 1]
+OK      meme regle pendant les trois tours normaux (decideur deconnecte, remplacant muet) | avant [0, 0, 0] ; apres [0, 0, 1]
+OK      variante « transmission » : le decideur muet ET son remplacant muet sont comptes, chacun pour son propre delai | avant [0, 1, 0] ; apres [0, 1, 1]
+-- B. couche d'essai C12 (horloge : 6 s pour annoncer, 4 s pour decider ; delais 15 s et 10 s ; reserve 30 s)
+OK      duel avec horloge, sans coupure : meme partie que sans horloge, 60 s, aucune suspension | duree 60 s ; scores [3, 0]
+OK      retour AVANT le delai autorise (18 s d'absence) : partie suspendue puis reprise, aucune sanction, meme resultat | suspension [(16.0, 14.0)] ; absence cumulee 18 s ; duree 74 s ; statuts ['victoire', 'defaite']
+OK      retour APRES le delai autorise (38 s) : siege perdu a 30 s d'absence, la partie s'arrete avant son retour | siege perdu a t = 42 s ; fin a t = 42 s ; dernier coup (1, 0, 0, 'parti') ; scores figes [1, 0]
+OK        cloture : deconnexion non recuperee (aucun Credit) ; le restant ne gagne pas avant deux tours complets | statuts ['restant_neutre', 'deco_protegee'] ; tours termines [1, 0]
+OK      retour pendant son propre delai de decision : il decide lui-meme avec le temps qui reste, aucune transmission | premier coup juge par le siege 1 ; absences [0, 0, 0]
+OK      budget C12 : deux coupures de 14 s (28 s cumulees) -> siege conserve | absence cumulee 28 s ; suspensions [(16.0, 10.0), (40.0, 14.0)]
+OK      budget C12 : deux coupures de 20 s -> siege perdu pendant la seconde, a 30 s CUMULEES (et non 30 s par coupure) | siege perdu a t = 70 s (10 s apres le debut de la seconde coupure)
+OK      suspensions : chacune <= 30 s, cumul <= 60 s par partie ; chaque joueur garde son propre budget de 30 s | suspensions [(6, 19), (45, 15), (70, 10)] ; cumul 44 s ; siege 0 perdu a t = 80 s
+OK      mecanisme : suspension epuisee (30 s) avant le retour -> l'absent est traite comme non recupere, la partie se clot | suspension [(16.0, 30.0)] ; motif suspension_epuisee (essai avec une reserve de 45 s)
+OK      decideur deconnecte, remplacant qui decide : +10 s (delai de l'absent), puis decision normale ; personne n'est sanctionne | duree 100 s contre 90 s ; juge du premier coup : siege 2
+OK      remplacant muet : il dispose d'un delai ENTIER de 10 s (le retard de l'absent ne lui est pas impute) et lui seul est compte | duree 106 s contre 90 s (10 s de l'absent + 10 s du remplacant - 4 s) ; expirations [0, 0, 1]
+OK      temoin sans coupure : egalite persistante en mort subite, partage a deux | parts [0.5, 0.5, 0.0] ; duree 110 s
+OK      dernier finaliste connecte, strictement en tete au dernier coup resolu : victoire | points de mort subite [1, 0, 0] ; suspension [(106, 25)] ; statuts ['victoire', 'deco_protegee', 'defaite'] ; non-finaliste sollicite : []
+OK      dernier finaliste connecte SANS avance au dernier coup resolu : sa part seulement (1/2), le reste n'est pas verse | points de mort subite [0, 0, 0] ; parts [0.5, 0.0, 0.0] ; Credits [170, 0, 0] (palier 3)
+OK        gel des scores : l'annonce non resolue ne rapporte rien (ni point de mort subite, ni point de partie) | scores [3, 3, 0] ; dernier coup (0, 5, 1, 'parti')
+OK      finaliste revenu avant la fin de sa reservation (24 s) : la finale reprend, meme issue que sans coupure | parts [0.5, 0.5, 0.0] ; suspension [(96, 19)]
+OK      depart du MENEUR par deconnexion : il ne recoit pas la victoire ; le restant, mene, ne gagne pas non plus | scores figes [0, 2] ; statuts ['restant_neutre', 'deco_protegee'] ; XP [16.7, 16.7]
+OK        deconnexion suivante (non protegee) : defaite, series a 0, aucune XP
+OK      depart du MENE apres deux tours : victoire par forfait au prorata (100), scores geles au dernier coup resolu | scores [2, 0] (le bluff annonce pendant la coupure n'est pas compte) ; Credits [100, 0]
+OK      ACTION MANQUEE (27 s de coupure en cours de partie, revenu avant la fin) : present au resultat, il gagne normalement | actions manquees [0, 0, 1] ; scores [1, 0, 2] ; statuts ['defaite', 'defaite', 'victoire']
+OK      ABSENCE AU RESULTAT (deconnecte 3 s avant la fin, siege encore reserve) : le meneur absent ne gagne pas ; classement des presents | scores [1, 0, 3] ; gagnant [0] ; statuts ['victoire', 'defaite', 'deco_protegee'] ; Credits [340, 0, 0]
+OK        aucune action manquee n'est comptee comme inactivite dans ces deux parties
+-- C. mesures ciblees
+OK      mesure (modele sans horloge) : une action manquee en finale n'est pas une absence au resultat | 2833 finales, 1104 avec au moins une action manquee ; victoire seule d'un joueur qui en a manque une : 137 (12.4 %), dont derniere sollicitation absente : 58 (5.3 %) ; part de partage a un tel joueur : 629 (57.0 %), dont derniere sollicitation absente : 374 (33.9 %)
+OK      couche C12 sur 3000 parties aleatoires avec coupures (2 a 4 joueurs) : budgets, presence au resultat, aucune absence comptee comme inactivite | 0 violation(s) ; parties 3000, suspensions 507, sieges_perdus 647, absents_resultat 267, finales 577, finales_ecourtees 42, coupures 2722, clos_par_suspension 5
+OK      mesure : cout de la regle K-67 pour des joueurs lents assis avec un joueur a la connexion instable | 3 joueurs : regle appliquee dans 9.0 % des parties ; joueurs lents exclus 1.92 % -> 2.13 % ; 4 joueurs : regle appliquee dans 9.1 % des parties ; joueurs lents exclus 1.47 % -> 1.69 %
+== Bilan : 38 controles, 38 reussis, 0 en echec

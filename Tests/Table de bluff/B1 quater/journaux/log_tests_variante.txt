@@ -1,0 +1,25 @@
+OK      nourrissage a sens unique : 8 protections x 3 tailles de table recalculees a la main = modele economique | 24 valeurs identiques
+OK      valeurs de la contre-verification retrouvees : variante 3 585 / 4 230 / 4 860 ; P1 1 560 / 3 060 / 4 860 ; B seul 8 850 / 15 300 / 21 600 | variante [3585, 4230, 4860] ; P1 [1560, 3060, 4860] ; B seul [8850, 15300, 21600]
+OK      2e heure d'un nourrissage continu : la franchise ne se renouvelle que lorsque l'heure glissante se vide | 2j variante 3015, P6 900 ; 3j variante 3034, P6 1564 ; 4j variante 3060, P6 2220
+OK      sous la franchise (15 min de duel, moins de 3 000 Credits) : aucune reduction d'entente avec la variante, alors que P1 reduit | B seul 2250 ; variante 2250 ; P1 900
+OK      au-dela de la franchise : seule la fraction qui depasse 3 000 est reduite (x 0,1), a 3 joueurs | 45 victoires de 340 : 3 000 + 0,1 x 12300 = 4230 ; modele 4230
+OK      franchise immense et sans plafond = protection B seule (la franchise ne touche qu'a O4r)
+OK      franchise absente : resultat identique a P6 (aucun effet de bord)
+OK      parties a vitesse maximale : la variante garde exactement la reduction de la protection B | 2j sans protection 2250, B 1871, variante 1871 ; 3j sans protection 2720, B 2101, variante 2101 ; 4j sans protection 3600, B 2643, variante 2643
+OK      plafond de travail respecte sur toute heure glissante (13 fenetres decalees de 5 min ; 5 motifs x 2 allures x 3 tailles x 4 protections) | depassement maximal 0.0000
+OK      experimente rapide contre 3 debutants : aucune heure au-dessus de 6 500 bruts avec la variante | sans plafond, 139 heures sur 200 depassent 6 500 ; avec la variante, maximum 6500
+OK      ordre des protections sur les memes parties : P6 <= variante <= plafond seul <= B seul ; PS <= variante ; P6 <= P1 | 36 sieges compares
+OK      deux amis de meme niveau (duel) : egalites legitimes jamais reduites par la variante | 3.2 recompenses partagees par heure et par joueur ; aucune reduite
+OK      egalite perpetuelle entre deux comptes complices a 3 joueurs : reduite au-dela de la franchise | B seul 7650 par compte ; variante 3465
+OK      egalite perpetuelle entre deux comptes complices a 4 joueurs : reduite au-dela de la franchise | B seul 10800 par compte ; variante 3780
+OK      changement de serveur : compteurs gardes dans le profil -> plafond et franchise tiennent | 2j 3450 ; 3j 4060 ; 4j 4680
+OK      LIMITE documentee : si les compteurs etaient perdus en changeant de serveur, le plafond serait contourne | 2j 7500 ; 3j 13600 ; 4j 19800
+OK      rotation de comptes nourriciers : O4r seul est contourne, le plafond par compte tient | 2j P1 7500, variante 6500 ; 3j P1 13600, variante 6500 ; 4j P1 19800, variante 6500
+OK      Economie V2 appliquee telle quelle : tranches (100 %, 50 %, 25 %, 10 %) et plafond de versement de 9 000 inchanges | 6 500 bruts -> 6250 verses
+OK      la variante ne verse jamais plus que ce que l'Economie V2 verse pour le meme brut
+OK      fonctions de versement et bareme d'XP : texte identique a celui de B1 ter
+OK      piste PS : le meilleur abus de la grille adaptative reste sous 1,25 fois la reference de B1 ter | 2j 5050 (sous-plafond 5050 ; 1,25 x reference = 5058) ; 3j 6200 (sous-plafond 6200 ; 1,25 x reference = 6247) ; 4j 6500 (sous-plafond 6500 ; 1,25 x reference = 6689)
+OK      piste PT (reglage par taille de table) : plafond de 6 500 et rapport de 1,25 respectes aux trois tailles de table | 2j 5050 (x 1.25) ; 3j 6200 (x 1.24) ; 4j 6500 (x 1.21)
+OK      piste PT a 4 joueurs : aucune reduction d'entente pour un experimente honnete (seul le plafond peut jouer) | B seul 4364 ; variante 4062 ; PT 4331
+
+== 23 controles ; 23 reussis ; 0 en echec

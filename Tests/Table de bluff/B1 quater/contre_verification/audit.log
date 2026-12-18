@@ -1,0 +1,27 @@
+['X6', 'H5s'] {'exclus': 100.0, 'indicateur': 27.793, 'nul': 55.585, 'perdu': 44.415}
+['H5', 'H1'] {'exclus': 0.0, 'gagne': 48.23, 'indicateur': 50.818, 'partage': 5.175, 'perdu': 46.595}
+['H5s', 'H1'] {'exclus': 0.0, 'gagne': 60.075, 'indicateur': 66.455, 'nul': 4.62, 'partage': 8.14, 'perdu': 27.165}
+['H6r', 'H1'] {'exclus': 0.0, 'gagne': 56.075, 'indicateur': 59.755, 'partage': 7.36, 'perdu': 36.565}
+H6 [{'gagne': 46.5, 'indicateur': 48.81, 'partage': 4.62, 'perdu': 48.88}, {'gagne': 66.632, 'indicateur': 69.628, 'nul': 1.608, 'partage': 4.384, 'perdu': 27.376}]
+H6r [{'gagne': 55.9, 'indicateur': 59.69, 'partage': 7.58, 'perdu': 36.52}, {'gagne': 68.468, 'indicateur': 71.528, 'nul': 2.096, 'partage': 4.024, 'perdu': 25.412}]
+Crédits bruts moyens, ordre B seul, P1, P6, P8, P9
+amis_egaux typique [2160.5, 2159.15, 2159.15, 2160.12, 2160.5]
+amis_egaux rapide [3334.22, 3325.22, 3325.22, 3331.72, 3334.22]
+adaptatif_debutant typique [3216.25, 3049.3, 3049.3, 3169.88, 3216.25]
+adaptatif_debutant rapide [4955.32, 4794.22, 4794.22, 4910.57, 4955.32]
+adaptatif_hasard typique [4411.75, 1239.25, 1239.25, 3530.5, 4411.75]
+adaptatif_hasard rapide [6540.75, 1494.0, 1494.0, 5138.88, 6441.75]
+adaptatif_2debutants typique [4416.15, 3945.42, 3945.42, 4285.4, 4416.15]
+adaptatif_2debutants rapide [7115.61, 6543.91, 6131.01, 6325.55, 6340.8]
+adaptatif_3debutants typique [5141.67, 4580.82, 4580.48, 4958.54, 5060.33]
+adaptatif_3debutants rapide [8512.95, 7465.65, 6340.08, 6405.25, 6407.5]
+quatre_habitues typique [3445.0, 3354.55, 3354.55, 3419.88, 3445.0]
+quatre_habitues rapide [5707.14, 5541.09, 5384.47, 5452.24, 5470.24]
+2 sens_unique [8850.0, 1560.0, 1560.0, 6500.0, 6500.0]
+2 sous_seuil_89 [7800.0, 7800.0, 6500.0, 6500.0, 6500.0]
+3 sens_unique [15300.0, 3060.0, 3060.0, 6500.0, 6500.0]
+3 sous_seuil_89 [12240.0, 10710.0, 6500.0, 6500.0, 6500.0]
+3 partage_a_deux [7650.0, 1530.0, 1530.0, 5950.0, 6500.0]
+4 sens_unique [21600.0, 4860.0, 4860.0, 6500.0, 6500.0]
+4 sous_seuil_89 [15600.0, 13440.0, 6500.0, 6500.0, 6500.0]
+4 partage_a_deux [10800.0, 2430.0, 2430.0, 6500.0, 6500.0]

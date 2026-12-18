@@ -35,3 +35,9 @@ Assets/References/**/*.webp
 # Caches Python (generateurs de maquettes, scripts d'outils) : jamais versionnes (D-64, 14/12/2026)
 __pycache__/
 *.pyc
+
+# Table de bluff, etude B1 quater (integration du 18/12/2026, D-106) : fichiers regenerables, jamais versionnes.
+#   - resultats/_cache_*/ : echantillons economiques gardes par qua_4_economie.py (recalcules en une minute environ)
+#   - essai_rapide/       : sorties de « relancer_tout.py rapide » (essai court, sans valeur de reference)
+Tests/Table de bluff/B1 quater/resultats/_cache_*/
+Tests/Table de bluff/B1 quater/essai_rapide/

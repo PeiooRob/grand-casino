@@ -1,0 +1,70 @@
+== 1. Credits et XP par heure selon le niveau (compte suivi = siege 0) ; protection : B + O4r etendu aux partages
+   H1  2j typique | victoires 40.9 % partages 10.2 % | 29.9 parties/h | bruts  2013 ± 42 | verses  2013 | XP  705 | sans anti-entente  2017 | avec plafond de table  2013
+   H1  2j rapide  | victoires 40.9 % partages 10.2 % | 45.7 parties/h | bruts  3114 ± 51 | verses  3114 | XP  925 | sans anti-entente  3119 | avec plafond de table  3114
+   H1  2j lent    | victoires 40.9 % partages 10.2 % | 24.2 parties/h | bruts  1639 ± 40 | verses  1639 | XP  630 | sans anti-entente  1643 | avec plafond de table  1639
+   H1  3j typique | victoires 21.0 % partages  9.3 % | 21.8 parties/h | bruts  1853 ± 71 | verses  1853 | XP  673 | sans anti-entente  1863 | avec plafond de table  1853
+   H1  3j rapide  | victoires 21.0 % partages  9.3 % | 35.1 parties/h | bruts  2958 ± 88 | verses  2958 | XP  894 | sans anti-entente  2958 | avec plafond de table  2958
+   H1  3j lent    | victoires 21.0 % partages  9.3 % | 17.2 parties/h | bruts  1420 ± 63 | verses  1420 | XP  572 | sans anti-entente  1425 | avec plafond de table  1420
+   H1  4j typique | victoires 15.7 % partages  8.2 % | 17.0 parties/h | bruts  1937 ±107 | verses  1937 | XP  675 | sans anti-entente  1946 | avec plafond de table  1937
+   H1  4j rapide  | victoires 15.7 % partages  8.2 % | 28.2 parties/h | bruts  3232 ±140 | verses  3226 | XP  947 | sans anti-entente  3254 | avec plafond de table  3228
+   H1  4j lent    | victoires 15.7 % partages  8.2 % | 13.4 parties/h | bruts  1532 ± 94 | verses  1532 | XP  571 | sans anti-entente  1535 | avec plafond de table  1532
+   H2  2j typique | victoires 45.5 % partages  8.3 % | 29.8 parties/h | bruts  2226 ± 44 | verses  2226 | XP  747 | sans anti-entente  2243 | avec plafond de table  2226
+   H2  2j rapide  | victoires 45.5 % partages  8.3 % | 45.4 parties/h | bruts  3417 ± 51 | verses  3417 | XP  985 | sans anti-entente  3430 | avec plafond de table  3417
+   H2  2j lent    | victoires 45.5 % partages  8.3 % | 24.1 parties/h | bruts  1798 ± 38 | verses  1798 | XP  662 | sans anti-entente  1810 | avec plafond de table  1798
+   H2  3j typique | victoires 30.1 % partages  9.4 % | 21.6 parties/h | bruts  2527 ± 79 | verses  2527 | XP  807 | sans anti-entente  2582 | avec plafond de table  2527
+   H2  3j rapide  | victoires 30.1 % partages  9.4 % | 34.8 parties/h | bruts  4129 ± 96 | verses  4124 | XP 1127 | sans anti-entente  4189 | avec plafond de table  4125
+   H2  3j lent    | victoires 30.1 % partages  9.4 % | 17.2 parties/h | bruts  2032 ± 69 | verses  2032 | XP  694 | sans anti-entente  2071 | avec plafond de table  2032
+   H2  4j typique | victoires 24.3 % partages  7.5 % | 17.0 parties/h | bruts  2745 ±114 | verses  2745 | XP  836 | sans anti-entente  2767 | avec plafond de table  2745
+   H2  4j rapide  | victoires 24.3 % partages  7.5 % | 28.3 parties/h | bruts  4614 ±146 | verses  4566 | XP 1215 | sans anti-entente  4672 | avec plafond de table  4571
+   H2  4j lent    | victoires 24.3 % partages  7.5 % | 13.4 parties/h | bruts  2197 ±105 | verses  2197 | XP  704 | sans anti-entente  2213 | avec plafond de table  2197
+   H4  2j typique | victoires 50.5 % partages  8.0 % | 30.4 parties/h | bruts  2434 ± 42 | verses  2434 | XP  789 | sans anti-entente  2482 | avec plafond de table  2434
+   H4  2j rapide  | victoires 50.5 % partages  8.0 % | 46.7 parties/h | bruts  3781 ± 54 | verses  3781 | XP 1058 | sans anti-entente  3814 | avec plafond de table  3781
+   H4  2j lent    | victoires 50.5 % partages  8.0 % | 24.6 parties/h | bruts  1996 ± 37 | verses  1996 | XP  701 | sans anti-entente  2026 | avec plafond de table  1996
+   H4  3j typique | victoires 31.9 % partages 13.8 % | 21.9 parties/h | bruts  2716 ± 67 | verses  2716 | XP  845 | sans anti-entente  2779 | avec plafond de table  2716
+   H4  3j rapide  | victoires 31.9 % partages 13.8 % | 35.4 parties/h | bruts  4461 ± 92 | verses  4455 | XP 1193 | sans anti-entente  4569 | avec plafond de table  4457
+   H4  3j lent    | victoires 31.9 % partages 13.8 % | 17.3 parties/h | bruts  2144 ± 56 | verses  2144 | XP  717 | sans anti-entente  2198 | avec plafond de table  2144
+   H4  4j typique | victoires 24.3 % partages 11.0 % | 17.0 parties/h | bruts  2933 ±104 | verses  2933 | XP  874 | sans anti-entente  3010 | avec plafond de table  2933
+   H4  4j rapide  | victoires 24.3 % partages 11.0 % | 28.4 parties/h | bruts  4900 ±139 | verses  4834 | XP 1269 | sans anti-entente  5017 | avec plafond de table  4840
+   H4  4j lent    | victoires 24.3 % partages 11.0 % | 13.3 parties/h | bruts  2331 ±101 | verses  2331 | XP  730 | sans anti-entente  2365 | avec plafond de table  2331
+   H5s 2j typique | victoires 54.4 % partages  8.2 % | 30.1 parties/h | bruts  2612 ± 42 | verses  2612 | XP  824 | sans anti-entente  2652 | avec plafond de table  2612
+   H5s 2j rapide  | victoires 54.4 % partages  8.2 % | 46.2 parties/h | bruts  4046 ± 54 | verses  4046 | XP 1111 | sans anti-entente  4065 | avec plafond de table  4046
+   H5s 2j lent    | victoires 54.4 % partages  8.2 % | 24.4 parties/h | bruts  2100 ± 38 | verses  2100 | XP  722 | sans anti-entente  2147 | avec plafond de table  2100
+   H5s 3j typique | victoires 37.9 % partages 13.0 % | 21.6 parties/h | bruts  3088 ± 71 | verses  3088 | XP  920 | sans anti-entente  3267 | avec plafond de table  3088
+   H5s 3j rapide  | victoires 37.9 % partages 13.0 % | 35.0 parties/h | bruts  4998 ±100 | verses  4968 | XP 1296 | sans anti-entente  5232 | avec plafond de table  4980
+   H5s 3j lent    | victoires 37.9 % partages 13.0 % | 17.1 parties/h | bruts  2446 ± 63 | verses  2446 | XP  777 | sans anti-entente  2587 | avec plafond de table  2446
+   H5s 4j typique | victoires 27.9 % partages 11.2 % | 17.0 parties/h | bruts  3206 ±110 | verses  3206 | XP  928 | sans anti-entente  3280 | avec plafond de table  3206
+   H5s 4j rapide  | victoires 27.9 % partages 11.2 % | 28.2 parties/h | bruts  5351 ±140 | verses  5233 | XP 1349 | sans anti-entente  5487 | avec plafond de table  5233
+   H5s 4j lent    | victoires 27.9 % partages 11.2 % | 13.3 parties/h | bruts  2527 ± 96 | verses  2527 | XP  769 | sans anti-entente  2564 | avec plafond de table  2527
+   H6  2j typique | victoires 52.3 % partages  5.5 % | 30.4 parties/h | bruts  2514 ± 44 | verses  2514 | XP  805 | sans anti-entente  2526 | avec plafond de table  2514
+   H6  2j rapide  | victoires 52.3 % partages  5.5 % | 46.3 parties/h | bruts  3843 ± 55 | verses  3843 | XP 1071 | sans anti-entente  3860 | avec plafond de table  3843
+   H6  2j lent    | victoires 52.3 % partages  5.5 % | 24.7 parties/h | bruts  2031 ± 38 | verses  2031 | XP  708 | sans anti-entente  2045 | avec plafond de table  2031
+   H6  3j typique | victoires 57.8 % partages  8.6 % | 22.1 parties/h | bruts  4077 ± 76 | verses  4077 | XP 1117 | sans anti-entente  4613 | avec plafond de table  4077
+   H6  3j rapide  | victoires 57.8 % partages  8.6 % | 35.6 parties/h | bruts  6526 ±115 | verses  6158 | XP 1534 | sans anti-entente  7456 | avec plafond de table  6104
+   H6  3j lent    | victoires 57.8 % partages  8.6 % | 17.5 parties/h | bruts  3155 ± 56 | verses  3155 | XP  920 | sans anti-entente  3692 | avec plafond de table  3155
+   H6  4j typique | victoires 42.4 % partages  7.7 % | 17.2 parties/h | bruts  4404 ± 95 | verses  4402 | XP 1168 | sans anti-entente  4740 | avec plafond de table  4404
+   H6  4j rapide  | victoires 42.4 % partages  7.7 % | 28.5 parties/h | bruts  7355 ±142 | verses  6635 | XP 1629 | sans anti-entente  7980 | avec plafond de table  6320
+   H6  4j lent    | victoires 42.4 % partages  7.7 % | 13.5 parties/h | bruts  3549 ± 89 | verses  3549 | XP  976 | sans anti-entente  3757 | avec plafond de table  3549
+== 2. Durees de session (rythme typique, protection B + O4r etendu) : Credits verses et XP cumules du compte suivi
+   H1  2j | 15 min  512 Credits 281 XP (7.1 parties) | 30 min 1034 / 482 | 1 h  2067 /  715 | 2e heure  2109 /  422
+   H1  3j | 15 min  446 Credits 216 XP (5.1 parties) | 30 min  958 / 424 | 1 h  1879 /  678 | 2e heure  1927 /  386
+   H1  4j | 15 min  427 Credits 184 XP (4.0 parties) | 30 min  910 / 385 | 1 h  1877 /  662 | 2e heure  1986 /  484
+   H2  2j | 15 min  510 Credits 281 XP (7.2 parties) | 30 min 1066 / 488 | 1 h  2198 /  742 | 2e heure  2218 /  444
+   H2  3j | 15 min  622 Credits 252 XP (5.1 parties) | 30 min 1218 / 475 | 1 h  2524 /  807 | 2e heure  2589 /  518
+   H2  4j | 15 min  617 Credits 222 XP (3.9 parties) | 30 min 1360 / 475 | 1 h  2823 /  852 | 2e heure  2782 /  644
+   H4  2j | 15 min  576 Credits 298 XP (7.3 parties) | 30 min 1187 / 514 | 1 h  2446 /  791 | 2e heure  2515 /  503
+   H4  3j | 15 min  720 Credits 272 XP (5.1 parties) | 30 min 1414 / 515 | 1 h  2823 /  866 | 2e heure  2860 /  572
+   H4  4j | 15 min  719 Credits 242 XP (4.0 parties) | 30 min 1454 / 494 | 1 h  2918 /  871 | 2e heure  2970 /  682
+   H5s 2j | 15 min  619 Credits 304 XP (7.2 parties) | 30 min 1274 / 531 | 1 h  2576 /  817 | 2e heure  2691 /  538
+   H5s 3j | 15 min  756 Credits 278 XP (5.1 parties) | 30 min 1554 / 541 | 1 h  3130 /  928 | 2e heure  3231 /  647
+   H5s 4j | 15 min  801 Credits 259 XP (3.9 parties) | 30 min 1632 / 530 | 1 h  3224 /  932 | 2e heure  3396 /  766
+   H6  2j | 15 min  595 Credits 302 XP (7.3 parties) | 30 min 1234 / 524 | 1 h  2510 /  804 | 2e heure  2558 /  512
+   H6  3j | 15 min 1059 Credits 340 XP (5.1 parties) | 30 min 2051 / 644 | 1 h  3971 / 1096 | 2e heure  4246 /  849
+   H6  4j | 15 min 1106 Credits 321 XP (4.0 parties) | 30 min 2293 / 663 | 1 h  4336 / 1155 | 2e heure  4219 /  932
+== 3. Avant / apres sur les scenarios de B1 bis (compte suivi)
+   S1 deux amis honnetes (duel)                               | B1 bis publie (B + O4r)  2083 | meme modele rejoue ici  2068 | mort subite A  2145 | + partages proteges  2145 (verse  2145, XP  731) | + plafond de table  2145
+   S2 niveaux tres differents (H5s-H1)                        | B1 bis publie (B + O4r)  2700 | meme modele rejoue ici  2846 | mort subite A  2900 | + partages proteges  2900 (verse  2900, XP  882) | + plafond de table  2900
+   S3 experimente contre 3 debutants (4j)                     | B1 bis publie (B + O4r)  4107 | meme modele rejoue ici  4165 | mort subite A  4195 | + partages proteges  4126 (verse  4126, XP 1113) | + plafond de table  4126
+   S6 joueur honnete (compte 2) face a une paire complice (3j) | B1 bis publie (B + O4r)   -   | meme modele rejoue ici   978 | mort subite A  1054 | + partages proteges  1054 (verse  1054, XP  513) | + plafond de table  1054
+   S7 serveur peu peuple : les 3 memes joueurs (3j)           | B1 bis publie (B + O4r)  2195 | meme modele rejoue ici  2186 | mort subite A  2262 | + partages proteges  2270 (verse  2270, XP  756) | + plafond de table  2270
+   S8 deux joueurs honnetes RAPIDES                           | B1 bis publie (B + O4r)  3257 | meme modele rejoue ici  3262 | mort subite A  3389 | + partages proteges  3389 (verse  3389, XP  980) | + plafond de table  3389
+== Termine en 16 s : resultats/economie_ter.json

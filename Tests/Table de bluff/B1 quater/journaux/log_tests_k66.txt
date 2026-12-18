@@ -1,0 +1,30 @@
+== Tests K-66 (apres : copie de travail ; avant : modules de B1 ter inchanges, depot)
+OK      AVANT (B1 ter inchange) : le joueur inactif et exclu recoit 25 XP dans les deux donnes | XP du siege exclu : 25.0 et 25.0
+OK      AVANT : son adversaire recoit la recompense complete apres l'arret anticipe (donne 0) | Credits bruts [0.0, 150.0] ; XP [25.0, 55.0]
+OK      APRES : le joueur exclu pour inactivite ne recoit aucun Credit, aucune XP, aucune progression (2 donnes) | donne 0 : Credits [0.0, 0.0], XP [0.0, 0.0], statut exclu ; donne 1 : Credits [0.0, 0.0], XP [0.0, 0.0], statut exclu
+OK      APRES : aucune victoire automatique ni recompense complete pour l'autre joueur (donne 0) | Credits [0.0, 0.0] ; statut restant_neutre ; serie neutre ; tours termines [1, 2] ; motif exclusion
+OK      APRES : le joueur reste actif garde son admissibilite malgre l'inactivite de l'autre (C9) | actions manuelles / occasions offertes du siege actif : ['2/2', '1/1']
+OK      le deroulement des deux parties est inchange ; seule la cloture change | scores [0, 1] et [0, 0]
+OK      forfait : adversaire engage parti apres 2 tours complets, restant strictement en tete -> victoire au prorata (100 Credits, grille 150) | statuts ['victoire_forfait', 'abandon'] ; Credits [100, 0] ; XP [16.7, 0.0] ; series ['hausse', 'zero'] ; scores [2, 0]
+OK        jamais la recompense complete automatique (150) apres un depart | verse 100 < 150
+OK      depart du MENEUR : le restant, mene, ne gagne pas ; le meneur parti ne recoit rien | statuts ['restant_neutre', 'abandon'] ; Credits [0, 0] ; XP [16.7, 0.0] ; series ['neutre', 'zero'] ; scores [0, 2]
+OK      depart a EGALITE (2 a 2) : aucune victoire pour le restant | statuts ['restant_neutre', 'abandon'] ; Credits [0, 0] ; XP [16.7, 0.0] ; series ['neutre', 'zero'] ; scores [2, 2]
+OK      depart AVANT deux tours complets, restant en tete : ni victoire, ni Credit, ni XP partielle | statuts ['restant_neutre', 'abandon'] ; Credits [0, 0] ; XP [0.0, 0.0] ; series ['neutre', 'zero'] ; tours termines [1, 2] ; scores [1, 0]
+OK      depart sur un score nul (0 a 0) : aucune victoire | statuts ['restant_neutre', 'abandon'] ; Credits [0, 0] ; XP [16.7, 0.0] ; series ['neutre', 'zero']
+OK      deconnexion non recuperee PROTEGEE (1re en 24 h) : neutre, aucun Credit, XP partielle au prorata | statuts ['victoire_forfait', 'deco_protegee'] ; Credits [100, 0] ; XP [16.7, 16.7] ; series ['hausse', 'neutre']
+OK      deconnexion non recuperee suivante (non protegee) : defaite, series a 0, aucune XP | statuts ['victoire_forfait', 'deco_non_protegee'] ; Credits [100, 0] ; XP [16.7, 0.0] ; series ['hausse', 'zero']
+OK        le restant garde la meme victoire par forfait dans les deux cas
+OK      adversaire totalement inactif (3 delais expires) : exclu sans rien ; le restant, en tete, ne gagne pas (aucun adversaire engage) | statuts ['restant_neutre', 'exclu'] ; Credits [0, 0] ; XP [0.0, 0.0] ; series ['neutre', 'zero'] ; scores [1, 0] ; actions manuelles [1, 0]
+OK        T3 : l'annonce faite a la main compte pour son auteur meme si la decision adverse a expire | siege actif : 1 action(s) manuelle(s) sur 1 occasion(s) offerte(s)
+OK      adversaire engage exclu a sa toute derniere action, partie allee au bout, restant strictement en tete : victoire complete (3 tours sur 3) | statuts ['victoire_forfait', 'exclu'] ; Credits [150, 0] ; XP [25.0, 0.0] ; series ['hausse', 'zero'] ; tours [3, 3] ; scores [3, 0]
+OK      3 joueurs, un inactif exclu, deux terminent : classement des presents, palier 2a ramene a 2 joueurs, exclu sans rien | statuts ['victoire', 'defaite', 'exclu'] ; Credits [150, 0, 0] ; XP [25.0, 25.0, 0.0] ; series ['hausse', 'zero', 'zero'] ; palier 2
+OK      4 joueurs, deux departs apres un tour, deux terminent : presents 25 XP, partants 0, palier 2a (8 annonces -> 2 joueurs) | statuts ['victoire', 'defaite', 'abandon', 'abandon'] ; Credits [150, 0, 0, 0] ; XP [25.0, 25.0, 0.0, 0.0] ; series ['hausse', 'zero', 'zero', 'zero'] ; palier 2
+OK      4 joueurs, un depart tardif (2 annonces faites), trois terminent : palier 2a a 3 joueurs (11 annonces) | statuts ['victoire', 'defaite', 'defaite', 'abandon'] ; Credits [340, 0, 0, 0] ; XP [25.0, 25.0, 25.0, 0.0] ; series ['hausse', 'zero', 'zero', 'zero'] ; palier 3
+OK      table complete sans incident : la cloture ne signale rien (chemin de calcul historique) | statuts ['victoire', 'defaite', 'defaite'] ; Credits [340, 0, 0] ; XP [25.0, 25.0, 25.0] ; series ['hausse', 'zero', 'zero']
+OK      invariants de cloture sur 4000 parties aleatoires (2 a 4 joueurs ; inactifs, lents, instables, departs) | 0 violation(s) ; 2369 parties avec incident ; statuts : abandon 467, deco_non_protegee 147, deco_protegee 343, defaite 3888, exclu 1802, non_admissible 107, nul 340, partage 410, restant_neutre 909, victoire 2449, victoire_forfait 141
+OK        les memes parties montrent le defaut de l'ancienne liaison | 1590 parties ou un exclu aurait recu l'XP de participation ; 313 arrets anticipes ou le restant aurait recu la recompense complete
+OK      une heure de duels contre un compte inactif (X6) : aucun Credit ni XP pour personne | Credits bruts [0.0, 0.0] ; XP [0.0, 0.0] ; 45 parties par heure
+OK      table de 3 avec un compte inactif : il ne recoit rien ; les deux autres jouent pour le palier de 2 joueurs | Credits bruts [1620, 1001, 0] ; XP [626, 502, 0] ; paliers [2]
+OK      non-regression economique : 4 tables completes x 2 rythmes x 3 protections, memes nombres au bit pres qu'en B1 ter | 0 ecart(s)
+OK      les 13 scenarios economiques honnetes de B1 ter ne contiennent aucune partie avec incident : leurs chiffres publies ne dependent pas de K-66 | 1560 parties rejouees ; 0 avec incident
+== Bilan : 28 controles, 28 reussis, 0 en echec

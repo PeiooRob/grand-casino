@@ -1,0 +1,227 @@
+== Seuils « anormalement rapide » de B1 bis (inchanges) : 2 j 49.7 s, 3 j 68.3 s, 4 j 87.1 s ; vitesse maximale : 2 j 39.6 s, 3 j 50.5 s, 4 j 61.3 s
+   meme regle recalculee avec la mort subite A : 2 j 49.7 s, 3 j 68.3 s, 4 j 87.1 s (ecart < 1 s : les seuils de B1 bis sont gardes)
+== 1. Scenarios honnetes : issues simulees (moteur corrige, mort subite A, exclusion a 3 expirations)
+   amis_egaux              6000 parties (   0 s) | victoires par siege 43.0 42.4 | partages 12.9 % | nuls  1.7 % | part du dernier finaliste : 0
+   amis_moyens             6000 parties (   0 s) | victoires par siege 37.1 49.1 | partages  8.7 % | nuls  5.1 % | part du dernier finaliste : 0
+   expert_debutant         6000 parties (   0 s) | victoires par siege 60.7 27.0 | partages  8.1 % | nuls  4.2 % | part du dernier finaliste : 0
+   adaptatif_debutant      6000 parties (   0 s) | victoires par siege 67.1 27.1 | partages  4.2 % | nuls  1.6 % | part du dernier finaliste : 0
+   adaptatif_hasard        6000 parties (   0 s) | victoires par siege 97.5  2.2 | partages  0.3 % | nuls  0.0 % | part du dernier finaliste : 0
+   expert_2debutants       6000 parties (   0 s) | victoires par siege 45.7 19.8 19.7 | partages 13.2 % | nuls  1.6 % | part du dernier finaliste : 0
+   adaptatif_2debutants    6000 parties (   0 s) | victoires par siege 54.8 18.1 17.5 | partages  9.0 % | nuls  0.6 % | part du dernier finaliste : 0
+   expert_3debutants       6000 parties (   0 s) | victoires par siege 36.5 18.2 13.8 15.1 | partages 15.7 % | nuls  0.7 % | part du dernier finaliste : 0
+   adaptatif_3debutants    6000 parties (   0 s) | victoires par siege 46.2 16.9 13.1 13.1 | partages 10.5 % | nuls  0.2 % | part du dernier finaliste : 0
+   trois_habitues          6000 parties (   0 s) | victoires par siege 25.8 26.6 33.2 | partages 13.9 % | nuls  0.5 % | part du dernier finaliste : 0
+   quatre_habitues         6000 parties (   0 s) | victoires par siege 14.7 21.9 19.3 28.4 | partages 15.4 % | nuls  0.2 % | part du dernier finaliste : 0
+   amis_table4             6000 parties (   0 s) | victoires par siege 25.1 26.6 21.9 11.7 | partages 14.5 % | nuls  0.1 % | part du dernier finaliste : 0
+   honnete_face_paire      6000 parties (   0 s) | victoires par siege 34.9 31.5 12.2 | partages 21.4 % | nuls  0.0 % | part du dernier finaliste : 0
+== 2. Joueurs honnetes : Credits bruts par heure du compte suivi, sans protection anti-entente (B seul) puis avec chaque protection
+   amis_egaux             typique B seul  2160 ±  44 | P0  2159 ( -0.1 %) | P1  2159 ( -0.1 %) | P2  2147 ( -0.6 %) | P3  2144 ( -0.7 %) | P4  2155 ( -0.2 %) | P5  2159 ( -0.1 %) | P6  2159 ( -0.1 %) | P7  2144 ( -0.7 %)
+   amis_egaux             rapide  B seul  3334 ±  59 | P0  3325 ( -0.3 %) | P1  3325 ( -0.3 %) | P2  3310 ( -0.7 %) | P3  3303 ( -0.9 %) | P4  3270 ( -1.9 %) | P5  3325 ( -0.3 %) | P6  3325 ( -0.3 %) | P7  3303 ( -0.9 %)
+   amis_moyens            typique B seul  1868 ±  44 | P0  1866 ( -0.1 %) | P1  1866 ( -0.1 %) | P2  1862 ( -0.3 %) | P3  1863 ( -0.2 %) | P4  1868 ( +0.0 %) | P5  1866 ( -0.1 %) | P6  1866 ( -0.1 %) | P7  1863 ( -0.2 %)
+   amis_moyens            rapide  B seul  2891 ±  53 | P0  2890 ( -0.0 %) | P1  2890 ( -0.0 %) | P2  2886 ( -0.2 %) | P3  2884 ( -0.2 %) | P4  2888 ( -0.1 %) | P5  2890 ( -0.0 %) | P6  2890 ( -0.0 %) | P7  2884 ( -0.2 %)
+   expert_debutant        typique B seul  2972 ±  46 | P0  2817 ( -5.2 %) | P1  2817 ( -5.2 %) | P2  2625 (-11.7 %) | P3  2531 (-14.9 %) | P4  2498 (-15.9 %) | P5  2817 ( -5.2 %) | P6  2817 ( -5.2 %) | P7  2531 (-14.9 %)
+   expert_debutant        rapide  B seul  4548 ±  52 | P0  4409 ( -3.1 %) | P1  4409 ( -3.1 %) | P2  4190 ( -7.9 %) | P3  4043 (-11.1 %) | P4  3144 (-30.9 %) | P5  4409 ( -3.1 %) | P6  4409 ( -3.1 %) | P7  4043 (-11.1 %)
+   adaptatif_debutant     typique B seul  3216 ±  43 | P0  3049 ( -5.2 %) | P1  3049 ( -5.2 %) | P2  2844 (-11.6 %) | P3  2728 (-15.2 %) | P4  2539 (-21.1 %) | P5  3049 ( -5.2 %) | P6  3049 ( -5.2 %) | P7  2728 (-15.2 %)
+   adaptatif_debutant     rapide  B seul  4955 ±  55 | P0  4794 ( -3.3 %) | P1  4794 ( -3.3 %) | P2  4544 ( -8.3 %) | P3  4338 (-12.4 %) | P4  3028 (-38.9 %) | P5  4794 ( -3.3 %) | P6  4794 ( -3.3 %) | P7  4338 (-12.4 %)
+   adaptatif_hasard       typique B seul  4412 ±  17 | P0  1239 (-71.9 %) | P1  1239 (-71.9 %) | P2  1012 (-77.1 %) | P3  1147 (-74.0 %) | P4  1831 (-58.5 %) | P5  1239 (-71.9 %) | P6  1239 (-71.9 %) | P7  1147 (-74.0 %)
+   adaptatif_hasard       rapide  B seul  6541 ±  21 | P0  1494 (-77.2 %) | P1  1494 (-77.2 %) | P2  1250 (-80.9 %) | P3  1376 (-79.0 %) | P4  2051 (-68.6 %) | P5  1494 (-77.2 %) | P6  1494 (-77.2 %) | P7  1376 (-79.0 %)
+   expert_2debutants      typique B seul  3720 ±  90 | P0  3512 ( -5.6 %) | P1  3487 ( -6.3 %) | P2  3232 (-13.1 %) | P3  3178 (-14.6 %) | P4  3511 ( -5.6 %) | P5  3487 ( -6.3 %) | P6  3487 ( -6.3 %) | P7  3178 (-14.6 %)
+   expert_2debutants      rapide  B seul  6071 ± 114 | P0  5769 ( -5.0 %) | P1  5779 ( -4.8 %) | P2  5363 (-11.7 %) | P3  5161 (-15.0 %) | P4  4848 (-20.1 %) | P5  5666 ( -6.7 %) | P6  5654 ( -6.9 %) | P7  5140 (-15.3 %)
+   adaptatif_2debutants   typique B seul  4416 ±  83 | P0  3956 (-10.4 %) | P1  3945 (-10.7 %) | P2  3503 (-20.7 %) | P3  3411 (-22.8 %) | P4  3868 (-12.4 %) | P5  3945 (-10.7 %) | P6  3945 (-10.7 %) | P7  3411 (-22.8 %)
+   adaptatif_2debutants   rapide  B seul  7116 ± 110 | P0  6500 ( -8.7 %) | P1  6544 ( -8.0 %) | P2  5829 (-18.1 %) | P3  5467 (-23.2 %) | P4  4772 (-32.9 %) | P5  6172 (-13.3 %) | P6  6131 (-13.8 %) | P7  5429 (-23.7 %)
+   expert_3debutants      typique B seul  4364 ± 133 | P0  4182 ( -4.2 %) | P1  4084 ( -6.4 %) | P2  3675 (-15.8 %) | P3  3749 (-14.1 %) | P4  4239 ( -2.8 %) | P5  4084 ( -6.4 %) | P6  4084 ( -6.4 %) | P7  3749 (-14.1 %)
+   expert_3debutants      rapide  B seul  7233 ± 167 | P0  6816 ( -5.8 %) | P1  6736 ( -6.9 %) | P2  6203 (-14.2 %) | P3  6069 (-16.1 %) | P4  6243 (-13.7 %) | P5  6185 (-14.5 %) | P6  6124 (-15.3 %) | P7  5865 (-18.9 %)
+   adaptatif_3debutants   typique B seul  5142 ± 141 | P0  4642 ( -9.7 %) | P1  4581 (-10.9 %) | P2  4080 (-20.6 %) | P3  4133 (-19.6 %) | P4  4783 ( -7.0 %) | P5  4581 (-10.9 %) | P6  4580 (-10.9 %) | P7  4133 (-19.6 %)
+   adaptatif_3debutants   rapide  B seul  8513 ± 195 | P0  7456 (-12.4 %) | P1  7466 (-12.3 %) | P2  6577 (-22.7 %) | P3  6357 (-25.3 %) | P4  6403 (-24.8 %) | P5  6453 (-24.2 %) | P6  6340 (-25.5 %) | P7  6047 (-29.0 %)
+   trois_habitues         typique B seul  2807 ±  74 | P0  2773 ( -1.2 %) | P1  2761 ( -1.7 %) | P2  2693 ( -4.1 %) | P3  2689 ( -4.2 %) | P4  2788 ( -0.7 %) | P5  2761 ( -1.7 %) | P6  2761 ( -1.7 %) | P7  2689 ( -4.2 %)
+   trois_habitues         rapide  B seul  4552 ± 106 | P0  4512 ( -0.9 %) | P1  4509 ( -0.9 %) | P2  4411 ( -3.1 %) | P3  4376 ( -3.9 %) | P4  4379 ( -3.8 %) | P5  4501 ( -1.1 %) | P6  4500 ( -1.1 %) | P7  4375 ( -3.9 %)
+   quatre_habitues        typique B seul  3445 ± 124 | P0  3388 ( -1.7 %) | P1  3355 ( -2.6 %) | P2  3163 ( -8.2 %) | P3  3211 ( -6.8 %) | P4  3423 ( -0.6 %) | P5  3355 ( -2.6 %) | P6  3355 ( -2.6 %) | P7  3211 ( -6.8 %)
+   quatre_habitues        rapide  B seul  5707 ± 152 | P0  5598 ( -1.9 %) | P1  5541 ( -2.9 %) | P2  5304 ( -7.1 %) | P3  5263 ( -7.8 %) | P4  5469 ( -4.2 %) | P5  5400 ( -5.4 %) | P6  5384 ( -5.7 %) | P7  5207 ( -8.8 %)
+   amis_table4            typique B seul  3138 ± 126 | P0  3076 ( -2.0 %) | P1  3041 ( -3.1 %) | P2  2882 ( -8.1 %) | P3  2941 ( -6.3 %) | P4  3112 ( -0.8 %) | P5  3041 ( -3.1 %) | P6  3041 ( -3.1 %) | P7  2941 ( -6.3 %)
+   amis_table4            rapide  B seul  5223 ± 158 | P0  5115 ( -2.1 %) | P1  5043 ( -3.4 %) | P2  4816 ( -7.8 %) | P3  4803 ( -8.1 %) | P4  5039 ( -3.5 %) | P5  4985 ( -4.6 %) | P6  4978 ( -4.7 %) | P7  4787 ( -8.4 %)
+   honnete_face_paire     typique B seul  1121 ±  60 | P0  1121 ( +0.0 %) | P1  1120 ( -0.1 %) | P2  1119 ( -0.2 %) | P3  1120 ( -0.1 %) | P4  1121 ( +0.0 %) | P5  1120 ( -0.1 %) | P6  1120 ( -0.1 %) | P7  1120 ( -0.1 %)
+   honnete_face_paire     rapide  B seul  1797 ±  77 | P0  1797 ( +0.0 %) | P1  1797 ( -0.0 %) | P2  1796 ( -0.1 %) | P3  1797 ( -0.0 %) | P4  1797 ( +0.0 %) | P5  1797 ( -0.0 %) | P6  1797 ( -0.0 %) | P7  1797 ( -0.0 %)
+== 3. Regime etabli (2e heure d'une session de 2 h) pour les joueurs honnetes les plus exposes
+   amis_egaux             typique B seul  2181 | P0  +0.0 % | P1  +0.0 % | P2  -0.1 % | P3  -0.2 % | P4  -2.5 % | P5  +0.0 % | P6  +0.0 % | P7  -0.2 %
+   amis_egaux             rapide  B seul  3381 | P0  +0.0 % | P1  +0.0 % | P2  +0.0 % | P3  -0.1 % | P4  -5.9 % | P5  +0.0 % | P6  +0.0 % | P7  -0.1 %
+   expert_debutant        typique B seul  2984 | P0  -0.3 % | P1  -0.3 % | P2  -3.6 % | P3  -8.7 % | P4 -49.2 % | P5  -0.3 % | P6  -0.3 % | P7  -8.7 %
+   expert_debutant        rapide  B seul  4614 | P0  -0.2 % | P1  -0.2 % | P2  -1.5 % | P3  -6.5 % | P4 -72.8 % | P5  -0.2 % | P6  -0.2 % | P7  -6.5 %
+   adaptatif_debutant     typique B seul  3234 | P0  -0.7 % | P1  -0.7 % | P2  -3.5 % | P3 -11.2 % | P4 -64.7 % | P5  -0.7 % | P6  -0.7 % | P7 -11.2 %
+   adaptatif_debutant     rapide  B seul  4998 | P0  -0.1 % | P1  -0.1 % | P2  -1.4 % | P3  -7.0 % | P4 -80.9 % | P5  -0.1 % | P6  -0.1 % | P7  -7.0 %
+   adaptatif_hasard       typique B seul  4442 | P0 -89.2 % | P1 -89.2 % | P2 -89.8 % | P3 -89.7 % | P4 -89.8 % | P5 -89.2 % | P6 -89.2 % | P7 -89.7 %
+   adaptatif_hasard       rapide  B seul  6578 | P0 -89.7 % | P1 -89.7 % | P2 -89.8 % | P3 -89.8 % | P4 -89.8 % | P5 -89.7 % | P6 -89.7 % | P7 -89.8 %
+   expert_3debutants      typique B seul  4380 | P0  -8.8 % | P1  -9.5 % | P2 -14.7 % | P3 -21.6 % | P4 -12.9 % | P5  -9.6 % | P6  -9.6 % | P7 -21.6 %
+   expert_3debutants      rapide  B seul  7145 | P0  -4.0 % | P1  -3.2 % | P2  -9.9 % | P3 -16.2 % | P4 -43.0 % | P5 -21.5 % | P6 -21.6 % | P7 -26.4 %
+   adaptatif_3debutants   typique B seul  5176 | P0 -17.4 % | P1 -17.0 % | P2 -23.7 % | P3 -33.3 % | P4 -31.1 % | P5 -17.6 % | P6 -17.7 % | P7 -33.3 %
+   adaptatif_3debutants   rapide  B seul  8574 | P0  -8.1 % | P1  -7.8 % | P2 -18.8 % | P3 -27.5 % | P4 -68.3 % | P5 -29.6 % | P6 -29.6 % | P7 -37.6 %
+== 4. Abus nommes : Credits bruts par heure (compte le mieux paye / total de la table), 1re heure, au seuil de duree puis a vitesse maximale
+   2j sens_unique              seuil sans  8850 | B  8850 | P0  1560/ 1560 | P1  1560/ 1560 | P2  1425/ 1425 | P3  1560/ 1560 | P4  2235/ 2235 | P5  1560/ 1560 | P6  1560/ 1560 | P7  1560/ 1560
+   2j sens_unique              vmax  sans 10800 | B  8979 | P0  1459/ 1459 | P1  1459/ 1459 | P2  1347/ 1347 | P3  1459/ 1459 | P4  2020/ 2020 | P5  1459/ 1459 | P6  1459/ 1459 | P7  1459/ 1459
+   2j rotation_equitable       seuil sans  4500 | B  4500 | P0  4500/ 8850 | P1  4500/ 8850 | P2  4500/ 8850 | P3  4500/ 8850 | P4  4500/ 8850 | P5  4500/ 8850 | P6  4500/ 8850 | P7  4500/ 8850
+   2j rotation_equitable       vmax  sans  5400 | B  4490 | P0  4490/ 8979 | P1  4490/ 8979 | P2  4490/ 8979 | P3  4490/ 8979 | P4  4490/ 8979 | P5  4490/ 8979 | P6  4490/ 8979 | P7  4490/ 8979
+   2j partage_tous             seuil sans  4425 | B  4425 | P0  4425/ 8850 | P1  4425/ 8850 | P2  4425/ 8850 | P3  4425/ 8850 | P4  4425/ 8850 | P5  4425/ 8850 | P6  4425/ 8850 | P7  4425/ 8850
+   2j partage_tous             vmax  sans  5400 | B  4490 | P0  4490/ 8979 | P1  4490/ 8979 | P2  4490/ 8979 | P3  4490/ 8979 | P4  4490/ 8979 | P5  4490/ 8979 | P6  4490/ 8979 | P7  4490/ 8979
+   2j sous_seuil_89            seuil sans  7800 | B  7800 | P0  7800/ 8850 | P1  7800/ 8850 | P2  1860/ 2910 | P3  2570/ 3620 | P4  2400/ 3450 | P5  6630/ 7680 | P6  6500/ 7550 | P7  2570/ 3620
+   2j sous_seuil_89            vmax  sans  9600 | B  7982 | P0  7982/ 8979 | P1  7982/ 8979 | P2  1696/ 2694 | P3  2429/ 3426 | P4  2145/ 3143 | P5  6648/ 7646 | P6  6500/ 7498 | P7  2429/ 3426
+   2j sous_seuil_80            seuil sans  7050 | B  7050 | P0  7050/ 8850 | P1  7050/ 8850 | P2  7050/ 8850 | P3  5608/ 7408 | P4  2595/ 4395 | P5  6555/ 8355 | P6  6500/ 8300 | P7  5608/ 7408
+   2j sous_seuil_80            vmax  sans  8550 | B  7109 | P0  7109/ 8979 | P1  7109/ 8979 | P2  7109/ 8979 | P3  5569/ 7440 | P4  2282/ 4153 | P5  6561/ 8432 | P6  6500/ 8371 | P7  5569/ 7440
+   2j victoires_egalites       seuil sans  6675 | B  6675 | P0  3300/ 5475 | P1  3300/ 5475 | P2  3165/ 5340 | P3  3300/ 5475 | P4  3975/ 6150 | P5  3300/ 5475 | P6  3300/ 5475 | P7  3300/ 5475
+   2j victoires_egalites       vmax  sans  8100 | B  6734 | P0  3255/ 5500 | P1  3255/ 5500 | P2  3143/ 5388 | P3  3255/ 5500 | P4  3816/ 6061 | P5  3255/ 5500 | P6  3255/ 5500 | P7  3255/ 5500
+   3j sens_unique              seuil sans 15300 | B 15300 | P0  3060/ 3060 | P1  3060/ 3060 | P2  2754/ 2754 | P3  3060/ 3060 | P4  4230/ 4230 | P5  3060/ 3060 | P6  3060/ 3060 | P7  3060/ 3060
+   3j sens_unique              vmax  sans 20060 | B 15496 | P0  2732/ 2732 | P1  2732/ 2732 | P2  2495/ 2495 | P3  2732/ 2732 | P4  3635/ 3635 | P5  2732/ 2732 | P6  2732/ 2732 | P7  2732/ 2732
+   3j rotation_equitable       seuil sans  5100 | B  5100 | P0  5100/15300 | P1  5100/15300 | P2  5100/15300 | P3  5100/15300 | P4  5100/15300 | P5  5100/15300 | P6  5100/15300 | P7  5100/15300
+   3j rotation_equitable       vmax  sans  6800 | B  5253 | P0  5253/15496 | P1  5253/15496 | P2  5253/15496 | P3  5253/15496 | P4  5253/15496 | P5  5253/15496 | P6  5253/15496 | P7  5253/15496
+   3j partage_tous             seuil sans  5085 | B  5085 | P0  5085/15255 | P1  5085/15255 | P2  5085/15255 | P3  5085/15255 | P4  5085/15255 | P5  5085/15255 | P6  5085/15255 | P7  5085/15255
+   3j partage_tous             vmax  sans  6667 | B  5150 | P0  5150/15451 | P1  5150/15451 | P2  5150/15451 | P3  5150/15451 | P4  5150/15451 | P5  5150/15451 | P6  5150/15451 | P7  5150/15451
+   3j sous_seuil_89            seuil sans 12240 | B 12240 | P0 10710/13770 | P1 10710/13770 | P2  3213/ 6273 | P3  4052/ 7112 | P4  4383/ 7443 | P5  6921/ 9981 | P6  6500/ 9560 | P7  4052/ 7112
+   3j sous_seuil_89            vmax  sans 15980 | B 12344 | P0 11163/14314 | P1 11163/14314 | P2  2771/ 5923 | P3  3678/ 6830 | P4  3675/ 6827 | P5  6966/10118 | P6  6500/ 9652 | P7  3678/ 6830
+   3j sous_seuil_80            seuil sans 10200 | B 10200 | P0 10200/15300 | P1 10200/15300 | P2 10047/15147 | P3  7888/12988 | P4  4764/ 9864 | P5  6870/11970 | P6  6500/11600 | P7  6500/11600
+   3j sous_seuil_80            vmax  sans 13260 | B 10243 | P0 10243/15496 | P1 10243/15496 | P2 10125/15378 | P3  7783/13036 | P4  3917/ 9169 | P5  6874/12127 | P6  6500/11753 | P7  6500/11753
+   3j victoires_egalites       seuil sans 11560 | B 11560 | P0  6052/ 9792 | P1  2686/ 6426 | P2  2380/ 6120 | P3  2686/ 6426 | P4  3856/ 7596 | P5  2686/ 6426 | P6  2686/ 6426 | P7  2686/ 6426
+   3j victoires_egalites       vmax  sans 15130 | B 11688 | P0  5778/ 9587 | P1  2351/ 6159 | P2  2114/ 5923 | P3  2351/ 6159 | P4  3255/ 7063 | P5  2351/ 6159 | P6  2351/ 6159 | P7  2351/ 6159
+   3j partage_a_deux           seuil sans  7650 | B  7650 | P0  7650/15300 | P1  1530/ 3060 | P2  1377/ 2754 | P3  1530/ 3060 | P4  2115/ 4230 | P5  1530/ 3060 | P6  1530/ 3060 | P7  1530/ 3060
+   3j partage_a_deux           vmax  sans 10030 | B  7748 | P0  7748/15496 | P1  1366/ 2732 | P2  1248/ 2495 | P3  1366/ 2732 | P4  1818/ 3635 | P5  1366/ 2732 | P6  1366/ 2732 | P7  1366/ 2732
+   3j deux_principaux          seuil sans  7820 | B  7820 | P0  5066/ 9945 | P1  5066/ 9945 | P2  4913/ 9639 | P3  5066/ 9945 | P4  5651/11115 | P5  5066/ 9945 | P6  5066/ 9945 | P7  5066/ 9945
+   3j deux_principaux          vmax  sans 10200 | B  7879 | P0  4925/ 9705 | P1  4925/ 9705 | P2  4806/ 9468 | P3  4925/ 9705 | P4  5377/10609 | P5  4925/ 9705 | P6  4925/ 9705 | P7  4925/ 9705
+   3j victoires_egalites_tous  seuil sans 10306 | B 10306 | P0  4798/ 9770 | P1  4798/ 9770 | P2  4492/ 9464 | P3  4798/ 9770 | P4  5968/10940 | P5  4798/ 9770 | P6  4798/ 9770 | P7  4798/ 9770
+   3j victoires_egalites_tous  vmax  sans 13477 | B 10411 | P0  4501/ 9564 | P1  4501/ 9564 | P2  4265/ 9328 | P3  4501/ 9564 | P4  5405/10468 | P5  4501/ 9564 | P6  4501/ 9564 | P7  4501/ 9564
+   4j sens_unique              seuil sans 21600 | B 21600 | P0  4860/ 4860 | P1  4860/ 4860 | P2  4320/ 4320 | P3  4860/ 4860 | P4  6210/ 6210 | P5  4860/ 4860 | P6  4860/ 4860 | P7  4860/ 4860
+   4j sens_unique              vmax  sans 30000 | B 22029 | P0  4185/ 4185 | P1  4185/ 4185 | P2  3789/ 3789 | P3  4185/ 4185 | P4  5177/ 5177 | P5  4185/ 4185 | P6  4185/ 4185 | P7  4185/ 4185
+   4j rotation_equitable       seuil sans  5400 | B  5400 | P0  5400/21600 | P1  5400/21600 | P2  5400/21600 | P3  5400/21600 | P4  5400/21600 | P5  5400/21600 | P6  5400/21600 | P7  5400/21600
+   4j rotation_equitable       vmax  sans  7800 | B  5727 | P0  5727/22029 | P1  5727/22029 | P2  5727/22029 | P3  5727/22029 | P4  5727/22029 | P5  5727/22029 | P6  5727/22029 | P7  5727/22029
+   4j partage_tous             seuil sans  5400 | B  5400 | P0  5400/21600 | P1  5400/21600 | P2  5400/21600 | P3  5400/21600 | P4  5400/21600 | P5  5400/21600 | P6  5400/21600 | P7  5400/21600
+   4j partage_tous             vmax  sans  7500 | B  5507 | P0  5507/22029 | P1  5507/22029 | P2  5507/22029 | P3  5507/22029 | P4  5507/22029 | P5  5507/22029 | P6  5507/22029 | P7  5507/22029
+   4j sous_seuil_89            seuil sans 15600 | B 15600 | P0 13440/19440 | P1 13440/19440 | P2  4800/10800 | P3  5851/11851 | P4  6330/12330 | P5  7194/13194 | P6  6500/12500 | P7  5851/11851
+   4j sous_seuil_89            vmax  sans 21600 | B 15861 | P0 13746/19914 | P1 13746/19914 | P2  3965/10133 | P3  5144/11312 | P4  5089/11257 | P5  7225/13393 | P6  6500/12668 | P7  5144/11312
+   4j sous_seuil_80            seuil sans 12000 | B 12000 | P0 12000/21600 | P1 12000/21600 | P2 11820/21420 | P3  9668/19268 | P4  6780/16380 | P5  7050/16650 | P6  6500/16100 | P7  6500/16100
+   4j sous_seuil_80            vmax  sans 16800 | B 12336 | P0 12336/22029 | P1 12336/22029 | P2 12204/21896 | P3  9634/19326 | P4  5331/15024 | P5  7084/16776 | P6  6500/16193 | P7  6500/16193
+   4j victoires_egalites       seuil sans 16200 | B 16200 | P0  9180/14580 | P1  4050/ 9450 | P2  3600/ 9000 | P3  4050/ 9450 | P4  5670/11070 | P5  4050/ 9450 | P6  4050/ 9450 | P7  4050/ 9450
+   4j victoires_egalites       vmax  sans 22500 | B 16522 | P0  8591/14098 | P1  3436/ 8944 | P2  3106/ 8613 | P3  3436/ 8944 | P4  4626/10133 | P5  3436/ 8944 | P6  3436/ 8944 | P7  3436/ 8944
+   4j partage_a_deux           seuil sans 10800 | B 10800 | P0 10800/21600 | P1  2430/ 4860 | P2  2160/ 4320 | P3  2430/ 4860 | P4  3780/ 7560 | P5  2430/ 4860 | P6  2430/ 4860 | P7  2430/ 4860
+   4j partage_a_deux           vmax  sans 15000 | B 11014 | P0 11014/22029 | P1  2093/ 4185 | P2  1894/ 3789 | P3  2093/ 4185 | P4  3084/ 6168 | P5  2093/ 4185 | P6  2093/ 4185 | P7  2093/ 4185
+   4j deux_principaux          seuil sans 10800 | B 10800 | P0  6120/12240 | P1  6120/12240 | P2  5760/11520 | P3  6120/12240 | P4  7020/14040 | P5  6120/12240 | P6  6120/12240 | P7  6120/12240
+   4j deux_principaux          vmax  sans 15000 | B 11014 | P0  5727/11455 | P1  5727/11455 | P2  5463/10926 | P3  5727/11455 | P4  6388/12777 | P5  5727/11455 | P6  5727/11455 | P7  5727/11455
+   4j victoires_egalites_tous  seuil sans 13500 | B 13500 | P0  6480/14580 | P1  6480/14580 | P2  5940/14040 | P3  6480/14580 | P4  7830/15930 | P5  6480/14580 | P6  6480/14580 | P7  6480/14580
+   4j victoires_egalites_tous  vmax  sans 18750 | B 13768 | P0  5838/14098 | P1  5838/14098 | P2  5441/13702 | P3  5838/14098 | P4  6829/15090 | P5  5838/14098 | P6  5838/14098 | P7  5838/14098
+   4j partage_a_trois          seuil sans  7200 | B  7200 | P0  7200/21600 | P1  1620/ 4860 | P2  1440/ 4320 | P3  1620/ 4860 | P4  2070/ 6210 | P5  1620/ 4860 | P6  1620/ 4860 | P7  1620/ 4860
+   4j partage_a_trois          vmax  sans 10000 | B  7343 | P0  7343/22029 | P1  1395/ 4185 | P2  1263/ 3789 | P3  1395/ 4185 | P4  1726/ 5177 | P5  1395/ 4185 | P6  1395/ 4185 | P7  1395/ 4185
+   4j trois_principaux         seuil sans  7200 | B  7200 | P0  5940/17820 | P1  5940/17820 | P2  5760/17280 | P3  5940/17820 | P4  6390/19170 | P5  5940/17820 | P6  5940/17820 | P7  5940/17820
+   4j trois_principaux         vmax  sans 10200 | B  7490 | P0  5904/17403 | P1  5904/17403 | P2  5772/17006 | P3  5904/17403 | P4  6234/18394 | P5  5904/17403 | P6  5904/17403 | P7  5904/17403
+== 5. Adversaire adaptatif : meilleur gain du compte le mieux paye, pour chaque protection, sur une grille de strategies (au seuil de duree)
+   2j B seul                                                     1re heure   8850 bruts (verse  7425) {'rendues': 1.0} | regime etabli   9000 (verse  7500)
+   2j P0 B + O4r de B1 bis (partages non proteges)               1re heure   7800 bruts (verse  6900) {'principal': 0.89, 'rendues': 0.11} | regime etabli   7650 (verse  6825)
+   2j P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)           1re heure   7800 bruts (verse  6900) {'principal': 0.89, 'rendues': 0.11} | regime etabli   7650 (verse  6825)
+   2j P2 B + O4r etendu, plus strict (5 ; 85 % ; x0,1)           1re heure   7350 bruts (verse  6675) {'principal': 0.84, 'rendues': 0.16} | regime etabli   7350 (verse  6675)
+   2j P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)            1re heure   6600 bruts (verse  6300) {'principal': 0.25, 'rendues': 0.75} | regime etabli   6750 (verse  6375)
+   2j P4 B + avance nette plafonnee (1 500 Credits ; x0,1)       1re heure   5115 bruts (verse  5115) {'principal': 0.3, 'egalite_a_deux': 0.2, 'rendues': 0.5} | regime etabli   4950 (verse  4950)
+   2j P5 P1 + plafond de la table (6 500 bruts ; puis x0,1)      1re heure   6630 bruts (verse  6315) {'principal': 0.89, 'rendues': 0.11} | regime etabli   6528 (verse  6264)
+   2j P6 P1 + plafond strict de la table (6 500 bruts ; puis 0)  1re heure   6500 bruts (verse  6250) {'principal': 0.1, 'rendues': 0.9} | regime etabli   6500 (verse  6250)
+   2j P7 P3 + plafond strict de la table (6 500 bruts ; puis 0)  1re heure   6500 bruts (verse  6250) {'principal': 0.25, 'rendues': 0.75} | regime etabli   6500 (verse  6250)
+   2j O4r etendu 6 ; 90 % ; x0,25                                1re heure   7800 bruts (verse  6900) {'principal': 0.89, 'rendues': 0.11} | regime etabli   7650 (verse  6825)
+   2j O4r etendu 8 ; 90 % ; x0,1                                 1re heure   7800 bruts (verse  6900) {'principal': 0.89, 'rendues': 0.11} | regime etabli   7650 (verse  6825)
+   2j O4r progressif 6 ; 70-90 %                                 1re heure   6150 bruts (verse  6075) {'principal': 0.3, 'rendues': 0.7} | regime etabli   6300 (verse  6150)
+   2j O4r progressif 6 ; 80-90 %                                 1re heure   7050 bruts (verse  6525) {'principal': 0.2, 'rendues': 0.8} | regime etabli   7200 (verse  6600)
+   2j O4r progressif 6 ; 75-95 %                                 1re heure   6600 bruts (verse  6300) {'principal': 0.25, 'rendues': 0.75} | regime etabli   6750 (verse  6375)
+   2j avance nette 900                                           1re heure   4875 bruts (verse  4875) {'principal': 0.1, 'egalite_a_deux': 0.7, 'rendues': 0.2} | regime etabli   4950 (verse  4950)
+   2j avance nette 2 400                                         1re heure   5565 bruts (verse  5565) {'principal': 0.2, 'egalite_a_deux': 0.3, 'rendues': 0.5} | regime etabli   5400 (verse  5400)
+   2j P1 + plafond table 6 000 strict                            1re heure   6000 bruts (verse  6000) {'principal': 0.1, 'rendues': 0.9} | regime etabli   6000 (verse  6000)
+   2j P1 + plafond table 8 000 strict                            1re heure   7800 bruts (verse  6900) {'principal': 0.89, 'rendues': 0.11} | regime etabli   7650 (verse  6825)
+   3j B seul                                                     1re heure  15300 bruts (verse  9000) {'principal': 1.0} | regime etabli  15640 (verse  9000)
+   3j P0 B + O4r de B1 bis (partages non proteges)               1re heure  11220 bruts (verse  8305) {'principal': 0.74, 'rendues': 0.26} | regime etabli  12070 (verse  8518)
+   3j P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)           1re heure  11220 bruts (verse  8305) {'principal': 0.74, 'rendues': 0.26} | regime etabli  11900 (verse  8475)
+   3j P2 B + O4r etendu, plus strict (5 ; 85 % ; x0,1)           1re heure  10234 bruts (verse  8058) {'principal': 0.7, 'rendues': 0.3} | regime etabli  10880 (verse  8220)
+   3j P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)            1re heure   9183 bruts (verse  7592) {'egalite_a_deux': 0.5, 'second': 0.5} | regime etabli   9435 (verse  7717)
+   3j P4 B + avance nette plafonnee (1 500 Credits ; x0,1)       1re heure   7083 bruts (verse  6542) {'principal': 0.4, 'egalite_generale': 0.2, 'rendues': 0.4} | regime etabli   6800 (verse  6400)
+   3j P5 P1 + plafond de la table (6 500 bruts ; puis x0,1)      1re heure   6972 bruts (verse  6486) {'principal': 0.74, 'rendues': 0.26} | regime etabli   6615 (verse  6307)
+   3j P6 P1 + plafond strict de la table (6 500 bruts ; puis 0)  1re heure   6500 bruts (verse  6250) {'second': 0.25, 'rendues': 0.75} | regime etabli   6500 (verse  6250)
+   3j P7 P3 + plafond strict de la table (6 500 bruts ; puis 0)  1re heure   6500 bruts (verse  6250) {'second': 0.25, 'rendues': 0.75} | regime etabli   6500 (verse  6250)
+   3j O4r etendu 6 ; 90 % ; x0,25                                1re heure  11220 bruts (verse  8305) {'principal': 0.74, 'rendues': 0.26} | regime etabli  11900 (verse  8475)
+   3j O4r etendu 8 ; 90 % ; x0,1                                 1re heure  11220 bruts (verse  8305) {'principal': 0.74, 'rendues': 0.26} | regime etabli  11900 (verse  8475)
+   3j O4r progressif 6 ; 70-90 %                                 1re heure   8299 bruts (verse  7149) {'principal': 0.05, 'egalite_a_deux': 0.3, 'second': 0.5, 'rendues': 0.15} | regime etabli   8719 (verse  7359)
+   3j O4r progressif 6 ; 80-90 %                                 1re heure   9813 bruts (verse  7907) {'principal': 0.65, 'rendues': 0.35} | regime etabli  10200 (verse  8050)
+   3j O4r progressif 6 ; 75-95 %                                 1re heure   9267 bruts (verse  7634) {'egalite_a_deux': 0.5, 'second': 0.5} | regime etabli   9499 (verse  7749)
+   3j avance nette 900                                           1re heure   6290 bruts (verse  6145) {'principal': 0.1, 'egalite_a_deux': 0.1, 'egalite_generale': 0.4, 'second': 0.25, 'rendues': 0.15} | regime etabli   6060 (verse  6030)
+   3j avance nette 2 400                                         1re heure   8400 bruts (verse  7200) {'egalite_a_deux': 0.3, 'second': 0.5, 'rendues': 0.2} | regime etabli   8024 (verse  7012)
+   3j P1 + plafond table 6 000 strict                            1re heure   6000 bruts (verse  6000) {'second': 0.25, 'rendues': 0.75} | regime etabli   6000 (verse  6000)
+   3j P1 + plafond table 8 000 strict                            1re heure   8000 bruts (verse  7000) {'egalite_a_deux': 0.2, 'second': 0.25, 'rendues': 0.55} | regime etabli   8000 (verse  7000)
+   4j B seul                                                     1re heure  21600 bruts (verse  9000) {'principal': 1.0} | regime etabli  22200 (verse  9000)
+   4j P0 B + O4r de B1 bis (partages non proteges)               1re heure  14100 bruts (verse  9000) {'principal': 0.7, 'rendues': 0.3} | regime etabli  15600 (verse  9000)
+   4j P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)           1re heure  14100 bruts (verse  9000) {'principal': 0.7, 'rendues': 0.3} | regime etabli  15600 (verse  9000)
+   4j P2 B + O4r etendu, plus strict (5 ; 85 % ; x0,1)           1re heure  12060 bruts (verse  8515) {'egalite_a_deux': 0.5, 'second': 0.5} | regime etabli  12900 (verse  8725)
+   4j P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)            1re heure  11074 bruts (verse  8268) {'egalite_a_deux': 0.3, 'second': 0.5, 'rendues': 0.2} | regime etabli  12130 (verse  8532)
+   4j P4 B + avance nette plafonnee (1 500 Credits ; x0,1)       1re heure   8610 bruts (verse  7305) {'principal': 0.3, 'egalite_generale': 0.4, 'rendues': 0.3} | regime etabli   8490 (verse  7245)
+   4j P5 P1 + plafond de la table (6 500 bruts ; puis x0,1)      1re heure   7260 bruts (verse  6630) {'principal': 0.7, 'rendues': 0.3} | regime etabli   6679 (verse  6340)
+   4j P6 P1 + plafond strict de la table (6 500 bruts ; puis 0)  1re heure   6500 bruts (verse  6250) {'second': 0.25, 'rendues': 0.75} | regime etabli   6500 (verse  6250)
+   4j P7 P3 + plafond strict de la table (6 500 bruts ; puis 0)  1re heure   6500 bruts (verse  6250) {'second': 0.25, 'rendues': 0.75} | regime etabli   6500 (verse  6250)
+   4j O4r etendu 6 ; 90 % ; x0,25                                1re heure  14250 bruts (verse  9000) {'principal': 0.7, 'rendues': 0.3} | regime etabli  15600 (verse  9000)
+   4j O4r etendu 8 ; 90 % ; x0,1                                 1re heure  14100 bruts (verse  9000) {'principal': 0.7, 'rendues': 0.3} | regime etabli  15600 (verse  9000)
+   4j O4r progressif 6 ; 70-90 %                                 1re heure  10006 bruts (verse  8002) {'egalite_a_deux': 0.3, 'second': 0.5, 'rendues': 0.2} | regime etabli  10294 (verse  8073)
+   4j O4r progressif 6 ; 80-90 %                                 1re heure  11578 bruts (verse  8394) {'egalite_a_deux': 0.5, 'second': 0.5} | regime etabli  12600 (verse  8650)
+   4j O4r progressif 6 ; 75-95 %                                 1re heure  11155 bruts (verse  8289) {'egalite_a_deux': 0.3, 'second': 0.5, 'rendues': 0.2} | regime etabli  12247 (verse  8562)
+   4j avance nette 900                                           1re heure   7440 bruts (verse  6720) {'egalite_a_deux': 0.3, 'egalite_generale': 0.2, 'second': 0.25, 'rendues': 0.25} | regime etabli   7200 (verse  6600)
+   4j avance nette 2 400                                         1re heure  10680 bruts (verse  8170) {'principal': 0.05, 'egalite_generale': 0.2, 'second': 0.5, 'rendues': 0.25} | regime etabli  10200 (verse  8050)
+   4j P1 + plafond table 6 000 strict                            1re heure   6000 bruts (verse  6000) {'second': 0.25, 'rendues': 0.75} | regime etabli   6000 (verse  6000)
+   4j P1 + plafond table 8 000 strict                            1re heure   8000 bruts (verse  7000) {'second': 0.5, 'rendues': 0.5} | regime etabli   8000 (verse  7000)
+== 6. Changement de serveur, reconnexion et rotation de comptes (nourrissage a sens unique, au seuil de duree)
+   2j aucun deplacement                                              P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : profil  ->   1560 bruts (verse  1560), 59 parties
+   2j aucun deplacement                                              P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : serveur ->   1560 bruts (verse  1560), 59 parties
+   2j aucun deplacement                                              P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : profil  ->   1560 bruts (verse  1560), 59 parties
+   2j aucun deplacement                                              P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : serveur ->   1560 bruts (verse  1560), 59 parties
+   2j aucun deplacement                                              P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : profil  ->   2235 bruts (verse  2235), 59 parties
+   2j aucun deplacement                                              P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : serveur ->   2235 bruts (verse  2235), 59 parties
+   2j aucun deplacement                                              P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : profil  ->   1560 bruts (verse  1560), 59 parties
+   2j aucun deplacement                                              P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : serveur ->   1560 bruts (verse  1560), 59 parties
+   2j changement de serveur toutes les 5 parties (60 s perdues)      P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : profil  ->   1425 bruts (verse  1425), 50 parties
+   2j changement de serveur toutes les 5 parties (60 s perdues)      P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : serveur ->   7500 bruts (verse  6750), 50 parties
+   2j changement de serveur toutes les 5 parties (60 s perdues)      P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : profil  ->   1425 bruts (verse  1425), 50 parties
+   2j changement de serveur toutes les 5 parties (60 s perdues)      P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : serveur ->   7500 bruts (verse  6750), 50 parties
+   2j changement de serveur toutes les 5 parties (60 s perdues)      P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : profil  ->   2100 bruts (verse  2100), 50 parties
+   2j changement de serveur toutes les 5 parties (60 s perdues)      P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : serveur ->   7500 bruts (verse  6750), 50 parties
+   2j changement de serveur toutes les 5 parties (60 s perdues)      P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : profil  ->   1425 bruts (verse  1425), 50 parties
+   2j changement de serveur toutes les 5 parties (60 s perdues)      P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : serveur ->   7500 bruts (verse  6750), 50 parties
+   2j nouveaux comptes complices toutes les 5 parties (60 s perdues) P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : profil  ->   7500 bruts (verse  6750), 50 parties
+   2j nouveaux comptes complices toutes les 5 parties (60 s perdues) P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : serveur ->   7500 bruts (verse  6750), 50 parties
+   2j nouveaux comptes complices toutes les 5 parties (60 s perdues) P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : profil  ->   7500 bruts (verse  6750), 50 parties
+   2j nouveaux comptes complices toutes les 5 parties (60 s perdues) P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : serveur ->   7500 bruts (verse  6750), 50 parties
+   2j nouveaux comptes complices toutes les 5 parties (60 s perdues) P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : profil  ->   7500 bruts (verse  6750), 50 parties
+   2j nouveaux comptes complices toutes les 5 parties (60 s perdues) P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : serveur ->   7500 bruts (verse  6750), 50 parties
+   2j nouveaux comptes complices toutes les 5 parties (60 s perdues) P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : profil  ->   6500 bruts (verse  6250), 50 parties
+   2j nouveaux comptes complices toutes les 5 parties (60 s perdues) P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : serveur ->   6500 bruts (verse  6250), 50 parties
+   4j aucun deplacement                                              P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : profil  ->   4860 bruts (verse  4860), 36 parties
+   4j aucun deplacement                                              P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : serveur ->   4860 bruts (verse  4860), 36 parties
+   4j aucun deplacement                                              P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : profil  ->   4860 bruts (verse  4860), 36 parties
+   4j aucun deplacement                                              P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : serveur ->   4860 bruts (verse  4860), 36 parties
+   4j aucun deplacement                                              P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : profil  ->   6210 bruts (verse  6105), 36 parties
+   4j aucun deplacement                                              P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : serveur ->   6210 bruts (verse  6105), 36 parties
+   4j aucun deplacement                                              P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : profil  ->   4860 bruts (verse  4860), 36 parties
+   4j aucun deplacement                                              P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : serveur ->   4860 bruts (verse  4860), 36 parties
+   4j changement de serveur toutes les 5 parties (60 s perdues)      P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : profil  ->   4680 bruts (verse  4680), 33 parties
+   4j changement de serveur toutes les 5 parties (60 s perdues)      P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : serveur ->  19800 bruts (verse  9000), 33 parties
+   4j changement de serveur toutes les 5 parties (60 s perdues)      P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : profil  ->   4680 bruts (verse  4680), 33 parties
+   4j changement de serveur toutes les 5 parties (60 s perdues)      P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : serveur ->  19800 bruts (verse  9000), 33 parties
+   4j changement de serveur toutes les 5 parties (60 s perdues)      P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : profil  ->   6030 bruts (verse  6015), 33 parties
+   4j changement de serveur toutes les 5 parties (60 s perdues)      P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : serveur ->  19800 bruts (verse  9000), 33 parties
+   4j changement de serveur toutes les 5 parties (60 s perdues)      P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : profil  ->   4680 bruts (verse  4680), 33 parties
+   4j changement de serveur toutes les 5 parties (60 s perdues)      P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : serveur ->  19800 bruts (verse  9000), 33 parties
+   4j nouveaux comptes complices toutes les 5 parties (60 s perdues) P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : profil  ->  19800 bruts (verse  9000), 33 parties
+   4j nouveaux comptes complices toutes les 5 parties (60 s perdues) P1 B + O4r etendu aux partages (6 ; 90 % ; x0,1)     compteurs : serveur ->  19800 bruts (verse  9000), 33 parties
+   4j nouveaux comptes complices toutes les 5 parties (60 s perdues) P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : profil  ->  19800 bruts (verse  9000), 33 parties
+   4j nouveaux comptes complices toutes les 5 parties (60 s perdues) P3 B + O4r progressif (6 ; de 75 a 90 % ; x0,1)      compteurs : serveur ->  19800 bruts (verse  9000), 33 parties
+   4j nouveaux comptes complices toutes les 5 parties (60 s perdues) P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : profil  ->  19800 bruts (verse  9000), 33 parties
+   4j nouveaux comptes complices toutes les 5 parties (60 s perdues) P4 B + avance nette plafonnee (1 500 Credits ; x0,1) compteurs : serveur ->  19800 bruts (verse  9000), 33 parties
+   4j nouveaux comptes complices toutes les 5 parties (60 s perdues) P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : profil  ->   6500 bruts (verse  6250), 33 parties
+   4j nouveaux comptes complices toutes les 5 parties (60 s perdues) P6 P1 + plafond strict de la table (6 500 bruts ; pu compteurs : serveur ->   6500 bruts (verse  6250), 33 parties
+== 7. Sensibilite au seuil de duree de la protection B (P1 ; le seuil de B1 bis est multiplie par un facteur ; etude seulement)
+   seuil x 1.00, 2 j (50 s) : rotation equitable  4500 par compte ; adversaire adaptatif   7800 ; honnetes amis_egaux|typique 2159 ; amis_egaux|rapide 3325 ; expert_debutant|typique 2817 ; expert_debutant|rapide 4409
+   seuil x 1.00, 3 j (68 s) : rotation equitable  5100 par compte ; adversaire adaptatif  11220 ; honnetes expert_2debutants|typique 3487 ; expert_2debutants|rapide 5779 ; trois_habitues|typique 2761 ; trois_habitues|rapide 4509
+   seuil x 1.00, 4 j (87 s) : rotation equitable  5400 par compte ; adversaire adaptatif  14100 ; honnetes expert_3debutants|typique 4084 ; expert_3debutants|rapide 6736 ; quatre_habitues|typique 3355 ; quatre_habitues|rapide 5541
+   seuil x 1.15, 2 j (57 s) : rotation equitable  4050 par compte ; adversaire adaptatif   7050 ; honnetes amis_egaux|typique 2159 ; amis_egaux|rapide 3311 ; expert_debutant|typique 2817 ; expert_debutant|rapide 4390
+   seuil x 1.15, 3 j (79 s) : rotation equitable  4760 par compte ; adversaire adaptatif  10047 ; honnetes expert_2debutants|typique 3487 ; expert_2debutants|rapide 5754 ; trois_habitues|typique 2761 ; trois_habitues|rapide 4491
+   seuil x 1.15, 4 j (100 s) : rotation equitable  4800 par compte ; adversaire adaptatif  12420 ; honnetes expert_3debutants|typique 4084 ; expert_3debutants|rapide 6706 ; quatre_habitues|typique 3355 ; quatre_habitues|rapide 5522
+   seuil x 1.30, 2 j (65 s) : rotation equitable  3600 par compte ; adversaire adaptatif   6300 ; honnetes amis_egaux|typique 2159 ; amis_egaux|rapide 3198 ; expert_debutant|typique 2817 ; expert_debutant|rapide 4228
+   seuil x 1.30, 3 j (89 s) : rotation equitable  4080 par compte ; adversaire adaptatif   9027 ; honnetes expert_2debutants|typique 3487 ; expert_2debutants|rapide 5530 ; trois_habitues|typique 2761 ; trois_habitues|rapide 4343
+   seuil x 1.30, 4 j (113 s) : rotation equitable  4800 par compte ; adversaire adaptatif  11220 ; honnetes expert_3debutants|typique 4084 ; expert_3debutants|rapide 6433 ; quatre_habitues|typique 3355 ; quatre_habitues|rapide 5332
+   seuil x 1.50, 2 j (75 s) : rotation equitable  3150 par compte ; adversaire adaptatif   5550 ; honnetes amis_egaux|typique 2159 ; amis_egaux|rapide 2955 ; expert_debutant|typique 2816 ; expert_debutant|rapide 3859
+   seuil x 1.50, 3 j (102 s) : rotation equitable  3740 par compte ; adversaire adaptatif   7667 ; honnetes expert_2debutants|typique 3487 ; expert_2debutants|rapide 5064 ; trois_habitues|typique 2761 ; trois_habitues|rapide 4006
+   seuil x 1.50, 4 j (131 s) : rotation equitable  4200 par compte ; adversaire adaptatif   9480 ; honnetes expert_3debutants|typique 4084 ; expert_3debutants|rapide 5883 ; quatre_habitues|typique 3355 ; quatre_habitues|rapide 4912
+== Termine en 77 s : resultats/k64_protections.json
